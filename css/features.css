@@ -132,14 +132,14 @@ p.reg-dialog__title {
 .reg-none input { width: 18px; height: 18px; margin: 0; accent-color: var(--g-indigo); }
 .reg-none label { font-weight: 400; font-size: .9rem; }
 .reg-field input:disabled { opacity: .5; background: rgba(255, 255, 255, .5); }
-.reg-field input[type=text], .reg-field input[type=email], .reg-field input[type=number], .reg-field select {
+.reg-field input[type=text], .reg-field input[type=email], .reg-field input[type=number], .reg-field select, .reg-field textarea {
   width: 100%; min-height: 46px; padding: .6rem .8rem;
   font: 400 1rem/1.3 var(--font-body); color: var(--g-ink);
   background: rgba(255, 255, 255, .9);
   border: 1px solid rgba(57, 73, 171, .25); border-radius: 12px;
   transition: border-color .2s ease, box-shadow .2s ease;
 }
-.reg-field input:focus, .reg-field select:focus { outline: none; border-color: var(--g-blue); box-shadow: 0 0 0 3px rgba(0, 112, 180, .18); }
+.reg-field input:focus, .reg-field select:focus, .reg-field textarea:focus { outline: none; border-color: var(--g-blue); box-shadow: 0 0 0 3px rgba(0, 112, 180, .18); }
 .reg-field [aria-invalid="true"] { border-color: #B3261E; }
 .reg-field__error { color: #B3261E; font-size: var(--fs-small); }
 .reg-field--check { grid-template-columns: auto 1fr; align-items: start; column-gap: .65rem; }
@@ -295,4 +295,23 @@ p.reg-dialog__title {
 .newsletter__done:focus { outline: none; }
 @media (min-width: 900px) {
   .newsletter { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 2.5rem; align-items: start; }
+}
+
+/* ---------- Get involved (Impact section) and its form ---------- */
+.impact__side { display: grid; gap: 1.25rem; align-content: start; }
+.impact__involve { display: grid; gap: .9rem; justify-items: start; }
+.impact__involve .btn { margin-top: .2rem; }
+.vol-options { border: 0; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.vol-options legend { font-weight: 600; margin-bottom: .45rem; padding: 0; }
+.vol-options .reg-none { align-items: flex-start; }
+.vol-options .reg-none input { margin-top: .15rem; flex: 0 0 auto; }
+.vol-options .reg-none label { font-size: .95rem; }
+.reg-form textarea { width: 100%; resize: vertical; font: inherit; }
+.card--ivory.impact__involve {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--g-radius);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
 }

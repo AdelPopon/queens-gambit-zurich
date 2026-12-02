@@ -417,13 +417,13 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/archivo-black-latin-400-normal.woff2?v=20261202-1535" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/fonts.css?v=20261202-1535">
-<link rel="stylesheet" href="/css/site.css?v=20261202-1535">
-<link rel="stylesheet" href="/css/glass.css?v=20261202-1535">
-<link rel="stylesheet" href="/css/atmosphere.css?v=20261202-1535">
-<link rel="stylesheet" href="/css/features.css?v=20261202-1535">
-<link rel="stylesheet" href="/css/type.css?v=20261202-1535">
+<link rel="preload" href="/assets/fonts/archivo-black-latin-400-normal.woff2?v=20261202-1820" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css?v=20261202-1820">
+<link rel="stylesheet" href="/css/site.css?v=20261202-1820">
+<link rel="stylesheet" href="/css/glass.css?v=20261202-1820">
+<link rel="stylesheet" href="/css/atmosphere.css?v=20261202-1820">
+<link rel="stylesheet" href="/css/features.css?v=20261202-1820">
+<link rel="stylesheet" href="/css/type.css?v=20261202-1820">
 </head>
 <body>
 
@@ -696,11 +696,19 @@
           <p class="statement">We believe chess can be an educational and social tool.</p>
         </div>
 
-        <article class="card card--ivory impact__project">
-          <span class="status status--dev">In development</span>
-          <h3>Youth center collaboration</h3>
-          <p>We are developing a collaboration with a local youth center to bring chess to young people.</p>
-        </article>
+        <div class="impact__side">
+          <article class="card card--ivory impact__project">
+            <span class="status status--dev">In development</span>
+            <h3>Youth center collaboration</h3>
+            <p>We are developing a collaboration with a local youth center to bring chess to young people.</p>
+          </article>
+          <!-- Volunteering and support: opens the form below (js/site.js, section 8) -->
+          <article class="card card--ivory impact__involve">
+            <h3>Get involved</h3>
+            <p>Would you like to coach, help develop our youth project, donate chess books or materials, or support us? Let us know.</p>
+            <a class="btn btn--primary" href="mailto:info@queensgambitzurich.ch?subject=Get%20involved" data-vol-open>I’d like to help</a>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -1027,13 +1035,89 @@
   </div>
 </dialog>
 
+<!-- Volunteering and support form (opened from "Get involved"; js/site.js, section 8).
+     Sent to the same Google Apps Script as event registrations (kind "volunteer"). -->
+<dialog class="reg-dialog" aria-labelledby="vol-title" data-vol-dialog>
+  <div class="reg-dialog__panel">
+    <button class="reg-dialog__close" type="button" aria-label="Close" data-vol-close>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <p class="eyebrow">Get involved</p>
+    <p class="reg-dialog__title" id="vol-title" role="heading" aria-level="2">How would you like to help?</p>
+
+    <form class="reg-form" data-vol-form novalidate>
+      <div class="reg-field">
+        <label for="vol-name">Full name <span class="reg-req" aria-hidden="true">*</span></label>
+        <input id="vol-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="vol-name-error">
+        <p class="reg-field__error" id="vol-name-error" data-error-for="name" hidden></p>
+      </div>
+      <div class="reg-field">
+        <label for="vol-email">Email address <span class="reg-req" aria-hidden="true">*</span></label>
+        <input id="vol-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="vol-email-error">
+        <p class="reg-field__error" id="vol-email-error" data-error-for="email" hidden></p>
+      </div>
+      <fieldset class="vol-options" aria-describedby="vol-help-error">
+        <legend>I would like to… <span class="reg-req" aria-hidden="true">*</span></legend>
+        <div class="reg-none"><input id="vol-coaching" name="help" type="checkbox" value="coaching"><label for="vol-coaching">Coach or teach chess</label></div>
+        <div class="reg-none"><input id="vol-youth" name="help" type="checkbox" value="youth"><label for="vol-youth">Help develop the youth center project</label></div>
+        <div class="reg-none"><input id="vol-materials" name="help" type="checkbox" value="materials"><label for="vol-materials">Donate chess books or materials (boards, pieces, clocks)</label></div>
+        <div class="reg-none"><input id="vol-financial" name="help" type="checkbox" value="financial"><label for="vol-financial">Support the project financially</label></div>
+        <div class="reg-none"><input id="vol-other" name="help" type="checkbox" value="other"><label for="vol-other">Something else</label></div>
+        <p class="reg-field__error" id="vol-help-error" data-error-for="help" hidden></p>
+      </fieldset>
+      <div class="reg-field" data-vol-materials hidden>
+        <label for="vol-donation">What would you like to donate?</label>
+        <input id="vol-donation" name="donation" type="text" maxlength="300">
+      </div>
+      <div class="reg-field">
+        <label for="vol-message">Message (optional)</label>
+        <textarea id="vol-message" name="message" rows="3" maxlength="1000"></textarea>
+      </div>
+
+      <!-- Spam protection: real visitors never see or fill this field -->
+      <div class="reg-form__hp" aria-hidden="true">
+        <label for="vol-website">Website</label>
+        <input id="vol-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <p class="reg-form__privacy">We use your details only to get in touch with you about your offer. They are stored in Google Sheets and deleted when no longer needed, at the latest 12 months after our last contact.</p>
+      <div class="reg-field reg-field--check">
+        <input id="vol-consent" name="consent" type="checkbox" required aria-describedby="vol-consent-error">
+        <label for="vol-consent">I agree to the processing of my details as described in the <a data-link="privacy" href="/en/privacy/" target="_blank" rel="noopener">Privacy Policy</a>. <span class="reg-req" aria-hidden="true">*</span></label>
+        <p class="reg-field__error" id="vol-consent-error" data-error-for="consent" hidden></p>
+      </div>
+
+      <p class="reg-form__alert" role="alert" tabindex="-1" data-reg-alert hidden></p>
+      <button class="btn btn--primary reg-form__submit" type="submit" data-vol-submit>Send</button>
+      <p class="reg-form__note"><span aria-hidden="true">*</span> Required field</p>
+    </form>
+
+    <div class="reg-done" tabindex="-1" data-vol-success hidden>
+      <h3>Thank you!</h3>
+      <p>We have received your message and sent a confirmation to <strong data-vol-email></strong>. We will get in touch with you soon.</p>
+      <button class="btn btn--primary" type="button" data-vol-close>Close</button>
+    </div>
+
+    <template data-vol-messages>
+      <span data-msg="name">Please enter your full name.</span>
+      <span data-msg="email">Please enter a valid email address.</span>
+      <span data-msg="help">Please choose at least one option.</span>
+      <span data-msg="consent">Please agree to the processing of your details.</span>
+      <span data-msg="sending">Sending…</span>
+      <span data-msg="rate">Too many attempts. Please try again later or write to info@queensgambitzurich.ch.</span>
+      <span data-msg="server">Something went wrong. Please try again or write to info@queensgambitzurich.ch.</span>
+      <span data-msg="network">No connection. Please check your internet connection and try again.</span>
+    </template>
+  </div>
+</dialog>
+
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
 
-<script src="/data/config.js?v=20261202-1535"></script>
-<script src="/js/i18n.js?v=20261202-1535"></script>
-<script src="/data/events.js?v=20261202-1535"></script>
-<script src="/js/event-schema.js?v=20261202-1535"></script>
-<script src="/js/site.js?v=20261202-1535"></script>
-<script src="/js/newsletter.js?v=20261202-1535"></script>
+<script src="/data/config.js?v=20261202-1820"></script>
+<script src="/js/i18n.js?v=20261202-1820"></script>
+<script src="/data/events.js?v=20261202-1820"></script>
+<script src="/js/event-schema.js?v=20261202-1820"></script>
+<script src="/js/site.js?v=20261202-1820"></script>
+<script src="/js/newsletter.js?v=20261202-1820"></script>
 </body>
 </html>
