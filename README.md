@@ -47,3 +47,4 @@ Before every change to the website:
 | `QGZ_Website_Backup_2026-11-20_2027.zip` | `backup-2026-11-20_2027` | `5733faa` | 2026-11-20 20:27 | Before publishing QGZ Chess Puzzles with 122 exercises (PR #51) |
 | `QGZ_Website_Backup_2026-11-20_2059.zip` | `backup-2026-11-20_2059` | `1724304` | 2026-11-20 20:59 | Before moving the puzzle buttons under the board on phones |
 | `QGZ_Website_Backup_2026-12-02_1532.zip` | `backup-2026-12-02_1532` | `46300a6` | 2026-12-02 15:32 | Before CHF 27 per lesson in the parent price calculator |
+| `QGZ_Website_Backup_2026-12-02_1843.zip` | `backup-2026-12-02_1843` | `d0839ce` | 2026-12-02 18:43 | Before the Get involved card and form in the Impact section |
