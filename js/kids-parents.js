@@ -4,10 +4,10 @@
    tools/build.py from tools/kids_parents.html. Styles: css/kids-schools.css.
 
    Pricing (per lesson, per child):
-     base CHF 25.00
+     base CHF 27.00
      full school year paid in advance: × 0.90
      second and each further child of the same family: × 0.95
-     (discounts multiplied: 25.00 / 22.50 / 23.75 / 21.375)
+     (discounts multiplied: 27.00 / 24.30 / 25.65 / 23.085)
    Child total = price per lesson × scheduled lessons; family total = sum.
    Calculated exactly in ten-thousandths of a franc; amounts are rounded only
    for display, the payable family total to CHF 0.05. Nothing is sent or stored.
@@ -18,17 +18,17 @@
   var MIN_LESSONS = 1, MAX_LESSONS = 45, DEFAULT_LESSONS = 12;
   var MIN_KIDS = 1, MAX_KIDS = 5;
   var U = 10000;                       // 1 franc = 10'000 units
-  var BASE = 25 * U;
+  var BASE = 27 * U;
 
   function toCentimes(units) { return Math.floor((units + 50) / 100); }
   function toFiveRappen(units) { return Math.floor((units + 250) / 500) * 5; }   // in centimes
 
-  // Price per lesson in units: 250000 × (0.90 if yearly) × (0.95 if sibling)
+  // Price per lesson in units: 270000 × (0.90 if yearly) × (0.95 if sibling)
   function lessonUnits(sibling, yearly) {
     var p = BASE;
     if (yearly) p = p * 90 / 100;
     if (sibling) p = p * 95 / 100;
-    return p;                          // exact: 250000, 225000, 237500, 213750
+    return p;                          // exact: 270000, 243000, 256500, 230850
   }
 
   function family(lessons, kids, yearly) {
