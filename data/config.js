@@ -46,6 +46,11 @@ window.QGZ_CONFIG = {
     endpoint: "https://script.google.com/macros/s/AKfycbyZVFaN3BAbUFEfRiGaCsAm0Nff1_6liDWFZa2aYx-9jTgwcTwWoAs0lFFPi-E61mMcbQ/exec"
   },
 
+  // "Get involved" form in the Impact section (volunteering, donations, support).
+  // Uses the event-registration Apps Script (registration/apps-script/Code.gs,
+  // kind "volunteer"). false = the button opens an email to info@ instead.
+  volunteer: { enabled: false },
+
   // Kids Chess workshop registration (Zollikon Kids Chess, /kids/zollikon/).
   // The URL of the deployed Kids Chess Apps Script web app ("…/exec"), a
   // separate script and Sheet from the WINZ registration above. Like that

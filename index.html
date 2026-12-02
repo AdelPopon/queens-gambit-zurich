@@ -417,13 +417,13 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/archivo-black-latin-400-normal.woff2?v=20261202-1535" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/fonts.css?v=20261202-1535">
-<link rel="stylesheet" href="/css/site.css?v=20261202-1535">
-<link rel="stylesheet" href="/css/glass.css?v=20261202-1535">
-<link rel="stylesheet" href="/css/atmosphere.css?v=20261202-1535">
-<link rel="stylesheet" href="/css/features.css?v=20261202-1535">
-<link rel="stylesheet" href="/css/type.css?v=20261202-1535">
+<link rel="preload" href="/assets/fonts/archivo-black-latin-400-normal.woff2?v=20261202-1820" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css?v=20261202-1820">
+<link rel="stylesheet" href="/css/site.css?v=20261202-1820">
+<link rel="stylesheet" href="/css/glass.css?v=20261202-1820">
+<link rel="stylesheet" href="/css/atmosphere.css?v=20261202-1820">
+<link rel="stylesheet" href="/css/features.css?v=20261202-1820">
+<link rel="stylesheet" href="/css/type.css?v=20261202-1820">
 </head>
 <body>
 
@@ -697,11 +697,19 @@
           <p class="statement">Wir sind überzeugt, dass Schach ein Werkzeug für Bildung und Gemeinschaft sein kann.</p>
         </div>
 
-        <article class="card card--ivory impact__project">
-          <span class="status status--dev">In Entwicklung</span>
-          <h3>Zusammenarbeit mit einem Jugendzentrum</h3>
-          <p>Wir bauen eine Zusammenarbeit mit einem Jugendzentrum vor Ort auf, um Schach zu Jugendlichen zu bringen.</p>
-        </article>
+        <div class="impact__side">
+          <article class="card card--ivory impact__project">
+            <span class="status status--dev">In Entwicklung</span>
+            <h3>Zusammenarbeit mit einem Jugendzentrum</h3>
+            <p>Wir bauen eine Zusammenarbeit mit einem Jugendzentrum vor Ort auf, um Schach zu Jugendlichen zu bringen.</p>
+          </article>
+          <!-- Volunteering and support: opens the form below (js/site.js, section 8) -->
+          <article class="card card--ivory impact__involve">
+            <h3>Mithelfen</h3>
+            <p>Möchtest du als Coach mithelfen, unser Jugendprojekt mitentwickeln, Schachbücher oder Material spenden oder uns unterstützen? Melde dich bei uns.</p>
+            <a class="btn btn--primary" href="mailto:info@queensgambitzurich.ch?subject=Get%20involved" data-vol-open>Ich möchte helfen</a>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -1028,13 +1036,89 @@
   </div>
 </dialog>
 
+<!-- Volunteering and support form (opened from "Get involved"; js/site.js, section 8).
+     Sent to the same Google Apps Script as event registrations (kind "volunteer"). -->
+<dialog class="reg-dialog" aria-labelledby="vol-title" data-vol-dialog>
+  <div class="reg-dialog__panel">
+    <button class="reg-dialog__close" type="button" aria-label="Schliessen" data-vol-close>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <p class="eyebrow">Mithelfen</p>
+    <p class="reg-dialog__title" id="vol-title" role="heading" aria-level="2">Wie möchtest du helfen?</p>
+
+    <form class="reg-form" data-vol-form novalidate>
+      <div class="reg-field">
+        <label for="vol-name">Vor- und Nachname <span class="reg-req" aria-hidden="true">*</span></label>
+        <input id="vol-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="vol-name-error">
+        <p class="reg-field__error" id="vol-name-error" data-error-for="name" hidden></p>
+      </div>
+      <div class="reg-field">
+        <label for="vol-email">E-Mail-Adresse <span class="reg-req" aria-hidden="true">*</span></label>
+        <input id="vol-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="vol-email-error">
+        <p class="reg-field__error" id="vol-email-error" data-error-for="email" hidden></p>
+      </div>
+      <fieldset class="vol-options" aria-describedby="vol-help-error">
+        <legend>Ich möchte … <span class="reg-req" aria-hidden="true">*</span></legend>
+        <div class="reg-none"><input id="vol-coaching" name="help" type="checkbox" value="coaching"><label for="vol-coaching">Coachen oder Schach unterrichten</label></div>
+        <div class="reg-none"><input id="vol-youth" name="help" type="checkbox" value="youth"><label for="vol-youth">Das Projekt mit dem Jugendzentrum mitentwickeln</label></div>
+        <div class="reg-none"><input id="vol-materials" name="help" type="checkbox" value="materials"><label for="vol-materials">Schachbücher oder Material spenden (Bretter, Figuren, Uhren)</label></div>
+        <div class="reg-none"><input id="vol-financial" name="help" type="checkbox" value="financial"><label for="vol-financial">Das Projekt finanziell unterstützen</label></div>
+        <div class="reg-none"><input id="vol-other" name="help" type="checkbox" value="other"><label for="vol-other">Etwas anderes</label></div>
+        <p class="reg-field__error" id="vol-help-error" data-error-for="help" hidden></p>
+      </fieldset>
+      <div class="reg-field" data-vol-materials hidden>
+        <label for="vol-donation">Was möchtest du spenden?</label>
+        <input id="vol-donation" name="donation" type="text" maxlength="300">
+      </div>
+      <div class="reg-field">
+        <label for="vol-message">Nachricht (optional)</label>
+        <textarea id="vol-message" name="message" rows="3" maxlength="1000"></textarea>
+      </div>
+
+      <!-- Spam protection: real visitors never see or fill this field -->
+      <div class="reg-form__hp" aria-hidden="true">
+        <label for="vol-website">Website</label>
+        <input id="vol-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <p class="reg-form__privacy">Wir verwenden deine Angaben nur, um wegen deines Angebots mit dir Kontakt aufzunehmen. Sie werden in Google Sheets gespeichert und gelöscht, sobald sie nicht mehr benötigt werden, spätestens 12 Monate nach unserem letzten Kontakt.</p>
+      <div class="reg-field reg-field--check">
+        <input id="vol-consent" name="consent" type="checkbox" required aria-describedby="vol-consent-error">
+        <label for="vol-consent">Ich akzeptiere die Bearbeitung meiner Angaben gemäss der <a data-link="privacy" href="/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>. <span class="reg-req" aria-hidden="true">*</span></label>
+        <p class="reg-field__error" id="vol-consent-error" data-error-for="consent" hidden></p>
+      </div>
+
+      <p class="reg-form__alert" role="alert" tabindex="-1" data-reg-alert hidden></p>
+      <button class="btn btn--primary reg-form__submit" type="submit" data-vol-submit>Senden</button>
+      <p class="reg-form__note"><span aria-hidden="true">*</span> Pflichtfeld</p>
+    </form>
+
+    <div class="reg-done" tabindex="-1" data-vol-success hidden>
+      <h3>Vielen Dank!</h3>
+      <p>Wir haben deine Nachricht erhalten und eine Bestätigung an <strong data-vol-email></strong> geschickt. Wir melden uns bald bei dir.</p>
+      <button class="btn btn--primary" type="button" data-vol-close>Schliessen</button>
+    </div>
+
+    <template data-vol-messages>
+      <span data-msg="name">Bitte gib deinen Vor- und Nachnamen ein.</span>
+      <span data-msg="email">Bitte gib eine gültige E-Mail-Adresse ein.</span>
+      <span data-msg="help">Bitte wähle mindestens eine Option.</span>
+      <span data-msg="consent">Bitte stimme der Bearbeitung deiner Angaben zu.</span>
+      <span data-msg="sending">Wird gesendet …</span>
+      <span data-msg="rate">Zu viele Versuche. Bitte versuche es später nochmals oder schreib an info@queensgambitzurich.ch.</span>
+      <span data-msg="server">Etwas ist schiefgelaufen. Bitte versuche es nochmals oder schreib an info@queensgambitzurich.ch.</span>
+      <span data-msg="network">Keine Verbindung. Bitte prüfe deine Internetverbindung und versuche es nochmals.</span>
+    </template>
+  </div>
+</dialog>
+
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
 
-<script src="/data/config.js?v=20261202-1535"></script>
-<script src="/js/i18n.js?v=20261202-1535"></script>
-<script src="/data/events.js?v=20261202-1535"></script>
-<script src="/js/event-schema.js?v=20261202-1535"></script>
-<script src="/js/site.js?v=20261202-1535"></script>
-<script src="/js/newsletter.js?v=20261202-1535"></script>
+<script src="/data/config.js?v=20261202-1820"></script>
+<script src="/js/i18n.js?v=20261202-1820"></script>
+<script src="/data/events.js?v=20261202-1820"></script>
+<script src="/js/event-schema.js?v=20261202-1820"></script>
+<script src="/js/site.js?v=20261202-1820"></script>
+<script src="/js/newsletter.js?v=20261202-1820"></script>
 </body>
 </html>

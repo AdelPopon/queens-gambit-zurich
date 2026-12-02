@@ -262,7 +262,7 @@ PRIVACY = {
         Email: <span class="legal__email">{EMAIL}</span></p>
 
         <h2>2. In short</h2>
-        <p>This website is mainly informational. It has no user accounts. The only personal data we ask for is in the registration form for selected events (section 5) and in the newsletter form (section 6), both of which you use voluntarily. The website uses no cookies. To see how many people visit it, we use GoatCounter, a privacy-friendly visitor statistics service that stores no personal data (section 3). The website does not embed content from social networks. Fonts, images and scripts are delivered from this website itself.</p>
+        <p>This website is mainly informational. It has no user accounts. The only personal data we ask for is in the registration form for selected events (section 5), the newsletter form (section 6) and the “Get involved” form (section 7), all of which you use voluntarily. The website uses no cookies. To see how many people visit it, we use GoatCounter, a privacy-friendly visitor statistics service that stores no personal data (section 3). The website does not embed content from social networks. Fonts, images and scripts are delivered from this website itself.</p>
 
         <h2>3. Hosting, technical data and visitor statistics</h2>
         <p>This website is hosted on GitHub Pages, a service of GitHub, Inc., USA. When you visit the website, your browser connects to GitHub's servers, which necessarily process technical data such as your IP address, the date and time of the request and your browser type in order to deliver the pages. According to GitHub, visitors' IP addresses are logged and stored for security purposes. We do not receive or analyse this data ourselves.</p>
@@ -287,16 +287,21 @@ PRIVACY = {
         <p>We use double opt-in: after subscribing, you receive an email with a confirmation link, and you are subscribed only once you click it. We use your data only to send you the newsletter on the topics you chose. Mailchimp shows us whether a newsletter was opened and which links were clicked, so that we can improve our emails. We do not pass your data on to anyone else for their own purposes.</p>
         <p>Subscribing is voluntary and based on your consent. You can unsubscribe at any time with the link at the bottom of every newsletter, change your topics there, or write to <span class="legal__email">{EMAIL}</span>. We then stop sending you newsletters. Registering for an event does not subscribe you to the newsletter.</p>
 
-        <h2>7. Links to other websites</h2>
+        <h2>7. Offering help or support</h2>
+        <p>With the “Get involved” form you can tell us that you would like to coach, help develop our youth center project, donate chess books or materials, support the project financially or help in another way. We then process your full name, your email address, the options you choose, what you would like to donate and your message if you give them, the language of the form and the date and time of your message.</p>
+        <p>We use this data only to get in touch with you about your offer. We do not use it for advertising or newsletters, and we do not pass it on to anyone else. Only the QGZ organisers have access. The form works in the same way as the event registration (section 5): your details are sent to a Google Apps Script service in our Google account, stored in a private Google Sheets spreadsheet, and the emails are sent via Google, which may process this data, including your IP address, in the USA and participates in the Swiss-U.S. Data Privacy Framework.</p>
+        <p>You send the form by ticking the consent box. You can withdraw your consent at any time by emailing <span class="legal__email">{EMAIL}</span>; we then delete your details. Otherwise we delete them when they are no longer needed, at the latest 12 months after our last contact with you.</p>
+
+        <h2>8. Links to other websites</h2>
         <p>Our website links to our Instagram profile, partner websites such as WINZ and other external websites. No data is sent to these services when you visit our website; it is only when you follow a link that you leave our website, and the privacy policy of that provider applies, for Instagram that of Meta Platforms.</p>
 
-        <h2>8. Your rights</h2>
+        <h2>9. Your rights</h2>
         <p>Under the FADP you can ask us for information about personal data we process about you, and you can request its correction or deletion. Please write to <span class="legal__email">{EMAIL}</span>. You can also contact the Swiss Federal Data Protection and Information Commissioner (FDPIC) at <a href="https://www.edoeb.admin.ch" target="_blank" rel="noopener">edoeb.admin.ch</a>.</p>
 
-        <h2>9. Changes</h2>
+        <h2>10. Changes</h2>
         <p>We will update this privacy policy if the website or the way we process data changes. The current version is always published on this page.</p>
 
-        <p class="legal__updated">Last updated: 22 October 2026</p>
+        <p class="legal__updated">Last updated: 2 December 2026</p>
 """,
     "de": f"""
         <p>Diese Datenschutzerklärung erklärt, wie Personendaten bearbeitet werden, wenn du diese Website besuchst, dich für einen Anlass anmeldest, unseren Newsletter abonnierst oder uns kontaktierst. Sie richtet sich nach dem Schweizer Bundesgesetz über den Datenschutz (DSG).</p>
@@ -307,7 +312,7 @@ PRIVACY = {
         E-Mail: <span class="legal__email">{EMAIL}</span></p>
 
         <h2>2. Kurz zusammengefasst</h2>
-        <p>Diese Website dient hauptsächlich der Information. Es gibt keine Benutzerkonten. Personendaten erfragen wir nur im Anmeldeformular für ausgewählte Anlässe (Abschnitt 5) und im Newsletter-Formular (Abschnitt 6), die du beide freiwillig nutzt. Die Website verwendet keine Cookies. Um zu sehen, wie viele Personen sie besuchen, verwenden wir GoatCounter, einen datenschutzfreundlichen Dienst für Besucherstatistiken, der keine Personendaten speichert (Abschnitt 3). Die Website bindet keine Inhalte sozialer Netzwerke ein. Schriften, Bilder und Skripte werden direkt von dieser Website geladen.</p>
+        <p>Diese Website dient hauptsächlich der Information. Es gibt keine Benutzerkonten. Personendaten erfragen wir nur im Anmeldeformular für ausgewählte Anlässe (Abschnitt 5), im Newsletter-Formular (Abschnitt 6) und im Formular «Mithelfen» (Abschnitt 7), die du alle freiwillig nutzt. Die Website verwendet keine Cookies. Um zu sehen, wie viele Personen sie besuchen, verwenden wir GoatCounter, einen datenschutzfreundlichen Dienst für Besucherstatistiken, der keine Personendaten speichert (Abschnitt 3). Die Website bindet keine Inhalte sozialer Netzwerke ein. Schriften, Bilder und Skripte werden direkt von dieser Website geladen.</p>
 
         <h2>3. Hosting, technische Daten und Besucherstatistik</h2>
         <p>Diese Website wird bei GitHub Pages gehostet, einem Dienst der GitHub, Inc., USA. Wenn du die Website besuchst, verbindet sich dein Browser mit den Servern von GitHub. Dabei werden zwangsläufig technische Daten wie deine IP-Adresse, Datum und Uhrzeit der Anfrage und dein Browsertyp bearbeitet, damit die Seiten ausgeliefert werden können. Gemäss GitHub werden die IP-Adressen der Besucherinnen und Besucher aus Sicherheitsgründen protokolliert und gespeichert. Wir selbst erhalten und analysieren diese Daten nicht.</p>
@@ -332,16 +337,21 @@ PRIVACY = {
         <p>Wir verwenden das Double-Opt-in-Verfahren: Nach der Anmeldung erhältst du eine E-Mail mit einem Bestätigungslink, und erst wenn du darauf klickst, ist dein Abo aktiv. Wir verwenden deine Daten nur, um dir den Newsletter zu den gewählten Themen zu schicken. Mailchimp zeigt uns, ob ein Newsletter geöffnet und welche Links angeklickt wurden, damit wir unsere E-Mails verbessern können. Wir geben deine Daten nicht an Dritte für deren eigene Zwecke weiter.</p>
         <p>Das Abo ist freiwillig und beruht auf deiner Einwilligung. Du kannst dich jederzeit über den Link am Ende jedes Newsletters abmelden, dort deine Themen ändern oder an <span class="legal__email">{EMAIL}</span> schreiben. Wir schicken dir dann keine Newsletter mehr. Eine Anmeldung für einen Anlass meldet dich nicht für den Newsletter an.</p>
 
-        <h2>7. Links zu anderen Websites</h2>
+        <h2>7. Hilfe oder Unterstützung anbieten</h2>
+        <p>Mit dem Formular «Mithelfen» kannst du uns mitteilen, dass du als Coach mithelfen, unser Projekt mit dem Jugendzentrum mitentwickeln, Schachbücher oder Material spenden, das Projekt finanziell unterstützen oder auf andere Weise helfen möchtest. Dabei bearbeiten wir deinen Vor- und Nachnamen, deine E-Mail-Adresse, die gewählten Optionen, was du spenden möchtest und deine Nachricht, sofern du sie angibst, die Sprache des Formulars sowie Datum und Uhrzeit deiner Nachricht.</p>
+        <p>Wir verwenden diese Daten nur, um wegen deines Angebots mit dir Kontakt aufzunehmen. Wir verwenden sie weder für Werbung noch für Newsletter und geben sie nicht an Dritte weiter. Zugriff haben nur die Organisatorinnen und Organisatoren von QGZ. Das Formular funktioniert gleich wie die Anmeldung für einen Anlass (Abschnitt 5): Deine Angaben werden an einen Google-Apps-Script-Dienst in unserem Google-Konto übermittelt, in einer privaten Google-Sheets-Tabelle gespeichert, und die E-Mails werden über Google versendet. Google LLC kann diese Daten, einschliesslich deiner IP-Adresse, in den USA bearbeiten und nimmt am Swiss-U.S. Data Privacy Framework teil.</p>
+        <p>Du sendest das Formular ab, indem du das Einwilligungsfeld ankreuzt. Du kannst deine Einwilligung jederzeit widerrufen, indem du an <span class="legal__email">{EMAIL}</span> schreibst; wir löschen deine Angaben dann. Andernfalls löschen wir sie, sobald sie nicht mehr benötigt werden, spätestens 12 Monate nach unserem letzten Kontakt mit dir.</p>
+
+        <h2>8. Links zu anderen Websites</h2>
         <p>Unsere Website verlinkt auf unser Instagram-Profil, auf Websites von Partnern wie WINZ und auf weitere externe Websites. Beim Besuch unserer Website werden keine Daten an diese Dienste übermittelt. Erst wenn du einem Link folgst, verlässt du unsere Website; dann gilt die Datenschutzerklärung des jeweiligen Anbieters, bei Instagram diejenige von Meta Platforms.</p>
 
-        <h2>8. Deine Rechte</h2>
+        <h2>9. Deine Rechte</h2>
         <p>Gemäss DSG kannst du Auskunft über die Personendaten verlangen, die wir über dich bearbeiten, und deren Berichtigung oder Löschung verlangen. Schreib uns dazu an <span class="legal__email">{EMAIL}</span>. Du kannst dich auch an den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) wenden: <a href="https://www.edoeb.admin.ch" target="_blank" rel="noopener">edoeb.admin.ch</a>.</p>
 
-        <h2>9. Änderungen</h2>
+        <h2>10. Änderungen</h2>
         <p>Wir passen diese Datenschutzerklärung an, wenn sich die Website oder die Bearbeitung von Daten ändert. Die aktuelle Version ist jeweils auf dieser Seite veröffentlicht.</p>
 
-        <p class="legal__updated">Zuletzt aktualisiert: 22. Oktober 2026</p>
+        <p class="legal__updated">Zuletzt aktualisiert: 2. Dezember 2026</p>
 """,
 }
 

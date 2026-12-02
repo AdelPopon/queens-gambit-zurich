@@ -687,6 +687,88 @@
         submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = submitLabel;
       });
   }
+
+  /* ---------- 8. Get involved (volunteering, donations, support) ----------
+     "I'd like to help" in the Impact section opens a short form. It posts to
+     the event-registration Apps Script (kind "volunteer"), which stores the
+     offer in the "Volunteers" sheet and emails the person and info@. Until
+     CONFIG.volunteer.enabled is true, the button stays a plain email link. */
+  (function () {
+    var opener = document.querySelector("[data-vol-open]");
+    var dlg = document.querySelector("[data-vol-dialog]");
+    var endpoint = CONFIG.registration && CONFIG.registration.endpoint;
+    if (!opener || !dlg || !endpoint || !(CONFIG.volunteer && CONFIG.volunteer.enabled)) return;
+    var form = dlg.querySelector("[data-vol-form]"), done = dlg.querySelector("[data-vol-success]");
+    var msgs = {}, tpl = dlg.querySelector("[data-vol-messages]");
+    (tpl && tpl.content ? tpl.content : dlg).querySelectorAll("[data-msg]").forEach(function (m) { msgs[m.getAttribute("data-msg")] = m.textContent.trim(); });
+    var materials = dlg.querySelector("[data-vol-materials]");
+    var title = dlg.querySelector("#vol-title");
+    function syncMaterials() { materials.hidden = !form.querySelector('input[name="help"][value="materials"]').checked; }
+
+    opener.addEventListener("click", function (e) {
+      e.preventDefault();
+      form.hidden = false; done.hidden = true; title.hidden = false;
+      form.reset(); clearErrors(form); syncMaterials();
+      form.dataset.openedAt = String(Date.now());
+      dlg.showModal();
+      form.elements.name.focus();
+    });
+    form.addEventListener("change", syncMaterials);
+    dlg.querySelectorAll("[data-vol-close]").forEach(function (b) { b.addEventListener("click", function () { dlg.close(); }); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", function () { opener.focus(); });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      clearErrors(form);
+      var v = {
+        name: form.elements.name.value.trim().replace(/\s+/g, " "),
+        email: form.elements.email.value.trim(),
+        help: [].slice.call(form.querySelectorAll('input[name="help"]:checked')).map(function (c) { return c.value; }),
+        donation: form.elements.donation.value.trim().slice(0, 300),
+        message: form.elements.message.value.trim().slice(0, 1000),
+        consent: form.elements.consent.checked
+      };
+      if (v.help.indexOf("materials") < 0) v.donation = "";
+      var bad = [];
+      if (v.name.length < 2 || v.name.length > 100) { fieldError(form, "name", msgs.name); bad.push("name"); }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email) || v.email.length > 254) { fieldError(form, "email", msgs.email); bad.push("email"); }
+      if (!v.help.length) {
+        var p = form.querySelector('[data-error-for="help"]'); p.textContent = msgs.help; p.hidden = false;
+        bad.push("help");
+      }
+      if (!v.consent) { fieldError(form, "consent", msgs.consent); bad.push("consent"); }
+      if (bad.length) {
+        var first = bad[0] === "help" ? form.querySelector('input[name="help"]') : form.elements[bad[0]];
+        if (first && first.focus) first.focus();
+        return;
+      }
+      var alertBox = form.querySelector("[data-reg-alert]"), submit = form.querySelector("[data-vol-submit]"), label = submit.textContent;
+      function showAlert(key) { alertBox.textContent = msgs[key] || msgs.server; alertBox.hidden = false; alertBox.focus(); }
+      submit.disabled = true; submit.setAttribute("aria-busy", "true"); submit.textContent = msgs.sending;
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 25000);
+      fetch(endpoint, {
+        method: "POST", redirect: "follow", cache: "no-store",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          kind: "volunteer", name: v.name, email: v.email, help: v.help, donation: v.donation, message: v.message,
+          lang: LANG, consent: true, website: form.elements.website.value,
+          elapsedMs: Date.now() - Number(form.dataset.openedAt || 0)
+        }),
+        signal: ctrl ? ctrl.signal : undefined
+      })
+        .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+        .then(function (data) {
+          if (data && data.ok === true && data.stored === true) {
+            done.querySelector("[data-vol-email]").textContent = v.email;
+            form.hidden = true; title.hidden = true; done.hidden = false; done.focus();
+          } else showAlert(data && data.code === "rate" ? "rate" : "server");
+        })
+        .catch(function () { showAlert("network"); })
+        .then(function () { clearTimeout(timer); submit.disabled = false; submit.removeAttribute("aria-busy"); submit.textContent = label; });
+    });
+  })();
 })();
 
 /* ---------------------------------------------------------------------------
