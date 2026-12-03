@@ -48,3 +48,4 @@ Before every change to the website:
 | `QGZ_Website_Backup_2026-11-20_2059.zip` | `backup-2026-11-20_2059` | `1724304` | 2026-11-20 20:59 | Before moving the puzzle buttons under the board on phones |
 | `QGZ_Website_Backup_2026-12-02_1532.zip` | `backup-2026-12-02_1532` | `46300a6` | 2026-12-02 15:32 | Before CHF 27 per lesson in the parent price calculator |
 | `QGZ_Website_Backup_2026-12-02_1843.zip` | `backup-2026-12-02_1843` | `d0839ce` | 2026-12-02 18:43 | Before the Get involved card and form in the Impact section |
+| `QGZ_Website_Backup_2026-12-03_0832.zip` | `backup-2026-12-03_0832` | `10b7b7c` | 2026-12-03 08:32 | Before moving the Get involved form to its own Sheet and script |
