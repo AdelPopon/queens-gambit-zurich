@@ -690,14 +690,14 @@
 
   /* ---------- 8. Get involved (volunteering, donations, support) ----------
      "I'd like to help" in the Impact section opens a short form. It posts to
-     the event-registration Apps Script (kind "volunteer"), which stores the
-     offer in the "Volunteers" sheet and emails the person and info@. Until
-     CONFIG.volunteer.enabled is true, the button stays a plain email link. */
+     its own Apps Script (registration/volunteer/), which stores the offer in
+     the "QGZ Volunteers" sheet and emails the person and info@. Until
+     CONFIG.volunteer.endpoint is set, the button stays a plain email link. */
   (function () {
     var opener = document.querySelector("[data-vol-open]");
     var dlg = document.querySelector("[data-vol-dialog]");
-    var endpoint = CONFIG.registration && CONFIG.registration.endpoint;
-    if (!opener || !dlg || !endpoint || !(CONFIG.volunteer && CONFIG.volunteer.enabled)) return;
+    var endpoint = CONFIG.volunteer && CONFIG.volunteer.endpoint;
+    if (!opener || !dlg || !endpoint) return;
     var form = dlg.querySelector("[data-vol-form]"), done = dlg.querySelector("[data-vol-success]");
     var msgs = {}, tpl = dlg.querySelector("[data-vol-messages]");
     (tpl && tpl.content ? tpl.content : dlg).querySelectorAll("[data-msg]").forEach(function (m) { msgs[m.getAttribute("data-msg")] = m.textContent.trim(); });
