@@ -417,14 +417,14 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/archivo-black-latin-400-normal.woff2?v=20261203-1020" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/fonts.css?v=20261203-1020">
-<link rel="stylesheet" href="/css/site.css?v=20261203-1020">
-<link rel="stylesheet" href="/css/glass.css?v=20261203-1020">
-<link rel="stylesheet" href="/css/atmosphere.css?v=20261203-1020">
-<link rel="stylesheet" href="/css/features.css?v=20261203-1020">
-<link rel="stylesheet" href="/css/board.css?v=20261203-1020">
-<link rel="stylesheet" href="/css/type.css?v=20261203-1020">
+<link rel="preload" href="/assets/fonts/archivo-black-latin-400-normal.woff2?v=20261203-1130" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css?v=20261203-1130">
+<link rel="stylesheet" href="/css/site.css?v=20261203-1130">
+<link rel="stylesheet" href="/css/glass.css?v=20261203-1130">
+<link rel="stylesheet" href="/css/atmosphere.css?v=20261203-1130">
+<link rel="stylesheet" href="/css/features.css?v=20261203-1130">
+<link rel="stylesheet" href="/css/board.css?v=20261203-1130">
+<link rel="stylesheet" href="/css/type.css?v=20261203-1130">
 </head>
 <body>
 
@@ -525,18 +525,6 @@
           <noscript><img src="/assets/photos/club-evening-boards-2025-11.jpg" alt="Chessboards set up along a café table before a Queen's Gambit Zürich club evening" width="676" height="845"></noscript>
           <span class="visually-hidden" data-hero-label>Chessboard with the starting position</span>
 
-          <div class="hero-board__pop" role="dialog" aria-modal="false" aria-labelledby="hb-r" tabindex="-1" data-hero-result hidden>
-            <button class="hero-board__close" type="button" aria-label="Close" data-hero-dismiss>
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-            </button>
-            <p class="eyebrow" data-hero-result-moves></p>
-            <p class="hero-board__title" id="hb-r" data-hero-result-name></p>
-            <p>Ready for a real game? Come to our next chess club evening.</p>
-            <div class="hero-board__actions">
-              <a class="btn btn--primary" href="#upcoming" data-hero-dismiss>See the next date</a>
-              <a class="btn btn--ghost" href="https://www.instagram.com/queensgambitzurich/" target="_blank" rel="noopener">Follow us on Instagram</a>
-            </div>
-          </div>
         </div>
 
         <div class="hero-board__choices" data-hero-choices hidden>
@@ -548,12 +536,39 @@
           </div>
         </div>
 
+        <!-- After Black's answer: the variation, links and "Continue playing" -->
+        <div class="hero-board__result" data-hero-result hidden>
+          <p class="hero-board__result-name"><strong data-hero-result-name></strong></p>
+          <p class="hero-board__links">
+            <a href="#upcoming">See the next date</a>
+            <a href="https://www.instagram.com/queensgambitzurich/" target="_blank" rel="noopener">Follow us on Instagram</a>
+            <button class="hero-board__continue" type="button" data-hero-continue>Continue playing</button>
+          </p>
+        </div>
+        <p class="hero-board__status" role="status" aria-live="polite" data-hero-status hidden></p>
+
         <figcaption class="caption hero-board__caption">
           <span class="hero-board__name">The Queen's Gambit</span>
           <span class="hero-board__moves"><b>1.</b> d4 d5 <b>2.</b> c4<span data-hero-reply></span></span>
-          <button class="hero-board__play" type="button" data-hero-play>Tap the board to play it</button>
-          <button class="hero-board__play" type="button" data-hero-again hidden>Play again</button>
+          <span class="hero-board__controls">
+            <button class="hero-board__ctrl" type="button" data-hero-play aria-label="Play the Queen's Gambit" title="Play the Queen's Gambit">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+            </button>
+            <button class="hero-board__ctrl" type="button" data-hero-rewind aria-label="Back to the starting position" title="Back to the starting position" disabled>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 5.5h2.2v13H6zM19 5.5v13l-9.5-6.5z" fill="currentColor"/></svg>
+            </button>
+          </span>
         </figcaption>
+        <template data-hero-msgs>
+          <span data-m="loading">Loading the game…</span>
+          <span data-m="your">Your move with White.</span>
+          <span data-m="thinking">Black is thinking…</span>
+          <span data-m="check">Check!</span>
+          <span data-m="win">Checkmate! You win.</span>
+          <span data-m="lose">Checkmate. Black wins this time.</span>
+          <span data-m="draw">Draw. Well played!</span>
+          <span data-m="error">The game could not be loaded. Please reload the page.</span>
+        </template>
       </figure>
     </div>
   </section>
@@ -1141,14 +1156,14 @@
 
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
 
-<script src="/data/config.js?v=20261203-1020"></script>
-<script src="/js/i18n.js?v=20261203-1020"></script>
-<script src="/data/events.js?v=20261203-1020"></script>
-<script src="/js/event-schema.js?v=20261203-1020"></script>
-<script src="/js/site.js?v=20261203-1020"></script>
-<script src="/js/puzzles/pieces.js?v=20261203-1020"></script>
-<script src="/js/puzzles/board.js?v=20261203-1020"></script>
-<script src="/js/hero-board.js?v=20261203-1020"></script>
-<script src="/js/newsletter.js?v=20261203-1020"></script>
+<script src="/data/config.js?v=20261203-1130"></script>
+<script src="/js/i18n.js?v=20261203-1130"></script>
+<script src="/data/events.js?v=20261203-1130"></script>
+<script src="/js/event-schema.js?v=20261203-1130"></script>
+<script src="/js/site.js?v=20261203-1130"></script>
+<script src="/js/puzzles/pieces.js?v=20261203-1130"></script>
+<script src="/js/puzzles/board.js?v=20261203-1130"></script>
+<script src="/js/hero-board.js?v=20261203-1130"></script>
+<script src="/js/newsletter.js?v=20261203-1130"></script>
 </body>
 </html>

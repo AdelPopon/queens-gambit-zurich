@@ -289,7 +289,18 @@
     "Slav Defense": "Slawische Verteidigung",
     "2… dxc4": "2… dxc4",
     "2… e6": "2… e6",
-    "2… c6": "2… c6"
+    "2… c6": "2… c6",
+    "Play the Queen's Gambit": "Das Damengambit abspielen",
+    "Back to the starting position": "Zurück zur Ausgangsstellung",
+    "Continue playing": "Weiterspielen",
+    "Loading the game…": "Die Partie wird geladen…",
+    "Your move with White.": "Du bist am Zug mit Weiss.",
+    "Black is thinking…": "Schwarz überlegt…",
+    "Check!": "Schach!",
+    "Checkmate! You win.": "Schachmatt! Du gewinnst.",
+    "Checkmate. Black wins this time.": "Schachmatt. Diesmal gewinnt Schwarz.",
+    "Draw. Well played!": "Remis. Gut gespielt!",
+    "The game could not be loaded. Please reload the page.": "Die Partie konnte nicht geladen werden. Bitte lade die Seite neu."
   },
   "kids_strings": {
     "Registration for three chess mornings for children aged 5–13. Choose one, two or all three sessions.": "Anmeldung für drei Schachvormittage für Kinder von 5 bis 13 Jahren. Wählen Sie einen, zwei oder alle drei Termine.",
