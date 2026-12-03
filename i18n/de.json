@@ -282,7 +282,14 @@
     "Solid choice! The Queen's Gambit Declined.": "Solide! Das abgelehnte Damengambit.",
     "Tap the board to play it": "Tippe aufs Brett, um es zu spielen",
     "White offers a pawn. Do you accept the gambit?": "Weiss bietet einen Bauern an. Nimmst du das Gambit an?",
-    "Yes, accept": "Ja, annehmen"
+    "Yes, accept": "Ja, annehmen",
+    "Your move with Black:": "Dein Zug mit Schwarz:",
+    "Queen's Gambit Accepted": "Angenommenes Damengambit",
+    "Queen's Gambit Declined": "Abgelehntes Damengambit",
+    "Slav Defense": "Slawische Verteidigung",
+    "2… dxc4": "2… dxc4",
+    "2… e6": "2… e6",
+    "2… c6": "2… c6"
   },
   "kids_strings": {
     "Registration for three chess mornings for children aged 5–13. Choose one, two or all three sessions.": "Anmeldung für drei Schachvormittage für Kinder von 5 bis 13 Jahren. Wählen Sie einen, zwei oder alle drei Termine.",
