@@ -9,6 +9,8 @@
    - "Continue playing": the visitor plays White from that position, Black
      answers automatically. The chess rules (js/vendor/chess.js, also used by
      the puzzles) are loaded only at that moment.
+   - The notation in the caption follows the moves, and a line ties the text
+     under the board to the pawn it is about.
    Texts live in index.html (translated by tools/build.py). Nothing is stored. */
 (function () {
   "use strict";
@@ -19,6 +21,7 @@
   var resultName = $("[data-hero-result-name]"), replyOut = $("[data-hero-reply]"), status = $("[data-hero-status]");
   var playBtn = $("[data-hero-play]"), rewindBtn = $("[data-hero-rewind]"), continueBtn = $("[data-hero-continue]");
   var label = $("[data-hero-label]");
+  var frame = $(".hero-board") || fig, moveEls = fig.querySelectorAll("[data-hero-move]"), lead = null, leadAt = null;
   var MSG = {};
   var tpl = $("[data-hero-msgs]");
   if (tpl) (tpl.content || tpl).querySelectorAll("[data-m]").forEach(function (m) { MSG[m.getAttribute("data-m")] = m.textContent.trim(); });
@@ -71,18 +74,20 @@
       var a = board.cells[from], b = board.cells[to];
       var img = a && a.querySelector(".qb__pc"), victim = b && b.querySelector(".qb__pc");
       if (!img || reduced) { finish(); return; }
-      var ra = img.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      // Measured inside the frame, so the piece stays on course while the page scrolls.
+      var ra = img.getBoundingClientRect(), rb = b.getBoundingClientRect(), rf = frame.getBoundingClientRect();
+      var ox = rf.left + frame.clientLeft, oy = rf.top + frame.clientTop;
       var ghost = document.createElement("img");
       ghost.className = "hero-board__mover"; ghost.alt = ""; ghost.src = img.src;
       ghost.style.width = ra.width + "px"; ghost.style.height = ra.height + "px";
       ghost.style.transitionDuration = SLIDE + "ms";
-      ghost.style.transform = "translate(" + ra.left + "px," + ra.top + "px)";
-      document.body.appendChild(ghost);
+      ghost.style.transform = "translate(" + (ra.left - ox) + "px," + (ra.top - oy) + "px)";
+      frame.appendChild(ghost);
       img.style.opacity = "0";
       if (victim) { victim.classList.add("hero-board__captured"); b.classList.add("is-cap-hit"); }
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
-          var dx = rb.left + (rb.width - ra.width) / 2, dy = rb.top + (rb.height - ra.height) / 2;
+          var dx = rb.left - ox + (rb.width - ra.width) / 2, dy = rb.top - oy + (rb.height - ra.height) / 2;
           ghost.style.transform = "translate(" + dx + "px," + dy + "px)";
         });
       });
@@ -93,6 +98,10 @@
     }, LIFT);
     function finish() {
       if (board.cells[to]) board.cells[to].classList.remove("is-cap-hit");
+      // The board reuses the captured piece's image for the piece that arrives:
+      // take the fade-out class off, or the capturing piece stays invisible.
+      var old = board.cells[to] && board.cells[to].querySelector(".hero-board__captured");
+      if (old) old.classList.remove("hero-board__captured");
       fen = nextFen;
       board.setFen(nextFen);
       board.clearMarks("is-sel");
@@ -101,6 +110,32 @@
     }
   }
 
+  /* Notation in the caption: moves up to n are played, move n is lit. */
+  function note(n) {
+    for (var k = 0; k < moveEls.length; k++) {
+      moveEls[k].classList.toggle("is-played", k < n);
+      moveEls[k].classList.toggle("is-now", k === n - 1);
+    }
+  }
+
+  /* A line from the block under the board (the choices or the result) up to
+     the square it is about. tie(null) removes it. */
+  function tie(block, sq) {
+    if (lead) { lead.remove(); lead = null; }
+    leadAt = block ? [block, sq] : null;
+    var cell = block && board.cells[sq];
+    if (!cell || block.hidden) return;
+    var rc = cell.getBoundingClientRect(), rg = fig.getBoundingClientRect(), rb = block.getBoundingClientRect();
+    var top = rc.bottom - rc.height * 0.12 - rg.top - fig.clientTop;
+    lead = document.createElement("span");
+    lead.className = "hero-board__lead"; lead.setAttribute("aria-hidden", "true");
+    lead.style.left = (rc.left + rc.width / 2 - rg.left - fig.clientLeft) + "px";
+    lead.style.top = top + "px";
+    lead.style.height = Math.max(0, rb.top - rg.top - fig.clientTop - 4 - top) + "px";
+    fig.appendChild(lead);
+  }
+  window.addEventListener("resize", function () { if (leadAt) tie(leadAt[0], leadAt[1]); });
+
   /* ---------- The opening ---------- */
   function play() {
     if (state !== "start") return;
@@ -108,14 +143,15 @@
     var i = 0;
     (function next() {
       if (i >= GAMBIT.length) { later(showChoices, 500); return; }
-      var m = GAMBIT[i++];
-      move(m[0], m[1], m[2], function () { later(next, PAUSE); });
+      var m = GAMBIT[i++], n = i;
+      move(m[0], m[1], m[2], function () { note(n); later(next, PAUSE); });
     })();
   }
 
   function showChoices() {
     state = "choosing"; controls();
     choices.hidden = false;
+    tie(choices, "c4");
   }
 
   fig.querySelectorAll("[data-hero-choice]").forEach(function (btn) {
@@ -124,12 +160,14 @@
       var m = ANSWER[btn.getAttribute("data-hero-choice")];
       state = "answering"; controls();
       choices.hidden = true;                       // the board stays fully visible
+      tie(null);
       move(m[0], m[1], m[2], function () {
-        replyOut.textContent = m[3];
+        replyOut.textContent = m[3]; note(4);
         resultName.textContent = btn.querySelector("span").textContent;
         state = "done"; controls();
         result.hidden = false;
         continueBtn.hidden = false;
+        tie(result, m[1]);
       });
     });
   });
@@ -155,6 +193,7 @@
     if (state !== "done") return;
     var id = run;
     continueBtn.hidden = true;
+    tie(null); note(5);                            // the game goes on: no move in the caption is the latest
     say(MSG.loading);
     loadChess().then(function () {
       if (id !== run) return;
@@ -259,7 +298,7 @@
     document.querySelectorAll(".hero-board__mover").forEach(function (g) { g.remove(); });
     choices.hidden = true; result.hidden = true;
     say("");
-    replyOut.textContent = "";
+    replyOut.textContent = ""; note(0); tie(null);
     chess = null; selected = null; fen = START;
     board.clearMarks(); board.setFen(START);
     state = "start"; controls();
