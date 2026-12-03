@@ -47,9 +47,10 @@ window.QGZ_CONFIG = {
   },
 
   // "Get involved" form in the Impact section (volunteering, donations, support).
-  // Uses the event-registration Apps Script (registration/apps-script/Code.gs,
-  // kind "volunteer"). false = the button opens an email to info@ instead.
-  volunteer: { enabled: false },
+  // Its own Google Sheet "QGZ Volunteers" and web app (registration/volunteer/,
+  // setup in its README). Paste the web app URL (ends in /exec) here.
+  // null = the button opens an email to info@ instead.
+  volunteer: { endpoint: null },
 
   // Kids Chess workshop registration (Zollikon Kids Chess, /kids/zollikon/).
   // The URL of the deployed Kids Chess Apps Script web app ("…/exec"), a
