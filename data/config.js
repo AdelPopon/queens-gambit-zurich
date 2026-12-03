@@ -50,7 +50,7 @@ window.QGZ_CONFIG = {
   // Its own Google Sheet "QGZ Volunteers" and web app (registration/volunteer/,
   // setup in its README). Paste the web app URL (ends in /exec) here.
   // null = the button opens an email to info@ instead.
-  volunteer: { endpoint: null },
+  volunteer: { endpoint: "https://script.google.com/macros/s/AKfycbwC0YVpC1ig585ggrkCbzkhqbLcY058T1qGvna3DVaGTF1tjH-Xbh8_8Apw9x9mke_J/exec" },
 
   // Kids Chess workshop registration (Zollikon Kids Chess, /kids/zollikon/).
   // The URL of the deployed Kids Chess Apps Script web app ("…/exec"), a
