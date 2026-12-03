@@ -417,13 +417,14 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/archivo-black-latin-400-normal.woff2?v=20261203-0900" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/fonts.css?v=20261203-0900">
-<link rel="stylesheet" href="/css/site.css?v=20261203-0900">
-<link rel="stylesheet" href="/css/glass.css?v=20261203-0900">
-<link rel="stylesheet" href="/css/atmosphere.css?v=20261203-0900">
-<link rel="stylesheet" href="/css/features.css?v=20261203-0900">
-<link rel="stylesheet" href="/css/type.css?v=20261203-0900">
+<link rel="preload" href="/assets/fonts/archivo-black-latin-400-normal.woff2?v=20261203-0930" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css?v=20261203-0930">
+<link rel="stylesheet" href="/css/site.css?v=20261203-0930">
+<link rel="stylesheet" href="/css/glass.css?v=20261203-0930">
+<link rel="stylesheet" href="/css/atmosphere.css?v=20261203-0930">
+<link rel="stylesheet" href="/css/features.css?v=20261203-0930">
+<link rel="stylesheet" href="/css/board.css?v=20261203-0930">
+<link rel="stylesheet" href="/css/type.css?v=20261203-0930">
 </head>
 <body>
 
@@ -517,17 +518,46 @@
         <p class="hero__next" data-next-meetup hidden></p>
       </div>
 
-      <figure class="hero__media">
-        <div class="hero__frame">
-          <img src="/assets/photos/club-evening-boards-2025-11.jpg" alt="Aufgestellte Schachbretter auf einem Cafétisch vor einem Clubabend von Queen's Gambit Zürich" width="676" height="845">
+      <!-- Interactive Queen's Gambit board (js/hero-board.js, styles in css/board.css).
+           Tap the board: 1. d4 d5 2. c4, then "Do you accept the gambit?". -->
+      <figure class="hero__media hero__media--board" data-hero-board>
+        <div class="hero__frame hero-board">
+          <div class="hero-board__board" data-hero-board-el></div>
+          <noscript><img src="/assets/photos/club-evening-boards-2025-11.jpg" alt="Aufgestellte Schachbretter auf einem Cafétisch vor einem Clubabend von Queen's Gambit Zürich" width="676" height="845"></noscript>
+          <span class="visually-hidden" data-hero-label>Schachbrett mit der Grundstellung</span>
+
+          <div class="hero-board__pop" role="dialog" aria-modal="false" aria-labelledby="hb-q" tabindex="-1" data-hero-ask hidden>
+            <p class="eyebrow">Das Damengambit</p>
+            <p class="hero-board__title" id="hb-q">Weiss bietet einen Bauern an. Nimmst du das Gambit an?</p>
+            <div class="hero-board__actions">
+              <button class="btn btn--primary" type="button" data-hero-choice="accept">Ja, annehmen</button>
+              <button class="btn btn--ghost" type="button" data-hero-choice="decline">Nein, ablehnen</button>
+            </div>
+          </div>
+          <div class="hero-board__pop" role="dialog" aria-modal="false" aria-labelledby="hb-a" tabindex="-1" data-hero-result="accept" hidden>
+            <p class="hero-board__title" id="hb-a">Mutig! Das angenommene Damengambit.</p>
+            <p>Lust auf eine echte Partie? Komm zu unserem nächsten Schachclub-Abend.</p>
+            <div class="hero-board__actions">
+              <a class="btn btn--primary" href="#upcoming" data-hero-close>Zum nächsten Termin</a>
+              <a class="btn btn--ghost" href="https://www.instagram.com/queensgambitzurich/" target="_blank" rel="noopener">Folge uns auf Instagram</a>
+            </div>
+          </div>
+          <div class="hero-board__pop" role="dialog" aria-modal="false" aria-labelledby="hb-d" tabindex="-1" data-hero-result="decline" hidden>
+            <p class="hero-board__title" id="hb-d">Solide! Das abgelehnte Damengambit.</p>
+            <p>Lust auf eine echte Partie? Komm zu unserem nächsten Schachclub-Abend.</p>
+            <div class="hero-board__actions">
+              <a class="btn btn--primary" href="#upcoming" data-hero-close>Zum nächsten Termin</a>
+              <a class="btn btn--ghost" href="https://www.instagram.com/queensgambitzurich/" target="_blank" rel="noopener">Folge uns auf Instagram</a>
+            </div>
+          </div>
         </div>
-        <figcaption class="caption">Clubabend, November 2025</figcaption>
+        <figcaption class="caption hero-board__caption">
+          <span class="hero-board__name">Das Damengambit</span>
+          <span class="hero-board__moves" aria-label="1. d4 d5 2. c4"><b>1.</b> d4 d5 <b>2.</b> c4</span>
+          <button class="hero-board__play" type="button" data-hero-play>Tippe aufs Brett, um es zu spielen</button>
+          <button class="hero-board__play" type="button" data-hero-again hidden>Nochmals spielen</button>
+        </figcaption>
       </figure>
-    </div>
-    <div class="container">
-      <p class="hero__notation" aria-label="Die Eröffnung Damengambit: 1. d4 d5 2. c4">
-        <span>1.</span> d4 d5 <span>2.</span> c4 <em>Das Damengambit</em>
-      </p>
     </div>
   </section>
 
@@ -1114,11 +1144,14 @@
 
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
 
-<script src="/data/config.js?v=20261203-0900"></script>
-<script src="/js/i18n.js?v=20261203-0900"></script>
-<script src="/data/events.js?v=20261203-0900"></script>
-<script src="/js/event-schema.js?v=20261203-0900"></script>
-<script src="/js/site.js?v=20261203-0900"></script>
-<script src="/js/newsletter.js?v=20261203-0900"></script>
+<script src="/data/config.js?v=20261203-0930"></script>
+<script src="/js/i18n.js?v=20261203-0930"></script>
+<script src="/data/events.js?v=20261203-0930"></script>
+<script src="/js/event-schema.js?v=20261203-0930"></script>
+<script src="/js/site.js?v=20261203-0930"></script>
+<script src="/js/puzzles/pieces.js?v=20261203-0930"></script>
+<script src="/js/puzzles/board.js?v=20261203-0930"></script>
+<script src="/js/hero-board.js?v=20261203-0930"></script>
+<script src="/js/newsletter.js?v=20261203-0930"></script>
 </body>
 </html>

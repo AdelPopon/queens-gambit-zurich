@@ -272,7 +272,17 @@
     "We have received your message and sent a confirmation to": "Wir haben deine Nachricht erhalten und eine Bestätigung an",
     "We use your details only to get in touch with you about your offer. They are stored in Google Sheets and deleted when no longer needed, at the latest 12 months after our last contact.": "Wir verwenden deine Angaben nur, um wegen deines Angebots mit dir Kontakt aufzunehmen. Sie werden in Google Sheets gespeichert und gelöscht, sobald sie nicht mehr benötigt werden, spätestens 12 Monate nach unserem letzten Kontakt.",
     "What would you like to donate?": "Was möchtest du spenden?",
-    "Would you like to coach, help develop our youth project, donate chess books or materials, or support us? Let us know.": "Möchtest du als Coach mithelfen, unser Jugendprojekt mitentwickeln, Schachbücher oder Material spenden oder uns unterstützen? Melde dich bei uns."
+    "Would you like to coach, help develop our youth project, donate chess books or materials, or support us? Let us know.": "Möchtest du als Coach mithelfen, unser Jugendprojekt mitentwickeln, Schachbücher oder Material spenden oder uns unterstützen? Melde dich bei uns.",
+    "Bold choice! The Queen's Gambit Accepted.": "Mutig! Das angenommene Damengambit.",
+    "Chessboard with the starting position": "Schachbrett mit der Grundstellung",
+    "No, decline": "Nein, ablehnen",
+    "Play again": "Nochmals spielen",
+    "Ready for a real game? Come to our next chess club evening.": "Lust auf eine echte Partie? Komm zu unserem nächsten Schachclub-Abend.",
+    "See the next date": "Zum nächsten Termin",
+    "Solid choice! The Queen's Gambit Declined.": "Solide! Das abgelehnte Damengambit.",
+    "Tap the board to play it": "Tippe aufs Brett, um es zu spielen",
+    "White offers a pawn. Do you accept the gambit?": "Weiss bietet einen Bauern an. Nimmst du das Gambit an?",
+    "Yes, accept": "Ja, annehmen"
   },
   "kids_strings": {
     "Registration for three chess mornings for children aged 5–13. Choose one, two or all three sessions.": "Anmeldung für drei Schachvormittage für Kinder von 5 bis 13 Jahren. Wählen Sie einen, zwei oder alle drei Termine.",

@@ -649,7 +649,8 @@ PUZZLE_PAGES = {
                "description": "Kostenlose Schachaufgaben von Queen's Gambit Zürich: Figuren kennenlernen, Gefahren erkennen, Matt setzen und erste Taktik. Für Kinder und Erwachsene, ohne Konto."},
     },
 }
-PUZZLE_SCRIPTS = ("vendor/chess.js", "puzzles/pieces.js", "puzzles/engine.js", "puzzles/board.js", "puzzles/app.js")
+# pieces.js and board.js come with the shared scripts of the home page
+PUZZLE_SCRIPTS = ("vendor/chess.js", "puzzles/engine.js", "puzzles/app.js")
 
 
 def puzzle_pages(home_html, lang):
