@@ -1,8 +1,8 @@
 /* Home page: interactive Queen's Gambit board in the hero.
-   - Starts by itself once, 2 s after the page opens (or when the board
+   - Starts by itself once, 1 s after the page opens (or when the board
      comes into view on small screens); ▶ (or a tap on the board) also starts it, ⏮ goes back
      to the starting position at any moment, also during a game.
-   - 1. d4 d5 2. c4 one move at a time (start square lit, smooth slide, pause).
+   - 1. d4 d5 2. c4 one move at a time (start square lit, the piece glides, pause).
    - Black chooses under the board: 2...dxc4 (capture shown), 2...e6 or 2...c6.
      The board stays visible; the variation name, links and "Continue playing"
      appear under it.
@@ -25,7 +25,7 @@
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var LANG = document.documentElement.lang === "de" ? "de" : "en";
 
-  var LIFT = 450, SLIDE = 900, PAUSE = 900;     // ms: start square lit, slide, pause between moves
+  var LIFT = 300, SLIDE = 900, PAUSE = 900;     // ms: start square lit, slide, pause between moves
   var START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
   var GAMBIT = [   // [from, to, position after the move]
     ["d2", "d4", "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1"],
@@ -61,8 +61,14 @@
   }
   function say(text) { status.textContent = text || ""; status.hidden = !text; }
 
-  /* Light the start square, slide the piece, show the new position.
-     A captured piece fades out while the capturing piece arrives. */
+  /* Light the start square, then let the piece itself glide to its new square
+     inside the board (no floating copy, so scrolling and redrawing cannot make
+     it jump). A captured piece fades out as the capturing piece arrives. */
+  var EASE = "cubic-bezier(.45, 0, .2, 1)";
+  function clearGlide(img) {
+    img.classList.remove("is-gliding", "hero-board__captured");
+    img.style.transition = ""; img.style.transform = "";
+  }
   function move(from, to, nextFen, done) {
     var id = run;
     board.clearMarks("is-last is-ok is-sel is-dot is-cap");
@@ -71,25 +77,29 @@
       var a = board.cells[from], b = board.cells[to];
       var img = a && a.querySelector(".qb__pc"), victim = b && b.querySelector(".qb__pc");
       if (!img || reduced) { finish(); return; }
-      var ra = img.getBoundingClientRect(), rb = b.getBoundingClientRect();
-      var ghost = document.createElement("img");
-      ghost.className = "hero-board__mover"; ghost.alt = ""; ghost.src = img.src;
-      ghost.style.width = ra.width + "px"; ghost.style.height = ra.height + "px";
-      ghost.style.transitionDuration = SLIDE + "ms";
-      ghost.style.transform = "translate(" + ra.left + "px," + ra.top + "px)";
-      document.body.appendChild(ghost);
-      img.style.opacity = "0";
-      if (victim) { victim.classList.add("hero-board__captured"); b.classList.add("is-cap-hit"); }
+      var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      a.classList.add("is-moving");
+      img.classList.add("is-gliding");
+      img.style.transition = "transform " + SLIDE + "ms " + EASE;
       requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          var dx = rb.left + (rb.width - ra.width) / 2, dy = rb.top + (rb.height - ra.height) / 2;
-          ghost.style.transform = "translate(" + dx + "px," + dy + "px)";
-        });
+        if (id !== run) return;
+        img.style.transform = "translate(" + (rb.left - ra.left) + "px," + (rb.top - ra.top) + "px)";
+        if (victim) later(function () { victim.classList.add("hero-board__captured"); b.classList.add("is-cap-hit"); }, SLIDE * 0.55);
       });
       var ended = false;
-      function end() { if (ended) return; ended = true; ghost.remove(); if (id === run) finish(); }
-      ghost.addEventListener("transitionend", end);
-      setTimeout(end, SLIDE + 300);
+      function end(e) {
+        if (ended || (e && e.target !== img)) return;
+        ended = true;
+        if (id !== run) return;
+        // Put the piece in its new square in the same frame its glide ends.
+        if (victim && victim.parentNode) victim.remove();
+        a.classList.remove("is-moving");
+        b.appendChild(img);
+        clearGlide(img);
+        finish();
+      }
+      img.addEventListener("transitionend", end);
+      later(end, SLIDE + 200);
     }, LIFT);
     function finish() {
       if (board.cells[to]) board.cells[to].classList.remove("is-cap-hit");
@@ -256,7 +266,8 @@
   function reset() {
     run += 1;
     timers.forEach(clearTimeout); timers = [];
-    document.querySelectorAll(".hero-board__mover").forEach(function (g) { g.remove(); });
+    el.querySelectorAll(".qb__pc").forEach(clearGlide);
+    el.querySelectorAll(".is-moving").forEach(function (c) { c.classList.remove("is-moving"); });
     choices.hidden = true; result.hidden = true;
     say("");
     replyOut.textContent = "";
@@ -265,10 +276,10 @@
     state = "start"; controls();
   }
 
-  /* Start once by itself, 2 s after the page opens, so the visitor can
+  /* Start once by itself, 1 s after the page opens, so the visitor can
      take in the page first. If the board is not in view yet (small screens),
      it starts as soon as it comes into view. */
-  var START_DELAY = 2000, inView = !("IntersectionObserver" in window), waited = false, autoDone = false;
+  var START_DELAY = 1000, inView = !("IntersectionObserver" in window), waited = false, autoDone = false;
   function autoplay() {
     if (autoDone || !waited || !inView) return;
     autoDone = true;
