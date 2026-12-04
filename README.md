@@ -52,3 +52,4 @@ Before every change to the website:
 | `QGZ_Website_Backup_2026-12-03_0857.zip` | `backup-2026-12-03_0857` | `6764f91` | 2026-12-03 08:57 | Before activating the Get involved form |
 | `QGZ_Website_Backup_2026-12-03_0915.zip` | `backup-2026-12-03_0915` | `b43bdd0` | 2026-12-03 09:15 | Before the interactive Queen's Gambit board on the home page (hero photo version) |
 | `QGZ_Website_Backup_2026-12-04_1050.zip` | `backup-2026-12-04_1050` | `b864372` | 2026-12-04 10:50 | Before larger Play/Rewind icons and autoplay 2 s after the page opens |
+| `QGZ_Website_Backup_2026-12-04_1131.zip` | `backup-2026-12-04_1131` | `5a385f3` | 2026-12-04 11:31 | Before smoother board animation, 1 s autoplay and fixed space for Black's choice |
