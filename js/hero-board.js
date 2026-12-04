@@ -26,6 +26,9 @@
   var LANG = document.documentElement.lang === "de" ? "de" : "en";
 
   var LIFT = 300, SLIDE = 900, PAUSE = 900;     // ms: start square lit, slide, pause between moves
+  // "Reduce motion": the moves are the content, so pieces still glide, but
+  // shorter, and the board does not start by itself.
+  if (reduced) { LIFT = 150; SLIDE = 450; }
   var START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
   var GAMBIT = [   // [from, to, position after the move]
     ["d2", "d4", "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1"],
@@ -76,11 +79,12 @@
     later(function () {
       var a = board.cells[from], b = board.cells[to];
       var img = a && a.querySelector(".qb__pc"), victim = b && b.querySelector(".qb__pc");
-      if (!img || reduced) { finish(); return; }
+      if (!img) { finish(); return; }
       var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
       a.classList.add("is-moving");
       img.classList.add("is-gliding");
       img.style.transition = "transform " + SLIDE + "ms " + EASE;
+      void img.offsetWidth;                         // Safari: apply the transition before moving
       requestAnimationFrame(function () {
         if (id !== run) return;
         img.style.transform = "translate(" + (rb.left - ra.left) + "px," + (rb.top - ra.top) + "px)";
@@ -281,7 +285,7 @@
      it starts as soon as it comes into view. */
   var START_DELAY = 1000, inView = !("IntersectionObserver" in window), waited = false, autoDone = false;
   function autoplay() {
-    if (autoDone || !waited || !inView) return;
+    if (reduced || autoDone || !waited || !inView) return;
     autoDone = true;
     if (state === "start") play();
   }
