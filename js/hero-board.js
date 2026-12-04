@@ -1,6 +1,6 @@
 /* Home page: interactive Queen's Gambit board in the hero.
-   - Starts by itself once, when the board is well in view and the visitor
-     scrolls a little; ▶ (or a tap on the board) also starts it, ⏮ goes back
+   - Starts by itself once, 2 s after the page opens (or when the board
+     comes into view on small screens); ▶ (or a tap on the board) also starts it, ⏮ goes back
      to the starting position at any moment, also during a game.
    - 1. d4 d5 2. c4 one move at a time (start square lit, smooth slide, pause).
    - Black chooses under the board: 2...dxc4 (capture shown), 2...e6 or 2...c6.
@@ -265,17 +265,22 @@
     state = "start"; controls();
   }
 
-  /* Start once by itself: board well in view + a little scrolling. */
-  var inView = false, autoDone = false;
+  /* Start once by itself, 2 s after the page opens, so the visitor can
+     take in the page first. If the board is not in view yet (small screens),
+     it starts as soon as it comes into view. */
+  var START_DELAY = 2000, inView = !("IntersectionObserver" in window), waited = false, autoDone = false;
+  function autoplay() {
+    if (autoDone || !waited || !inView) return;
+    autoDone = true;
+    if (state === "start") play();
+  }
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { inView = e.intersectionRatio >= 0.6; });
+      autoplay();
     }, { threshold: [0, 0.6, 1] }).observe(el);
-    window.addEventListener("scroll", function () {
-      if (autoDone || !inView || state !== "start") return;
-      autoDone = true;
-      play();
-    }, { passive: true });
   }
+  function arm() { setTimeout(function () { waited = true; autoplay(); }, START_DELAY); }
+  if (document.readyState === "complete") arm(); else window.addEventListener("load", arm);
   controls();
 })();

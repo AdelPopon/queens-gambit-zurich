@@ -97,7 +97,7 @@
   border: 1px solid rgba(57, 73, 171, .25); border-radius: 50%; background: #fff; color: var(--g-indigo);
   box-shadow: 0 3px 10px rgba(30, 64, 175, .1); transition: border-color .2s, transform .2s, opacity .2s;
 }
-.hero-board__ctrl svg { width: 18px; height: 18px; fill: currentColor; }
+.hero-board__ctrl svg { width: 30px; height: 30px; fill: currentColor; }
 .hero-board__ctrl:hover:not(:disabled) { border-color: var(--g-indigo); transform: translateY(-1px); }
 .hero-board__ctrl:focus-visible { outline: 3px solid var(--g-blue); outline-offset: 2px; }
 .hero-board__ctrl:disabled { opacity: .4; cursor: default; box-shadow: none; }
