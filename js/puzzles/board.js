@@ -78,12 +78,52 @@
     this.render();
   };
 
+  /* Arrows (e.g. plans and hints): list of "e2e4" strings or {from, to, cls}.
+     Drawn in an SVG layer above the squares; redrawn when the board is flipped. */
+  Board.prototype.setArrows = function (list) {
+    this.arrowList = (list || []).map(function (a) {
+      return typeof a === "string" ? { from: a.slice(0, 2), to: a.slice(2, 4) } : a;
+    });
+    this.drawArrows();
+  };
+  Board.prototype.drawArrows = function () {
+    var self = this, NS = "http://www.w3.org/2000/svg";
+    if (this.arrowSvg) this.arrowSvg.remove();
+    this.arrowSvg = null;
+    if (!this.arrowList || !this.arrowList.length) return;
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 8 8");
+    svg.setAttribute("class", "qb__arrows");
+    svg.setAttribute("aria-hidden", "true");
+    function xy(sq) {
+      var f = FILES.indexOf(sq[0]), r = +sq[1];
+      return self.orientation === "w" ? [f + .5, 8 - r + .5] : [7 - f + .5, r - 1 + .5];
+    }
+    this.arrowList.forEach(function (a) {
+      var p = xy(a.from), q = xy(a.to), dx = q[0] - p[0], dy = q[1] - p[1], len = Math.hypot(dx, dy);
+      if (!len) return;
+      var ux = dx / len, uy = dy / len, head = .42, w = .13;
+      var ex = q[0] - ux * head, ey = q[1] - uy * head, sx = p[0] + ux * .2, sy = p[1] + uy * .2;
+      var g = document.createElementNS(NS, "g");
+      g.setAttribute("class", "qb__arrow " + (a.cls || ""));
+      var line = document.createElementNS(NS, "line");
+      line.setAttribute("x1", sx); line.setAttribute("y1", sy); line.setAttribute("x2", ex); line.setAttribute("y2", ey);
+      line.setAttribute("stroke-width", w * 1.6); line.setAttribute("stroke-linecap", "round");
+      var tip = document.createElementNS(NS, "polygon");
+      var px = -uy, py = ux;
+      tip.setAttribute("points", [q[0] - ux * .08, q[1] - uy * .08, ex + px * .28, ey + py * .28, ex - px * .28, ey - py * .28].join(" "));
+      g.appendChild(line); g.appendChild(tip); svg.appendChild(g);
+    });
+    this.el.appendChild(svg);
+  };
+
   Board.prototype.setFen = function (fen) { this.pieces = parseFen(fen); this.render(); };
   Board.prototype.setPieces = function (map) { this.pieces = map; this.render(); };
   Board.prototype.setOrientation = function (c) {
     if (c === this.orientation) return;
     this.orientation = c;
     this.build();
+    this.drawArrows();
   };
 
   Board.prototype.render = function () {

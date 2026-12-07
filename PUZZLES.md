@@ -1,122 +1,112 @@
 # QGZ Chess Puzzles
 
 Public pages: `/aufgaben/` (German) and `/en/puzzles/` (English).
-Exercises: `data/puzzles.json`. Editor: `tools/puzzle-editor.html`.
+Exercises: `data/puzzles.json` (format version 2). Editor: `tools/puzzle-editor.html`.
 
-## How it fits together
+## Three learning paths
 
-| Part | File | Notes |
+| Path (`track`) | Topics | Idea |
 |---|---|---|
-| Exercises | `data/puzzles.json` | Loaded by the page at runtime, so publishing new puzzles needs no build step. |
-| Page | `tools/puzzles.html` → built into `aufgaben/` and `en/puzzles/` by `tools/build.py` | Same header, footer and styles as the rest of the site. |
-| Board | `js/puzzles/board.js` | Click or drag; keyboard: arrow keys and Enter. |
-| Puzzle logic | `js/puzzles/engine.js` | Shared by the page, the editor and the build check. |
-| Chess rules | `js/vendor/chess.js` | chess.js 1.4.0 (BSD-2), self-hosted. No engine. |
-| Pieces | `js/puzzles/pieces.js` | cburnett set (Colin M.L. Burnett, BSD licence), embedded. |
-| Check | `tools/validate_puzzles.js` | Run by `tools/build.py`; also `node tools/validate_puzzles.js file.json`. |
+| `principles` Principles and Plans | centre, development, king, activity, plans | What to do when there is no tactic: centre, development, king safety, active pieces, simple plans |
+| `openings` Openings: Understand, Don't Memorise | italian, queens-gambit, flexibility | Italian Game and Queen's Gambit from both sides: the plan behind the moves, the right answers, and what to do when the opponent leaves your preparation |
+| `tactics` Tactics, Step by Step | safety, mate, fork, lines, combos | Loose pieces and threats, mating patterns, forks, pins/skewers/discoveries, first combinations |
+
+Every exercise is taught the Socratic way: the help button first asks the
+**questions** (each can have an answer the learner reveals), then gives the
+**hints** (with highlighted squares and arrows), and only then shows the solution.
+After solving: comments on each move, the explanation and a short takeaway.
+
+## Class mode (group lessons on a projector)
+
+Button **Class mode** on the page, or add `class=1` to a link, e.g.
+`/en/puzzles/?p=qgd-elephant-trap&class=1`. Full screen, big board, no site
+header or distractions. The teacher controls everything by hand:
+
+| Key | Button | What it does |
+|---|---|---|
+| Q | Question | Shows the next Socratic question |
+| A | Answer | Reveals the answer to the last question |
+| H | Hint | Next hint, with squares and arrows on the board |
+| M | Next move / Show the solution | Plays the next solution move (and the reply); for other exercises reveals the answer |
+| S | Explanation | Shows the explanation and takeaway |
+| R | Start again | Back to the start position |
+| F | Flip board | Turns the board |
+| B | Board only | Hides the text ("What do you see?") |
+| L | Replay the moves | Replays the opening line that led to the position |
+| ← / → | Previous / Next | Other exercises (when the board does not have focus) |
+| Esc | Exit | Back to the normal page |
+
+The menu at the top jumps to any exercise of any path. "Moves on the board"
+switches pupils' moves on the projected board on or off.
+
+## Files
+
+| Part | File |
+|---|---|
+| Exercises | `data/puzzles.json`, loaded at runtime (no build needed to publish new puzzles) |
+| Page | `tools/puzzles.html` → `aufgaben/` and `en/puzzles/` (built by `tools/build.py`; German texts in `i18n/de.json`) |
+| Page logic and class mode | `js/puzzles/app.js` (interface texts EN/DE inside) |
+| Exercise logic and validation | `js/puzzles/core.js` (shared by page, editor and build check) |
+| Board | `js/puzzles/board.js` (shared with the home page board; arrows added) |
+| Chess rules | `js/vendor/chess.js` (chess.js 1.4.0, BSD-2, no engine) |
+| Pieces | `js/puzzles/pieces.js` (cburnett, BSD) |
+| Styles | `css/puzzles.css` (+ `css/board.css`) |
+| Check | `tools/validate_puzzles.js` (run by `tools/build.py`) |
 
 No accounts, cookies, browser storage or external services on the public page.
 
-## Learning paths
-
-| Category id | Title (EN / DE) | Idea |
-|---|---|---|
-| `pieces` … `challenge` | Basics up to tactics | How pieces move, safety, attack, mate, tactics |
-| `principles` | Principles and Plans / Prinzipien und Pläne | Centre, development, king safety, what to do when there is no tactic |
-| `openings` | Openings: Think, Don't Memorise / Eröffnungen: denken statt auswendig lernen | Italian Game and Queen's Gambit from both sides, early queen, Petroff; puzzles marked *Flexibility* train leaving the prepared line when the opponent deviates |
-
-The pilot exercises of the two new paths are generated and checked with chess.js;
-they can be edited in the editor like all others (it keeps the extra fields below).
-
-## Class mode (group lessons, projector)
-
-Button **Class mode** on the page, or add `class=1` to a link:
-`/en/puzzles/?p=opening-qgd-black-elephant-trap&class=1`. Hides the site header and
-filters and shows a big board. The teacher controls everything by hand:
-
-| Button | Key | What it does |
-|---|---|---|
-| Question | Q | Shows the next Socratic question (they stay listed on screen) |
-| Hint | H | Next hint with highlighted squares |
-| Next step | S | Plays the next move of the solution (with the opponent's reply and the step comment) |
-| Start again | R | Back to the start position |
-| ← / → | arrows | Previous / next exercise (when the board does not have focus) |
-| Flip board | F | Turns the board |
-| Hide text | T | Board only ("What do you see?") |
-| Exit | Esc | Back to the normal page |
-
-Pupils' moves can still be played on the projected board. On the normal page the
-**Hint** button first asks the questions, then gives the hints.
-The editor saves your work in progress in your own browser only.
-
 ## Adding or changing puzzles (no code needed)
 
-1. Open `tools/puzzle-editor.html` (double-click the file after downloading it,
-   or https://queensgambitzurich.ch/tools/puzzle-editor.html once published).
-2. Click **Load from website** to start from the live collection.
-3. Create or edit exercises. The box at the bottom says what is missing;
-   **Test this exercise** lets you solve it like a child would.
-4. Click **Download puzzles.json**.
-5. Publish: on GitHub open `data/puzzles.json` in the repository,
-   choose **Upload files** (or the pencil, then paste), commit to `main`.
-   The page shows the new puzzles about one minute later.
-   If you prefer a review step, commit to a new branch and open a pull request.
+1. Open `tools/puzzle-editor.html` (double-click after downloading, or
+   https://queensgambitzurich.ch/tools/puzzle-editor.html).
+2. **Load from website** to start from the live collection.
+3. Edit or create exercises: position (set up pieces, or play an opening line),
+   answer (record the solution on the board, write the options, or pick
+   squares), texts in English and German, questions, hints, feedback for
+   typical wrong moves, comments on the solution moves.
+   The Check box says what is missing; **Test this exercise** opens it exactly
+   as on the website.
+4. **Download puzzles.json** and upload it to `data/` on GitHub (commit to
+   `main`, or to a branch with a pull request). Live about one minute later.
 
-Before publishing, the editor validates every exercise (legal position, every
-solution move legal, mate really is mate, answers match the position).
+The editor saves work in progress in your own browser only.
 
-## Data format
+## Data format (version 2)
 
 ```json
-{
-  "version": 1,
-  "categories": [{ "id": "pieces", "title": {"en": "...", "de": "..."}, "description": {...} }],
-  "puzzles": [ { ...exercise... } ]
-}
+{ "version": 2,
+  "tracks": [{ "id": "openings", "title": {"en","de"}, "intro": {"en","de"},
+               "topics": [{ "id": "italian", "title": {"en","de"} }] }],
+  "puzzles": [ { ... } ] }
 ```
-
-Common fields of an exercise:
 
 | Field | Meaning |
 |---|---|
-| `id` | Unique, lowercase with hyphens. Used in lesson links: `/en/puzzles/?p=knight-fork` |
-| `category`, `level` | Category id; 1 = easy, 2 = medium, 3 = hard |
-| `type` | `moves`, `squares` or `choice` (below) |
-| `fen` | Position. Side to move = the player |
-| `rules` | `legal` (normal chess, both kings) or `free` (only how pieces move; no kings needed) |
-| `goal` | Learning goal, shown as a small title |
-| `task` | Instruction (required, English and German) |
-| `hints` | List of `{ "text": {en, de}, "squares": ["d4"] }`; squares are highlighted |
-| `explanation` | Shown after solving |
-| `questions` | Optional. List of `{en, de}` Socratic questions, asked before the hints |
-| `opening` | Optional. `{en, de}` opening name, shown as a tag |
-| `mistakes` | Optional, `moves` only. `{ "uci": {en, de} }`: explanation for a typical wrong *first* move (must be legal, not a solution) |
-| `steps` | Optional, `moves` only. List of `{en, de}`, one comment per player move of the first solution line |
-| `options[].why` | Optional, `choice` only. `{en, de}`: why this option is right or wrong |
+| `id` | Lowercase with hyphens; lesson links `?p=<id>` |
+| `track`, `topic`, `level` | Path, topic of that path, 1–3 |
+| `fen` **or** `line` | Position, or opening moves from the start (UCI, e.g. `["e2e4","e7e5"]`). Side to move = the learner |
+| `title`, `task`, `explanation` | Required, `{en, de}` |
+| `takeaway`, `opening` | Optional `{en, de}`: short rule; opening name tag |
+| `questions` | `[{ "q": {en,de}, "a": {en,de} }]` Socratic questions (`a` optional) |
+| `hints` | `[{ "text": {en,de}, "squares": ["e4"], "arrows": ["g1f3"] }]` |
+| `arrows` | Optional arrows shown from the start |
+| `answer` | One of the three types below |
+| `feedback` | `move` only: `{ "d7d6": {en,de} }` explanation for a typical wrong first move |
+| `steps` | `move` only: `[{en,de}]` one comment per learner move of the first line |
 
-### `moves`: play the right move(s)
-```json
-"solutions": [["b5c7", "*", "c7a8"]], "mate": false, "anyMate": false
-```
-UCI moves, player and opponent alternating. `*` = any opponent reply (every reply
-is checked). Several lines = several correct answers. `mate: true` requires every
-line to end in checkmate; `anyMate: true` accepts any mating last move.
+Answer types:
 
-### `squares`: tap squares
-```json
-"answer": { "mode": "all", "from": "d4", "squares": ["b3", "b5", "c2"] }
-```
-`all` = find every square, `one` = tap the single correct square (e.g. "which
-piece is attacked?"). With `from`, the answer must equal that piece's moves.
+- `{"type": "move", "lines": [["f6d5","g5d8","f8b4"]], "mate": false}` — learner
+  and opponent moves alternate; a line starts and ends with the learner's move.
+  Several lines = several right answers. `"*"` = any opponent reply (every reply
+  is checked). `"mate": true` = every line ends in mate, and any mating move is accepted.
+- `{"type": "choice", "options": [{"id":"e3", "label":{en,de}, "ok":true, "why":{en,de}, "move":"e2e3"}]}`
+  — several options may be right; `move` (optional) draws an arrow and is checked for legality.
+- `{"type": "squares", "mode": "all"|"one", "squares": ["d4","e4"]}`.
 
-### `choice`: answer a question
-```json
-"options": [{ "id": "yes", "label": {"en": "Yes", "de": "Ja"} }, ...],
-"answer": { "choice": "yes" }, "check": "inCheck"
-```
-`check` (`inCheck` or `isMate`) lets the validator confirm the answer.
+Every exercise in the collection was also checked with a chess engine (Stockfish)
+when it was written, so that the "right" answers are really good moves.
 
 ## Developer notes
 - `python3 tools/build.py` validates the puzzles, rebuilds the pages and bundles
   the editor (`tools/puzzle_editor_src.html` → `tools/puzzle-editor.html`).
-- German page texts: `i18n/de.json`; puzzle UI texts: `js/puzzles/app.js`.

@@ -6,163 +6,155 @@
 <meta name="robots" content="noindex, nofollow">
 <title>QGZ Puzzle Editor</title>
 <!-- SOURCE of tools/puzzle-editor.html. tools/build.py copies the board,
-     pieces, chess rules and puzzle logic into it, so the editor is ONE file
-     that also works offline (double-click it). Edit this file, not the output. -->
+     pieces, chess rules, puzzle logic, the puzzle page and the current
+     collection into it, so the editor is ONE file that also works offline
+     (double-click it). Edit this file, not the output. Data format: PUZZLES.md. -->
 <style>
+/*INLINE:css/board.css*/
 /*INLINE:css/puzzles.css*/
-:root { --g-ink:#202334; --g-indigo:#3949AB; --g-blue:#0070B4; --muted:#5d6072; --header-h:0px; --g-radius:16px; --g-radius-sm:10px; --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --fs-label:.75rem; --fs-small:.85rem; }
+:root { --g-ink:#202334; --g-indigo:#3949AB; --qgz-navy:#101D40; --qgz-lime:#C6F500; --muted:#5d6072; --header-h:0px; --g-radius:16px; --g-radius-sm:10px; --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --fs-small:.875rem; --fs-label:.75rem; }
 * { box-sizing: border-box; }
-body { margin: 0; font: 15px/1.45 var(--font-body); color: var(--g-ink); background: linear-gradient(160deg,#EAF3FF,#F6F8FD 40%,#E4E9FF); min-height: 100vh; }
-h1 { font-size: 1.25rem; margin: 0; }
-h2 { font-size: 1rem; margin: 0 0 .5rem; text-transform: uppercase; letter-spacing: .08em; color: var(--g-indigo); }
-button, select, input, textarea { font: inherit; }
-.bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .75rem 1rem; background: #fff; border-bottom: 1px solid #dde3f3; position: sticky; top: 0; z-index: 10; }
-.bar h1 { margin-right: auto; }
-.b { border: 1px solid #c7cfe6; background: #fff; border-radius: 8px; padding: .45rem .8rem; cursor: pointer; }
-.b:hover { border-color: var(--g-indigo); }
-.b.primary { background: var(--g-indigo); border-color: var(--g-indigo); color: #fff; }
-.b.on { background: #E4E9FF; border-color: var(--g-indigo); }
-.b.small { padding: .25rem .55rem; font-size: .85rem; }
+body { margin: 0; font: 15px/1.45 var(--font-body); color: var(--g-ink); background: #F3F5FB; }
+button, select, input, textarea { font: inherit; color: inherit; }
+.bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .7rem 1rem; background: #fff; border-bottom: 1px solid #dde3f3; position: sticky; top: 0; z-index: 20; }
+.bar h1 { font-size: 1.15rem; margin: 0 auto 0 0; }
+.b { border: 1px solid #c7cfe6; background: #fff; border-radius: 8px; padding: .42rem .8rem; cursor: pointer; }
+.b:hover { border-color: var(--qgz-navy); }
+.b.primary { background: var(--qgz-navy); border-color: var(--qgz-navy); color: #fff; }
+.b.on { background: #E4E9FF; border-color: var(--qgz-navy); }
+.b.small { padding: .2rem .5rem; font-size: .82rem; }
 .b.danger { color: #B23A34; }
-.wrap { display: grid; gap: 1rem; padding: 1rem; grid-template-columns: 260px minmax(320px, 520px) minmax(360px, 1fr); align-items: start; }
+.wrap { display: grid; gap: 1rem; padding: 1rem; grid-template-columns: 250px minmax(300px, 460px) minmax(380px, 1fr); align-items: start; }
 @media (max-width: 1150px) { .wrap { grid-template-columns: 1fr; } }
-.card { background: rgba(255,255,255,.85); border: 1px solid #e3e8f6; border-radius: 14px; padding: 1rem; }
-.list { max-height: calc(100vh - 160px); overflow: auto; }
-.list .cat { margin: .75rem 0 .25rem; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-.list [data-list] button { display: flex; width: 100%; text-align: left; gap: .4rem; border: 0; background: none; padding: .35rem .45rem; border-radius: 6px; cursor: pointer; }
-.list [data-list] button:hover { background: #EEF2FC; }
-.list [data-list] button.cur { background: #E4E9FF; font-weight: 600; }
+.card { background: #fff; border: 1px solid #e3e8f6; border-radius: 14px; padding: 1rem; }
+h2 { font-size: .8rem; margin: 1rem 0 .4rem; text-transform: uppercase; letter-spacing: .08em; color: var(--qgz-navy); }
+h2:first-child { margin-top: 0; }
+.list { max-height: calc(100vh - 120px); overflow: auto; }
+.list .grp { margin: .7rem 0 .2rem; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.list button.it { display: flex; gap: .35rem; width: 100%; text-align: left; border: 0; background: none; padding: .3rem .45rem; border-radius: 6px; cursor: pointer; font-size: .88rem; }
+.list button.it:hover { background: #EEF2FC; }
+.list button.it.cur { background: #E4E9FF; font-weight: 600; }
 .list .err { color: #B23A34; }
-.palette { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; margin: .75rem 0; }
+.row { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .45rem 0; }
+.palette { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; margin: .5rem 0; }
 .palette button { aspect-ratio: 1; min-width: 0; border: 1px solid #c7cfe6; background: #fff; border-radius: 8px; padding: 2px; cursor: pointer; }
-.palette button.on { border: 2px solid var(--g-indigo); background: #E4E9FF; }
+.palette button.on { border: 2px solid var(--qgz-navy); background: #E4E9FF; }
 .palette img { width: 100%; height: 100%; }
-.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0; }
-.mode { padding: .5rem .75rem; border-radius: 8px; background: #FFF6DA; border: 1px solid #F0D27A; font-size: .9rem; margin-top: .5rem; }
-label { font-weight: 600; font-size: .85rem; display: block; margin: .6rem 0 .2rem; }
-input[type=text], select, textarea { width: 100%; padding: .45rem .55rem; border: 1px solid #c7cfe6; border-radius: 8px; background: #fff; }
+label.f { display: grid; gap: .2rem; font-size: .8rem; font-weight: 600; color: var(--muted); margin: .35rem 0; }
+input[type=text], textarea, select { width: 100%; border: 1px solid #c7cfe6; border-radius: 8px; padding: .4rem .55rem; background: #fff; font-size: .92rem; font-weight: 400; color: var(--g-ink); }
 textarea { min-height: 3.2em; resize: vertical; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-.two label { margin-top: .2rem; font-weight: 500; color: var(--muted); }
-.sect { border-top: 1px solid #e3e8f6; margin-top: 1rem; padding-top: .75rem; }
-.errors { margin: .5rem 0 0; padding: .6rem .8rem; border-radius: 8px; font-size: .88rem; }
-.errors.bad { background: #FCEBEA; color: #8E2A25; }
-.errors.good { background: #E7F5EE; color: #1F6B47; }
+.three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .5rem; }
+.item { border: 1px solid #e3e8f6; border-radius: 10px; padding: .5rem .6rem; margin: .4rem 0; background: #FAFBFE; }
+.item .head { display: flex; justify-content: space-between; align-items: center; font-size: .78rem; font-weight: 700; color: var(--muted); }
 .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }
-.hint { color: var(--muted); font-size: .82rem; margin: .2rem 0; }
-.test { margin-top: .75rem; padding: .75rem; border-radius: 10px; background: #EEF2FC; }
-.test p { margin: .2rem 0; }
-.opt { display: grid; grid-template-columns: 1.2rem 5rem 1fr 1fr 2rem; gap: .35rem; align-items: center; margin: .3rem 0; }
+.note { font-size: .82rem; color: var(--muted); margin: .3rem 0; }
+.errors { margin: .5rem 0 0; padding: .6rem .8rem .6rem 1.6rem; border-radius: 10px; background: #FCEDEC; color: #8E2B26; font-size: .85rem; }
+.ok { margin: .5rem 0 0; padding: .6rem .8rem; border-radius: 10px; background: #E7F4EC; color: #1E6B45; font-size: .85rem; }
+.lines span { display: inline-block; margin: .15rem .3rem .15rem 0; padding: .1rem .45rem; border-radius: 6px; background: #EEF2FC; }
+dialog { width: min(1100px, 96vw); border: 0; border-radius: 16px; padding: 1rem; }
+dialog::backdrop { background: rgba(16, 29, 64, .45); }
+.edboard { max-width: 420px; }
+.edboard .qb { position: relative; }
 </style>
 </head>
 <body>
 <div class="bar">
   <h1>QGZ Puzzle Editor</h1>
-  <button class="b" data-act="load-site" title="Load the collection that is live on queensgambitzurich.ch">Load from website</button>
-  <label class="b" style="margin:0;font-weight:400">Open file…<input type="file" accept=".json,application/json" data-act="open" hidden></label>
+  <span class="note" data-status></span>
+  <button class="b" data-act="web">Load from website</button>
+  <label class="b">Open file <input type="file" accept=".json,application/json" data-file hidden></label>
+  <button class="b" data-act="new">New exercise</button>
+  <button class="b" data-act="dup">Duplicate</button>
+  <button class="b danger" data-act="del">Delete</button>
   <button class="b primary" data-act="download">Download puzzles.json</button>
-  <span class="hint" data-status></span>
 </div>
-
 <div class="wrap">
-  <!-- Collection -->
   <div class="card list">
-    <div class="row"><button class="b primary small" data-act="new">+ New puzzle</button><button class="b small" data-act="dup">Duplicate</button></div>
-    <div class="row"><button class="b small" data-act="up">↑</button><button class="b small" data-act="down">↓</button><button class="b small danger" data-act="del">Delete</button></div>
+    <div class="row"><select data-ftrack></select></div>
+    <div class="row"><input type="text" placeholder="Search" data-search></div>
     <div data-list></div>
   </div>
 
-  <!-- Board -->
   <div class="card">
     <h2>Position</h2>
-    <div data-board></div>
-    <div class="mode" data-mode></div>
-    <div class="palette" data-palette></div>
     <div class="row">
-      <button class="b small" data-act="clear">Empty board</button>
-      <button class="b small" data-act="startpos">Start position</button>
-      <button class="b small" data-act="flip">Flip board</button>
-      <span>To move:</span>
-      <button class="b small" data-turn="w">White</button><button class="b small" data-turn="b">Black</button>
+      <button class="b small" data-pos="fen">Set up a position</button>
+      <button class="b small" data-pos="line">Opening line</button>
     </div>
-    <label for="f-fen">FEN</label>
-    <div class="row" style="flex-wrap:nowrap"><input type="text" id="f-fen" class="mono" data-f="fen"><button class="b small" data-act="fen">Apply</button></div>
-    <p class="hint">Click a piece in the palette, then click squares to place it (the cross removes pieces). Or paste a FEN.</p>
+    <div data-setup>
+      <div class="palette" data-palette></div>
+      <div class="row">
+        <button class="b small" data-act="startpos">Start position</button>
+        <button class="b small" data-act="clear">Empty board</button>
+        <select data-turn style="width:auto"><option value="w">White to move</option><option value="b">Black to move</option></select>
+      </div>
+      <label class="f">FEN <input type="text" class="mono" data-fen></label>
+    </div>
+    <div data-linebox>
+      <p class="note">Play the opening moves on the board, starting from the initial position.</p>
+      <div class="row"><button class="b small" data-act="lineundo">Undo</button><button class="b small" data-act="lineclear">Clear</button></div>
+      <p class="mono" data-linetext></p>
+    </div>
+    <div class="edboard" data-board></div>
+    <p class="note" data-boardmode></p>
+
+    <h2>Answer</h2>
+    <div class="row">
+      <select data-atype style="width:auto">
+        <option value="move">Play the move(s)</option>
+        <option value="choice">Choose an answer</option>
+        <option value="squares">Tap squares</option>
+      </select>
+    </div>
+    <div data-amove>
+      <p class="note">Click "Record", then play the solution on the board: your move, the opponent's reply, your move… Use "Any reply" when every opponent move should be accepted.</p>
+      <div class="row">
+        <button class="b small" data-act="rec">Record</button>
+        <button class="b small" data-act="recany">Any reply (*)</button>
+        <button class="b small" data-act="recundo">Undo</button>
+        <button class="b small primary" data-act="recsave">Add as solution line</button>
+      </div>
+      <p class="mono" data-rectext></p>
+      <div class="lines" data-lines></div>
+      <label class="row"><input type="checkbox" data-mate> Every line must end in checkmate (any mate is accepted)</label>
+    </div>
+    <div data-asquares>
+      <div class="row"><select data-sqmode style="width:auto"><option value="all">Find all squares</option><option value="one">One correct square</option></select></div>
+      <p class="note">Click "Pick squares", then click squares on the board.</p>
+      <div class="row"><button class="b small" data-act="pick">Pick squares</button><span class="mono" data-sqtext></span></div>
+    </div>
+    <div data-achoice><div data-options></div><button class="b small" data-act="addopt">Add option</button></div>
   </div>
 
-  <!-- Form -->
   <div class="card">
     <h2>Exercise</h2>
-    <div class="two">
-      <div><label for="f-id">ID (unique, e.g. knight-fork-2)</label><input type="text" id="f-id" class="mono" data-f="id"></div>
-      <div><label for="f-cat">Category</label><select id="f-cat" data-f="category"></select></div>
+    <div class="three">
+      <label class="f">Id (used in links) <input type="text" class="mono" data-k="id"></label>
+      <label class="f">Path <select data-k="track"></select></label>
+      <label class="f">Topic <select data-k="topic"></select></label>
     </div>
     <div class="two">
-      <div><label for="f-level">Difficulty</label><select id="f-level" data-f="level"><option value="1">★ Easy</option><option value="2">★★ Medium</option><option value="3">★★★ Hard</option></select></div>
-      <div><label for="f-rules">Rules</label><select id="f-rules" data-f="rules"><option value="legal">Normal chess (both kings)</option><option value="free">Piece movement only (no kings needed)</option></select></div>
+      <label class="f">Level <select data-k="level"><option value="1">1 easy</option><option value="2">2 medium</option><option value="3">3 hard</option></select></label>
+      <span></span>
     </div>
-    <label>Exercise type</label>
-    <div class="row">
-      <button class="b" data-type="moves">Play moves</button>
-      <button class="b" data-type="squares">Tap squares</button>
-      <button class="b" data-type="choice">Answer a question</button>
+    <div data-texts></div>
+    <h2>Socratic questions (asked before the hints)</h2>
+    <div data-questions></div><button class="b small" data-act="addq">Add question</button>
+    <h2>Hints</h2>
+    <div data-hints></div><button class="b small" data-act="addh">Add hint</button>
+    <div data-movextras>
+      <h2>Feedback for typical wrong first moves</h2>
+      <div data-feedback></div><button class="b small" data-act="addf">Add feedback</button>
+      <h2>Comments on the solution moves</h2>
+      <div data-steps></div><button class="b small" data-act="adds">Add comment</button>
     </div>
-    <label>Learning goal (short title)</label>
-    <div class="two"><input type="text" data-f="goal.en" placeholder="English"><input type="text" data-f="goal.de" placeholder="Deutsch"></div>
-    <label>Instruction for the child</label>
-    <div class="two"><textarea data-f="task.en" placeholder="English"></textarea><textarea data-f="task.de" placeholder="Deutsch"></textarea></div>
-
-    <div class="sect" data-for="moves">
-      <h2>Solution</h2>
-      <p class="hint">One line per row, moves as UCI (e2e4, e7e8q), player and opponent alternating. Use * for "any opponent reply". Several rows = several correct solutions.</p>
-      <textarea class="mono" data-f="solutions" rows="4"></textarea>
-      <div class="row">
-        <button class="b small" data-act="record">● Record a line on the board</button>
-        <button class="b small" data-act="record-star" hidden>Opponent: any reply (*)</button>
-        <button class="b small primary" data-act="record-done" hidden>Add line</button>
-      </div>
-      <div class="row">
-        <label style="margin:0;font-weight:500"><input type="checkbox" data-f="mate"> Must end in checkmate</label>
-        <label style="margin:0;font-weight:500"><input type="checkbox" data-f="anyMate"> Accept any checkmate on the last move</label>
-      </div>
-    </div>
-
-    <div class="sect" data-for="squares">
-      <h2>Answer squares</h2>
-      <div class="row">
-        <select data-f="answer.mode" style="width:auto"><option value="all">Find ALL squares</option><option value="one">Find the ONE square</option></select>
-        <button class="b small" data-act="pick-answer">Pick squares on the board</button>
-        <button class="b small" data-act="from-piece">Fill from a piece's moves…</button>
-      </div>
-      <input type="text" class="mono" data-f="answer.squares" placeholder="e.g. b3 b5 c2">
-      <p class="hint" data-from-note></p>
-    </div>
-
-    <div class="sect" data-for="choice">
-      <h2>Answer options</h2>
-      <div class="row"><button class="b small" data-act="yesno">Yes / No</button><button class="b small" data-act="addopt">+ Option</button>
-        <select data-f="check" style="width:auto" title="Let the editor check the answer automatically"><option value="">No automatic check</option><option value="inCheck">Check: "Is the king in check?"</option><option value="isMate">Check: "Is this checkmate?"</option></select></div>
-      <div data-opts></div>
-    </div>
-
-    <div class="sect">
-      <h2>Hints (optional)</h2>
-      <div data-hints></div>
-      <button class="b small" data-act="addhint">+ Hint</button>
-    </div>
-
-    <div class="sect">
-      <h2>Explanation after solving</h2>
-      <div class="two"><textarea data-f="explanation.en" placeholder="English"></textarea><textarea data-f="explanation.de" placeholder="Deutsch"></textarea></div>
-    </div>
-
-    <div class="sect">
-      <div class="row"><button class="b primary" data-act="test">▶ Test this exercise</button><button class="b" data-act="test-de">Test in German</button></div>
-      <div class="errors" data-errors></div>
-      <div class="test" data-test hidden></div>
-    </div>
+    <h2>Check</h2>
+    <div class="row"><button class="b primary" data-act="test">Test this exercise</button></div>
+    <div data-check></div>
   </div>
 </div>
+<dialog data-dialog><div class="row" style="justify-content:space-between"><strong>Test (as on the website)</strong><button class="b" data-act="closetest">Close</button></div><div data-testhost></div></dialog>
 
 <script>
 /*INLINE:js/vendor/chess.js*/
@@ -171,430 +163,344 @@ textarea { min-height: 3.2em; resize: vertical; }
 /*INLINE:js/puzzles/pieces.js*/
 </script>
 <script>
-/*INLINE:js/puzzles/engine.js*/
+/*INLINE:js/puzzles/board.js*/
 </script>
 <script>
-/*INLINE:js/puzzles/board.js*/
+/*INLINE:js/puzzles/core.js*/
+</script>
+<script>
+/*INLINE:js/puzzles/app.js*/
 </script>
 <script>
 (function () {
   "use strict";
-  var E = window.QGZPuzzle, Chess = window.Chess;
-  var SITE_JSON = "https://queensgambitzurich.ch/data/puzzles.json";
-  var STORE = "qgz-puzzle-editor-v1";
-  var START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var P = window.QGZPuzzle, Chess = window.Chess;
+  var $ = function (s) { return document.querySelector(s); };
+  var KEY = "qgz-puzzle-editor-v2";
+  var col, cur = null, mode = "none", tool = "wP", rec = null, recChess = null, lineChess = null;
+  var EMBED = /*INLINE_JSON:data/puzzles.json*/null;
 
-  var col = null, cur = 0, tool = "wP", mode = "setup", recording = null, testState = null, testLang = "en";
-
-  /* ---------- Storage (this browser only) ---------- */
-  function save() { try { localStorage.setItem(STORE, JSON.stringify(col)); } catch (e) {} }
-  function restore() { try { return JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) { return null; } }
+  function T(o) { return o || { en: "", de: "" }; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function status(t) { $("[data-status]").textContent = t; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(col)); } catch (e) { /* storage unavailable */ } }
+  function puzzle() { return col.puzzles[cur]; }
+
+  /* ---------- Collection ---------- */
+  function use(c, msg) {
+    if (!c || c.version !== 2) { alert("This file is not a version 2 puzzles.json."); return; }
+    col = c; cur = col.puzzles.length ? 0 : null;
+    fillTrackSelects(); renderList(); loadCurrent(); status(msg); save();
+  }
+  function fillTrackSelects() {
+    var opts = col.tracks.map(function (t) { return '<option value="' + t.id + '">' + esc(t.title.en) + "</option>"; }).join("");
+    $("[data-ftrack]").innerHTML = '<option value="">All paths</option>' + opts;
+    $('[data-k="track"]').innerHTML = opts;
+  }
+  function renderList() {
+    var f = $("[data-ftrack]").value, q = $("[data-search]").value.toLowerCase(), html = "";
+    col.tracks.forEach(function (t) {
+      if (f && t.id !== f) return;
+      html += '<div class="grp">' + esc(t.title.en) + "</div>";
+      col.puzzles.forEach(function (p, i) {
+        if (p.track !== t.id) return;
+        if (q && (p.id + " " + (p.title && p.title.en)).toLowerCase().indexOf(q) < 0) return;
+        var bad = P.validatePuzzle(p, col).length;
+        html += '<button class="it' + (i === cur ? " cur" : "") + '" data-i="' + i + '">' + (bad ? '<span class="err">●</span>' : "") + esc((p.title && p.title.en) || p.id) + "</button>";
+      });
+    });
+    $("[data-list]").innerHTML = html;
+  }
+  $("[data-list]").addEventListener("click", function (e) { var b = e.target.closest("[data-i]"); if (b) { cur = +b.dataset.i; stopModes(); renderList(); loadCurrent(); } });
+  $("[data-ftrack]").addEventListener("change", renderList);
+  $("[data-search]").addEventListener("input", renderList);
 
   /* ---------- Board ---------- */
-  var board = new QGZBoard($("[data-board]"), {
-    lang: "en", label: "Editor board",
-    onSquare: onSquare,
-    onDrop: function (a, b) { if (mode === "record") recordMove(a, b); else if (mode === "test") testMove(a, b); else if (mode === "setup") { var pc = pieces()[a]; var m = pieces(); delete m[a]; m[b] = pc; setPieces(m); } },
-    canDrag: function (sq) { return mode === "setup" || mode === "record" || (mode === "test" && testState && E.targets(testState, sq).length > 0); }
-  });
-  var orient = "w";
-
-  function P() { return col.puzzles[cur]; }
-  function pieces() { return QGZBoard.parseFen(P().fen); }
-  function toFen(map, turn) {
+  var board = new window.QGZBoard($("[data-board]"), { label: "Editor board", onSquare: onSquare, onDrop: function (a, b) { onBoardMove(a + b); }, canDrag: function (sq) { return mode === "line" || mode === "rec"; } });
+  var sel = null;
+  function onSquare(sq) {
+    var p = puzzle(); if (!p) return;
+    if (mode === "setup") {
+      var map = Object.assign({}, board.pieces);
+      if (tool === "x" || map[sq] === tool) delete map[sq]; else map[sq] = tool;
+      setFenFromMap(map); return;
+    }
+    if (mode === "pick") {
+      var a = p.answer, i = a.squares.indexOf(sq);
+      if (i > -1) a.squares.splice(i, 1); else a.squares.push(sq);
+      changed(); return;
+    }
+    if (mode === "line" || mode === "rec") {
+      if (sel && sel !== sq) { var m = sel + sq; sel = null; board.clearMarks("is-sel"); onBoardMove(m); return; }
+      sel = sq; board.clearMarks("is-sel"); board.mark(sq, "is-sel");
+    }
+  }
+  function onBoardMove(uci) {
+    var c = mode === "line" ? lineChess : mode === "rec" ? recChess : null;
+    if (!c) return;
+    var pc = c.get(uci.slice(0, 2));
+    if (pc && pc.type === "p" && (uci[3] === "8" || uci[3] === "1")) uci += "q";
+    var m; try { m = c.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || "q" }); } catch (e) { m = null; }
+    if (!m) { board.flash(uci.slice(2, 4), "is-bad"); return; }
+    var u = m.from + m.to + (m.promotion || "");
+    if (mode === "line") { puzzle().line = (puzzle().line || []).concat(u); changed(); }
+    else { rec.push(u); showRec(); }
+    board.setFen(c.fen());
+  }
+  function mapToFen(map, turn) {
     var rows = [];
     for (var r = 8; r >= 1; r--) {
-      var row = "", empty = 0;
-      "abcdefgh".split("").forEach(function (f) {
-        var pc = map[f + r];
-        if (!pc) { empty++; return; }
-        if (empty) { row += empty; empty = 0; }
+      var row = "", e = 0;
+      for (var f = 0; f < 8; f++) {
+        var pc = map["abcdefgh"[f] + r];
+        if (!pc) { e++; continue; }
+        if (e) { row += e; e = 0; }
         row += pc[0] === "w" ? pc[1] : pc[1].toLowerCase();
-      });
-      rows.push(row + (empty || ""));
+      }
+      rows.push(row + (e || ""));
     }
-    var c = "";
-    if (map.e1 === "wK" && map.h1 === "wR") c += "K";
-    if (map.e1 === "wK" && map.a1 === "wR") c += "Q";
-    if (map.e8 === "bK" && map.h8 === "bR") c += "k";
-    if (map.e8 === "bK" && map.a8 === "bR") c += "q";
-    return rows.join("/") + " " + turn + " " + (c || "-") + " - 0 1";
+    var cas = (map.e1 === "wK" && map.h1 === "wR" ? "K" : "") + (map.e1 === "wK" && map.a1 === "wR" ? "Q" : "") + (map.e8 === "bK" && map.h8 === "bR" ? "k" : "") + (map.e8 === "bK" && map.a8 === "bR" ? "q" : "");
+    return rows.join("/") + " " + turn + " " + (cas || "-") + " - 0 1";
   }
-  function setPieces(map) {
-    var p = P();
-    p.fen = toFen(map, p.fen.split(" ")[1] || "w");
-    autoRules();
-    changed(true);
-  }
-  function autoRules() {
-    var p = P();
-    if (!E.hasKings(p.fen)) p.rules = "free";
+  function setFenFromMap(map) { puzzle().fen = mapToFen(map, $("[data-turn]").value); changed(); }
+
+  var pal = ["wK", "wQ", "wR", "wB", "wN", "wP", "x", "bK", "bQ", "bR", "bB", "bN", "bP"];
+  $("[data-palette]").innerHTML = pal.map(function (k) { return '<button type="button" data-tool="' + k + '" title="' + k + '">' + (k === "x" ? "✕" : '<img alt="" src="' + window.QGZ_PIECES[k] + '">') + "</button>"; }).join("");
+  $("[data-palette]").addEventListener("click", function (e) { var b = e.target.closest("[data-tool]"); if (!b) return; tool = b.dataset.tool; mode = "setup"; renderModes(); });
+
+  function stopModes() { mode = "none"; rec = null; sel = null; }
+  function renderModes() {
+    [].forEach.call(document.querySelectorAll("[data-tool]"), function (b) { b.classList.toggle("on", mode === "setup" && b.dataset.tool === tool); });
+    $('[data-act="rec"]').classList.toggle("on", mode === "rec");
+    $('[data-act="pick"]').classList.toggle("on", mode === "pick");
+    $("[data-boardmode]").textContent = { setup: "Click squares to place the selected piece (click again to remove).", line: "Play the opening moves on the board.", rec: "Recording the solution: play the moves on the board.", pick: "Click squares to add or remove them from the answer.", none: "" }[mode];
   }
 
-  /* ---------- Modes ---------- */
-  var MODES = {
-    setup: "Set up the position.",
-    record: "Recording: play the solution on the board (both sides). Then click “Add line”.",
-    answer: "Click the answer squares (click again to remove). Then click “Done”.",
-    from: "Click the piece whose moves are the answer.",
-    hint: "Click the squares this hint should highlight. Then click “Done”.",
-    test: "Testing: solve the exercise as a child would."
-  };
-  var hintIndex = 0;
-  function setMode(m) {
-    mode = m;
-    $("[data-mode]").innerHTML = MODES[m] + (m === "answer" || m === "hint" || m === "test" ? ' <button class="b small" data-act="done">Done</button>' : "");
-    $("[data-palette]").style.display = m === "setup" ? "" : "none";
-    $("[data-test]").hidden = m !== "test";
-    $$('[data-act="record-star"],[data-act="record-done"]').forEach(function (b) { b.hidden = m !== "record"; });
-    paint();
+  /* ---------- Load one exercise into the form ---------- */
+  function startFen(p) { try { return P.positionOf(p); } catch (e) { return P.START_FEN; } }
+  function loadCurrent() {
+    var p = puzzle();
+    document.querySelector(".wrap").style.visibility = p ? "" : "hidden";
+    if (!p) return;
+    var isLine = !!(p.line && p.line.length) || (p.line && !p.fen);
+    $('[data-pos="fen"]').classList.toggle("on", !isLine);
+    $('[data-pos="line"]').classList.toggle("on", isLine);
+    $("[data-setup]").hidden = isLine; $("[data-linebox]").hidden = !isLine;
+    if (isLine && mode !== "rec") { lineChess = new Chess(); (p.line || []).forEach(function (u) { lineChess.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); }); if (mode === "setup") mode = "line"; if (mode === "none") mode = "line"; }
+    if (!isLine && mode === "line") mode = "none";
+    $("[data-linetext]").textContent = P.lineSan(p) || "–";
+    $("[data-fen]").value = p.fen || "";
+    $("[data-turn]").value = (startFen(p).split(" ")[1]) || "w";
+    if (mode !== "rec") { board.setOrientation(startFen(p).split(" ")[1] || "w"); board.setFen(startFen(p)); }
+    board.clearMarks(); board.setArrows([]);
+    ["id", "track", "level"].forEach(function (k) { $('[data-k="' + k + '"]').value = p[k]; });
+    var tr = col.tracks.filter(function (t) { return t.id === p.track; })[0];
+    $('[data-k="topic"]').innerHTML = (tr ? tr.topics : []).map(function (t) { return '<option value="' + t.id + '">' + esc(t.title.en) + "</option>"; }).join("");
+    $('[data-k="topic"]').value = p.topic;
+    renderTexts(p); renderLists(p); renderAnswer(p); renderModes(); check();
   }
 
-  function paint() {
-    var p = P();
-    board.clearMarks();
-    if (mode === "record") { board.setFen(recording.chess.fen()); return; }
-    if (mode === "test") return;
-    board.setFen(p.fen);
-    if (mode === "answer" || (mode === "setup" && p.type === "squares")) {
-      ((p.answer && p.answer.squares) || []).forEach(function (q) { board.mark(q, "is-found"); });
-    }
-    if (mode === "hint") ((p.hints[hintIndex] || {}).squares || []).forEach(function (q) { board.mark(q, "is-hint"); });
+  function txField(label, obj, path, area) {
+    var tag = area ? "textarea" : 'input type="text"';
+    return '<div class="two">' + ["en", "de"].map(function (l) {
+      return '<label class="f">' + label + " (" + (l === "en" ? "English" : "German") + ")<" + tag + ' data-t="' + path + "|" + l + '">' + (area ? esc(obj[l] || "") + "</textarea>" : "") + "</label>";
+    }).join("") + "</div>";
   }
-
-  function onSquare(sq) {
-    var p = P();
-    if (mode === "setup") {
-      var m = pieces();
-      if (tool === "x" || m[sq] === tool) delete m[sq]; else m[sq] = tool;
-      setPieces(m);
-    } else if (mode === "answer") {
-      p.answer = p.answer || { mode: "all", squares: [] };
-      var a = p.answer.squares, i = a.indexOf(sq);
-      if (i > -1) a.splice(i, 1); else a.push(sq);
-      delete p.answer.from;
-      changed(true);
-    } else if (mode === "from") {
-      var c = E.load(p.fen, E.rulesOf(p));
-      var piece = c.get(sq);
-      if (!piece) return;
-      // moves of that piece, whoever is to move
-      if (piece.color !== c.turn()) { var f = p.fen.split(" "); f[1] = piece.color; f[3] = "-"; c = E.load(f.join(" "), E.rulesOf(p)); }
-      var t = c.moves({ square: sq, verbose: true }).map(function (x) { return x.to; });
-      t = t.filter(function (x, i) { return t.indexOf(x) === i; }).sort();
-      p.answer = { mode: "all", from: sq, squares: t };
-      if (p.fen.split(" ")[1] !== piece.color) { var f2 = p.fen.split(" "); f2[1] = piece.color; p.fen = f2.join(" "); }
-      setMode("setup");
-      changed(true);
-    } else if (mode === "hint") {
-      var h = p.hints[hintIndex], j = (h.squares = h.squares || []).indexOf(sq);
-      if (j > -1) h.squares.splice(j, 1); else h.squares.push(sq);
-      changed(true);
-    } else if (mode === "record") {
-      if (recording.sel && recording.sel !== sq) { recordMove(recording.sel, sq); return; }
-      recording.sel = sq; board.clearMarks("is-sel"); board.mark(sq, "is-sel");
-    } else if (mode === "test") testSquare(sq);
-  }
-
-  /* ---------- Recording a solution line ---------- */
-  function startRecording() {
-    var p = P();
-    recording = { chess: E.load(p.fen, E.rulesOf(p)), moves: [], sel: null, side: p.fen.split(" ")[1] };
-    setMode("record");
-  }
-  function recordMove(a, b) {
-    var r = recording; r.sel = null;
-    var legal = r.chess.moves({ square: a, verbose: true }).filter(function (m) { return m.to === b; })[0];
-    if (!legal) { board.flash(b, "is-bad"); board.clearMarks("is-sel"); return; }
-    var promo = legal.promotion ? (prompt("Promote to (q, r, b, n)?", "q") || "q").toLowerCase()[0] : "";
-    var m = r.chess.move({ from: a, to: b, promotion: promo || "q" });
-    r.moves.push(m.from + m.to + (m.promotion && legal.promotion ? m.promotion : ""));
-    var p = P();
-    if (E.rulesOf(p) === "free") { var f = r.chess.fen().split(" "); f[1] = r.side; f[3] = "-"; r.chess.load(f.join(" "), { skipValidation: true }); }
-    board.setFen(r.chess.fen()); board.clearMarks(); board.mark(a, "is-last"); board.mark(b, "is-last");
-    status("Line so far: " + r.moves.join(" "));
-  }
-  function recordStar() {
-    var r = recording;
-    if (r.moves.length % 2 !== 1) { alert("Use * right after one of the player's moves."); return; }
-    var replies = r.chess.moves({ verbose: true });
-    if (!replies.length) return;
-    r.chess.move(replies[0]);
-    r.moves.push("*");
-    board.setFen(r.chess.fen());
-    status("Line so far: " + r.moves.join(" ") + " (the board shows one possible reply)");
-  }
-  function finishRecording() {
-    var p = P();
-    if (recording.moves.length) { p.solutions = (p.solutions || []).concat([recording.moves]); }
-    recording = null;
-    setMode("setup");
-    changed(true);
-  }
-
-  /* ---------- Test ---------- */
-  var TT = {
-    en: { ok: "Correct!", solved: "Solved!", wrong: "Not quite. Try again.", illegal: "That piece cannot move there.", left: " more to find.", reply: "Opponent answered: " },
-    de: { ok: "Richtig!", solved: "Gelöst!", wrong: "Nicht ganz. Versuche es nochmals.", illegal: "Diese Figur kann nicht dorthin ziehen.", left: " Felder fehlen noch.", reply: "Antwort: " }
-  };
-  function startTest(lang) {
-    var p = P(), errs = E.validate(p, col);
-    if (errs.length) { showErrors(errs); return; }
-    testLang = lang; testState = E.start(p);
-    setMode("test");
-    board.setFen(p.fen);
-    var box = $("[data-test]");
-    box.innerHTML = "<p><strong>" + esc(p.goal ? p.goal[lang] : "") + "</strong></p><p>" + esc(p.task[lang]) + "</p><p data-tfb></p><div class=row data-topts></div><div class=row><button class='b small' data-act=thint>Hint</button><button class='b small' data-act=treset>Start again</button></div>";
-    if (p.type === "choice") (p.options || []).forEach(function (o) {
-      var b = document.createElement("button"); b.className = "b"; b.textContent = o.label[lang];
-      b.onclick = function () { var r = E.tryChoice(testState, o.id); tfb(r.correct ? TT[lang].ok + " " + TT[lang].solved + " " + expl() : TT[lang].wrong); };
-      $("[data-topts]").appendChild(b);
+  function setVals(root, p) {
+    [].forEach.call(root.querySelectorAll("[data-t]"), function (inp) {
+      var parts = inp.dataset.t.split("|"), o = getPath(p, parts[0]);
+      if (inp.tagName === "INPUT") inp.value = (o && o[parts[1]]) || "";
     });
   }
-  function expl() { var p = P(); return p.explanation ? "— " + (p.explanation[testLang] || "") : ""; }
-  function tfb(t) { var e = $("[data-tfb]"); if (e) e.textContent = t; }
-  function testMove(a, b) {
-    var r = E.tryMove(testState, a, b);
-    if (!r.ok) { board.flash(b, "is-bad"); tfb(r.reason === "illegal" ? TT[testLang].illegal : TT[testLang].wrong); return; }
-    board.setFen(E.fen(testState)); board.clearMarks();
-    board.mark(r.played.to, "is-ok");
-    if (r.reply) { board.mark(r.reply.from, "is-last"); board.mark(r.reply.to, "is-last"); }
-    tfb(r.done ? TT[testLang].solved + " " + expl() : TT[testLang].ok + (r.reply ? " " + TT[testLang].reply + r.reply.san : ""));
+  function getPath(p, path) { return path.split(".").reduce(function (o, k) { return o == null ? o : o[k]; }, p); }
+  function ensurePath(p, path) {
+    var ks = path.split("."), o = p;
+    ks.forEach(function (k, i) { if (o[k] == null) o[k] = i === ks.length - 1 ? { en: "", de: "" } : {}; o = o[k]; });
+    return o;
   }
-  function testSquare(sq) {
-    var p = P();
-    if (p.type === "squares") {
-      var r = E.trySquare(testState, sq);
-      if (!r.correct) { board.flash(sq, "is-bad"); tfb(TT[testLang].wrong); return; }
-      board.mark(sq, "is-found");
-      tfb(r.done ? TT[testLang].solved + " " + expl() : r.left + TT[testLang].left);
-    } else if (p.type === "moves") {
-      if (testState.sel && E.targets(testState, testState.sel).indexOf(sq) > -1) { var f = testState.sel; testState.sel = null; testMove(f, sq); return; }
-      board.clearMarks("is-sel is-dot is-cap");
-      if (E.targets(testState, sq).length) { testState.sel = sq; board.mark(sq, "is-sel"); E.targets(testState, sq).forEach(function (t) { board.mark(t, board.pieces[t] ? "is-cap" : "is-dot"); }); }
+  function renderTexts(p) {
+    var h = txField("Title", T(p.title), "title") + txField("Task", T(p.task), "task", true) +
+      txField("Explanation (after solving)", T(p.explanation), "explanation", true) +
+      txField("Takeaway (short rule, optional)", T(p.takeaway), "takeaway") + txField("Opening name (optional)", T(p.opening), "opening");
+    $("[data-texts]").innerHTML = h; setVals($("[data-texts]"), p);
+  }
+  function renderLists(p) {
+    $("[data-questions]").innerHTML = (p.questions || []).map(function (q, i) {
+      return '<div class="item"><div class="head">Question ' + (i + 1) + ' <button class="b small danger" data-rm="questions|' + i + '">Remove</button></div>' +
+        txField("Question", T(q.q), "questions." + i + ".q", true) + txField("Answer (optional, revealed on request)", T(q.a), "questions." + i + ".a") + "</div>";
+    }).join("");
+    $("[data-hints]").innerHTML = (p.hints || []).map(function (h, i) {
+      return '<div class="item"><div class="head">Hint ' + (i + 1) + ' <button class="b small danger" data-rm="hints|' + i + '">Remove</button></div>' +
+        txField("Hint", T(h.text), "hints." + i + ".text", true) +
+        '<div class="two"><label class="f">Highlight squares (e.g. e4 d5)<input type="text" class="mono" data-sq="' + i + '" value="' + esc((h.squares || []).join(" ")) + '"></label>' +
+        '<label class="f">Arrows (e.g. g1f3 c4f7)<input type="text" class="mono" data-ar="' + i + '" value="' + esc((h.arrows || []).join(" ")) + '"></label></div></div>';
+    }).join("");
+    var fb = p.feedback || {};
+    $("[data-feedback]").innerHTML = Object.keys(fb).map(function (u, i) {
+      return '<div class="item"><div class="head"><span>Move <input type="text" class="mono" style="width:6rem" data-fbkey="' + esc(u) + '" value="' + esc(u) + '"></span><button class="b small danger" data-rmfb="' + esc(u) + '">Remove</button></div>' +
+        txField("Feedback", fb[u], "feedback." + u, true) + "</div>";
+    }).join("");
+    $("[data-steps]").innerHTML = (p.steps || []).map(function (s, i) {
+      return '<div class="item"><div class="head">After your move ' + (i + 1) + ' <button class="b small danger" data-rm="steps|' + i + '">Remove</button></div>' + txField("Comment", s, "steps." + i) + "</div>";
+    }).join("");
+    ["[data-questions]", "[data-hints]", "[data-feedback]", "[data-steps]"].forEach(function (s) { setVals($(s), p); });
+    $("[data-movextras]").hidden = p.answer.type !== "move";
+  }
+  function renderAnswer(p) {
+    var a = p.answer;
+    $("[data-atype]").value = a.type;
+    $("[data-amove]").hidden = a.type !== "move"; $("[data-asquares]").hidden = a.type !== "squares"; $("[data-achoice]").hidden = a.type !== "choice";
+    if (a.type === "move") {
+      $("[data-mate]").checked = !!a.mate;
+      $("[data-lines]").innerHTML = (a.lines || []).map(function (l, i) { return "<span>" + esc(l.join(" ")) + ' <button class="b small danger" data-rmline="' + i + '">✕</button></span>'; }).join("") || '<span class="note">No solution yet.</span>';
+      showRec();
+    } else if (a.type === "squares") {
+      $("[data-sqmode]").value = a.mode;
+      $("[data-sqtext]").textContent = a.squares.join(" ") || "–";
+      a.squares.forEach(function (sq) { board.mark(sq, "is-found"); });
+    } else {
+      $("[data-options]").innerHTML = a.options.map(function (o, i) {
+        return '<div class="item"><div class="head"><label><input type="checkbox" data-ok="' + i + '"' + (o.ok ? " checked" : "") + "> correct</label>" +
+          '<span>Id <input type="text" class="mono" style="width:6rem" data-oid="' + i + '" value="' + esc(o.id) + '"> Move <input type="text" class="mono" style="width:5rem" placeholder="e2e4" data-omove="' + i + '" value="' + esc(o.move || "") + '"></span>' +
+          '<button class="b small danger" data-rmopt="' + i + '">Remove</button></div>' +
+          txField("Answer text", T(o.label), "answer.options." + i + ".label") + txField("Why (shown after choosing)", T(o.why), "answer.options." + i + ".why", true) + "</div>";
+      }).join("");
+      setVals($("[data-options]"), p);
     }
   }
+  function showRec() { $("[data-rectext]").textContent = rec ? "Recording: " + (rec.join(" ") || "…") : ""; }
 
-  /* ---------- Form <-> data ---------- */
-  function get(obj, path) { return path.split(".").reduce(function (o, k) { return o ? o[k] : undefined; }, obj); }
-  function set(obj, path, val) {
-    var ks = path.split("."), last = ks.pop();
-    ks.forEach(function (k) { obj = obj[k] = obj[k] || {}; });
-    if (val === "" || val === false || val == null) delete obj[last]; else obj[last] = val;
-  }
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-
-  function fillForm() {
-    var p = P();
-    $$("[data-f]").forEach(function (el) {
-      var k = el.dataset.f, v = get(p, k);
-      if (k === "solutions") v = (p.solutions || []).map(function (l) { return l.join(" "); }).join("\n");
-      if (k === "answer.squares") v = ((p.answer && p.answer.squares) || []).join(" ");
-      if (k === "rules") v = E.rulesOf(p);
-      if (el.type === "checkbox") el.checked = !!v; else el.value = v == null ? "" : v;
-    });
-    $("#f-cat").innerHTML = col.categories.map(function (c) { return '<option value="' + c.id + '">' + esc(c.title.en) + "</option>"; }).join("");
-    $("#f-cat").value = p.category;
-    $$("[data-type]").forEach(function (b) { b.classList.toggle("on", b.dataset.type === p.type); });
-    $$("[data-for]").forEach(function (s) { s.hidden = s.dataset.for !== p.type; });
-    $$("[data-turn]").forEach(function (b) { b.classList.toggle("on", b.dataset.turn === p.fen.split(" ")[1]); });
-    $("[data-from-note]").textContent = p.answer && p.answer.from ? "Generated from the moves of the piece on " + p.answer.from + " (checked automatically). Changing squares by hand removes this link." : "";
-    renderOpts(); renderHints();
-  }
-
-  function readForm(el) {
-    var p = P(), k = el.dataset.f, v = el.type === "checkbox" ? el.checked : el.value;
-    if (k === "level") v = +v;
-    if (k === "solutions") { p.solutions = v.split("\n").map(function (l) { return l.trim().split(/[\s,]+/).filter(Boolean); }).filter(function (l) { return l.length; }); return changed(); }
-    if (k === "answer.squares") { p.answer = p.answer || { mode: "all" }; p.answer.squares = v.toLowerCase().split(/[\s,]+/).filter(Boolean); delete p.answer.from; return changed(); }
-    if (k === "fen") return;
-    if (k === "id") v = v.toLowerCase().replace(/[^a-z0-9-]/g, "-");
-    set(p, k, v);
-    changed();
-  }
-
-  function renderOpts() {
-    var p = P(), box = $("[data-opts]");
-    box.innerHTML = (p.options || []).map(function (o, i) {
-      return '<div class="opt"><input type="radio" name="correct" ' + (p.answer && p.answer.choice === o.id ? "checked" : "") + ' data-oc="' + i + '" title="Correct answer">' +
-        '<input type="text" class="mono" value="' + esc(o.id) + '" data-o="' + i + '.id">' +
-        '<input type="text" value="' + esc(o.label.en) + '" placeholder="English" data-o="' + i + '.label.en">' +
-        '<input type="text" value="' + esc(o.label.de) + '" placeholder="Deutsch" data-o="' + i + '.label.de">' +
-        '<button class="b small danger" data-odel="' + i + '" title="Remove">×</button></div>';
-    }).join("") + (p.options && p.options.length ? '<p class="hint">The round button marks the correct answer.</p>' : "");
-  }
-  function renderHints() {
-    var p = P(); p.hints = p.hints || [];
-    $("[data-hints]").innerHTML = p.hints.map(function (h, i) {
-      h.text = h.text || { en: "", de: "" };
-      return '<div class="two" style="margin-top:.5rem"><textarea data-h="' + i + '.en" placeholder="Hint ' + (i + 1) + ' (English)">' + esc(h.text.en) + '</textarea><textarea data-h="' + i + '.de" placeholder="Tipp ' + (i + 1) + ' (Deutsch)">' + esc(h.text.de) + "</textarea></div>" +
-        '<div class="row"><button class="b small" data-hsq="' + i + '">Highlight squares… ' + ((h.squares || []).join(" ") || "(automatic)") + '</button><button class="b small danger" data-hdel="' + i + '">Remove hint</button></div>';
-    }).join("") + '<p class="hint">Without highlight squares, the last hint marks the piece to move (or one answer square) automatically.</p>';
-  }
-
-  function renderList() {
-    var box = $("[data-list]"), html = "";
-    col.categories.forEach(function (c) {
-      var items = col.puzzles.map(function (p, i) { return [p, i]; }).filter(function (x) { return x[0].category === c.id; });
-      html += '<p class="cat">' + esc(c.title.en) + " (" + items.length + ")</p>";
-      items.forEach(function (x) {
-        var bad = E.validate(x[0], col).length;
-        html += '<button data-pick="' + x[1] + '" class="' + (x[1] === cur ? "cur" : "") + '"><span>' + "★★★".slice(0, x[0].level || 1) + "</span><span>" + esc(x[0].id) + "</span>" + (bad ? '<span class="err" title="Has problems">⚠</span>' : "") + "</button>";
-      });
-    });
-    var orphans = col.puzzles.filter(function (p) { return !col.categories.some(function (c) { return c.id === p.category; }); });
-    if (orphans.length) html += '<p class="cat err">Without category: ' + orphans.length + "</p>";
-    box.innerHTML = html;
-  }
-
-  function showErrors(errs) {
-    var e = $("[data-errors]");
-    e.className = "errors " + (errs.length ? "bad" : "good");
-    e.innerHTML = errs.length ? "<strong>To fix:</strong><br>" + errs.map(esc).join("<br>") : "✓ This exercise is valid.";
-  }
-
-  function changed(refill) {
-    var p = P();
-    if (refill) fillForm();
-    $("#f-fen").value = p.fen;
-    showErrors(E.validate(p, col));
-    renderList();
-    if (mode !== "record" && mode !== "test") paint();
-    save();
-  }
-
-  function select(i) { cur = Math.max(0, Math.min(i, col.puzzles.length - 1)); recording = null; setMode("setup"); fillForm(); changed(); }
-
-  function blank() {
-    var catId = P() ? P().category : col.categories[0].id;
-    var n = col.puzzles.filter(function (p) { return p.category === catId; }).length + 1, id = catId + "-" + n;
-    while (col.puzzles.some(function (p) { return p.id === id; })) id += "-new";
-    return { id: id, category: catId, level: 1, type: "moves", rules: "legal", fen: "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
-      goal: { en: "", de: "" }, task: { en: "", de: "" }, solutions: [], hints: [], explanation: { en: "", de: "" } };
-  }
-
-  /* ---------- Collection I/O ---------- */
-  function useCollection(data, label) {
-    var errs = data && data.puzzles ? [] : ["This file is not a puzzle collection."];
-    if (errs.length) { alert(errs[0]); return; }
-    col = data;
-    if (!col.puzzles.length) col.puzzles.push(blank());
-    status(label + " · " + col.puzzles.length + " exercises");
-    select(0);
-  }
-  function download() {
-    var errs = E.validateCollection(col);
-    if (errs.length && !confirm("Some exercises still have problems:\n\n" + errs.slice(0, 8).join("\n") + (errs.length > 8 ? "\n…" : "") + "\n\nThe website would refuse them. Download anyway?")) return;
-    var out = JSON.parse(JSON.stringify(col));
-    out.puzzles.forEach(clean);
-    var blob = new Blob([JSON.stringify(out, null, 1) + "\n"], { type: "application/json" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = "puzzles.json";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-    status("Downloaded puzzles.json (" + out.puzzles.length + " exercises)");
-  }
-  // Remove fields that do not belong to the exercise type, and empty texts
+  /* ---------- Edits ---------- */
   function clean(p) {
-    if (p.type !== "moves") { delete p.solutions; delete p.mate; delete p.anyMate; }
-    if (p.type !== "squares" && p.type !== "choice") delete p.answer;
-    if (p.type === "squares") p.answer = { mode: p.answer.mode || "all", from: p.answer.from, squares: p.answer.squares };
-    if (p.type === "squares" && !p.answer.from) delete p.answer.from;
-    if (p.type === "choice") p.answer = { choice: p.answer && p.answer.choice };
-    if (p.type !== "choice") { delete p.options; delete p.check; }
-    p.hints = (p.hints || []).filter(function (h) { return (h.text && (h.text.en || h.text.de)) || (h.squares && h.squares.length); });
-    p.hints.forEach(function (h) { if (h.text && !h.text.en && !h.text.de) delete h.text; if (h.squares && !h.squares.length) delete h.squares; });
-    if (!p.hints.length) delete p.hints;
-    ["goal", "explanation"].forEach(function (k) { if (p[k] && !p[k].en && !p[k].de) delete p[k]; });
+    ["takeaway", "opening"].forEach(function (k) { if (p[k] && !p[k].en && !p[k].de) delete p[k]; });
+    (p.questions || []).forEach(function (q) { if (q.a && !q.a.en && !q.a.de) delete q.a; });
+    if (p.answer.type === "choice") p.answer.options.forEach(function (o) { if (o.why && !o.why.en && !o.why.de) delete o.why; if (!o.move) delete o.move; });
+    if (p.feedback && !Object.keys(p.feedback).length) delete p.feedback;
+    if (p.steps && !p.steps.length) delete p.steps;
+    (p.hints || []).forEach(function (h) { if (h.squares && !h.squares.length) delete h.squares; if (h.arrows && !h.arrows.length) delete h.arrows; });
   }
-
-  /* ---------- Events ---------- */
+  function changed(soft) {
+    var p = puzzle(); clean(p); save();
+    if (soft) { check(); renderList(); return; }
+    var y = window.scrollY; loadCurrent(); window.scrollTo(0, y); renderList();
+  }
   document.addEventListener("input", function (e) {
-    if (e.target.dataset.f && e.target.dataset.f !== "fen") readForm(e.target);
-    var o = e.target.dataset.o, h = e.target.dataset.h;
-    if (o) { var i = +o.split(".")[0]; set(P().options[i], o.split(".").slice(1).join("."), e.target.value); changed(); }
-    if (h) { var j = +h.split(".")[0]; P().hints[j].text[h.split(".")[1]] = e.target.value; changed(); }
+    var p = puzzle(), t = e.target; if (!p) return;
+    if (t.dataset.t) { var parts = t.dataset.t.split("|"); ensurePath(p, parts[0])[parts[1]] = t.value; return changed(true); }
+    if (t.dataset.sq != null) { p.hints[+t.dataset.sq].squares = t.value.trim().split(/\s+/).filter(Boolean); return changed(true); }
+    if (t.dataset.ar != null) { p.hints[+t.dataset.ar].arrows = t.value.trim().split(/\s+/).filter(Boolean); return changed(true); }
+    if (t.dataset.oid != null) { p.answer.options[+t.dataset.oid].id = t.value.trim(); return changed(true); }
+    if (t.dataset.omove != null) { p.answer.options[+t.dataset.omove].move = t.value.trim(); return changed(true); }
   });
   document.addEventListener("change", function (e) {
-    if (e.target.dataset.f && (e.target.tagName === "SELECT" || e.target.type === "checkbox")) readForm(e.target);
-    if (e.target.dataset.oc) { var p = P(); p.answer = { choice: p.options[+e.target.dataset.oc].id }; changed(); }
-    if (e.target.dataset.act === "open" && e.target.files[0]) {
-      var rd = new FileReader();
-      rd.onload = function () { try { useCollection(JSON.parse(rd.result), e.target.files[0].name); } catch (x) { alert("Not a valid JSON file: " + x.message); } };
-      rd.readAsText(e.target.files[0]);
+    var p = puzzle(), t = e.target; if (!p) return;
+    var k = t.dataset.k;
+    if (k === "id") { p.id = t.value.trim(); return changed(); }
+    if (k === "level") { p.level = +t.value; return changed(true); }
+    if (k === "track") { p.track = t.value; p.topic = col.tracks.filter(function (x) { return x.id === t.value; })[0].topics[0].id; return changed(); }
+    if (k === "topic") { p.topic = t.value; return changed(true); }
+    if (t.dataset.fbkey) { var fb = p.feedback, old = t.dataset.fbkey, nw = t.value.trim(); if (nw && nw !== old) { fb[nw] = fb[old]; delete fb[old]; } return changed(); }
+    if (t.dataset.ok != null) { p.answer.options[+t.dataset.ok].ok = t.checked; return changed(true); }
+    if (t.matches("[data-mate]")) { if (t.checked) p.answer.mate = true; else delete p.answer.mate; return changed(true); }
+    if (t.matches("[data-sqmode]")) { p.answer.mode = t.value; return changed(); }
+    if (t.matches("[data-turn]")) { if (p.fen) { var f = p.fen.split(" "); f[1] = t.value; p.fen = f.join(" "); } return changed(); }
+    if (t.matches("[data-fen]")) { p.fen = t.value.trim(); return changed(); }
+    if (t.matches("[data-atype]")) {
+      var v = t.value;
+      p.answer = v === "move" ? { type: "move", lines: [] } : v === "squares" ? { type: "squares", mode: "all", squares: [] } :
+        { type: "choice", options: [{ id: "a", label: { en: "", de: "" }, ok: true }, { id: "b", label: { en: "", de: "" }, ok: false }] };
+      return changed();
     }
   });
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("button, [data-pick]");
-    if (!t) return;
-    var p = P(), act = t.dataset.act;
-    if (t.dataset.pick) return select(+t.dataset.pick);
-    if (t.dataset.tool) { tool = t.dataset.tool; $$("[data-tool]").forEach(function (b) { b.classList.toggle("on", b === t); }); setMode("setup"); return; }
-    if (t.dataset.turn) { var f = p.fen.split(" "); f[1] = t.dataset.turn; p.fen = f.join(" "); return changed(true); }
-    if (t.dataset.type) {
-      p.type = t.dataset.type;
-      if (p.type === "squares" && !(p.answer && p.answer.squares)) p.answer = { mode: "all", squares: [] };
-      if (p.type === "choice" && !p.options) { p.options = [{ id: "yes", label: { en: "Yes", de: "Ja" } }, { id: "no", label: { en: "No", de: "Nein" } }]; p.answer = { choice: "yes" }; }
-      if (p.type === "moves" && !p.solutions) p.solutions = [];
-      return changed(true);
+    var b = e.target.closest("button"); if (!b) return;
+    var p = puzzle();
+    if (b.dataset.pos) {
+      if (b.dataset.pos === "line") { p.line = p.line || []; delete p.fen; mode = "line"; }
+      else { if (p.line) { p.fen = startFen(p); delete p.line; } mode = "none"; }
+      return changed();
     }
-    if (t.dataset.odel) { p.options.splice(+t.dataset.odel, 1); return changed(true); }
-    if (t.dataset.hdel) { p.hints.splice(+t.dataset.hdel, 1); return changed(true); }
-    if (t.dataset.hsq) { hintIndex = +t.dataset.hsq; return setMode("hint"); }
-    switch (act) {
-      case "load-site":
-        fetch(location.protocol === "file:" ? SITE_JSON : new URL("../data/puzzles.json", location.href), { cache: "no-cache" })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-          .then(function (d) { if (!confirm("Replace the collection in the editor with the one from the website?")) return; useCollection(d, "Loaded from website"); })
-          .catch(function (x) { alert("Could not load from the website (" + x.message + "). Use “Open file…” instead."); });
-        break;
-      case "download": download(); break;
-      case "new": col.puzzles.splice(cur + 1, 0, blank()); select(cur + 1); break;
-      case "dup": var d = JSON.parse(JSON.stringify(p)); d.id = p.id + "-copy"; col.puzzles.splice(cur + 1, 0, d); select(cur + 1); break;
-      case "del": if (confirm("Delete “" + p.id + "”?")) { col.puzzles.splice(cur, 1); if (!col.puzzles.length) col.puzzles.push(blank()); select(cur); } break;
-      case "up": if (cur > 0) { col.puzzles.splice(cur - 1, 0, col.puzzles.splice(cur, 1)[0]); select(cur - 1); } break;
-      case "down": if (cur < col.puzzles.length - 1) { col.puzzles.splice(cur + 1, 0, col.puzzles.splice(cur, 1)[0]); select(cur + 1); } break;
-      case "clear": p.fen = "8/8/8/8/8/8/8/8 " + p.fen.split(" ")[1] + " - - 0 1"; autoRules(); changed(true); break;
-      case "startpos": p.fen = START; p.rules = "legal"; changed(true); break;
-      case "flip": orient = orient === "w" ? "b" : "w"; board.setOrientation(orient); paint(); break;
-      case "fen":
-        var v = $("#f-fen").value.trim();
-        try { QGZBoard.parseFen(v); if (v.split(" ").length < 2) v += " w - - 0 1"; p.fen = v; autoRules(); changed(true); }
-        catch (x) { alert("This FEN cannot be read."); }
-        break;
-      case "record": startRecording(); break;
-      case "record-star": recordStar(); break;
-      case "record-done": finishRecording(); break;
-      case "pick-answer": setMode("answer"); break;
-      case "from-piece": setMode("from"); break;
-      case "done": setMode("setup"); changed(true); break;
-      case "yesno": p.options = [{ id: "yes", label: { en: "Yes", de: "Ja" } }, { id: "no", label: { en: "No", de: "Nein" } }]; p.answer = { choice: "yes" }; changed(true); break;
-      case "addopt": p.options = (p.options || []).concat([{ id: "opt" + ((p.options || []).length + 1), label: { en: "", de: "" } }]); changed(true); break;
-      case "addhint": p.hints = (p.hints || []).concat([{ text: { en: "", de: "" } }]); changed(true); break;
-      case "test": startTest("en"); break;
-      case "test-de": startTest("de"); break;
-      case "thint": var hh = E.hint(testState); board.clearMarks("is-hint"); hh.squares.forEach(function (q) { board.mark(q, "is-hint"); }); tfb(hh.text ? hh.text[testLang] : "…"); break;
-      case "treset": startTest(testLang); break;
-    }
+    if (b.dataset.rm) { var r = b.dataset.rm.split("|"); p[r[0]].splice(+r[1], 1); return changed(); }
+    if (b.dataset.rmfb) { delete p.feedback[b.dataset.rmfb]; return changed(); }
+    if (b.dataset.rmline) { p.answer.lines.splice(+b.dataset.rmline, 1); return changed(); }
+    if (b.dataset.rmopt) { p.answer.options.splice(+b.dataset.rmopt, 1); return changed(); }
+    var a = b.dataset.act; if (!a) return;
+    if (ACT[a]) ACT[a](p);
+  });
+  var ACT = {
+    web: function () {
+      fetch("https://queensgambitzurich.ch/data/puzzles.json", { cache: "no-cache" }).then(function (r) { return r.json(); })
+        .then(function (c) { if (!confirm("Replace the collection in the editor with the one from the website?")) return; use(c, "Loaded from the website"); })
+        .catch(function () { alert("Could not load from the website (offline?)."); });
+    },
+    download: function () {
+      var errs = P.validateCollection(col);
+      if (errs.length && !confirm(errs.length + " problem(s) found (see the red dots). Download anyway?")) return;
+      var blob = new Blob([JSON.stringify(col, null, 1) + "\n"], { type: "application/json" });
+      var u = URL.createObjectURL(blob), l = document.createElement("a");
+      l.href = u; l.download = "puzzles.json"; document.body.appendChild(l); l.click(); l.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
+    },
+    "new": function () {
+      var tr = $("[data-ftrack]").value || col.tracks[0].id, t = col.tracks.filter(function (x) { return x.id === tr; })[0];
+      col.puzzles.push({ id: "new-" + Date.now().toString(36), track: tr, topic: t.topics[0].id, level: 1, fen: P.START_FEN,
+        title: { en: "", de: "" }, task: { en: "", de: "" }, questions: [], hints: [], answer: { type: "move", lines: [] }, explanation: { en: "", de: "" } });
+      cur = col.puzzles.length - 1; stopModes(); changed();
+    },
+    dup: function (p) { if (!p) return; var c = JSON.parse(JSON.stringify(p)); c.id = p.id + "-copy"; col.puzzles.splice(cur + 1, 0, c); cur++; changed(); },
+    del: function (p) { if (!p || !confirm("Delete \"" + p.id + "\"?")) return; col.puzzles.splice(cur, 1); cur = col.puzzles.length ? Math.min(cur, col.puzzles.length - 1) : null; stopModes(); changed(); },
+    startpos: function (p) { p.fen = P.START_FEN; changed(); },
+    clear: function (p) { p.fen = "8/8/8/8/8/8/8/8 " + $("[data-turn]").value + " - - 0 1"; mode = "setup"; changed(); },
+    lineundo: function (p) { (p.line || []).pop(); changed(); },
+    lineclear: function (p) { p.line = []; changed(); },
+    rec: function (p) {
+      if (mode === "rec") { stopModes(); return loadCurrent(); }
+      mode = "rec"; rec = []; recChess = new Chess(startFen(p)); board.setFen(recChess.fen()); renderModes(); showRec();
+    },
+    recany: function () {
+      if (mode !== "rec" || rec.length % 2 === 0) { alert("\"Any reply\" is for the opponent's move, after one of your moves."); return; }
+      var ms = recChess.moves({ verbose: true }); if (!ms.length) return;
+      recChess.move(ms[0]); rec.push("*"); board.setFen(recChess.fen()); showRec();
+    },
+    recundo: function () { if (mode !== "rec" || !rec.length) return; rec.pop(); recChess.undo(); board.setFen(recChess.fen()); showRec(); },
+    recsave: function (p) {
+      if (mode !== "rec" || !rec.length) return;
+      if (rec.length % 2 === 0) { alert("A solution line must end with your own move."); return; }
+      p.answer.lines.push(rec.slice()); stopModes(); changed();
+    },
+    pick: function () { mode = mode === "pick" ? "none" : "pick"; renderModes(); },
+    addopt: function (p) { p.answer.options.push({ id: "o" + (p.answer.options.length + 1), label: { en: "", de: "" }, ok: false }); changed(); },
+    addq: function (p) { (p.questions = p.questions || []).push({ q: { en: "", de: "" } }); changed(); },
+    addh: function (p) { (p.hints = p.hints || []).push({ text: { en: "", de: "" } }); changed(); },
+    addf: function (p) { var u = prompt("Wrong first move in UCI form (e.g. d7d6):"); if (!u) return; (p.feedback = p.feedback || {})[u.trim()] = { en: "", de: "" }; changed(); },
+    adds: function (p) { (p.steps = p.steps || []).push({ en: "", de: "" }); changed(); },
+    test: function (p) {
+      var errs = P.validatePuzzle(p, col);
+      if (errs.length) { alert("Fix these first:\n- " + errs.join("\n- ")); return; }
+      var host = $("[data-testhost]"); host.innerHTML = "";
+      window.QGZPuzzles.mount(host, { collection: { version: 2, tracks: col.tracks, puzzles: [p] }, only: p.id, embedded: true, lang: "en" });
+      var hl = document.createElement("div"); host.appendChild(hl);
+      $("[data-dialog]").showModal();
+    },
+    closetest: function () { $("[data-dialog]").close(); }
+  };
+  function check() {
+    var p = puzzle(); if (!p) return;
+    var errs = P.validatePuzzle(p, col);
+    var dup = col.puzzles.filter(function (x) { return x.id === p.id; }).length > 1;
+    if (dup) errs.unshift("This id is used twice.");
+    $("[data-check]").innerHTML = errs.length ? '<ul class="errors"><li>' + errs.map(esc).join("</li><li>") + "</li></ul>" : '<p class="ok">Everything checked: position, every solution line, answers and both languages.</p>';
+  }
+
+  $("[data-file]").addEventListener("change", function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    f.text().then(function (s) { use(JSON.parse(s), "Opened " + f.name); }).catch(function () { alert("This file could not be read."); });
   });
 
-  /* ---------- Start ---------- */
-  var pal = $("[data-palette]");
-  ["wK", "wQ", "wR", "wB", "wN", "wP", "x", "bK", "bQ", "bR", "bB", "bN", "bP"].forEach(function (k) {
-    var b = document.createElement("button"); b.type = "button"; b.dataset.tool = k; b.title = k === "x" ? "Remove piece" : k;
-    b.innerHTML = k === "x" ? "✕" : '<img alt="' + k + '" src="' + QGZ_PIECES[k] + '">';
-    if (k === tool) b.classList.add("on");
-    pal.appendChild(b);
-  });
-  var saved = restore();
-  if (saved && saved.puzzles) useCollection(saved, "Restored your last session");
-  else {
-    // Embedded copy of the collection at build time
-    useCollection(/*INLINE_JSON:data/puzzles.json*/null, "Collection from the website build");
-  }
+  var stored = null;
+  try { stored = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { stored = null; }
+  if (stored && stored.version === 2) use(stored, "Your work in progress (saved in this browser)");
+  else use(EMBED, "Collection from the website build");
 })();
 </script>
 </body>
