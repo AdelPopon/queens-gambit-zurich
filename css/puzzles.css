@@ -87,3 +87,75 @@
   .qb__sq.is-ok::after, .qb__sq.is-bad::after, .qb__sq.is-hint::after, .pz-option.is-wrong { animation: none; }
 }
 .pzp__credit { margin-top: clamp(1.5rem, 4vw, 2.5rem); font-size: var(--fs-label); color: var(--muted); }
+
+/* ---------- Teaching extras: opening tag, Socratic questions, move list ---------- */
+.pz-filterrow { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; }
+.pz-classbtn { white-space: nowrap; }
+.pz-opening {
+  padding: .05rem .55rem; border-radius: 999px; background: rgba(57, 73, 171, .1);
+  color: var(--g-indigo); font-weight: 600;
+}
+.pz-option { text-align: left; }
+.pz-asked, .pz-log { margin: 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
+.pz-asked li {
+  padding: .5rem .75rem; border-radius: var(--g-radius-sm); font-size: .98rem;
+  background: rgba(57, 73, 171, .07); border-left: 4px solid var(--g-indigo);
+}
+.pz-asked li.is-h { background: rgba(240, 180, 41, .12); border-left-color: #F0B429; }
+.pz-log { display: flex; flex-wrap: wrap; gap: .35rem .5rem; counter-reset: pzmove; }
+.pz-log li { font-weight: 700; font-size: 1rem; }
+.pz-log li.is-mine { color: var(--g-ink); }
+.pz-log li.is-reply { color: var(--muted); }
+.pz-log li:not(:last-child)::after { content: ","; }
+.pz-log__note { display: block; flex-basis: 100%; font-weight: 500; font-size: .92rem; color: var(--muted); }
+.pz-log li:has(.pz-log__note) { flex-basis: 100%; }
+.pz-classhelp { margin: 0; font-size: var(--fs-label); color: var(--muted); }
+.pz-classbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+.pz-classbar__gap { flex: 1 1 auto; }
+.pz-classbar__n { font-weight: 600; color: var(--muted); font-size: .95rem; }
+.pz-classbar select {
+  min-height: 40px; padding: .35rem 2rem .35rem .75rem; border-radius: 999px;
+  border: 1px solid rgba(57, 73, 171, .3); background: #fff; color: var(--g-ink);
+  font: 600 .95rem/1.2 var(--font-body);
+}
+
+/* ---------- Class / presentation mode (projector, group lessons) ---------- */
+.pz-classmode { --header-h: 0px; scroll-padding-top: 0; }
+.pz-classmode .site-header, .pz-classmode .site-footer, .pz-classmode .pzp__head,
+.pz-classmode .pzp__credit, .pz-classmode .pz-filters, .pz-classmode .skip-link,
+.pz-classmode .atmosphere, .pz-classmode [data-cookie], .pz-classmode .wa-float { display: none !important; }
+.pz-classmode body { background: #F6F7FB; }
+.pz-classmode main { padding-top: 0 !important; margin-top: 0 !important; }
+.pz-classmode .pzp { padding-block: .75rem 1rem; }
+.pz-classmode .pzp > .container { max-width: none; padding-inline: clamp(.75rem, 2vw, 2rem); }
+.pz-classmode .pz-main { gap: clamp(1rem, 2.5vw, 2.5rem); }
+@media (min-width: 900px) {
+  /* Controls above the text, text scrolls inside: everything fits on one projector screen */
+  .pz-classmode .pz-main {
+    grid-template-columns: auto minmax(320px, 1fr); grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "board actions" "board panel"; height: calc(100svh - 5.5rem);
+  }
+  .pz-classmode .pz-board-wrap { width: min(calc(100svh - 6rem), 58vw); max-width: none; }
+  .pz-classmode .pz-panel { max-height: 100%; overflow-y: auto; }
+}
+.pz-classmode .pz-panel { background: #fff; box-shadow: none; border: 1px solid rgba(32, 35, 52, .08); gap: 1rem; }
+.pz-classmode .pz-task { font-size: clamp(1.35rem, 1vw + 1rem, 2rem); }
+.pz-classmode .pz-goal { font-size: 1rem; }
+.pz-classmode .pz-feedback { font-size: clamp(1.15rem, .8vw + .9rem, 1.5rem); min-height: 2.2em; }
+.pz-classmode .pz-asked li, .pz-classmode .pz-explain { font-size: clamp(1.05rem, .6vw + .85rem, 1.3rem); }
+.pz-classmode .pz-log li { font-size: 1.2rem; }
+.pz-classmode .pz-main > .pz-actions { grid-template-columns: repeat(2, 1fr); padding-top: 0; }
+.pz-classmode .pz-main > .pz-actions [data-pz-next] { grid-column: auto; }
+.pz-classmode .pz-main > .pz-actions .btn { min-height: 52px; font-size: 1rem; }
+.pz-classmode .qb__coord { font-size: clamp(.7rem, 1vw, 1rem); }
+/* Board only (teacher hides the text, e.g. "what do you see?") */
+.pz-textoff .pz-panel > :not(.pz-meta) { display: none !important; }
+@media (min-width: 900px) {
+  .pz-textoff .pz-main { grid-template-columns: 1fr; grid-template-rows: auto auto; height: auto; justify-items: center; grid-template-areas: "actions" "board"; }
+  .pz-textoff .pz-panel { display: none; }
+  .pz-textoff .pz-main > .pz-actions { width: min(calc(100svh - 6rem), 90vw); grid-template-columns: repeat(5, 1fr); }
+  .pz-textoff .pz-board-wrap { width: min(calc(100svh - 10rem), 90vw); }
+}
+@media print {
+  .pz-classbar, .pz-actions, .pz-filters { display: none !important; }
+}

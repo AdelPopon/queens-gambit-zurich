@@ -16,6 +16,37 @@ Exercises: `data/puzzles.json`. Editor: `tools/puzzle-editor.html`.
 | Check | `tools/validate_puzzles.js` | Run by `tools/build.py`; also `node tools/validate_puzzles.js file.json`. |
 
 No accounts, cookies, browser storage or external services on the public page.
+
+## Learning paths
+
+| Category id | Title (EN / DE) | Idea |
+|---|---|---|
+| `pieces` … `challenge` | Basics up to tactics | How pieces move, safety, attack, mate, tactics |
+| `principles` | Principles and Plans / Prinzipien und Pläne | Centre, development, king safety, what to do when there is no tactic |
+| `openings` | Openings: Think, Don't Memorise / Eröffnungen: denken statt auswendig lernen | Italian Game and Queen's Gambit from both sides, early queen, Petroff; puzzles marked *Flexibility* train leaving the prepared line when the opponent deviates |
+
+The pilot exercises of the two new paths are generated and checked with chess.js;
+they can be edited in the editor like all others (it keeps the extra fields below).
+
+## Class mode (group lessons, projector)
+
+Button **Class mode** on the page, or add `class=1` to a link:
+`/en/puzzles/?p=opening-qgd-black-elephant-trap&class=1`. Hides the site header and
+filters and shows a big board. The teacher controls everything by hand:
+
+| Button | Key | What it does |
+|---|---|---|
+| Question | Q | Shows the next Socratic question (they stay listed on screen) |
+| Hint | H | Next hint with highlighted squares |
+| Next step | S | Plays the next move of the solution (with the opponent's reply and the step comment) |
+| Start again | R | Back to the start position |
+| ← / → | arrows | Previous / next exercise (when the board does not have focus) |
+| Flip board | F | Turns the board |
+| Hide text | T | Board only ("What do you see?") |
+| Exit | Esc | Back to the normal page |
+
+Pupils' moves can still be played on the projected board. On the normal page the
+**Hint** button first asks the questions, then gives the hints.
 The editor saves your work in progress in your own browser only.
 
 ## Adding or changing puzzles (no code needed)
@@ -57,6 +88,11 @@ Common fields of an exercise:
 | `task` | Instruction (required, English and German) |
 | `hints` | List of `{ "text": {en, de}, "squares": ["d4"] }`; squares are highlighted |
 | `explanation` | Shown after solving |
+| `questions` | Optional. List of `{en, de}` Socratic questions, asked before the hints |
+| `opening` | Optional. `{en, de}` opening name, shown as a tag |
+| `mistakes` | Optional, `moves` only. `{ "uci": {en, de} }`: explanation for a typical wrong *first* move (must be legal, not a solution) |
+| `steps` | Optional, `moves` only. List of `{en, de}`, one comment per player move of the first solution line |
+| `options[].why` | Optional, `choice` only. `{en, de}`: why this option is right or wrong |
 
 ### `moves`: play the right move(s)
 ```json

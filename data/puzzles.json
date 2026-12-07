@@ -66,6 +66,28 @@
     "en": "Combinations over several moves.",
     "de": "Kombinationen über mehrere Züge."
    }
+  },
+  {
+   "id": "principles",
+   "title": {
+    "en": "Principles and Plans",
+    "de": "Prinzipien und Pläne"
+   },
+   "description": {
+    "en": "Centre, development, king safety, and what to do when there is no tactic.",
+    "de": "Zentrum, Entwicklung, Königssicherheit und was tun, wenn es keine Taktik gibt."
+   }
+  },
+  {
+   "id": "openings",
+   "title": {
+    "en": "Openings: Think, Don't Memorise",
+    "de": "Eröffnungen: denken statt auswendig lernen"
+   },
+   "description": {
+    "en": "A few key openings from both sides: the plan, the replies, and what to do when your opponent leaves the book.",
+    "de": "Wenige wichtige Eröffnungen von beiden Seiten: der Plan, die Antworten und was tun, wenn der Gegner von der Theorie abweicht."
+   }
   }
  ],
  "puzzles": [
@@ -5855,6 +5877,1201 @@
    "explanation": {
     "en": "Kd6! Whatever Black plays, the next move is checkmate.",
     "de": "Kd6! Was Schwarz auch spielt, der nächste Zug ist matt."
+   }
+  },
+  {
+   "id": "principle-centre-first-move",
+   "category": "principles",
+   "level": 1,
+   "type": "moves",
+   "rules": "legal",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "goal": {
+    "en": "The centre",
+    "de": "Das Zentrum"
+   },
+   "task": {
+    "en": "The game starts. Play a first move that helps you in the fight for the centre.",
+    "de": "Die Partie beginnt. Spiele einen ersten Zug, der dir im Kampf um das Zentrum hilft."
+   },
+   "solutions": [
+    [
+     "e2e4"
+    ],
+    [
+     "d2d4"
+    ],
+    [
+     "c2c4"
+    ],
+    [
+     "g1f3"
+    ]
+   ],
+   "questions": [
+    {
+     "en": "Which four squares are in the middle of the board?",
+     "de": "Welche vier Felder liegen in der Mitte des Brettes?"
+    },
+    {
+     "en": "Which of your pawns or pieces can reach or control one of these squares in one move?",
+     "de": "Welche deiner Bauern oder Figuren können mit einem Zug eines dieser Felder besetzen oder kontrollieren?"
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "The centre is e4, d4, e5 and d5.",
+      "de": "Das Zentrum sind die Felder e4, d4, e5 und d5."
+     },
+     "squares": [
+      "e4",
+      "d4",
+      "e5",
+      "d5"
+     ]
+    }
+   ],
+   "mistakes": {
+    "a2a4": {
+     "en": "A pawn on the edge does not fight for the centre. Which pawns stand in front of the middle squares?",
+     "de": "Ein Randbauer kämpft nicht um das Zentrum. Welche Bauern stehen vor den Mittelfeldern?"
+    },
+    "h2h4": {
+     "en": "A pawn on the edge does not fight for the centre. Which pawns stand in front of the middle squares?",
+     "de": "Ein Randbauer kämpft nicht um das Zentrum. Welche Bauern stehen vor den Mittelfeldern?"
+    },
+    "g1h3": {
+     "en": "A knight on the rim is dim: from h3 it does not control any centre square. From f3 it would.",
+     "de": "Ein Springer am Rand bringt Kummer und Schand: Von h3 kontrolliert er kein Zentrumsfeld. Von f3 aus schon."
+    },
+    "b1a3": {
+     "en": "A knight on the rim is dim: from a3 it does not control any centre square. From c3 it would.",
+     "de": "Ein Springer am Rand bringt Kummer und Schand: Von a3 kontrolliert er kein Zentrumsfeld. Von c3 aus schon."
+    },
+    "f2f3": {
+     "en": "f3 takes the best square from your knight and opens the diagonal to your king.",
+     "de": "f3 nimmt deinem Springer das beste Feld weg und öffnet die Diagonale zu deinem König."
+    }
+   },
+   "explanation": {
+    "en": "e4 and d4 put a pawn right in the centre and open lines for your bishops and queen. c4 and Nf3 are also good: they control the centre from the side.",
+    "de": "e4 und d4 stellen einen Bauern mitten ins Zentrum und öffnen Linien für Läufer und Dame. Auch c4 und Sf3 sind gut: Sie kontrollieren das Zentrum von der Seite."
+   }
+  },
+  {
+   "id": "principle-count-development",
+   "category": "principles",
+   "level": 1,
+   "type": "squares",
+   "rules": "legal",
+   "fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+   "orientation": "w",
+   "goal": {
+    "en": "Reading the board: development",
+    "de": "Das Brett lesen: Entwicklung"
+   },
+   "task": {
+    "en": "Tap all of White's knights and bishops that are still on their starting squares.",
+    "de": "Tippe alle weissen Springer und Läufer an, die noch auf ihrem Startfeld stehen."
+   },
+   "answer": {
+    "mode": "all",
+    "squares": [
+     "b1",
+     "c1"
+    ]
+   },
+   "questions": [
+    {
+     "en": "On which squares do the white knights and bishops start the game?",
+     "de": "Auf welchen Feldern stehen die weissen Springer und Läufer zu Beginn der Partie?"
+    },
+    {
+     "en": "Which of them are still standing there now?",
+     "de": "Welche davon stehen jetzt noch dort?"
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Look at the first row: b1, c1, f1 and g1.",
+      "de": "Schau auf die erste Reihe: b1, c1, f1 und g1."
+     },
+     "squares": [
+      "b1",
+      "c1",
+      "f1",
+      "g1"
+     ]
+    }
+   ],
+   "explanation": {
+    "en": "The knight on b1 and the bishop on c1 are not in the game yet. Next: bring them out (for example Nc3 and Bg5 or Be3) and castle.",
+    "de": "Der Springer auf b1 und der Läufer auf c1 spielen noch nicht mit. Als Nächstes: sie entwickeln (zum Beispiel Sc3 und Lg5 oder Le3) und rochieren."
+   }
+  },
+  {
+   "id": "principle-develop-new-piece",
+   "category": "principles",
+   "level": 1,
+   "type": "moves",
+   "rules": "legal",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+   "goal": {
+    "en": "Development",
+    "de": "Entwicklung"
+   },
+   "task": {
+    "en": "Bring a new piece into the game.",
+    "de": "Bringe eine neue Figur ins Spiel."
+   },
+   "solutions": [
+    [
+     "f1c4"
+    ],
+    [
+     "f1b5"
+    ],
+    [
+     "b1c3"
+    ],
+    [
+     "f1e2"
+    ]
+   ],
+   "questions": [
+    {
+     "en": "Which of your pieces have not moved yet?",
+     "de": "Welche deiner Figuren haben noch nicht gezogen?"
+    },
+    {
+     "en": "Which of them can come out in one move without blocking your pawns?",
+     "de": "Welche davon kann mit einem Zug herauskommen, ohne deine Bauern zu blockieren?"
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "A bishop or the other knight.",
+      "de": "Ein Läufer oder der andere Springer."
+     },
+     "squares": [
+      "f1",
+      "b1"
+     ]
+    }
+   ],
+   "mistakes": {
+    "f3g5": {
+     "en": "This knight has already moved. Moving the same piece again while the others wait loses time.",
+     "de": "Dieser Springer hat schon gezogen. Dieselbe Figur nochmals zu ziehen, während die anderen warten, kostet Zeit."
+    },
+    "f3e5": {
+     "en": "Count first: the pawn on e5 is protected by the knight on c6. After Nxe5 Nxe5 you have lost a knight for a pawn.",
+     "de": "Zuerst zählen: Der Bauer e5 ist vom Springer c6 gedeckt. Nach Sxe5 Sxe5 hast du einen Springer für einen Bauern verloren."
+    },
+    "f1d3": {
+     "en": "The bishop develops, but it blocks your d-pawn. How will your other bishop on c1 get out?",
+     "de": "Der Läufer ist entwickelt, aber er blockiert deinen d-Bauern. Wie kommt dann dein anderer Läufer auf c1 heraus?"
+    },
+    "d1e2": {
+     "en": "The queen is strong, but she should come out after the knights and bishops, otherwise she gets chased.",
+     "de": "Die Dame ist stark, aber sie sollte nach Springern und Läufern kommen, sonst wird sie gejagt."
+    },
+    "h2h3": {
+     "en": "h3 does not bring a new piece into the game.",
+     "de": "h3 bringt keine neue Figur ins Spiel."
+    }
+   },
+   "explanation": {
+    "en": "Bc4 (Italian Game), Bb5 (Spanish Game) and Nc3 all develop a piece and fight for the centre. Be2 is modest but also fine. Next step: castle.",
+    "de": "Lc4 (Italienisch), Lb5 (Spanisch) und Sc3 entwickeln eine Figur und kämpfen um das Zentrum. Le2 ist bescheiden, aber auch gut. Nächster Schritt: rochieren."
+   }
+  },
+  {
+   "id": "principle-castle-now",
+   "category": "principles",
+   "level": 2,
+   "type": "moves",
+   "rules": "legal",
+   "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+   "goal": {
+    "en": "King safety",
+    "de": "Königssicherheit"
+   },
+   "task": {
+    "en": "Your king is still in the middle. Make it safe in one move.",
+    "de": "Dein König steht noch in der Mitte. Bringe ihn mit einem Zug in Sicherheit."
+   },
+   "solutions": [
+    [
+     "e1g1"
+    ]
+   ],
+   "questions": [
+    {
+     "en": "Which pieces used to stand between your king and the rook on h1? Are they still there?",
+     "de": "Welche Figuren standen zwischen deinem König und dem Turm auf h1? Stehen sie noch dort?"
+    },
+    {
+     "en": "Which special move moves the king and a rook at the same time?",
+     "de": "Welcher besondere Zug bewegt König und Turm gleichzeitig?"
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Castle short: the king goes to g1, the rook to f1.",
+      "de": "Kurz rochieren: Der König geht nach g1, der Turm nach f1."
+     },
+     "squares": [
+      "e1",
+      "g1"
+     ]
+    }
+   ],
+   "mistakes": {
+    "f3g5": {
+     "en": "Only one piece attacks f7 and Black defends easily (for example ...O-O). Meanwhile your king stays in the centre.",
+     "de": "Nur eine Figur greift f7 an, Schwarz verteidigt leicht (zum Beispiel ...O-O). Und dein König bleibt in der Mitte."
+    },
+    "c4f7": {
+     "en": "Bxf7+ Kxf7: you gave a bishop for one pawn and there is no follow-up.",
+     "de": "Lxf7+ Kxf7: Du hast einen Läufer für einen Bauern gegeben, und es gibt keine Fortsetzung."
+    }
+   },
+   "explanation": {
+    "en": "Castling hides the king behind the pawns and brings the rook towards the centre. Do it early, before the centre opens.",
+    "de": "Die Rochade versteckt den König hinter den Bauern und bringt den Turm Richtung Zentrum. Rochiere früh, bevor sich das Zentrum öffnet."
+   }
+  },
+  {
+   "id": "principle-rook-open-file",
+   "category": "principles",
+   "level": 2,
+   "type": "moves",
+   "rules": "legal",
+   "fen": "r4rk1/pp3ppp/2n1bn2/8/8/2N1BN2/PP3PPP/R4RK1 w - - 0 1",
+   "goal": {
+    "en": "No tactic? Improve your worst piece",
+    "de": "Keine Taktik? Verbessere deine schlechteste Figur"
+   },
+   "task": {
+    "en": "No piece is attacked and there is no tactic. Improve your least active piece.",
+    "de": "Keine Figur ist angegriffen und es gibt keine Taktik. Verbessere deine am wenigsten aktive Figur."
+   },
+   "solutions": [
+    [
+     "a1d1"
+    ],
+    [
+     "f1d1"
+    ],
+    [
+     "f1e1"
+    ],
+    [
+     "a1c1"
+    ],
+    [
+     "a1e1"
+    ],
+    [
+     "f1c1"
+    ]
+   ],
+   "questions": [
+    {
+     "en": "First check: are there any checks, captures or threats for either side?",
+     "de": "Prüfe zuerst: Gibt es Schachs, Schlagzüge oder Drohungen für eine der beiden Seiten?"
+    },
+    {
+     "en": "Which of your pieces have not done anything yet?",
+     "de": "Welche deiner Figuren haben noch nichts getan?"
+    },
+    {
+     "en": "Which files have no pawns on them at all?",
+     "de": "Auf welchen Linien steht überhaupt kein Bauer?"
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Rooks love open files: files without pawns.",
+      "de": "Türme lieben offene Linien: Linien ohne Bauern."
+     },
+     "squares": [
+      "c1",
+      "d1",
+      "e1"
+     ]
+    }
+   ],
+   "mistakes": {
+    "e3a7": {
+     "en": "Count the defenders: the pawn on a7 is protected by the rook on a8. Bxa7? Rxa7 loses your bishop.",
+     "de": "Zähle die Verteidiger: Der Bauer a7 ist vom Turm a8 gedeckt. Lxa7? Txa7 kostet dich den Läufer."
+    },
+    "c3b5": {
+     "en": "The knight jumps forward alone; after ...a6 it has to go back and you have lost time.",
+     "de": "Der Springer springt allein nach vorne; nach ...a6 muss er zurück und du hast Zeit verloren."
+    },
+    "h2h3": {
+     "en": "h3 is not a mistake, but it does not activate anything. Your rooks are still asleep.",
+     "de": "h3 ist kein Fehler, aber es aktiviert nichts. Deine Türme schlafen noch."
+    }
+   },
+   "explanation": {
+    "en": "The c-, d- and e-files are open. A rook there controls the whole file and can later go to the 7th rank. Whoever takes the open files first usually gets the better game.",
+    "de": "Die c-, d- und e-Linie sind offen. Ein Turm dort kontrolliert die ganze Linie und kann später auf die 7. Reihe. Wer zuerst die offenen Linien besetzt, steht meistens besser."
+   }
+  },
+  {
+   "id": "principle-plan-no-tactic",
+   "category": "principles",
+   "level": 2,
+   "type": "choice",
+   "rules": "legal",
+   "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 1 7",
+   "orientation": "w",
+   "opening": {
+    "en": "Italian Game",
+    "de": "Italienische Partie"
+   },
+   "goal": {
+    "en": "Choosing a plan",
+    "de": "Einen Plan wählen"
+   },
+   "task": {
+    "en": "White to move. There is no tactic. Which plan fits this position best?",
+    "de": "Weiss am Zug. Es gibt keine Taktik. Welcher Plan passt am besten zu dieser Stellung?"
+   },
+   "answer": {
+    "choice": "develop"
+   },
+   "options": [
+    {
+     "id": "pawnstorm",
+     "label": {
+      "en": "Push the g- and h-pawns to attack the black king",
+      "de": "Die g- und h-Bauern vorschieben und den schwarzen König angreifen"
+     },
+     "why": {
+      "en": "Your own king lives on g1. Pushing the pawns in front of it weakens your king, and the attack is not prepared.",
+      "de": "Dein eigener König steht auf g1. Diese Bauern vorzuschieben schwächt deinen König, und der Angriff ist nicht vorbereitet."
+     }
+    },
+    {
+     "id": "develop",
+     "label": {
+      "en": "Finish development (Nbd2, Re1, h3) and prepare d4",
+      "de": "Die Entwicklung abschliessen (Sbd2, Te1, h3) und d4 vorbereiten"
+     },
+     "why": {
+      "en": "Yes. First bring the last pieces out, then fight for the centre with d4.",
+      "de": "Ja. Zuerst die letzten Figuren entwickeln, dann mit d4 um das Zentrum kämpfen."
+     }
+    },
+    {
+     "id": "bishop",
+     "label": {
+      "en": "Play Bb5 and take on c6",
+      "de": "Lb5 spielen und auf c6 schlagen"
+     },
+     "why": {
+      "en": "Moving a developed piece again without a reason gives Black time, and Bxc6 gives Black the bishop pair for free.",
+      "de": "Eine entwickelte Figur ohne Grund nochmals zu ziehen gibt Schwarz Zeit, und Lxc6 schenkt Schwarz das Läuferpaar."
+     }
+    }
+   ],
+   "questions": [
+    {
+     "en": "Which white pieces are not developed yet?",
+     "de": "Welche weissen Figuren sind noch nicht entwickelt?"
+    },
+    {
+     "en": "Where is your king? Which pawns protect it?",
+     "de": "Wo steht dein König? Welche Bauern schützen ihn?"
+    },
+    {
+     "en": "Which pawn move would give you a bigger centre?",
+     "de": "Welcher Bauernzug würde dir ein grösseres Zentrum geben?"
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "The knight on b1 and the bishop on c1 are still at home.",
+      "de": "Der Springer b1 und der Läufer c1 stehen noch zu Hause."
+     },
+     "squares": [
+      "b1",
+      "c1"
+     ]
+    }
+   ],
+   "explanation": {
+    "en": "When there is no tactic, ask: which piece is worst, and where is the pawn break? Here: finish development, then d4.",
+    "de": "Wenn es keine Taktik gibt, frage: Welche Figur steht am schlechtesten, und wo ist der Bauernhebel? Hier: Entwicklung abschliessen, dann d4."
+   }
+  },
+  {
+   "id": "opening-italian-white-bc4",
+   "category": "openings",
+   "level": 1,
+   "type": "moves",
+   "rules": "legal",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+   "opening": {
+    "en": "Italian Game",
+    "de": "Italienische Partie"
+   },
+   "goal": {
+    "en": "Italian Game with White: the idea",
+    "de": "Italienische Partie mit Weiss: die Idee"
+   },
+   "task": {
+    "en": "Put your bishop on the square where it aims at Black's weakest point.",
+    "de": "Stelle deinen Läufer auf das Feld, von dem aus er auf den schwächsten Punkt von Schwarz zielt."
+   },
+   "solutions": [
+    [
+     "f1c4"
+    ]
+   ],
+   "questions": [
+    {
+     "en": "Which black pawn is protected only by the king?",
+     "de": "Welcher schwarze Bauer ist nur vom König gedeckt?"
+    },
+    {
+     "en": "Which of your bishops can aim at that pawn in one move?",
+     "de": "Welcher deiner Läufer kann mit einem Zug auf diesen Bauern zielen?"
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "The weak point is f7.",
+      "de": "Der schwache Punkt ist f7."
+     },
+     "squares": [
+      "f7"
+     ]
+    },
+    {
+     "text": {
+      "en": "The bishop from f1 goes along the diagonal.",
+      "de": "Der Läufer von f1 zieht auf der Diagonale."
+     },
+     "squares": [
+      "f1",
+      "c4"
+     ]
+    }
+   ],
+   "mistakes": {
+    "f1b5": {
+     "en": "Bb5 is a good move too (the Spanish Game), but it does not aim at f7. Look for the diagonal that ends on f7.",
+     "de": "Lb5 ist auch ein guter Zug (Spanisch), aber er zielt nicht auf f7. Suche die Diagonale, die auf f7 endet."
+    }
+   },
+   "explanation": {
+    "en": "3.Bc4 is the Italian Game: the bishop aims at f7 and d5, and you can castle next move. Typical plan: O-O, c3 and d4 (or d3 and Re1).",
+    "de": "3.Lc4 ist die Italienische Partie: Der Läufer zielt auf f7 und d5, und du kannst im nächsten Zug rochieren. Typischer Plan: O-O, c3 und d4 (oder d3 und Te1)."
+   }
+  },
+  {
+   "id": "opening-italian-white-plan",
+   "category": "openings",
+   "level": 2,
+   "type": "moves",
+   "rules": "legal",
+   "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+   "opening": {
+    "en": "Italian Game",
+    "de": "Italienische Partie"
+   },
+   "goal": {
+    "en": "Italian Game with White: the plan",
+    "de": "Italienische Partie mit Weiss: der Plan"
+   },
+   "task": {
+    "en": "Black has copied your setup. Play a move that fits the Italian plan.",
+    "de": "Schwarz hat deinen Aufbau kopiert. Spiele einen Zug, der zum italienischen Plan passt."
+   },
+   "solutions": [
+    [
+     "c2c3"
+    ],
+    [
+     "e1g1"
+    ],
+    [
+     "d2d3"
+    ],
+    [
+     "b1c3"
+    ]
+   ],
+   "questions": [
+    {
+     "en": "What do you still need: more pieces out, a safe king, or a bigger centre?",
+     "de": "Was fehlt dir noch: mehr Figuren draussen, ein sicherer König oder ein grösseres Zentrum?"
+    },
+    {
+     "en": "Which pawn move would prepare d4?",
+     "de": "Welcher Bauernzug bereitet d4 vor?"
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Castle, develop, or prepare d4 with c3.",
+      "de": "Rochieren, entwickeln oder mit c3 den Zug d4 vorbereiten."
+     },
+     "squares": [
+      "c3",
+      "e1"
+     ]
+    }
+   ],
+   "mistakes": {
+    "c4f7": {
+     "en": "Bxf7+ Kxf7: you gave a bishop for one pawn. Black's king is fine and you are behind in material.",
+     "de": "Lxf7+ Kxf7: Du hast einen Läufer für einen Bauern gegeben. Der schwarze König steht sicher genug und du hast weniger Material."
+    },
+    "f3g5": {
+     "en": "Only one piece attacks f7: Black defends with ...Nh6 or ...Qf6 and you have moved the same knight twice.",
+     "de": "Nur eine Figur greift f7 an: Schwarz verteidigt mit ...Sh6 oder ...Df6, und du hast denselben Springer zweimal gezogen."
+    },
+    "f3e5": {
+     "en": "Nxe5? Nxe5: the pawn was protected by the knight on c6.",
+     "de": "Sxe5? Sxe5: Der Bauer war vom Springer c6 gedeckt."
+    }
+   },
+   "explanation": {
+    "en": "c3 prepares d4 for a big centre; O-O, d3 and Nc3 are the calm plan. All four develop or support the centre and keep your king safe.",
+    "de": "c3 bereitet d4 für ein grosses Zentrum vor; O-O, d3 und Sc3 sind der ruhige Plan. Alle vier entwickeln oder stützen das Zentrum und halten den König sicher."
+   }
+  },
+  {
+   "id": "opening-italian-white-flex-nd4",
+   "category": "openings",
+   "level": 2,
+   "type": "moves",
+   "rules": "legal",
+   "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+   "opening": {
+    "en": "Italian Game",
+    "de": "Italienische Partie"
+   },
+   "goal": {
+    "en": "Flexibility: when the opponent leaves the book",
+    "de": "Flexibilität: wenn der Gegner von der Theorie abweicht"
+   },
+   "task": {
+    "en": "Black did not play the move you prepared: the knight jumped to d4. The pawn on e5 looks free. Is it?",
+    "de": "Schwarz hat nicht den vorbereiteten Zug gespielt: Der Springer ist nach d4 gesprungen. Der Bauer e5 scheint frei. Ist er das?"
+   },
+   "solutions": [
+    [
+     "f3d4"
+    ],
+    [
+     "c2c3"
+    ],
+    [
+     "e1g1"
+    ],
+    [
+     "b1c3"
+    ],
+    [
+     "d2d3"
+    ]
+   ],
+   "questions": [
+    {
+     "en": "What has changed compared with the position you prepared?",
+     "de": "Was ist anders als in der Stellung, die du vorbereitet hast?"
+    },
+    {
+     "en": "If your knight takes on e5, which black piece can attack it — and what else would that piece attack?",
+     "de": "Wenn dein Springer auf e5 schlägt: Welche schwarze Figur kann ihn angreifen – und was greift diese Figur sonst noch an?"
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Look at the black queen and the square g5.",
+      "de": "Schau auf die schwarze Dame und das Feld g5."
+     },
+     "squares": [
+      "d8",
+      "g5",
+      "g2"
+     ]
+    }
+   ],
+   "mistakes": {
+    "f3e5": {
+     "en": "Nxe5? Qg5! attacks your knight and g2 at the same time. After Nxf7 Qxg2 Rf1 Qxe4+ Be2 Nf3# it is checkmate. A 'free' pawn is only free after you have checked the best reply.",
+     "de": "Sxe5? Dg5! greift deinen Springer und g2 gleichzeitig an. Nach Sxf7 Dxg2 Tf1 Dxe4+ Le2 Sf3# ist es matt. Ein «geschenkter» Bauer ist erst geschenkt, wenn du die beste Antwort geprüft hast."
+    }
+   },
+   "explanation": {
+    "en": "Stay calm and keep developing: Nxd4, c3, O-O, Nc3 or d3 are all good. Black's Nd4 moved a piece twice; you are ahead in development. The greedy Nxe5 walks into a trap.",
+    "de": "Ruhig bleiben und weiter entwickeln: Sxd4, c3, O-O, Sc3 oder d3 sind alle gut. Mit Sd4 hat Schwarz eine Figur zweimal gezogen; du bist in der Entwicklung voraus. Das gierige Sxe5 läuft in eine Falle."
+   }
+  },
+  {
+   "id": "opening-two-knights-black-d5",
+   "category": "openings",
+   "level": 2,
+   "type": "moves",
+   "rules": "legal",
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+   "opening": {
+    "en": "Two Knights Defence",
+    "de": "Zweispringerspiel im Nachzug"
+   },
+   "goal": {
+    "en": "Italian Game with Black: defending f7",
+    "de": "Italienisch mit Schwarz: f7 verteidigen"
+   },
+   "task": {
+    "en": "White attacks f7 twice. Defend in the most active way.",
+    "de": "Weiss greift f7 zweimal an. Verteidige auf die aktivste Art."
+   },
+   "solutions": [
+    [
+     "d7d5"
+    ]
+   ],
+   "questions": [
+    {
+     "en": "Which black pawn is attacked twice, and by which pieces?",
+     "de": "Welcher schwarze Bauer ist zweimal angegriffen, und von welchen Figuren?"
+    },
+    {
+     "en": "How many times is it defended?",
+     "de": "Wie oft ist er gedeckt?"
+    },
+    {
+     "en": "Can one pawn move block the bishop and attack something at the same time?",
+     "de": "Kann ein Bauernzug den Läufer abschneiden und gleichzeitig etwas angreifen?"
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "The bishop on c4 looks at f7 through d5.",
+      "de": "Der Läufer c4 schaut über d5 auf f7."
+     },
+     "squares": [
+      "c4",
+      "d5",
+      "f7"
+     ]
+    }
+   ],
+   "mistakes": {
+    "h7h6": {
+     "en": "h6 attacks the knight, but White first plays Nxf7 and forks your queen and rook.",
+     "de": "h6 greift den Springer an, aber Weiss spielt zuerst Sxf7 und gabelt Dame und Turm."
+    },
+    "d8e7": {
+     "en": "Qe7 defends f7, but it blocks your bishop on f8 and you stay passive.",
+     "de": "De7 deckt f7, aber die Dame blockiert den Läufer f8 und du bleibst passiv."
+    }
+   },
+   "explanation": {
+    "en": "4...d5! blocks the bishop's diagonal and attacks e4. The main line goes 5.exd5 – and now Black must not play on autopilot (next puzzle).",
+    "de": "4...d5! schneidet die Diagonale des Läufers ab und greift e4 an. Die Hauptvariante geht 5.exd5 – und jetzt darf Schwarz nicht auf Autopilot spielen (nächste Aufgabe)."
+   }
+  },
+  {
+   "id": "opening-two-knights-black-na5",
+   "category": "openings",
+   "level": 3,
+   "type": "moves",
+   "rules": "legal",
+   "fen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+   "opening": {
+    "en": "Two Knights Defence",
+    "de": "Zweispringerspiel im Nachzug"
+   },
+   "goal": {
+    "en": "Flexibility: when the opponent leaves the book",
+    "de": "Flexibilität: wenn der Gegner von der Theorie abweicht"
+   },
+   "task": {
+    "en": "Taking back on d5 with the knight feels natural. Before you do it, read the board: what is the best move?",
+    "de": "Mit dem Springer auf d5 zurückzuschlagen fühlt sich natürlich an. Lies vorher das Brett: Was ist der beste Zug?"
+   },
+   "solutions": [
+    [
+     "c6a5"
+    ],
+    [
+     "c6d4"
+    ],
+    [
+     "b7b5"
+    ]
+   ],
+   "questions": [
+    {
+     "en": "If your knight goes to d5, which white pieces can attack f7 next?",
+     "de": "Wenn dein Springer nach d5 geht: Welche weissen Figuren können dann f7 angreifen?"
+    },
+    {
+     "en": "Which white piece is the most dangerous attacker? Can you attack it with tempo?",
+     "de": "Welche weisse Figur ist der gefährlichste Angreifer? Kannst du sie mit Tempo angreifen?"
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "The bishop on c4 is the key attacker. Which knight move hits it?",
+      "de": "Der Läufer c4 ist der wichtigste Angreifer. Welcher Springerzug greift ihn an?"
+     },
+     "squares": [
+      "c4",
+      "c6"
+     ]
+    }
+   ],
+   "mistakes": {
+    "f6d5": {
+     "en": "Nxd5?! allows Nxf7! (the Fried Liver Attack): after Kxf7 Qf3+ your king is dragged into the open. It is very dangerous for Black.",
+     "de": "Sxd5?! erlaubt Sxf7! (Fegatello-Angriff): Nach Kxf7 Df3+ wird dein König ins Freie gezogen. Für Schwarz sehr gefährlich."
+    },
+    "d8d5": {
+     "en": "Qxd5? Nc3 attacks the queen and you lose time – and f7 is still weak.",
+     "de": "Dxd5? Sc3 greift die Dame an, du verlierst Zeit – und f7 bleibt schwach."
+    }
+   },
+   "explanation": {
+    "en": "5...Na5 attacks the bishop and wins time. Black gives a pawn but gets quick development. Here the 'automatic' recapture is exactly what White hoped for. (Nd4 and b5 are sharp alternatives.)",
+    "de": "5...Sa5 greift den Läufer an und gewinnt Zeit. Schwarz gibt einen Bauern, bekommt aber schnelle Entwicklung. Hier ist das «automatische» Zurückschlagen genau das, worauf Weiss gehofft hat. (Sd4 und b5 sind scharfe Alternativen.)"
+   }
+  },
+  {
+   "id": "opening-early-queen-black-nc6",
+   "category": "openings",
+   "level": 1,
+   "type": "moves",
+   "rules": "legal",
+   "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+   "opening": {
+    "en": "Early queen attack",
+    "de": "Früher Damenangriff"
+   },
+   "goal": {
+    "en": "Answering an early queen",
+    "de": "Auf eine frühe Dame antworten"
+   },
+   "task": {
+    "en": "White's queen came out early and attacks your pawn on e5. Defend it with a developing move.",
+    "de": "Die weisse Dame kam früh heraus und greift deinen Bauern e5 an. Decke ihn mit einem Entwicklungszug."
+   },
+   "solutions": [
+    [
+     "b8c6"
+    ]
+   ],
+   "questions": [
+    {
+     "en": "Which of your pawns does the queen attack?",
+     "de": "Welchen deiner Bauern greift die Dame an?"
+    },
+    {
+     "en": "Which piece can defend it and come into the game at the same time?",
+     "de": "Welche Figur kann ihn decken und gleichzeitig ins Spiel kommen?"
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "A knight can defend e5.",
+      "de": "Ein Springer kann e5 decken."
+     },
+     "squares": [
+      "e5",
+      "b8"
+     ]
+    }
+   ],
+   "mistakes": {
+    "g8f6": {
+     "en": "Nf6? attacks the queen, but Qxe5+ wins a pawn with check.",
+     "de": "Sf6? greift die Dame an, aber Dxe5+ gewinnt einen Bauern mit Schach."
+    },
+    "g7g6": {
+     "en": "g6?? Qxe5+ forks your king and the rook on h8.",
+     "de": "g6?? Dxe5+ gabelt deinen König und den Turm h8."
+    },
+    "d7d6": {
+     "en": "d6 defends e5, but it locks in your bishop on f8. Nc6 defends and develops.",
+     "de": "d6 deckt e5, aber es sperrt deinen Läufer f8 ein. Sc6 deckt und entwickelt."
+    },
+    "d8e7": {
+     "en": "Qe7 defends, but it blocks your bishop. Bring out a minor piece first.",
+     "de": "De7 deckt, blockiert aber den Läufer. Bringe zuerst eine Leichtfigur heraus."
+    }
+   },
+   "explanation": {
+    "en": "Nc6 defends e5 and develops. Next, watch out for Bc4 with the threat Qxf7# – and later chase the queen with ...Nf6 to gain time.",
+    "de": "Sc6 deckt e5 und entwickelt. Danach aufpassen auf Lc4 mit der Drohung Dxf7# – und später die Dame mit ...Sf6 vertreiben, um Zeit zu gewinnen."
+   }
+  },
+  {
+   "id": "opening-early-queen-black-stop-mate",
+   "category": "openings",
+   "level": 2,
+   "type": "moves",
+   "rules": "legal",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+   "opening": {
+    "en": "Early queen attack",
+    "de": "Früher Damenangriff"
+   },
+   "goal": {
+    "en": "Flexibility: when the opponent leaves the book",
+    "de": "Flexibilität: wenn der Gegner von der Theorie abweicht"
+   },
+   "task": {
+    "en": "Your plan was to develop with Nf6. But what does White threaten now?",
+    "de": "Dein Plan war, mit Sf6 zu entwickeln. Aber was droht Weiss jetzt?"
+   },
+   "solutions": [
+    [
+     "g7g6"
+    ],
+    [
+     "d8e7"
+    ],
+    [
+     "d8f6"
+    ]
+   ],
+   "questions": [
+    {
+     "en": "Which two white pieces are aiming at the same square?",
+     "de": "Welche zwei weissen Figuren zielen auf dasselbe Feld?"
+    },
+    {
+     "en": "What happens if White takes on f7 now?",
+     "de": "Was passiert, wenn Weiss jetzt auf f7 schlägt?"
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Queen and bishop both aim at f7: Qxf7 would be checkmate.",
+      "de": "Dame und Läufer zielen beide auf f7: Dxf7 wäre matt."
+     },
+     "squares": [
+      "h5",
+      "c4",
+      "f7"
+     ]
+    }
+   ],
+   "mistakes": {
+    "g8f6": {
+     "en": "Nf6?? Qxf7# – the knight attacks the queen, but it does not defend f7. Always check your opponent's threat before playing your plan.",
+     "de": "Sf6?? Dxf7# – der Springer greift die Dame an, deckt aber f7 nicht. Prüfe immer die Drohung des Gegners, bevor du deinen Plan spielst."
+    }
+   },
+   "explanation": {
+    "en": "g6 blocks the queen; next ...Nf6 attacks her and you develop with tempo. Qe7 and Qf6 also stop the mate.",
+    "de": "g6 sperrt die Dame aus; danach greift ...Sf6 sie an und du entwickelst mit Tempo. De7 und Df6 verhindern das Matt ebenfalls."
+   }
+  },
+  {
+   "id": "opening-petroff-black-dont-copy",
+   "category": "openings",
+   "level": 2,
+   "type": "moves",
+   "rules": "legal",
+   "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+   "opening": {
+    "en": "Petroff Defence",
+    "de": "Russische Verteidigung"
+   },
+   "goal": {
+    "en": "Flexibility: when the opponent leaves the book",
+    "de": "Flexibilität: wenn der Gegner von der Theorie abweicht"
+   },
+   "task": {
+    "en": "White took your pawn on e5. Copying the move with Nxe4 looks logical. Read the board first: what is the right reply?",
+    "de": "Weiss hat deinen Bauern e5 geschlagen. Mit Sxe4 nachzumachen wirkt logisch. Lies zuerst das Brett: Was ist die richtige Antwort?"
+   },
+   "solutions": [
+    [
+     "d7d6"
+    ]
+   ],
+   "questions": [
+    {
+     "en": "Where is the white knight now, and is it safe there?",
+     "de": "Wo steht der weisse Springer jetzt, und steht er dort sicher?"
+    },
+    {
+     "en": "If you take on e4 and the white queen comes to e2, what happens when the knight on e5 moves away?",
+     "de": "Wenn du auf e4 schlägst und die weisse Dame nach e2 kommt: Was passiert, wenn der Springer e5 wegzieht?"
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "First drive the knight away from e5 with a pawn.",
+      "de": "Vertreibe zuerst den Springer mit einem Bauern von e5."
+     },
+     "squares": [
+      "e5",
+      "d6"
+     ]
+    }
+   ],
+   "mistakes": {
+    "f6e4": {
+     "en": "Nxe4? Qe2! attacks your knight. If it retreats with ...Nf6??, Nc6+ is a discovered check that also attacks your queen. Black must play ...Qe7 and stays a pawn down.",
+     "de": "Sxe4? De2! greift deinen Springer an. Zieht er mit ...Sf6?? zurück, ist Sc6+ ein Abzugsschach, das gleichzeitig deine Dame angreift. Schwarz muss ...De7 spielen und bleibt einen Bauern zurück."
+    }
+   },
+   "explanation": {
+    "en": "3...d6! first, then 4.Nf3 Nxe4: now you win the pawn back safely. Same idea, different order – that's reading the board instead of copying.",
+    "de": "Zuerst 3...d6!, dann 4.Sf3 Sxe4: Jetzt holst du den Bauern sicher zurück. Gleiche Idee, andere Reihenfolge – das heisst Brett lesen statt nachmachen."
+   }
+  },
+  {
+   "id": "opening-queens-gambit-white-c4",
+   "category": "openings",
+   "level": 1,
+   "type": "moves",
+   "rules": "legal",
+   "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+   "opening": {
+    "en": "Queen's Gambit",
+    "de": "Damengambit"
+   },
+   "goal": {
+    "en": "Queen's Gambit with White: the idea",
+    "de": "Damengambit mit Weiss: die Idee"
+   },
+   "task": {
+    "en": "Attack Black's centre pawn from the side.",
+    "de": "Greife den schwarzen Zentrumsbauern von der Seite an."
+   },
+   "solutions": [
+    [
+     "c2c4"
+    ]
+   ],
+   "questions": [
+    {
+     "en": "Which black pawn stands in the centre?",
+     "de": "Welcher schwarze Bauer steht im Zentrum?"
+    },
+    {
+     "en": "Which of your pawns can attack it in one move?",
+     "de": "Welcher deiner Bauern kann ihn mit einem Zug angreifen?"
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Pawns capture diagonally. Which pawn could capture on d5?",
+      "de": "Bauern schlagen schräg. Welcher Bauer könnte auf d5 schlagen?"
+     },
+     "squares": [
+      "d5",
+      "c2"
+     ]
+    }
+   ],
+   "mistakes": {
+    "e2e4": {
+     "en": "e4 gives away a pawn (dxe4) without attacking anything: a risky gambit. Look for a pawn that attacks d5 instead.",
+     "de": "e4 gibt einen Bauern weg (dxe4), ohne etwas anzugreifen: ein riskantes Gambit. Suche lieber einen Bauern, der d5 angreift."
+    }
+   },
+   "explanation": {
+    "en": "2.c4 is the Queen's Gambit. If Black takes (2...dxc4), White builds a big centre with e4 and usually wins the pawn back later. It is a 'gambit' only in name.",
+    "de": "2.c4 ist das Damengambit. Schlägt Schwarz (2...dxc4), baut Weiss mit e4 ein grosses Zentrum auf und holt den Bauern meist später zurück. Ein «Gambit» ist es nur dem Namen nach."
+   }
+  },
+  {
+   "id": "opening-qga-white-plan",
+   "category": "openings",
+   "level": 2,
+   "type": "choice",
+   "rules": "legal",
+   "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+   "orientation": "w",
+   "opening": {
+    "en": "Queen's Gambit Accepted",
+    "de": "Angenommenes Damengambit"
+   },
+   "goal": {
+    "en": "Queen's Gambit Accepted: what now?",
+    "de": "Angenommenes Damengambit: was nun?"
+   },
+   "task": {
+    "en": "Black took your c-pawn. What is the best plan for White?",
+    "de": "Schwarz hat deinen c-Bauern genommen. Was ist der beste Plan für Weiss?"
+   },
+   "answer": {
+    "choice": "develop"
+   },
+   "options": [
+    {
+     "id": "chase",
+     "label": {
+      "en": "Win the pawn back at once with Qa4+ and Qxc4",
+      "de": "Den Bauern sofort mit Da4+ und Dxc4 zurückholen"
+     },
+     "why": {
+      "en": "Possible, but your queen comes out early and can be chased by Black's pieces. There is no hurry.",
+      "de": "Möglich, aber deine Dame kommt früh heraus und kann von den schwarzen Figuren gejagt werden. Es eilt nicht."
+     }
+    },
+    {
+     "id": "b3",
+     "label": {
+      "en": "Attack the pawn with b3",
+      "de": "Den Bauern mit b3 angreifen"
+     },
+     "why": {
+      "en": "After b3 cxb3 axb3 your pawns are weaker and you have not developed a single piece.",
+      "de": "Nach b3 cxb3 axb3 sind deine Bauern schwächer und du hast noch keine Figur entwickelt."
+     }
+    },
+    {
+     "id": "develop",
+     "label": {
+      "en": "Take the centre and develop (e3 or e4, Nf3), then take back with Bxc4",
+      "de": "Das Zentrum besetzen und entwickeln (e3 oder e4, Sf3), dann mit Lxc4 zurückschlagen"
+     },
+     "why": {
+      "en": "Yes: the bishop takes back on c4 with a developing move, and your centre stays strong.",
+      "de": "Ja: Der Läufer schlägt auf c4 mit einem Entwicklungszug zurück, und dein Zentrum bleibt stark."
+     }
+    }
+   ],
+   "questions": [
+    {
+     "en": "Can Black really keep the extra pawn on c4?",
+     "de": "Kann Schwarz den Mehrbauern auf c4 wirklich halten?"
+    },
+    {
+     "en": "Which of your pieces could take on c4 while developing?",
+     "de": "Welche deiner Figuren könnte auf c4 schlagen und sich dabei entwickeln?"
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "After e3, the bishop on f1 sees c4.",
+      "de": "Nach e3 sieht der Läufer f1 das Feld c4."
+     },
+     "squares": [
+      "e2",
+      "f1",
+      "c4"
+     ]
+    }
+   ],
+   "explanation": {
+    "en": "In the Queen's Gambit Accepted, White does not chase the pawn. Centre and development first: the pawn on c4 cannot run away.",
+    "de": "Im angenommenen Damengambit jagt Weiss dem Bauern nicht hinterher. Zuerst Zentrum und Entwicklung: Der Bauer c4 läuft nicht davon."
+   }
+  },
+  {
+   "id": "opening-qgd-black-elephant-trap",
+   "category": "openings",
+   "level": 3,
+   "type": "moves",
+   "rules": "legal",
+   "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+   "opening": {
+    "en": "Queen's Gambit Declined",
+    "de": "Abgelehntes Damengambit"
+   },
+   "goal": {
+    "en": "Flexibility: when the opponent leaves the book",
+    "de": "Flexibilität: wenn der Gegner von der Theorie abweicht"
+   },
+   "task": {
+    "en": "White just took a pawn on d5. It looks as if your knight on f6 is pinned. Read the whole board: is it?",
+    "de": "Weiss hat gerade auf d5 einen Bauern geschlagen. Es sieht aus, als wäre dein Springer f6 gefesselt. Lies das ganze Brett: Ist er das?"
+   },
+   "solutions": [
+    [
+     "f6d5",
+     "g5d8",
+     "f8b4",
+     "d1d2",
+     "b4d2",
+     "e1d2",
+     "e8d8"
+    ]
+   ],
+   "questions": [
+    {
+     "en": "If you take on d5 and White takes your queen, which of your pieces can give check?",
+     "de": "Wenn du auf d5 schlägst und Weiss deine Dame nimmt: Welche deiner Figuren kann Schach geben?"
+    },
+    {
+     "en": "After that check, what can White put in between – and what can you take?",
+     "de": "Was kann Weiss nach diesem Schach dazwischenstellen – und was kannst du dann schlagen?"
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Count everything, not just the queen: the bishop on f8 can reach b4.",
+      "de": "Zähle alles, nicht nur die Dame: Der Läufer f8 kann nach b4."
+     },
+     "squares": [
+      "f8",
+      "b4",
+      "e1"
+     ]
+    }
+   ],
+   "mistakes": {
+    "c7c6": {
+     "en": "c6 attacks the knight, but White plays Nxf6+ and simply stays a pawn up.",
+     "de": "c6 greift den Springer an, aber Weiss spielt Sxf6+ und bleibt einfach einen Bauern vorne."
+    },
+    "f8e7": {
+     "en": "Be7 breaks the pin, but you are just a pawn down. Look for something stronger: can you take the knight?",
+     "de": "Le7 löst die Fesselung, aber du bist einfach einen Bauern zurück. Suche etwas Stärkeres: Kannst du den Springer schlagen?"
+    }
+   },
+   "steps": [
+    {
+     "en": "Nxd5! You take the knight even though your queen is attacked.",
+     "de": "Sxd5! Du schlägst den Springer, obwohl deine Dame angegriffen ist."
+    },
+    {
+     "en": "Bb4+! Check: White can only block with the queen.",
+     "de": "Lb4+! Schach: Weiss kann nur mit der Dame dazwischenziehen."
+    },
+    {
+     "en": "Bxd2+ and then Kxd8: you are a whole piece up.",
+     "de": "Lxd2+ und dann Kxd8: Du hast eine ganze Figur mehr."
+    }
+   ],
+   "explanation": {
+    "en": "The Elephant Trap: White thought the knight on f6 was pinned. But after Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ Kxd2 Kxd8 Black is a piece up. Never trust a pin before you have looked at every check.",
+    "de": "Die Elefantenfalle: Weiss dachte, der Springer f6 sei gefesselt. Doch nach Sxd5 Lxd8 Lb4+ Dd2 Lxd2+ Kxd2 Kxd8 hat Schwarz eine Figur mehr. Traue keiner Fesselung, bevor du alle Schachs angeschaut hast."
    }
   }
  ]
