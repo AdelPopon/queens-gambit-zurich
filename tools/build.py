@@ -712,14 +712,14 @@ PARENT_PAGES = {
 # tools/validate_puzzles.js on every build), editor tools/puzzle-editor.html.
 PUZZLE_PAGES = {
     "puzzles": {
-        "en": {"slug": "en/puzzles", "title": "Chess puzzles for children and beginners",
-               "description": "Free chess puzzles by Queen's Gambit Zürich: learn how the pieces move, spot danger, checkmate, first tactics, strategic principles and key openings. For children and adults, no account needed."},
-        "de": {"slug": "aufgaben", "title": "Schachaufgaben für Kinder und Einsteiger",
-               "description": "Kostenlose Schachaufgaben von Queen's Gambit Zürich: Figuren kennenlernen, Gefahren erkennen, Matt setzen, erste Taktik, strategische Prinzipien und wichtige Eröffnungen. Für Kinder und Erwachsene, ohne Konto."},
+        "en": {"slug": "en/puzzles", "title": "Chess puzzles: principles, openings, tactics",
+               "description": "Free chess puzzles by Queen's Gambit Zürich: strategic principles and plans, key openings from both sides, and tactics step by step with guiding questions and hints. Class mode for group lessons. No account needed."},
+        "de": {"slug": "aufgaben", "title": "Schachaufgaben: Prinzipien, Eröffnungen, Taktik",
+               "description": "Kostenlose Schachaufgaben von Queen's Gambit Zürich: strategische Prinzipien und Pläne, wichtige Eröffnungen von beiden Seiten und Taktik Schritt für Schritt mit Fragen und Tipps. Klassenmodus für Gruppenunterricht. Ohne Konto."},
     },
 }
 # pieces.js and board.js come with the shared scripts of the home page
-PUZZLE_SCRIPTS = ("vendor/chess.js", "puzzles/engine.js", "puzzles/app.js")
+PUZZLE_SCRIPTS = ("vendor/chess.js", "puzzles/core.js", "puzzles/app.js")
 
 
 def puzzle_pages(home_html, lang):
