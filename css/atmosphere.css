@@ -157,9 +157,16 @@ body::before {
   :root { --glass-bg: rgba(255, 255, 255, .92); --glass-bg-strong: rgba(255, 255, 255, .96); }
 }
 
-/* ---------- Community: four feature blocks in the two-column layouts ---------- */
+/* ---------- Community card, two-column layouts ----------
+   Left: Regular chess meetings. Right: Social chess, then Coaching Sessions.
+   Bottom row across both columns: Who it is for. Dividers come from each
+   block's bottom border. One column on phones and 1024-1199px (unchanged). */
 @media (min-width: 720px) and (max-width: 1023px), (min-width: 1200px) {
-  .feature-grid > .feature:nth-last-child(2):nth-child(odd) { border-bottom-color: transparent; }
+  .community .feature-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "meet social" "meet coach" "who who"; }
+  .community .feature:nth-child(1) { grid-area: meet; }
+  .community .feature:nth-child(2) { grid-area: social; }
+  .community .feature:nth-child(3) { grid-area: coach; }
+  .community .feature:nth-child(4) { grid-area: who; }
 }
 
 /* ---------- Footer on phones: email gets a full-width row ---------- */
