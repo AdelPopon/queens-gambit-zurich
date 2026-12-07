@@ -315,3 +315,10 @@ p.reg-dialog__title {
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   backdrop-filter: blur(var(--glass-blur)) saturate(140%);
 }
+
+/* Editorial revision (Dec 2026): completed collaborations, contact line, founder */
+.status--done { border: 1px solid rgba(32, 35, 52, .25); color: var(--muted); background: rgba(255, 255, 255, .5); }
+.status--done::before { border-radius: 50%; background: currentColor; opacity: .5; }
+.collab .text-link + .text-link { margin-top: -.25rem; }
+.collab__contact { margin-top: clamp(1.5rem, 3vw, 2rem); }
+.about__founder { margin-top: 1rem; font-weight: 600; }

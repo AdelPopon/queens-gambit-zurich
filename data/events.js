@@ -90,8 +90,7 @@
       time: { en: "From 13:00", de: "Ab 13:00" },
       venue: "ROBIN’S",
       admission: { en: "Free admission", de: "Eintritt frei" },
-      registration: true,
-      registrationPage: "winz/",
+      // Took place on 29 Nov 2026; registration closed. Event page: /winz/
       partners: [{ name: "WINZ", url: "https://www.ifi.uzh.ch/en/winz.html" }],
       schedule: [
         { time: "13:00–13:15", duration: "15 min",
