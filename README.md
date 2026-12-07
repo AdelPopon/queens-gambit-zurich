@@ -55,3 +55,4 @@ Before every change to the website:
 | `QGZ_Website_Backup_2026-12-04_1131.zip` | `backup-2026-12-04_1131` | `5a385f3` | 2026-12-04 11:31 | Before smoother board animation, 1 s autoplay and fixed space for Black's choice |
 | `QGZ_Website_Backup_2026-12-04_1139.zip` | `backup-2026-12-04_1139` | `beb8a0e` | 2026-12-04 11:39 | Before letting pieces glide also with Reduce motion |
 | `QGZ_Website_Backup_2026-12-07_1503.zip` | `backup-2026-12-07_1503` | `beb8a0e` | 2026-12-07 15:03 | Before the editorial and UX revision (EN/DE) |
+| `QGZ_Website_Backup_2026-12-07_1530.zip` | `backup-2026-12-07_1530` | `8145fa4` | 2026-12-07 15:30 | Before making Black's three choices under the board more visible |
