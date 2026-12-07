@@ -57,3 +57,4 @@ Before every change to the website:
 | `QGZ_Website_Backup_2026-12-07_1503.zip` | `backup-2026-12-07_1503` | `beb8a0e` | 2026-12-07 15:03 | Before the editorial and UX revision (EN/DE) |
 | `QGZ_Website_Backup_2026-12-07_1530.zip` | `backup-2026-12-07_1530` | `8145fa4` | 2026-12-07 15:30 | Before making Black's three choices under the board more visible |
 | `QGZ_Website_Backup_2026-12-07_1551.zip` | `backup-2026-12-07_1551` | `a441339` | 2026-12-07 15:51 | Before the visual refresh (Deep Navy + Electric Lime interactions) |
+| `QGZ_Website_Backup_2026-12-07_1605.zip` | `backup-2026-12-07_1605` | `6084f33` | 2026-12-07 16:05 | Before the Our Community card layout change |
