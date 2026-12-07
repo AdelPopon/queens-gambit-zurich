@@ -73,34 +73,43 @@
 .hero-board__choices { display: grid; gap: .6rem; }
 .hero-board__prompt { margin: 0; font-weight: 700; font-size: 1rem; color: var(--g-indigo); }
 .hero-board__options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+/* Black's three choices: the one interactive call to action under the board.
+   Deep Navy cards; Lime Green (#C6F500) is used only here, for hover/focus. */
 .hero-board__option {
+  --hb-navy: #101D40; --hb-lime: #C6F500;
+  position: relative;
   display: grid; gap: .2rem; text-align: left; min-height: 64px; padding: .6rem .75rem; cursor: pointer;
-  border: 1px solid rgba(57, 73, 171, .45); border-radius: 14px;
-  background: linear-gradient(140deg, rgba(20, 121, 255, .12), rgba(57, 73, 171, .10)), rgba(255, 255, 255, .9);
-  color: var(--g-ink); font: 400 .82rem/1.25 var(--font-body);
-  box-shadow: 0 6px 16px rgba(30, 64, 175, .12); transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease, transform .15s ease;
+  border: 1px solid rgba(255, 255, 255, .22); border-radius: 14px;
+  background: var(--hb-navy); color: #fff; font: 400 .82rem/1.25 var(--font-body);
+  box-shadow: 0 10px 24px rgba(16, 29, 64, .28), 0 2px 10px rgba(20, 121, 255, .18);
+  transition: box-shadow .2s ease, transform .15s ease;
 }
 .hero-board__option b { font-size: 1rem; font-variant-numeric: tabular-nums; }
 .hero-board__option span { overflow-wrap: break-word; }
-.hero-board__option:hover:not(:disabled) { border-color: var(--g-indigo); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(30, 64, 175, .2); }
-.hero-board__option:focus-visible { outline: 3px solid var(--g-blue); outline-offset: 2px; }
-.hero-board__option:disabled { cursor: default; opacity: .55; }
-.hero-board__option.is-chosen { opacity: 1; background: var(--g-indigo); border-color: var(--g-indigo); color: #fff; }
-/* When Black's choice appears: the three cards rise in one after another,
-   then a soft blue glow pulses twice and stops (restarts after Rewind). */
-.hero-board__choices:not([hidden]) .hero-board__option { animation: hb-rise .45s cubic-bezier(.2, .7, .3, 1) backwards, hb-glow 1.1s ease-in-out .75s 2; }
-.hero-board__choices:not([hidden]) .hero-board__option:nth-child(2) { animation-delay: .12s, .87s; }
-.hero-board__choices:not([hidden]) .hero-board__option:nth-child(3) { animation-delay: .24s, .99s; }
-@keyframes hb-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@keyframes hb-glow {
-  0%, 100% { box-shadow: 0 6px 16px rgba(30, 64, 175, .12), 0 0 0 0 rgba(20, 121, 255, 0); }
-  50% { box-shadow: 0 6px 16px rgba(30, 64, 175, .12), 0 0 0 6px rgba(20, 121, 255, .28); }
+/* Play badge, shown on hover/focus */
+.hero-board__option::after {
+  content: ""; position: absolute; top: .5rem; right: .5rem; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--hb-lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23101D40'/%3E%3C/svg%3E") center / 16px no-repeat;
+  opacity: 0; transform: scale(.7); transition: opacity .18s ease, transform .18s ease; pointer-events: none;
 }
+.hero-board__option:hover:not(:disabled), .hero-board__option:focus-visible {
+  outline: none; transform: translateY(-2px);
+  box-shadow: inset 0 0 0 3px var(--hb-lime), 0 0 18px rgba(198, 245, 0, .45), 0 10px 24px rgba(16, 29, 64, .3);
+}
+.hero-board__option:hover:not(:disabled)::after, .hero-board__option:focus-visible::after { opacity: 1; transform: none; }
+.hero-board__option:disabled { cursor: default; opacity: .55; }
+.hero-board__option.is-chosen { opacity: 1; box-shadow: inset 0 0 0 3px var(--hb-lime), 0 10px 24px rgba(16, 29, 64, .3); }
+/* When Black's choice appears: the three cards rise in one after another (restarts after Rewind). */
+.hero-board__choices:not([hidden]) .hero-board__option { animation: hb-rise .45s cubic-bezier(.2, .7, .3, 1) backwards; }
+.hero-board__choices:not([hidden]) .hero-board__option:nth-child(2) { animation-delay: .1s; }
+.hero-board__choices:not([hidden]) .hero-board__option:nth-child(3) { animation-delay: .2s; }
+@keyframes hb-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (max-width: 420px) {
   .hero-board__options { gap: .4rem; }
   .hero-board__option { padding: .5rem .45rem; font-size: .76rem; border-radius: 12px; }
   .hero-board__option b { font-size: .92rem; }
   .hero-board__option span { font-size: .7rem; }
+  .hero-board__option::after { top: .35rem; right: .35rem; width: 18px; height: 18px; background-size: 13px; }
 }
 @media (max-width: 340px) {
   .hero-board__options { grid-template-columns: 1fr; }
