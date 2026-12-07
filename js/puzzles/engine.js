@@ -204,6 +204,34 @@
       if (h.text && (!h.text.en || !h.text.de)) err("hint " + (i + 1) + " needs English and German");
       (h.squares || []).forEach(function (q) { if (!SQ_RE.test(q)) err("hint " + (i + 1) + ": bad square " + q); });
     });
+    // Optional teaching fields (see PUZZLES.md): Socratic questions, opening
+    // name, step comments, feedback for typical wrong moves / options.
+    function bi(o) { return o && typeof o === "object" && o.en && o.de; }
+    if (p.questions !== undefined) {
+      if (!Array.isArray(p.questions)) err("questions must be a list");
+      else p.questions.forEach(function (q, i) { if (!bi(q)) err("question " + (i + 1) + " needs English and German"); });
+    }
+    if (p.opening !== undefined && !bi(p.opening)) err("opening needs an English and a German name");
+    if (p.steps !== undefined) {
+      if (!Array.isArray(p.steps) || p.type !== "moves") err("steps are a list and only for moves exercises");
+      else {
+        p.steps.forEach(function (q, i) { if (!bi(q)) err("step " + (i + 1) + " needs English and German"); });
+        var first = (p.solutions || [])[0] || [];
+        var mine = rules === "free" && !p.opponent ? first.length : Math.ceil(first.length / 2);
+        if (p.steps.length > mine) err("more steps (" + p.steps.length + ") than player moves in the first solution (" + mine + ")");
+      }
+    }
+    if (p.mistakes !== undefined) {
+      if (p.type !== "moves" || typeof p.mistakes !== "object" || Array.isArray(p.mistakes)) err("mistakes are only for moves exercises: { \"uci\": {en, de} }");
+      else Object.keys(p.mistakes).forEach(function (mv) {
+        if (!UCI_RE.test(mv)) { err("mistake " + mv + " is not a UCI move like e2e4"); return; }
+        if (!bi(p.mistakes[mv])) err("mistake " + mv + " needs English and German");
+        if ((p.solutions || []).some(function (l) { return l[0] === mv; })) err("mistake " + mv + " is also a solution");
+        var legalHere = c.moves({ verbose: true }).some(function (m) { return uci(m) === mv || m.from + m.to === mv; });
+        if (!legalHere) err("mistake " + mv + " is not a legal first move in this position");
+      });
+    }
+    (p.options || []).forEach(function (o, i) { if (o.why !== undefined && !bi(o.why)) err("option " + (i + 1) + ": why needs English and German"); });
 
     if (p.type === "moves") {
       var lines = p.solutions || [];

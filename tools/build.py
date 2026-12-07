@@ -713,9 +713,9 @@ PARENT_PAGES = {
 PUZZLE_PAGES = {
     "puzzles": {
         "en": {"slug": "en/puzzles", "title": "Chess puzzles for children and beginners",
-               "description": "Free chess puzzles by Queen's Gambit Zürich: learn how the pieces move, spot danger, checkmate and first tactics. For children and adults, no account needed."},
+               "description": "Free chess puzzles by Queen's Gambit Zürich: learn how the pieces move, spot danger, checkmate, first tactics, strategic principles and key openings. For children and adults, no account needed."},
         "de": {"slug": "aufgaben", "title": "Schachaufgaben für Kinder und Einsteiger",
-               "description": "Kostenlose Schachaufgaben von Queen's Gambit Zürich: Figuren kennenlernen, Gefahren erkennen, Matt setzen und erste Taktik. Für Kinder und Erwachsene, ohne Konto."},
+               "description": "Kostenlose Schachaufgaben von Queen's Gambit Zürich: Figuren kennenlernen, Gefahren erkennen, Matt setzen, erste Taktik, strategische Prinzipien und wichtige Eröffnungen. Für Kinder und Erwachsene, ohne Konto."},
     },
 }
 # pieces.js and board.js come with the shared scripts of the home page
