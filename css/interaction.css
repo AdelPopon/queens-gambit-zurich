@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Queen's Gambit Zürich · Interaction layer (Dec 2026)
+   Loaded last on every page. Glassmorphism stays the visual language; this
+   file only adds two colours and one signature for interactive elements:
+     Deep Navy  #101D40  buttons, selected/pressed surfaces, focus outlines
+     Electric Lime #C6F500  only as a micro-accent: hover, focus and active
+                            rings, small indicators. Never as a background,
+                            for text, headings or large surfaces.
+   Signature: a lime ring with a soft lime glow, fading in smoothly.
+   Informational elements (cards, photos, text) get no interaction styling.
+   ========================================================================== */
+
+:root {
+  --qgz-navy: #101D40;
+  --qgz-navy-soft: #1B2B5C;
+  --qgz-lime: #C6F500;
+  --qgz-lime-glow: rgba(198, 245, 0, .42);
+  /* navy hairline keeps the ring visible on light glass; lime band + glow */
+  --qgz-ring: 0 0 0 1px var(--qgz-navy), 0 0 0 4px var(--qgz-lime), 0 0 18px 2px var(--qgz-lime-glow);
+  --qgz-ease: cubic-bezier(.2, .7, .3, 1);
+}
+
+/* ---------- Focus: navy outline everywhere, lime on dark surfaces ---------- */
+:focus-visible { outline: 2px solid var(--qgz-navy); outline-offset: 3px; }
+.section--charcoal :focus-visible { outline-color: var(--qgz-lime); }
+
+/* ---------- Controls that get the lime ring ---------- */
+.btn, .pz-chip, .lang-switch__link, .site-header__ig, .to-top, .hero-board__ctrl,
+.site-nav__toggle, .reg-dialog__close {
+  transition: box-shadow .25s var(--qgz-ease), transform .2s var(--qgz-ease),
+              background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.to-top { transition: opacity .25s ease, visibility .25s ease, transform .25s ease, box-shadow .25s var(--qgz-ease), background-color .2s ease, color .2s ease; }
+@media (hover: hover) {
+  .btn:hover:not(:disabled), .pz-chip:hover, .lang-switch__link:hover, .site-header__ig:hover,
+  .to-top:hover, .hero-board__ctrl:hover:not(:disabled), .site-nav__toggle:hover, .reg-dialog__close:hover {
+    box-shadow: var(--qgz-ring);
+  }
+}
+.btn:focus-visible, .pz-chip:focus-visible, .lang-switch__link:focus-visible, .site-header__ig:focus-visible,
+.to-top:focus-visible, .hero-board__ctrl:focus-visible, .site-nav__toggle:focus-visible, .reg-dialog__close:focus-visible,
+/* touch: the same feedback while the finger is down */
+.btn:active:not(:disabled), .pz-chip:active, .lang-switch__link:active, .site-header__ig:active,
+.to-top:active, .hero-board__ctrl:active:not(:disabled), .site-nav__toggle:active, .reg-dialog__close:active {
+  outline: none; box-shadow: var(--qgz-ring);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active:not(:disabled), .pz-chip:active, .hero-board__ctrl:active:not(:disabled), .to-top:active { transform: scale(.98); }
+}
+
+/* ---------- Buttons ---------- */
+.btn--primary {
+  background: var(--qgz-navy); color: #fff; border-color: var(--qgz-navy);
+  box-shadow: 0 8px 20px rgba(16, 29, 64, .22), 0 2px 8px rgba(20, 121, 255, .16);
+}
+.btn--primary:hover, .btn--primary:focus-visible, .btn--primary:active { background: var(--qgz-navy); color: #fff; }
+.btn--ghost { color: var(--qgz-navy); border-color: rgba(16, 29, 64, .28); }
+.btn--ghost:hover { background: #fff; color: var(--qgz-navy); border-color: var(--qgz-navy); }
+.btn--light:hover { background: #fff; color: var(--qgz-navy); border-color: #fff; }
+
+/* ---------- Selected / pressed states: navy surface, small lime indicator ---------- */
+.lang-switch__link[aria-current="page"] { background: var(--qgz-navy); color: #fff; }
+.pz-chip[aria-pressed="true"] { background: var(--qgz-navy); border-color: var(--qgz-navy); color: #fff; }
+.pz-chip[aria-pressed="true"]::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none;
+  background: var(--qgz-lime); box-shadow: 0 0 6px var(--qgz-lime-glow);
+}
+
+/* ---------- Icon buttons ---------- */
+.hero-board__ctrl { color: var(--qgz-navy); }
+.hero-board__ctrl:hover:not(:disabled) { border-color: var(--qgz-navy); }
+.site-header__ig:hover, .site-header__ig:focus-visible { color: var(--qgz-navy); }
+.to-top:hover { background: #fff; color: var(--qgz-navy); }
+
+/* ---------- Main navigation: small lime bar under the link ---------- */
+.site-nav__list a:not(.lang-switch__link) { position: relative; }
+.site-nav__list a:not(.lang-switch__link)::after {
+  content: ""; position: absolute; left: 0; bottom: .15rem; width: 18px; height: 3px; border-radius: 3px;
+  background: var(--qgz-lime); box-shadow: 0 0 0 1px rgba(16, 29, 64, .18), 0 0 8px var(--qgz-lime-glow);
+  opacity: 0; transform: scaleX(.3); transform-origin: left; transition: opacity .2s ease, transform .25s var(--qgz-ease);
+}
+@media (hover: hover) {
+  .site-nav__list a:not(.lang-switch__link):hover { color: var(--qgz-navy); }
+  .site-nav__list a:not(.lang-switch__link):hover::after { opacity: 1; transform: none; }
+}
+.site-nav__list a:not(.lang-switch__link):focus-visible::after,
+.site-nav__list a:not(.lang-switch__link):active::after { opacity: 1; transform: none; }
+@media (max-width: 1023px) { .site-nav__list a:not(.lang-switch__link)::after { bottom: .55rem; width: 24px; } }
+
+/* ---------- Text links: navy text, lime underline on hover/focus/touch ---------- */
+.text-link, .hero-board__links a, .hero-board__continue, .event__partner, .site-footer a, .legal__body a, .collab__contact a {
+  text-decoration-line: underline; text-underline-offset: .25em;
+  transition: color .2s ease, text-decoration-color .2s ease, text-decoration-thickness .2s ease;
+}
+@media (hover: hover) {
+  .text-link:hover, .hero-board__links a:hover, .hero-board__continue:hover, .event__partner:hover,
+  .site-footer a:hover, .legal__body a:hover, .collab__contact a:hover {
+    color: var(--qgz-navy); text-decoration-color: var(--qgz-lime); text-decoration-thickness: 3px;
+  }
+}
+.text-link:focus-visible, .hero-board__links a:focus-visible, .hero-board__continue:focus-visible, .event__partner:focus-visible,
+.site-footer a:focus-visible, .legal__body a:focus-visible, .collab__contact a:focus-visible,
+.text-link:active, .hero-board__links a:active, .hero-board__continue:active, .event__partner:active,
+.site-footer a:active, .legal__body a:active, .collab__contact a:active {
+  color: var(--qgz-navy); text-decoration-color: var(--qgz-lime); text-decoration-thickness: 3px; border-radius: 2px;
+}
+/* Footer links are plain until hovered */
+.site-footer a { text-decoration-color: transparent; }
+.site-footer .text-link { text-decoration-color: currentColor; }
+
+/* ---------- Forms: navy border, lime focus ring ---------- */
+.reg-field input:focus, .reg-field select:focus, .reg-field textarea:focus {
+  outline: none; border-color: var(--qgz-navy); box-shadow: 0 0 0 3px var(--qgz-lime), 0 0 14px var(--qgz-lime-glow);
+}
+.reg-none input, .reg-field--check input { accent-color: var(--qgz-navy); }
+.newsletter .reg-field--check input { accent-color: var(--qgz-lime); }
+
+/* ---------- Hero board choice cards (first use of this language) ---------- */
+.hero-board__option { --hb-navy: var(--qgz-navy); --hb-lime: var(--qgz-lime); }
+
+/* ---------- Reduced motion: same states, no movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .btn, .pz-chip, .lang-switch__link, .site-header__ig, .to-top, .hero-board__ctrl, .site-nav__toggle, .reg-dialog__close,
+  .site-nav__list a::after { transition: none; }
+  .btn:hover, .btn:active, .hero-board__ctrl:hover, .hero-board__ctrl:active { transform: none !important; }
+}
