@@ -54,3 +54,4 @@ Before every change to the website:
 | `QGZ_Website_Backup_2026-12-04_1050.zip` | `backup-2026-12-04_1050` | `b864372` | 2026-12-04 10:50 | Before larger Play/Rewind icons and autoplay 2 s after the page opens |
 | `QGZ_Website_Backup_2026-12-04_1131.zip` | `backup-2026-12-04_1131` | `5a385f3` | 2026-12-04 11:31 | Before smoother board animation, 1 s autoplay and fixed space for Black's choice |
 | `QGZ_Website_Backup_2026-12-04_1139.zip` | `backup-2026-12-04_1139` | `beb8a0e` | 2026-12-04 11:39 | Before letting pieces glide also with Reduce motion |
+| `QGZ_Website_Backup_2026-12-07_1503.zip` | `backup-2026-12-07_1503` | `beb8a0e` | 2026-12-07 15:03 | Before the editorial and UX revision (EN/DE) |
