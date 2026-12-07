@@ -788,9 +788,16 @@
   };
   var docTop = function (el) { return el.getBoundingClientRect().top + window.pageYOffset; };
 
+  // Reading line: below the header and the scroll padding that menu links use
+  // (otherwise a section reached from the menu counts as the one before it),
+  // plus a small margin.
+  var readOffset = function () {
+    var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    return Math.max(headerH(), pad) + 24;
+  };
   function currentPlace() {
     if (window.pageYOffset < 20) return "";
-    var line = window.pageYOffset + headerH() + 1, found = null;
+    var line = window.pageYOffset + readOffset(), found = null;
     sections().forEach(function (s) { if (docTop(s) <= line) found = s; });
     if (!found) return "";
     var frac = (line - docTop(found)) / Math.max(found.offsetHeight, 1);
@@ -813,7 +820,7 @@
   var frac = parseFloat(m[2]), moved = false;
   function restore() {
     if (moved) return;
-    var y = docTop(target) + frac * target.offsetHeight - headerH() - 1;
+    var y = docTop(target) + frac * target.offsetHeight - readOffset();
     window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: "instant" });
   }
   ["wheel", "touchstart", "keydown"].forEach(function (ev) {
