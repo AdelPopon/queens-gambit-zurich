@@ -31,10 +31,10 @@
   min-height: 44px; padding: .5rem 1rem; border-radius: 999px;
   border: 1px solid rgba(57, 73, 171, .22); background: rgba(255, 255, 255, .7);
   color: var(--g-ink); font: 600 .92rem/1.2 var(--font-body); cursor: pointer;
-  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .25s ease, transform .2s ease;
 }
-.pz-chip:hover { border-color: var(--g-indigo); }
-.pz-chip[aria-pressed="true"] { background: var(--g-indigo); border-color: var(--g-indigo); color: #fff; }
+.pz-chip:hover { border-color: var(--qgz-navy, var(--g-indigo)); }
+.pz-chip[aria-pressed="true"] { background: var(--qgz-navy, var(--g-indigo)); border-color: var(--qgz-navy, var(--g-indigo)); color: #fff; }
 .pz-chip__n { font-weight: 500; opacity: .7; font-size: .8rem; }
 .pz-levels { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
 .pz-levels__label { font-size: var(--fs-small); color: var(--muted); margin-right: .25rem; }
