@@ -20,7 +20,9 @@ test("collection passes the shared validator (positions, lines, mates, answers, 
 
 test("collection basics", () => {
   assert.equal(col.version, 2);
-  assert.ok(col.puzzles.length >= 50, "at least 50 exercises");
+  assert.ok(col.puzzles.length >= 121, "at least 121 exercises");
+  const by = t => col.puzzles.filter(p => p.track === t).length;
+  assert.ok(by("principles") >= 15 && by("openings") >= 52 && by("tactics") >= 54, "every path keeps its exercises");
   const ids = col.puzzles.map(p => p.id);
   assert.equal(new Set(ids).size, ids.length, "ids are unique");
   col.tracks.forEach(t => {

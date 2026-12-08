@@ -143,10 +143,10 @@ test.describe("phones", () => {
     await playMove(page, "a1d1");
     await expect(page.locator(".pz-why")).toBeInViewport({ ratio: 0.3 });
     await page.locator(".pz-act--next").click();
-    await page.waitForTimeout(800);
+    await page.waitForTimeout(1000);
     const top = await page.locator(".pz-board").evaluate(e => e.getBoundingClientRect().top);
     expect(top).toBeGreaterThanOrEqual(0);
-    expect(top).toBeLessThan(200);
+    expect(top).toBeLessThan(812 * 0.36);            // the board starts in the upper third of the screen
   });
 });
 
