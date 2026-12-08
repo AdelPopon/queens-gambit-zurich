@@ -1,5 +1,5 @@
 /* QGZ Chess Puzzles: the puzzle page (/en/puzzles/, /aufgaben/).
-   Three learning paths (tracks) with topics, exercises taught the Socratic
+   Four learning paths (tracks) with topics, exercises taught the Socratic
    way (questions first, then hints, then the solution) and a class mode for
    group lessons on a projector.
 

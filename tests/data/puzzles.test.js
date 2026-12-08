@@ -20,9 +20,9 @@ test("collection passes the shared validator (positions, lines, mates, answers, 
 
 test("collection basics", () => {
   assert.equal(col.version, 2);
-  assert.ok(col.puzzles.length >= 121, "at least 121 exercises");
+  assert.ok(col.puzzles.length >= 176, "at least 176 exercises");
   const by = t => col.puzzles.filter(p => p.track === t).length;
-  assert.ok(by("principles") >= 15 && by("openings") >= 52 && by("tactics") >= 54, "every path keeps its exercises");
+  assert.ok(by("principles") >= 35 && by("openings") >= 52 && by("tactics") >= 64 && by("endgames") >= 25, "every path keeps its exercises");
   const ids = col.puzzles.map(p => p.id);
   assert.equal(new Set(ids).size, ids.length, "ids are unique");
   col.tracks.forEach(t => {
@@ -191,4 +191,45 @@ test("guided sequences: prompts only between the learner's moves", () => {
     assert.ok(mine >= 2 && mine <= 3, `${p.id}: 2-3 moves for the learner`);
     assert.ok(p.prompts.length <= mine - 1, `${p.id}: one prompt per opponent reply at most`);
   });
+});
+
+test("category structure: four paths, openings unchanged, new topics with at least 5 exercises each", () => {
+  const ids = col.tracks.map(t => t.id);
+  assert.deepEqual(ids, ["principles", "openings", "tactics", "endgames"]);
+  const topics = id => col.tracks.find(t => t.id === id).topics.map(tp => tp.id);
+  assert.deepEqual(topics("openings"), ["italian", "queens-gambit", "sicilian", "french-caro", "london", "flexibility"], "openings untouched");
+  assert.deepEqual(topics("principles"), ["centre", "development", "king", "activity", "plans", "structure", "prophylaxis", "sacrifice", "conversion"]);
+  assert.deepEqual(topics("tactics"), ["safety", "mate", "fork", "lines", "discovered", "defence", "combos", "deflection", "removal"]);
+  assert.deepEqual(topics("endgames"), ["opposition", "pawn-endings", "rook-endings", "minor-endings", "technique"]);
+  const NEW = { principles: ["structure", "prophylaxis", "sacrifice", "conversion"], tactics: ["deflection", "removal"],
+    endgames: ["opposition", "pawn-endings", "rook-endings", "minor-endings", "technique"] };
+  let total = 0;
+  Object.entries(NEW).forEach(([tr, list]) => list.forEach(tp => {
+    const n = col.puzzles.filter(p => p.track === tr && p.topic === tp).length;
+    assert.ok(n >= 5, `${tr}/${tp}: at least 5 exercises (has ${n})`);
+    total += n;
+  }));
+  assert.ok(total >= 55, "at least 55 exercises in the new topics");
+  col.tracks.forEach(t => {
+    texts(t.title, `track ${t.id}`, []); 
+    ["en", "de"].forEach(l => { assert.ok(t.title[l] && t.intro[l], `track ${t.id} ${l}`); t.topics.forEach(tp => assert.ok(tp.title[l], `topic ${tp.id} ${l}`)); });
+  });
+  const eg = col.tracks.find(t => t.id === "endgames");
+  assert.equal(eg.title.en, "Endgames: Logic Over Theory");
+  assert.equal(eg.title.de, "Endspiele: Logik statt Theorie");
+});
+
+test("new topics teach the Socratic way and use good vs best moves and guided sequences", () => {
+  const NEWT = ["structure", "prophylaxis", "sacrifice", "conversion", "deflection", "removal", "opposition", "pawn-endings", "rook-endings", "minor-endings", "technique"];
+  const fresh = col.puzzles.filter(p => NEWT.includes(p.topic));
+  fresh.forEach(p => {
+    assert.ok((p.questions || []).length >= 1, `${p.id}: at least one guiding question`);
+    assert.ok((p.hints || []).length >= 1, `${p.id}: at least one hint`);
+    assert.ok(p.takeaway && p.takeaway.en && p.takeaway.de, `${p.id}: short rule at the end`);
+  });
+  const withGood = fresh.filter(p => (p.answer.goodMoves || []).length && p.answer.whyBest);
+  assert.ok(withGood.length >= 8, `good vs best with "why better" question in new topics (${withGood.length})`);
+  const tricky = ["sacrifice", "conversion", "technique", "deflection", "removal"];
+  tricky.forEach(tp => assert.ok(fresh.some(p => p.topic === tp && ((p.answer.goodMoves || []).length || p.answer.explore || p.prompts)), `${tp}: has good-move, explore or guided exercises`));
+  assert.ok(fresh.filter(p => p.prompts).length >= 10, "guided 2-3 move sequences in new topics");
 });
