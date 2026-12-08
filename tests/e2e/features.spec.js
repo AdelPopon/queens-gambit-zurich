@@ -96,8 +96,9 @@ test.describe("class mode", () => {
     await page.keyboard.press("b");
     await expect(page.locator(".pz--textoff")).toHaveCount(1);
     await page.keyboard.press("b");
+    const before = await page.locator(".pz-title").textContent();
     await page.keyboard.press("ArrowRight");
-    await expect(page.locator(".pz-title")).not.toHaveText(/ladder/i);
+    await expect(page.locator(".pz-title")).not.toHaveText(before);
     await page.keyboard.press("Escape");
     await expect(page.locator(".pz--class")).toHaveCount(0);
   });

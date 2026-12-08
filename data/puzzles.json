@@ -579,8 +579,8 @@
     "f1c4"
    ],
    "title": {
-    "en": "Danger on f7",
-    "de": "Gefahr auf f7"
+    "en": "Danger near the king",
+    "de": "Gefahr beim König"
    },
    "task": {
     "en": "White's queen and bishop both aim at f7. Find a move that stops the threat.",
@@ -1095,8 +1095,8 @@
    "level": 2,
    "fen": "r4rk1/p4ppp/1pn1bn2/2p5/4P3/2N1BN2/PPP2PPP/R4RK1 w - - 0 1",
    "title": {
-    "en": "The open file",
-    "de": "Die offene Linie"
+    "en": "A useful rook move",
+    "de": "Ein nützlicher Turmzug"
    },
    "task": {
     "en": "The queens are gone and there is no tactic. Find the most useful rook move.",
@@ -1221,8 +1221,8 @@
     "de": "Abgelehntes Damengambit"
    },
    "title": {
-    "en": "The locked bishop",
-    "de": "Der eingesperrte Läufer"
+    "en": "The problem piece",
+    "de": "Die Problemfigur"
    },
    "task": {
     "en": "Black has developed almost everything. Tap the Black piece that is hardest to bring into play.",
@@ -1478,8 +1478,8 @@
    "level": 2,
    "fen": "8/8/4k3/8/8/3K4/4P3/8 w - - 0 1",
    "title": {
-    "en": "The king in the endgame",
-    "de": "Der König im Endspiel"
+    "en": "Winning with the extra pawn",
+    "de": "Mit dem Mehrbauern gewinnen"
    },
    "task": {
     "en": "White wants to win with the extra pawn. Which move is right?",
@@ -1812,8 +1812,8 @@
     "de": "Italienische Partie"
    },
    "title": {
-    "en": "Italian Game 3: aim at f7",
-    "de": "Italienisch 3: Ziel f7"
+    "en": "Italian Game 3: finding the weak point",
+    "de": "Italienisch 3: Den schwachen Punkt finden"
    },
    "task": {
     "en": "You are White. Put your bishop on the square from which it aims at Black's weakest point.",
@@ -2260,8 +2260,8 @@
     "de": "Italienisch, Zweispringerspiel im Nachzuge"
    },
    "title": {
-    "en": "Italian Game 7: the knight attacks f7",
-    "de": "Italienisch 7: Der Springer greift f7 an"
+    "en": "Italian Game 7: the knight jumps in",
+    "de": "Italienisch 7: Der Springer springt herein"
    },
    "task": {
     "en": "You are Black. White's knight and bishop attack f7. Which move stops the danger?",
@@ -2863,8 +2863,8 @@
     "de": "Abgelehntes Damengambit"
    },
    "title": {
-    "en": "Queen's Gambit Declined: the pin",
-    "de": "Abgelehntes Damengambit: Die Fesselung"
+    "en": "Queen's Gambit Declined: what does the bishop do?",
+    "de": "Abgelehntes Damengambit: Was macht der Läufer?"
    },
    "task": {
     "en": "You are Black. What does White's bishop on g5 do?",
@@ -2976,8 +2976,8 @@
     "de": "Abgelehntes Damengambit"
    },
    "title": {
-    "en": "The Elephant Trap",
-    "de": "Die Elefantenfalle"
+    "en": "Queen's Gambit Declined: is the pawn really free?",
+    "de": "Abgelehntes Damengambit: Ist der Bauer wirklich gratis?"
    },
    "task": {
     "en": "You are Black. White just took a pawn on d5 with the knight. Is it really free? Find the punishment.",
@@ -3063,8 +3063,8 @@
     }
    ],
    "explanation": {
-    "en": "6...Nxd5! gives the queen: 7.Bxd8 Bb4+ 8.Qd2 Bxd2+ 9.Kxd2 Kxd8, and Black has won a piece. White thought the knight on f6 was pinned, but the check on b4 made the pin worthless.",
-    "de": "6...Sxd5! gibt die Dame: 7.Lxd8 Lb4+ 8.Dd2 Lxd2+ 9.Kxd2 Kxd8, und Schwarz hat eine Figur gewonnen. Weiss dachte, der Springer f6 sei gefesselt, aber das Schach auf b4 macht die Fesselung wertlos."
+    "en": "6...Nxd5! gives the queen: 7.Bxd8 Bb4+ 8.Qd2 Bxd2+ 9.Kxd2 Kxd8, and Black has won a piece. White thought the knight on f6 was pinned, but the check on b4 made the pin worthless. This trap is called the Elephant Trap.",
+    "de": "6...Sxd5! gibt die Dame: 7.Lxd8 Lb4+ 8.Dd2 Lxd2+ 9.Kxd2 Kxd8, und Schwarz hat eine Figur gewonnen. Weiss dachte, der Springer f6 sei gefesselt, aber das Schach auf b4 macht die Fesselung wertlos. Diese Falle heisst Elefantenfalle."
    },
    "takeaway": {
     "en": "A pin can be broken by a check.",
@@ -3193,8 +3193,8 @@
     "de": "Philidor-Verteidigung"
    },
    "title": {
-    "en": "Not 2...Nc6, but 2...d6",
-    "de": "Nicht 2...Sc6, sondern 2...d6"
+    "en": "When Black leaves your preparation",
+    "de": "Wenn Schwarz deine Vorbereitung verlässt"
    },
    "task": {
     "en": "You prepared the Italian Game, but Black played 2...d6. Find a move that makes sense now.",
@@ -3517,8 +3517,8 @@
     "de": "Skandinavische Verteidigung"
    },
    "title": {
-    "en": "1...d5 instead of 1...e5",
-    "de": "1...d5 statt 1...e5"
+    "en": "A surprise on move one",
+    "de": "Eine Überraschung im ersten Zug"
    },
    "task": {
     "en": "You expected 1...e5, but Black attacks your pawn at once with 1...d5. Find a good answer.",
@@ -4365,8 +4365,8 @@
    "level": 1,
    "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
    "title": {
-    "en": "Back-rank mate",
-    "de": "Grundreihenmatt"
+    "en": "Mate in one: a king behind its pawns",
+    "de": "Matt in einem Zug: ein König hinter seinen Bauern"
    },
    "task": {
     "en": "Checkmate in one move.",
@@ -4408,8 +4408,8 @@
     "mate": true
    },
    "explanation": {
-    "en": "Rd8 is mate: the king cannot escape because its own pawns block f7, g7 and h7, and the rook controls the whole back row.",
-    "de": "Td8 ist matt: Der König kann nicht fliehen, weil die eigenen Bauern f7, g7 und h7 versperren, und der Turm die ganze Grundreihe kontrolliert."
+    "en": "Rd8 is mate: the king cannot escape because its own pawns block f7, g7 and h7, and the rook controls the whole back row. This is a back-rank mate.",
+    "de": "Td8 ist matt: Der König kann nicht fliehen, weil die eigenen Bauern f7, g7 und h7 versperren, und der Turm die ganze Grundreihe kontrolliert. Das ist ein Grundreihenmatt."
    },
    "takeaway": {
     "en": "A king behind its own pawns can be mated on the back row.",
@@ -4606,8 +4606,8 @@
     "g8f6"
    ],
    "title": {
-    "en": "The Scholar's Mate",
-    "de": "Das Schäfermatt"
+    "en": "Black forgot something",
+    "de": "Schwarz hat etwas vergessen"
    },
    "task": {
     "en": "Black forgot to protect f7. Checkmate in one move.",
@@ -4660,8 +4660,8 @@
     "mate": true
    },
    "explanation": {
-    "en": "Qxf7 is mate: the bishop on c4 protects the queen, and the black king has no free square. This is why f7 needs protection early in the game.",
-    "de": "Dxf7 ist matt: Der Läufer c4 deckt die Dame, und der schwarze König hat kein freies Feld. Darum braucht f7 früh im Spiel Schutz."
+    "en": "Qxf7 is mate: the bishop on c4 protects the queen, and the black king has no free square. This is why f7 needs protection early in the game. This is the Scholar's Mate.",
+    "de": "Dxf7 ist matt: Der Läufer c4 deckt die Dame, und der schwarze König hat kein freies Feld. Darum braucht f7 früh im Spiel Schutz. Das ist das Schäfermatt."
    },
    "takeaway": {
     "en": "Know the danger on f7, for both colours.",
@@ -4675,8 +4675,8 @@
    "level": 2,
    "fen": "5rk1/5pp1/8/7Q/8/3B4/8/6K1 w - - 0 1",
    "title": {
-    "en": "Queen and bishop on h7",
-    "de": "Dame und Läufer auf h7"
+    "en": "Queen and bishop together",
+    "de": "Dame und Läufer gemeinsam"
    },
    "task": {
     "en": "Checkmate in one move.",
@@ -4801,8 +4801,8 @@
    "level": 2,
    "fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",
    "title": {
-    "en": "Smothered mate",
-    "de": "Ersticktes Matt"
+    "en": "The crowded king",
+    "de": "Der eingeengte König"
    },
    "task": {
     "en": "Checkmate in one move with the knight.",
@@ -4845,8 +4845,8 @@
     "mate": true
    },
    "explanation": {
-    "en": "Nf7 is mate: the black king is surrounded by its own pieces and cannot move. Only a knight can give this kind of mate, because it jumps.",
-    "de": "Sf7 ist matt: Der schwarze König ist von seinen eigenen Figuren umzingelt und kann nicht ziehen. Nur ein Springer kann so matt setzen, weil er springt."
+    "en": "Nf7 is mate: the black king is surrounded by its own pieces and cannot move. Only a knight can give this kind of mate, because it jumps. This is called a smothered mate.",
+    "de": "Sf7 ist matt: Der schwarze König ist von seinen eigenen Figuren umzingelt und kann nicht ziehen. Nur ein Springer kann so matt setzen, weil er springt. Das nennt man ersticktes Matt."
    },
    "takeaway": {
     "en": "A trapped king: look for a knight check.",
@@ -4860,8 +4860,8 @@
    "level": 2,
    "fen": "6k1/8/8/8/8/8/R7/1R4K1 w - - 0 1",
    "title": {
-    "en": "The ladder mate",
-    "de": "Das Treppenmatt"
+    "en": "Two rooks against the king",
+    "de": "Zwei Türme gegen den König"
    },
    "task": {
     "en": "Checkmate in two moves with your two rooks.",
@@ -4948,8 +4948,8 @@
    "level": 1,
    "fen": "r3k3/7p/8/1N6/8/8/6PP/4K3 w - - 0 1",
    "title": {
-    "en": "Knight fork",
-    "de": "Springergabel"
+    "en": "Check, and something more",
+    "de": "Schach, und noch mehr"
    },
    "task": {
     "en": "Win the rook with a knight check.",
@@ -5023,8 +5023,8 @@
    "level": 1,
    "fen": "4k3/pp3ppp/2n1n3/8/3P4/8/PP3PPP/4K2R w K - 0 1",
    "title": {
-    "en": "Pawn fork",
-    "de": "Bauerngabel"
+    "en": "One move, two targets",
+    "de": "Ein Zug, zwei Ziele"
    },
    "task": {
     "en": "One pawn move attacks two knights at once. Find it.",
@@ -5088,8 +5088,8 @@
    "level": 2,
    "fen": "2q3k1/p5pp/8/3N4/8/8/P5PP/6K1 w - - 0 1",
    "title": {
-    "en": "Royal fork",
-    "de": "Königsgabel"
+    "en": "The queen in danger",
+    "de": "Die Dame in Gefahr"
    },
    "task": {
     "en": "Win the queen with a knight check.",
@@ -5142,8 +5142,8 @@
     }
    ],
    "explanation": {
-    "en": "Ne7+ attacks the king on g8 and the queen on c8. After the king moves, Nxc8 wins the queen.",
-    "de": "Se7+ greift den König g8 und die Dame c8 an. Nach dem Königszug gewinnt Sxc8 die Dame."
+    "en": "Ne7+ attacks the king on g8 and the queen on c8. After the king moves, Nxc8 wins the queen. A fork of king and queen is called a royal fork.",
+    "de": "Se7+ greift den König g8 und die Dame c8 an. Nach dem Königszug gewinnt Sxc8 die Dame. Eine Gabel von König und Dame heisst Königsgabel."
    },
    "takeaway": {
     "en": "Look for knight checks that attack a second piece.",
@@ -5157,8 +5157,8 @@
    "level": 2,
    "fen": "1r5k/8/8/8/8/8/8/4Q1K1 w - - 0 1",
    "title": {
-    "en": "Queen fork",
-    "de": "Damengabel"
+    "en": "A check with a bonus",
+    "de": "Ein Schach mit Zugabe"
    },
    "task": {
     "en": "Win the rook with a queen check.",
@@ -5240,8 +5240,8 @@
     "de": "Italienisch, Zweispringerspiel im Nachzuge"
    },
    "title": {
-    "en": "Attack on f7",
-    "de": "Angriff auf f7"
+    "en": "Black's last move",
+    "de": "Der letzte Zug von Schwarz"
    },
    "task": {
     "en": "Black's last move ...d6 did nothing against your threat. Win material on f7.",
@@ -5311,8 +5311,8 @@
    "level": 2,
    "fen": "4k3/8/8/4n3/8/8/5P2/4R1K1 w - - 0 1",
    "title": {
-    "en": "The pinned knight",
-    "de": "Der gefesselte Springer"
+    "en": "A knight that cannot move",
+    "de": "Ein Springer, der nicht ziehen kann"
    },
    "task": {
     "en": "Black's knight cannot move. Win it.",
@@ -5368,8 +5368,8 @@
     ]
    },
    "explanation": {
-    "en": "The knight on e5 is pinned: if it moved, your rook would give check to the king, and that is not allowed. f4 attacks it with a pawn, and the knight cannot run away.",
-    "de": "Der Springer e5 ist gefesselt: Wenn er zöge, würde dein Turm dem König Schach geben, und das ist nicht erlaubt. f4 greift ihn mit einem Bauern an, und der Springer kann nicht fliehen."
+    "en": "The knight on e5 is pinned: if it moved, your rook would give check to the king, and that is not allowed. f4 attacks it with a pawn, and the knight cannot run away. This is called a pin.",
+    "de": "Der Springer e5 ist gefesselt: Wenn er zöge, würde dein Turm dem König Schach geben, und das ist nicht erlaubt. f4 greift ihn mit einem Bauern an, und der Springer kann nicht fliehen. Das nennt man Fesselung."
    },
    "takeaway": {
     "en": "Attack pinned pieces: they cannot run.",
@@ -5383,8 +5383,8 @@
    "level": 2,
    "fen": "4k3/8/2n5/1B6/3P4/8/8/4K3 w - - 0 1",
    "title": {
-    "en": "Pin and win",
-    "de": "Fesseln und gewinnen"
+    "en": "The helpless knight",
+    "de": "Der hilflose Springer"
    },
    "task": {
     "en": "Your bishop pins the knight to the king. Win the knight.",
@@ -5440,8 +5440,8 @@
    "level": 2,
    "fen": "4q3/8/8/4k3/8/8/8/K6R w - - 0 1",
    "title": {
-    "en": "The skewer",
-    "de": "Der Spiess"
+    "en": "A check that wins",
+    "de": "Ein Schach, das gewinnt"
    },
    "task": {
     "en": "Give a check that wins Black's queen.",
@@ -5516,8 +5516,8 @@
    "level": 3,
    "fen": "6k1/p5pp/8/4q3/8/8/PP2B1PP/4R1K1 w - - 0 1",
    "title": {
-    "en": "Discovered attack",
-    "de": "Abzugsangriff"
+    "en": "The bishop in the way",
+    "de": "Der Läufer im Weg"
    },
    "task": {
     "en": "Your bishop blocks your rook. Move it with check and win the queen.",
@@ -5576,8 +5576,8 @@
     ]
    },
    "explanation": {
-    "en": "Bc4+ gives check, and at the same moment the rook on e1 attacks the queen on e5. Black has to deal with the check first, and White wins the queen (if Black blocks with ...Qd5, the bishop takes it).",
-    "de": "Lc4+ gibt Schach, und im selben Moment greift der Turm e1 die Dame e5 an. Schwarz muss zuerst auf das Schach reagieren, und Weiss gewinnt die Dame (zieht Schwarz mit ...Dd5 dazwischen, schlägt sie der Läufer)."
+    "en": "Bc4+ gives check, and at the same moment the rook on e1 attacks the queen on e5. Black has to deal with the check first, and White wins the queen (if Black blocks with ...Qd5, the bishop takes it). This is a discovered attack.",
+    "de": "Lc4+ gibt Schach, und im selben Moment greift der Turm e1 die Dame e5 an. Schwarz muss zuerst auf das Schach reagieren, und Weiss gewinnt die Dame (zieht Schwarz mit ...Dd5 dazwischen, schlägt sie der Läufer). Das ist ein Abzugsangriff."
    },
    "takeaway": {
     "en": "Move a piece out of the way with a threat: double attack.",
@@ -5591,8 +5591,8 @@
    "level": 3,
    "fen": "5r1k/6pp/7N/8/8/1Q6/8/6K1 w - - 0 1",
    "title": {
-    "en": "Queen sacrifice, smothered mate",
-    "de": "Damenopfer, ersticktes Matt"
+    "en": "Mate in two",
+    "de": "Matt in zwei Zügen"
    },
    "task": {
     "en": "Checkmate in two moves. You may give your queen.",
@@ -5664,8 +5664,8 @@
     }
    ],
    "explanation": {
-    "en": "Qg8+! The king cannot take because the knight on h6 protects g8, so the rook must take: Rxg8. Now the king is surrounded by its own pieces and Nf7 is smothered mate.",
-    "de": "Dg8+! Der König kann nicht schlagen, weil der Springer h6 g8 deckt, also muss der Turm nehmen: Txg8. Jetzt ist der König von eigenen Figuren umzingelt, und Sf7 ist ersticktes Matt."
+    "en": "Qg8+! The king cannot take because the knight on h6 protects g8, so the rook must take: Rxg8. Now the king is surrounded by its own pieces and Nf7 is smothered mate. A queen sacrifice followed by a smothered mate.",
+    "de": "Dg8+! Der König kann nicht schlagen, weil der Springer h6 g8 deckt, also muss der Turm nehmen: Txg8. Jetzt ist der König von eigenen Figuren umzingelt, und Sf7 ist ersticktes Matt. Ein Damenopfer, gefolgt von einem erstickten Matt."
    },
    "takeaway": {
     "en": "Force the opponent's pieces to block their own king.",
@@ -5688,8 +5688,8 @@
     "g7g6"
    ],
    "title": {
-    "en": "Légal's mate",
-    "de": "Das Seekadettenmatt"
+    "en": "Mate straight out of the opening",
+    "de": "Matt direkt aus der Eröffnung"
    },
    "task": {
     "en": "Black's bishop pins your knight to your queen. Ignore the pin and checkmate!",
@@ -5765,8 +5765,8 @@
     }
    ],
    "explanation": {
-    "en": "5.Nxe5! If Black takes the queen with 5...Bxd1?, then 6.Bxf7+ Ke7 7.Nd5 is mate: three minor pieces against an open king. (After 5...dxe5 6.Qxg4 White has won a pawn.) A pin to the queen is not absolute: you may give the queen if you get more.",
-    "de": "5.Sxe5! Nimmt Schwarz mit 5...Lxd1? die Dame, folgt 6.Lxf7+ Ke7 7.Sd5 matt: drei Leichtfiguren gegen einen offenen König. (Nach 5...dxe5 6.Dxg4 hat Weiss einen Bauern gewonnen.) Eine Fesselung an die Dame ist nicht absolut: Du darfst die Dame geben, wenn du mehr bekommst."
+    "en": "5.Nxe5! If Black takes the queen with 5...Bxd1?, then 6.Bxf7+ Ke7 7.Nd5 is mate: three minor pieces against an open king. (After 5...dxe5 6.Qxg4 White has won a pawn.) A pin to the queen is not absolute: you may give the queen if you get more. This pattern is called Légal's mate.",
+    "de": "5.Sxe5! Nimmt Schwarz mit 5...Lxd1? die Dame, folgt 6.Lxf7+ Ke7 7.Sd5 matt: drei Leichtfiguren gegen einen offenen König. (Nach 5...dxe5 6.Dxg4 hat Weiss einen Bauern gewonnen.) Eine Fesselung an die Dame ist nicht absolut: Du darfst die Dame geben, wenn du mehr bekommst. Dieses Muster heisst Seekadettenmatt."
    },
    "takeaway": {
     "en": "A pin to the queen can be broken.",

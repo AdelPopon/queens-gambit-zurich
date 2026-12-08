@@ -154,3 +154,28 @@ test("web app files: manifests, icons, service worker precache", () => {
     assert.ok(html.includes(`<link rel="manifest" href="/${slug}/manifest.webmanifest">`), "page links its manifest");
   });
 });
+
+test("titles do not give away the answer (no solution or hint squares, no solution moves)", () => {
+  const de = s => s.replace(/[NBRQK]/g, c => ({ N: "S", B: "L", R: "T", Q: "D", K: "K" })[c]);
+  const out = [];
+  col.puzzles.forEach(p => {
+    const a = p.answer, fen = P.positionOf(p), moves = [];
+    if (a.type === "move") a.lines.forEach(l => moves.push(l[0]));
+    if (a.type === "choice") a.options.filter(o => o.ok && o.move).forEach(o => moves.push(o.move));
+    const squares = a.type === "squares" ? a.squares.slice() : [];
+    // squares the hints point at (targets such as "f7") count as part of the answer too
+    (p.hints || []).forEach(h => { (h.squares || []).forEach(q => squares.push(q)); (h.arrows || []).forEach(ar => squares.push(ar.slice(2, 4))); });
+    const sans = [];
+    moves.forEach(u => {
+      squares.push(u.slice(0, 2), u.slice(2, 4));
+      const san = P.san(fen, u).replace(/[+#]/g, "");
+      sans.push(san, de(san));
+    });
+    ["en", "de"].forEach(l => {
+      const title = p.title[l];
+      squares.forEach(sq => { if (new RegExp(`(^|[^a-z0-9])${sq}([^0-9]|$)`, "i").test(title)) out.push(`${p.id} [${l}] "${title}" shows square ${sq}`); });
+      sans.forEach(sn => { if (sn.length > 1 && title.includes(sn)) out.push(`${p.id} [${l}] "${title}" shows move ${sn}`); });
+    });
+  });
+  assert.deepEqual(out, []);
+});
