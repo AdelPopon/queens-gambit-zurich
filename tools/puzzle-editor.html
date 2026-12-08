@@ -4126,6 +4126,7 @@ window.QGZ_PIECES = {
       g.appendChild(line); g.appendChild(tip); svg.appendChild(g);
     });
     this.el.appendChild(svg);
+    this.arrowSvg = svg;
   };
 
   Board.prototype.setFen = function (fen) { this.pieces = parseFen(fen); this.render(); };
@@ -4952,6 +4953,7 @@ window.QGZ_PIECES = {
     this.s = P.start(p);
     this.qShown = 0; this.hShown = 0; this.answersShown = {};
     this.whyDone = false; this.whyPicked = []; this.explainForced = false;
+    this.scrollKey = null;
     this.feedback = null; this.revealed = false; this.revealedMove = false; this.selected = null;
     this.board.setOrientation(this.s.player);
     this.board.setFen(this.s.startFen);
@@ -5057,6 +5059,7 @@ window.QGZ_PIECES = {
     });
     var focus = this.classMode && this.panel.querySelector(".pz-why, .pz-confirm, .pz-feedback");
     if (focus && focus.scrollIntoView) focus.scrollIntoView({ block: "nearest" });
+    this.phoneScroll();
     [].forEach.call(this.panel.querySelectorAll("[data-why]"), function (b) {
       b.addEventListener("click", function () { self.pickWhy(b.dataset.why); });
     });
@@ -5128,9 +5131,9 @@ window.QGZ_PIECES = {
   /* ---------------- Actions ---------------- */
   App.prototype.act = function (a) {
     var p = this.puzzle;
-    if (a === "next") return this.go(this.index + 1);
-    if (a === "prev") return this.go(this.index - 1);
-    if (a === "r") return this.load(p);
+    if (a === "next") { this.go(this.index + 1); return this.scrollToBoard(); }
+    if (a === "prev") { this.go(this.index - 1); return this.scrollToBoard(); }
+    if (a === "r") { this.load(p); return this.scrollToBoard(); }
     if (a === "f") { this.board.setOrientation(this.board.orientation === "w" ? "b" : "w"); this.markLast(P.lastMove(this.s) || (p.line && p.line[p.line.length - 1])); this.showHintMarks(); return; }
     if (a === "b") { this.textOff = !this.textOff; this.root.classList.toggle("pz--textoff", this.textOff); return this.renderActions(); }
     if (a === "l") return this.replayLine();
@@ -5352,6 +5355,34 @@ window.QGZ_PIECES = {
       else this.feedback = { kind: "ok", text: fmt(this.t.foundSq, { n: a.squares.length - this.s.found.length }) };
     }
     this.render();
+  };
+
+  /* ---------------- Phones: bring the result into view ---------------- */
+  App.prototype.isPhone = function () {
+    return !this.classMode && !this.opts.embedded && root.matchMedia && root.matchMedia("(max-width: 767px)").matches;
+  };
+  App.prototype.reduced = function () { return root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches; };
+  /* After solving, a "good move" hint, a follow-up question or the explanation:
+     scroll gently so it is visible (the Next button sits just above it). */
+  App.prototype.phoneScroll = function () {
+    var s = this.s, f = this.feedback;
+    var key = [s.done, this.needWhy(), this.whyDone, this.revealed, f && f.kind === "good" ? f.text : "", this.panel.querySelector(".pz-confirm") ? "c" : ""].join("|");
+    var interesting = s.done || this.revealed || (f && f.kind === "good") || this.panel.querySelector(".pz-confirm");
+    if (key === this.scrollKey) return;
+    this.scrollKey = key;
+    if (!interesting || !this.isPhone()) return;
+    var target = this.panel.querySelector(".pz-why, .pz-explain") || this.panel.querySelector(".pz-confirm") || this.panel.querySelector(".pz-feedback");
+    if (!target) return;
+    var behavior = this.reduced() ? "auto" : "smooth";
+    root.requestAnimationFrame(function () { target.scrollIntoView({ behavior: behavior, block: "nearest" }); });
+  };
+  /* Next exercise / Start again: back to the board. */
+  App.prototype.scrollToBoard = function () {
+    if (!this.isPhone()) return;
+    var r = this.boardEl.getBoundingClientRect();
+    var head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 68;
+    if (r.top >= head && r.top < root.innerHeight * 0.35) return;
+    root.scrollTo({ top: Math.max(0, r.top + root.pageYOffset - head - 8), behavior: this.reduced() ? "auto" : "smooth" });
   };
 
   /* ---------------- Best move: "why is it better?" ---------------- */
