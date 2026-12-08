@@ -12,7 +12,7 @@
 (function (root) {
   "use strict";
   var P = root.QGZPuzzle;
-  var KEYS = "Q A H M S R F B L";
+  var KEYS = "Q A H M S R F B L O";
 
   var UI = {
     en: {
@@ -28,6 +28,9 @@
       boardOnly: "Board only", showText: "Show text", move: "Next move", explain: "Explanation",
       fullscreen: "Full screen", keys: "Keys", empty: "No exercises match this choice.",
       loading: "Loading exercises…", error: "The exercises could not be loaded. Please reload the page.",
+      good: "Good move! Is this the only good option, or is there another one?", onlyThis: "Only this one",
+      onlyRight: "Right! This time there was only one good move.", allFound: "Well done: you found all the good moves!",
+      moreLeft: "Not quite: there is another good move. Look again.", onlyWas: "The move you found was the only good one.",
       alsoRight: "Also right", stuck: "Stuck? Ask for a question or a hint.", opening: "Opening",
       exercise: "Exercise", pick: "Choose an exercise", count: "{n} exercises", boardInput: "Moves on the board",
       on: "on", off: "off"
@@ -45,6 +48,9 @@
       boardOnly: "Nur Brett", showText: "Text zeigen", move: "Nächster Zug", explain: "Erklärung",
       fullscreen: "Vollbild", keys: "Tasten", empty: "Keine Aufgaben für diese Auswahl.",
       loading: "Aufgaben werden geladen…", error: "Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.",
+      good: "Guter Zug! Ist das die einzige gute Möglichkeit, oder gibt es noch eine?", onlyThis: "Nur dieser Zug",
+      onlyRight: "Richtig! Diesmal gab es nur einen guten Zug.", allFound: "Gut gemacht: Du hast alle guten Züge gefunden!",
+      moreLeft: "Nicht ganz: Es gibt noch einen guten Zug. Schau noch einmal.", onlyWas: "Dein gefundener Zug war der einzige gute.",
       alsoRight: "Auch richtig", stuck: "Kommst du nicht weiter? Frag nach einer Frage oder einem Tipp.", opening: "Eröffnung",
       exercise: "Aufgabe", pick: "Aufgabe wählen", count: "{n} Aufgaben", boardInput: "Züge auf dem Brett",
       on: "an", off: "aus"
@@ -314,14 +320,22 @@
 
     if (p.answer.type === "choice") {
       html += '<div class="pz-options" role="group">';
+      var explore = !!p.answer.explore, last = s.picked[s.picked.length - 1];
       p.answer.options.forEach(function (o) {
-        var picked = s.picked.indexOf(o.id) > -1, show = picked || (s.done && o.ok) || self.revealed;
+        var picked = s.picked.indexOf(o.id) > -1;
+        var show = picked || self.revealed || (!explore && s.done && o.ok);
+        // explore: only the option just clicked explains itself (unless the solution is shown)
+        var why = o.why && (explore ? (self.revealed || o.id === last) : show);
         var cls = show ? (o.ok ? " is-right" : (picked ? " is-wrong" : "")) : "";
         html += '<button type="button" class="pz-option' + cls + '" data-opt="' + esc(o.id) + '"' + (s.done || picked ? " aria-disabled=\"true\"" : "") + ">" +
           '<span class="pz-option__label">' + esc(self.tx(o.label)) + "</span>" +
-          (show && o.why ? '<span class="pz-option__why">' + esc(self.tx(o.why)) + "</span>" : "") + "</button>";
+          (why ? '<span class="pz-option__why">' + esc(self.tx(o.why)) + "</span>" : "") + "</button>";
       });
       html += "</div>";
+      if (explore && !s.done && !this.revealed && P.foundCount(s) > 0) {
+        html += '<div class="pz-confirm"><p>' + esc(t.good) + '</p><button type="button" class="btn btn--primary btn--sm pz-confirm__btn" data-only>' +
+          (this.classMode ? '<kbd class="pz-kbd" aria-hidden="true">O</kbd>' : "") + "<span>" + esc(t.onlyThis) + "</span></button></div>";
+      }
     }
 
     // Socratic questions and hints asked so far
@@ -359,12 +373,16 @@
       var o = p.answer.options.filter(function (x) { return x.id === b.dataset.opt; })[0];
       b.addEventListener("click", function () { self.pick(b.dataset.opt); });
       if (o.move) {
-        var show = function () { if (!self.s.done) self.board.setArrows([o.move]); };
-        var hide = function () { if (!self.s.done) self.board.setArrows(self.puzzle.arrows || []); };
+        var show = function () { if (!self.s.done && self.s.picked.indexOf(o.id) < 0) self.board.setArrows(self.pickedArrows().concat([o.move])); };
+        var hide = function () { if (!self.s.done) self.board.setArrows(self.pickedArrows()); };
         b.addEventListener("mouseenter", show); b.addEventListener("focus", show);
         b.addEventListener("mouseleave", hide); b.addEventListener("blur", hide);
       }
     });
+    var focus = this.classMode && this.panel.querySelector(".pz-confirm, .pz-feedback");
+    if (focus && focus.scrollIntoView) focus.scrollIntoView({ block: "nearest" });
+    var ob = this.panel.querySelector("[data-only]");
+    if (ob) ob.addEventListener("click", function () { self.confirmOnly(); });
     [].forEach.call(this.panel.querySelectorAll("[data-ans]"), function (b) {
       b.addEventListener("click", function () { self.answersShown[+b.dataset.ans] = true; self.render(); });
     });
@@ -597,7 +615,8 @@
   App.prototype.pick = function (id) {
     if (this.s.done) return;
     var r = P.choose(this.s, id);
-    if (!r.option) return;
+    if (!r.option || r.result === "none") return;
+    if (this.puzzle.answer.explore) return this.explorePicked(r);
     if (r.ok) {
       this.finish(this.revealed);
       if (r.option.move) this.board.setArrows([{ from: r.option.move.slice(0, 2), to: r.option.move.slice(2, 4), cls: "is-good" }]);
@@ -605,6 +624,36 @@
       this.feedback = { kind: "bad", text: this.s.mistakes >= 2 && this.helpStage() ? this.t.wrong + " " + this.t.stuck : this.t.wrong };
       if (r.option.move) this.board.setArrows([{ from: r.option.move.slice(0, 2), to: r.option.move.slice(2, 4), cls: "is-bad" }]);
     }
+    this.render();
+  };
+
+  /* Choice with unknown number of right answers: short feedback, keep looking. */
+  App.prototype.arrow = function (o, cls) {
+    if (o && o.move) this.board.setArrows([{ from: o.move.slice(0, 2), to: o.move.slice(2, 4), cls: cls }]);
+  };
+  /* Arrows of the options picked so far (green right, red wrong), plus the puzzle's own arrows. */
+  App.prototype.pickedArrows = function () {
+    var self = this, a = this.puzzle.answer, out = (this.puzzle.arrows || []).slice();
+    if (a.type !== "choice") return out;
+    a.options.forEach(function (o) {
+      if (o.move && self.s.picked.indexOf(o.id) > -1) out.push({ from: o.move.slice(0, 2), to: o.move.slice(2, 4), cls: o.ok ? "is-good" : "is-bad" });
+    });
+    return out;
+  };
+  App.prototype.explorePicked = function (r) {
+    var t = this.t;
+    this.board.setArrows(this.pickedArrows());
+    if (r.result === "all") { this.finish(this.revealed); this.feedback = { kind: "ok", text: t.allFound }; }
+    else if (r.result === "onlyWas") { this.finish(this.revealed); this.feedback = { kind: "bad", text: t.onlyWas }; }
+    else if (r.result === "good") this.feedback = null;
+    else this.feedback = this.s.mistakes >= 2 && !P.foundCount(this.s) && this.helpStage() ? { kind: "bad", text: t.stuck } : null;
+    this.render();
+  };
+  App.prototype.confirmOnly = function () {
+    var r = P.confirmOnly(this.s);
+    if (r.result === "none") return;
+    if (r.ok) { this.finish(this.revealed); this.feedback = { kind: "ok", text: this.t.onlyRight }; }
+    else this.feedback = { kind: "bad", text: this.t.moreLeft };
     this.render();
   };
 
@@ -669,6 +718,7 @@
     if (k.length === 1 && KEYS.indexOf(k) > -1) {
       e.preventDefault();
       if (k === "L" && !(this.puzzle.line && this.puzzle.line.length)) return;
+      if (k === "O") return this.confirmOnly();
       this.act(k.toLowerCase());
     }
   };
