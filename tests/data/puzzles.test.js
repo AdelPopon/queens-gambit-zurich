@@ -1,0 +1,156 @@
+// Data and chess checks for data/puzzles.json (node --test tests/data/).
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs");
+const path = require("path");
+const { ROOT, loadCollection, loadCore } = require("../helpers");
+
+const P = loadCore();
+const col = loadCollection();
+const Chess = globalThis.Chess;
+
+function texts(obj, where, out) {
+  if (!obj) return;
+  ["en", "de"].forEach(l => { if (!obj[l] || !String(obj[l]).trim()) out.push(`${where}: ${l} missing`); });
+}
+
+test("collection passes the shared validator (positions, lines, mates, answers, EN/DE)", () => {
+  assert.deepEqual(P.validateCollection(col), []);
+});
+
+test("collection basics", () => {
+  assert.equal(col.version, 2);
+  assert.ok(col.puzzles.length >= 50, "at least 50 exercises");
+  const ids = col.puzzles.map(p => p.id);
+  assert.equal(new Set(ids).size, ids.length, "ids are unique");
+  col.tracks.forEach(t => {
+    assert.ok(col.puzzles.some(p => p.track === t.id), `track ${t.id} has exercises`);
+    t.topics.forEach(tp => assert.ok(col.puzzles.some(p => p.track === t.id && p.topic === tp.id), `topic ${t.id}/${tp.id} has exercises`));
+  });
+});
+
+test("every text exists in English and German (also new fields)", () => {
+  const out = [];
+  col.puzzles.forEach(p => {
+    ["title", "task", "explanation"].forEach(k => texts(p[k], `${p.id}.${k}`, out));
+    ["takeaway", "opening"].forEach(k => texts(p[k], `${p.id}.${k}`, out));
+    (p.questions || []).forEach((q, i) => { texts(q.q, `${p.id}.q${i}`, out); texts(q.a, `${p.id}.a${i}`, out); });
+    (p.hints || []).forEach((h, i) => texts(h.text, `${p.id}.hint${i}`, out));
+    Object.entries(p.feedback || {}).forEach(([m, t]) => texts(t, `${p.id}.feedback.${m}`, out));
+    (p.steps || []).forEach((st, i) => texts(st, `${p.id}.step${i}`, out));
+    const a = p.answer;
+    (a.options || []).forEach(o => { texts(o.label, `${p.id}.${o.id}.label`, out); texts(o.why, `${p.id}.${o.id}.why`, out); });
+    (a.goodMoves || []).forEach(g => texts(g.text, `${p.id}.good.${g.move}`, out));
+    if (a.whyBest) { texts(a.whyBest.q, `${p.id}.whyBest`, out); a.whyBest.options.forEach(o => { texts(o.label, `${p.id}.whyBest.${o.id}`, out); texts(o.why, `${p.id}.whyBest.${o.id}.why`, out); }); }
+  });
+  assert.deepEqual(out, []);
+});
+
+test("every position is a legal chess position with the learner to move", () => {
+  col.puzzles.forEach(p => {
+    const fen = P.positionOf(p);
+    const c = new Chess(fen);
+    assert.ok(!c.isGameOver(), `${p.id}: game not over`);
+  });
+});
+
+test("every solution line can be played to the end, any reply included (3 runs)", () => {
+  col.puzzles.filter(p => p.answer.type === "move").forEach(p => {
+    p.answer.lines.forEach((line, li) => {
+      for (let run = 0; run < 3; run++) {
+        const s = P.start(Object.assign({}, p, { answer: Object.assign({}, p.answer, { lines: [line] }) }));
+        let guard = 0;
+        while (!s.done && guard++ < 30) {
+          const mv = P.nextSolutionMove(s);
+          assert.ok(mv, `${p.id} line ${li + 1}: next move exists`);
+          const r = P.tryMove(s, mv);
+          assert.ok(r.ok, `${p.id} line ${li + 1}: ${mv} accepted`);
+        }
+        assert.ok(s.done, `${p.id} line ${li + 1}: solved`);
+        if (p.answer.mate) assert.ok(s.chess.isCheckmate(), `${p.id}: ends in mate`);
+      }
+    });
+  });
+});
+
+test("good moves are legal, not solutions, and keep the exercise open", () => {
+  const withGood = col.puzzles.filter(p => (p.answer.goodMoves || []).length);
+  assert.ok(withGood.length >= 3, "some exercises use good vs best moves");
+  withGood.forEach(p => {
+    const firsts = p.answer.lines.map(l => l[0]);
+    p.answer.goodMoves.forEach(g => {
+      assert.ok(!firsts.includes(g.move), `${p.id}: ${g.move} is not also a solution`);
+      const s = P.start(p);
+      const fen = P.fen(s);
+      const r = P.tryMove(s, g.move);
+      assert.equal(r.reason, "good", `${p.id}: ${g.move} is reported as a good move`);
+      assert.equal(P.fen(s), fen, `${p.id}: position unchanged`);
+      assert.equal(s.mistakes, 0, `${p.id}: not counted as a mistake`);
+      assert.ok(!s.done, `${p.id}: still open`);
+    });
+    if (p.answer.whyBest) assert.ok(p.answer.whyBest.options.filter(o => o.ok).length === 1, `${p.id}: one right whyBest answer`);
+  });
+});
+
+test("wrong first moves are rejected and counted", () => {
+  col.puzzles.filter(p => p.answer.type === "move").forEach(p => {
+    const s = P.start(p);
+    const ok = new Set(p.answer.lines.map(l => l[0]).concat((p.answer.goodMoves || []).map(g => g.move)));
+    const wrong = s.chess.moves({ verbose: true }).map(m => m.from + m.to + (m.promotion || ""))
+      .filter(u => !ok.has(u) && !(p.answer.mate && (() => { const c = new Chess(P.fen(s)); c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); return c.isCheckmate(); })()));
+    if (!wrong.length) return;
+    const r = P.tryMove(s, wrong[0]);
+    assert.equal(r.ok, false, `${p.id}: ${wrong[0]} rejected`);
+    assert.equal(r.reason, "wrong", `${p.id}: reported as wrong`);
+    assert.equal(s.mistakes, 1);
+  });
+});
+
+test("choice exercises: normal and explore logic", () => {
+  col.puzzles.filter(p => p.answer.type === "choice").forEach(p => {
+    const a = p.answer, oks = a.options.filter(o => o.ok), bad = a.options.filter(o => !o.ok);
+    a.options.forEach(o => { if (o.move) assert.ok(new Chess(P.positionOf(p)).moves({ verbose: true }).some(m => m.from + m.to === o.move.slice(0, 4)), `${p.id}: ${o.move} legal`); });
+    let s = P.start(p);
+    if (bad.length) { const r = P.choose(s, bad[0].id); assert.equal(r.ok, false); assert.ok(!s.done || a.explore, `${p.id}: wrong option keeps it open`); }
+    s = P.start(p);
+    if (!a.explore) { assert.ok(P.choose(s, oks[0].id).ok); assert.ok(s.done); return; }
+    const r1 = P.choose(s, oks[0].id);
+    assert.ok(r1.ok && !s.done, `${p.id}: first right option does not close an explore exercise`);
+    if (oks.length === 1) {
+      assert.equal(P.confirmOnly(s).result, "only", `${p.id}: "Only this one" confirms the single answer`);
+    } else {
+      assert.equal(P.confirmOnly(s).result, "more", `${p.id}: "Only this one" too early`);
+      oks.slice(1).forEach(o => P.choose(s, o.id));
+    }
+    assert.ok(s.done, `${p.id}: solved`);
+  });
+});
+
+test("squares exercises", () => {
+  col.puzzles.filter(p => p.answer.type === "squares").forEach(p => {
+    const s = P.start(p);
+    const other = ["a1", "h8", "a8", "h1", "d1"].find(q => !p.answer.squares.includes(q));
+    assert.equal(P.tap(s, other).ok, false);
+    p.answer.squares.forEach(q => P.tap(s, q));
+    assert.ok(s.done, `${p.id}: solved`);
+  });
+});
+
+test("web app files: manifests, icons, service worker precache", () => {
+  [["en/puzzles", "en"], ["aufgaben", "de-CH"]].forEach(([slug, lang]) => {
+    const m = JSON.parse(fs.readFileSync(path.join(ROOT, slug, "manifest.webmanifest"), "utf8"));
+    assert.equal(m.start_url, `/${slug}/`); assert.equal(m.scope, `/${slug}/`); assert.equal(m.lang, lang);
+    assert.equal(m.display, "standalone");
+    assert.ok(m.icons.some(i => i.sizes === "192x192") && m.icons.some(i => i.sizes === "512x512"), "192 and 512 icons");
+    m.icons.forEach(i => assert.ok(fs.existsSync(path.join(ROOT, i.src)), `icon ${i.src} exists`));
+    const sw = fs.readFileSync(path.join(ROOT, slug, "sw.js"), "utf8");
+    const list = JSON.parse(sw.match(/PRECACHE = (\[[\s\S]*?\]);/)[1]);
+    assert.ok(list.includes("/data/puzzles.json"));
+    list.forEach(u => {
+      const f = path.join(ROOT, u.split("?")[0], u.endsWith("/") ? "index.html" : "");
+      assert.ok(fs.existsSync(f), `precached ${u} exists`);
+    });
+    const html = fs.readFileSync(path.join(ROOT, slug, "index.html"), "utf8");
+    assert.ok(html.includes(`<link rel="manifest" href="/${slug}/manifest.webmanifest">`), "page links its manifest");
+  });
+});

@@ -2,3 +2,8 @@ __pycache__/
 
 # Python packages (never part of the website)
 *.whl
+
+# Test tooling (never part of the website)
+node_modules/
+test-results/
+playwright-report/
