@@ -1,7 +1,7 @@
 {
  "name": "QGZ Schachaufgaben",
  "short_name": "QGZ Aufgaben",
- "description": "Kostenlose Schachaufgaben von Queen's Gambit Zürich: strategische Prinzipien und Pläne, wichtige Eröffnungen von beiden Seiten und Taktik Schritt für Schritt mit Fragen und Tipps. Klassenmodus für Gruppenunterricht. Ohne Konto.",
+ "description": "Kostenlose Schachaufgaben von Queen's Gambit Zürich: strategische Prinzipien und Pläne, wichtige Eröffnungen von beiden Seiten, Taktik Schritt für Schritt und Endspiele mit Logik, mit Fragen und Tipps. Klassenmodus für Gruppenunterricht. Ohne Konto.",
  "lang": "de-CH",
  "start_url": "/aufgaben/",
  "scope": "/aufgaben/",

@@ -3,13 +3,14 @@
 Public pages: `/aufgaben/` (German) and `/en/puzzles/` (English).
 Exercises: `data/puzzles.json` (format version 2). Editor: `tools/puzzle-editor.html`.
 
-## Three learning paths
+## Four learning paths
 
 | Path (`track`) | Topics | Idea |
 |---|---|---|
-| `principles` Principles and Plans | centre, development, king, activity, plans | What to do when there is no tactic: centre, development, king safety, active pieces, simple plans |
+| `principles` Principles and Plans | centre, development, king, activity, plans, structure, prophylaxis, sacrifice, conversion | What to do when there is no tactic: centre, development, king safety, active pieces, simple plans, pawn structure and weak squares, prophylaxis, positional sacrifices and compensation, converting advantages |
 | `openings` Openings: Understand, Don't Memorise | italian, queens-gambit, sicilian, french-caro, london, flexibility | Italian Game, Queen's Gambit, Sicilian, French, Caro-Kann and London from both sides: the plan behind the moves, the right answers, and what to do when the opponent leaves your preparation (early queen attacks, Petroff, King's Gambit, moving one piece twice) |
-| `tactics` Tactics, Step by Step | safety, mate, fork, lines, discovered, defence, combos | Loose pieces and threats, mating patterns, forks and double attacks, pins and skewers, discovered attacks and checks, active defence and counterattack, first combinations |
+| `tactics` Tactics, Step by Step | safety, mate, fork, lines, discovered, defence, combos, deflection, removal | Loose pieces and threats, mating patterns, forks and double attacks, pins and skewers, discovered attacks and checks, active defence and counterattack, first combinations, deflection and decoy, removing the defender |
+| `endgames` Endgames: Logic Over Theory | opposition, pawn-endings, rook-endings, minor-endings, technique | King activity and opposition, pawn endgames and promotion (square rule, key squares, races), rook endgames (rook behind the passed pawn, Philidor, Lucena), minor piece endgames (wrong bishop, opposite bishops, knight against pawn), practical technique (stalemate, tempo, simplifying) |
 
 Every exercise is taught the Socratic way: the help button first asks the
 **questions** (each can have an answer the learner reveals), then gives the

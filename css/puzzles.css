@@ -18,7 +18,8 @@
 
 /* ---------- Learning paths ---------- */
 .pz-tracks { display: grid; gap: .6rem; margin-bottom: .6rem; }
-@media (min-width: 760px) { .pz-tracks { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 760px) { .pz-tracks { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1180px) { .pz-tracks { grid-template-columns: repeat(4, 1fr); } }
 .pz-track {
   display: grid; gap: .35rem; align-content: start; text-align: left; cursor: pointer;
   padding: 1rem 1.1rem; border-radius: var(--g-radius, 18px); border: 1px solid rgba(16, 29, 64, .14);

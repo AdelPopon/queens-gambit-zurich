@@ -713,9 +713,9 @@ PARENT_PAGES = {
 PUZZLE_PAGES = {
     "puzzles": {
         "en": {"slug": "en/puzzles", "title": "Chess puzzles: principles, openings, tactics",
-               "description": "Free chess puzzles by Queen's Gambit Zürich: strategic principles and plans, key openings from both sides, and tactics step by step with guiding questions and hints. Class mode for group lessons. No account needed."},
+               "description": "Free chess puzzles by Queen's Gambit Zürich: strategic principles and plans, key openings from both sides, tactics step by step and endgames solved with logic, with guiding questions and hints. Class mode for group lessons. No account needed."},
         "de": {"slug": "aufgaben", "title": "Schachaufgaben: Prinzipien, Eröffnungen, Taktik",
-               "description": "Kostenlose Schachaufgaben von Queen's Gambit Zürich: strategische Prinzipien und Pläne, wichtige Eröffnungen von beiden Seiten und Taktik Schritt für Schritt mit Fragen und Tipps. Klassenmodus für Gruppenunterricht. Ohne Konto."},
+               "description": "Kostenlose Schachaufgaben von Queen's Gambit Zürich: strategische Prinzipien und Pläne, wichtige Eröffnungen von beiden Seiten, Taktik Schritt für Schritt und Endspiele mit Logik, mit Fragen und Tipps. Klassenmodus für Gruppenunterricht. Ohne Konto."},
     },
 }
 # pieces.js and board.js come with the shared scripts of the home page
