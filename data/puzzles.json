@@ -209,8 +209,8 @@
     "de": "Ein guter erster Zug"
    },
    "task": {
-    "en": "Which first moves help White in the centre? Pick a good one.",
-    "de": "Welche ersten Züge helfen Weiss im Zentrum? Wähle einen guten."
+    "en": "Find a good first move for White in the centre.",
+    "de": "Finde einen guten ersten Zug für Weiss im Zentrum."
    },
    "questions": [
     {
@@ -262,8 +262,8 @@
       },
       "ok": true,
       "why": {
-       "en": "Yes. The pawn takes a centre square, is protected by the queen and frees the bishop on c1.",
-       "de": "Ja. Der Bauer besetzt ein Zentrumsfeld, ist von der Dame gedeckt und befreit den Läufer auf c1."
+       "en": "Yes: a centre pawn, protected by the queen, freeing the c1 bishop.",
+       "de": "Ja: ein Zentrumsbauer, von der Dame gedeckt, der den Läufer c1 befreit."
       },
       "move": "d2d4"
      },
@@ -288,12 +288,13 @@
       },
       "ok": false,
       "why": {
-       "en": "The knight goes to the edge, where it controls only a few squares. Nf3 is the better square.",
-       "de": "Der Springer geht an den Rand und kontrolliert dort nur wenige Felder. Sf3 ist das bessere Feld."
+       "en": "On the edge the knight controls few squares. Nf3 is better.",
+       "de": "Am Rand kontrolliert der Springer wenige Felder. Sf3 ist besser."
       },
       "move": "g1h3"
      }
-    ]
+    ],
+    "explore": true
    },
    "explanation": {
     "en": "Good first moves fight for the centre and help the pieces come out. 1.e4 and 1.d4 do both.",
@@ -463,8 +464,8 @@
     "de": "Die Dame kommt früh"
    },
    "task": {
-    "en": "White's queen jumped to h5 and attacks e5. Which answers are good for Black?",
-    "de": "Die weisse Dame ist nach h5 gesprungen und greift e5 an. Welche Antworten sind gut für Schwarz?"
+    "en": "White's queen jumped to h5 and attacks e5. Find a good answer for Black.",
+    "de": "Die weisse Dame ist nach h5 gesprungen und greift e5 an. Finde eine gute Antwort für Schwarz."
    },
    "questions": [
     {
@@ -553,7 +554,8 @@
       },
       "move": "h7h6"
      }
-    ]
+    ],
+    "explore": true
    },
    "explanation": {
     "en": "When the opponent's queen comes out early, answer with developing moves that defend and gain time. After 2...Nc6 Black is ready to chase the queen with ...Nf6 or ...g6 later.",
@@ -581,8 +583,8 @@
     "de": "Gefahr auf f7"
    },
    "task": {
-    "en": "White's queen and bishop both aim at f7. Which moves stop the threat?",
-    "de": "Weisse Dame und Läufer zielen beide auf f7. Welche Züge halten die Drohung auf?"
+    "en": "White's queen and bishop both aim at f7. Find a move that stops the threat.",
+    "de": "Weisse Dame und Läufer zielen beide auf f7. Finde einen Zug, der die Drohung aufhält."
    },
    "questions": [
     {
@@ -676,7 +678,8 @@
       },
       "move": "a7a6"
      }
-    ]
+    ],
+    "explore": true
    },
    "explanation": {
     "en": "f7 is protected only by the king. Before every move ask: what does my opponent want? Here White threatens Qxf7 mate, so Black must block or defend first.",
@@ -747,22 +750,62 @@
     }
    ],
    "answer": {
-    "type": "move",
-    "lines": [
-     [
-      "e1g1"
-     ]
-    ]
-   },
-   "feedback": {
-    "c1g5": {
-     "en": "A good developing move, but the task is king safety.",
-     "de": "Ein guter Entwicklungszug, aber gefragt ist die Königssicherheit."
-    },
-    "b1d2": {
-     "en": "A good developing move, but the task is king safety.",
-     "de": "Ein guter Entwicklungszug, aber gefragt ist die Königssicherheit."
-    }
+    "type": "choice",
+    "options": [
+     {
+      "id": "oo",
+      "label": {
+       "en": "O-O",
+       "de": "O-O"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: the king hides behind its pawns and the rook comes to the centre.",
+       "de": "Ja: Der König versteckt sich hinter seinen Bauern, der Turm kommt ins Zentrum."
+      },
+      "move": "e1g1"
+     },
+     {
+      "id": "bg5",
+      "label": {
+       "en": "Bg5",
+       "de": "Lg5"
+      },
+      "ok": false,
+      "why": {
+       "en": "A good developing move, but the king stays in the middle.",
+       "de": "Ein guter Entwicklungszug, aber der König bleibt in der Mitte."
+      },
+      "move": "c1g5"
+     },
+     {
+      "id": "kf1",
+      "label": {
+       "en": "Kf1",
+       "de": "Kf1"
+      },
+      "ok": false,
+      "why": {
+       "en": "The king moves, but now it can never castle and the rook h1 is stuck.",
+       "de": "Der König zieht, darf aber nie mehr rochieren, und der Turm h1 steckt fest."
+      },
+      "move": "e1f1"
+     },
+     {
+      "id": "h3",
+      "label": {
+       "en": "h3",
+       "de": "h3"
+      },
+      "ok": false,
+      "why": {
+       "en": "A pawn move: the king is still in the middle.",
+       "de": "Ein Bauernzug: Der König steht weiter in der Mitte."
+      },
+      "move": "h2h3"
+     }
+    ],
+    "explore": true
    },
    "explanation": {
     "en": "Castling moves the king away from the centre, where lines will soon open, and brings the rook towards the middle. Castle early, before the opponent can attack the king.",
@@ -1278,8 +1321,8 @@
     "de": "Was ist der Plan?"
    },
    "task": {
-    "en": "Nobody threatens anything. Which moves follow a good plan for White?",
-    "de": "Niemand droht etwas. Welche Züge folgen einem guten Plan für Weiss?"
+    "en": "Nobody threatens anything. Find a move that follows a good plan.",
+    "de": "Niemand droht etwas. Finde einen Zug, der einem guten Plan folgt."
    },
    "questions": [
     {
@@ -1370,7 +1413,8 @@
       },
       "move": "d2d1"
      }
-    ]
+    ],
+    "explore": true
    },
    "explanation": {
     "en": "When there is no tactic, make a plan: find the open file, the weak square or the worst piece. Here the e-file is open, so a rook belongs there. Small useful moves add up to an advantage.",
@@ -1466,12 +1510,13 @@
       },
       "ok": false,
       "why": {
-       "en": "The pawn runs ahead alone: after ...Ke5 the black king blocks it and it is a draw.",
-       "de": "Der Bauer läuft allein voraus: Nach ...Ke5 blockiert der schwarze König, und es ist remis."
+       "en": "The pawn runs ahead alone: after ...Ke5 Black blocks it, a draw.",
+       "de": "Der Bauer läuft allein voraus: Nach ...Ke5 blockiert Schwarz, remis."
       },
       "move": "e2e4"
      }
-    ]
+    ],
+    "explore": true
    },
    "explanation": {
     "en": "In the endgame the king is a strong piece. With few pieces left there is no mating danger, so the king goes forward and escorts its pawn. Rule of thumb: king first, pawn later.",
@@ -1769,8 +1814,8 @@
     "de": "Italienisch 4: Die Antwort von Schwarz"
    },
    "task": {
-    "en": "You are Black. Which moves are good answers to 3.Bc4?",
-    "de": "Du spielst Schwarz. Welche Züge sind gute Antworten auf 3.Lc4?"
+    "en": "You are Black. Find a good answer to 3.Bc4.",
+    "de": "Du spielst Schwarz. Finde eine gute Antwort auf 3.Lc4."
    },
    "questions": [
     {
@@ -1813,8 +1858,8 @@
       },
       "ok": true,
       "why": {
-       "en": "Good: the bishop develops and aims at f2, White's weak point (Giuoco Piano).",
-       "de": "Gut: Der Läufer wird entwickelt und zielt auf f2, den schwachen Punkt von Weiss (Giuoco Piano)."
+       "en": "Good: the bishop aims at f2, White's weak point.",
+       "de": "Gut: Der Läufer zielt auf f2, den schwachen Punkt von Weiss."
       },
       "move": "f8c5"
      },
@@ -1857,7 +1902,8 @@
       },
       "move": "d8f6"
      }
-    ]
+    ],
+    "explore": true
    },
    "explanation": {
     "en": "Black follows the same principles as White: develop a piece, fight for the centre, prepare castling. Both 3...Bc5 and 3...Nf6 do that.",
@@ -2171,7 +2217,8 @@
       },
       "move": "a7a6"
      }
-    ]
+    ],
+    "explore": true
    },
    "explanation": {
     "en": "4.Ng5 attacks f7 twice (knight and bishop), and f7 is defended only once (king). 4...d5! blocks the bishop, so f7 is attacked only once and the danger is over for now.",
@@ -2281,8 +2328,8 @@
     "de": "Damengambit 2: Die Antwort von Schwarz"
    },
    "task": {
-    "en": "You are Black. Which answers to 2.c4 are good?",
-    "de": "Du spielst Schwarz. Welche Antworten auf 2.c4 sind gut?"
+    "en": "You are Black. Find a good answer to 2.c4.",
+    "de": "Du spielst Schwarz. Finde eine gute Antwort auf 2.c4."
    },
    "questions": [
     {
@@ -2332,8 +2379,8 @@
       },
       "ok": true,
       "why": {
-       "en": "Good: d5 stays protected (Queen's Gambit Declined). Solid, but the c8 bishop is locked in.",
-       "de": "Gut: d5 bleibt gedeckt (Abgelehntes Damengambit). Solid, aber der Läufer c8 ist eingesperrt."
+       "en": "Good and solid: d5 stays protected, but the c8 bishop is locked in.",
+       "de": "Gut und solid: d5 bleibt gedeckt, aber der Läufer c8 ist eingesperrt."
       },
       "move": "e7e6"
      },
@@ -2358,8 +2405,8 @@
       },
       "ok": true,
       "why": {
-       "en": "Playable (Queen's Gambit Accepted), if you do not try to keep the pawn at all costs.",
-       "de": "Spielbar (Angenommenes Damengambit), wenn du nicht um jeden Preis versuchst, den Bauern zu behalten."
+       "en": "Playable, if you do not try to keep the pawn at all costs.",
+       "de": "Spielbar, wenn du den Bauern nicht um jeden Preis behalten willst."
       },
       "move": "d5c4"
      },
@@ -2376,7 +2423,8 @@
       },
       "move": "f7f6"
      }
-    ]
+    ],
+    "explore": true
    },
    "explanation": {
     "en": "There is not just one right answer. Black can defend d5 with e6 or c6, or take the pawn and give it back later while developing. What matters is understanding what each move does.",
@@ -2921,8 +2969,8 @@
     "de": "Nicht 2...Sc6, sondern 2...d6"
    },
    "task": {
-    "en": "You prepared the Italian Game, but Black played 2...d6. Which moves make sense now?",
-    "de": "Du hast die Italienische Partie vorbereitet, aber Schwarz spielt 2...d6. Welche Züge sind jetzt sinnvoll?"
+    "en": "You prepared the Italian Game, but Black played 2...d6. Find a move that makes sense now.",
+    "de": "Du hast die Italienische Partie vorbereitet, aber Schwarz spielt 2...d6. Finde einen Zug, der jetzt sinnvoll ist."
    },
    "questions": [
     {
@@ -2968,8 +3016,8 @@
       },
       "ok": true,
       "why": {
-       "en": "Very good: you attack e5 and take the centre. Your principles still work.",
-       "de": "Sehr gut: Du greifst e5 an und nimmst das Zentrum. Deine Prinzipien funktionieren weiter."
+       "en": "Very good: you attack e5 and take the centre.",
+       "de": "Sehr gut: Du greifst e5 an und nimmst das Zentrum."
       },
       "move": "d2d4"
      },
@@ -2999,7 +3047,8 @@
       },
       "move": "f3e5"
      }
-    ]
+    ],
+    "explore": true
    },
    "explanation": {
     "en": "Your opponent does not have to follow your preparation. Look at what changed: d6 protects e5 and opens the c8 bishop. Then return to the principles: centre, development, king safety.",
@@ -3117,8 +3166,8 @@
     "de": "Ein Gratisbauer?"
    },
    "task": {
-    "en": "You are White. Black played 3...Nd4 and left e5 alone. Which moves are good?",
-    "de": "Du spielst Weiss. Schwarz spielt 3...Sd4 und lässt e5 allein. Welche Züge sind gut?"
+    "en": "You are White. Black played 3...Nd4 and left e5 alone. Find a good move.",
+    "de": "Du spielst Weiss. Schwarz spielt 3...Sd4 und lässt e5 allein. Finde einen guten Zug."
    },
    "questions": [
     {
@@ -3170,8 +3219,8 @@
       },
       "ok": false,
       "why": {
-       "en": "Risky: 4...Qg5! attacks your knight and g2 at the same time, and only precise moves save White. Calm moves are simply better.",
-       "de": "Riskant: 4...Dg5! greift deinen Springer und g2 gleichzeitig an, und nur genaue Züge retten Weiss. Ruhige Züge sind einfach besser."
+       "en": "Risky: 4...Qg5! hits your knight and g2 at once. Calm moves are better.",
+       "de": "Riskant: 4...Dg5! greift Springer und g2 zugleich an. Ruhige Züge sind besser."
       },
       "move": "f3e5"
      },
@@ -3214,7 +3263,8 @@
       },
       "move": "c2c3"
      }
-    ]
+    ],
+    "explore": true
    },
    "explanation": {
     "en": "When a pawn looks free, ask why the opponent allowed it. After 4.Nxe5 Qg5! Black attacks two things at once, and the natural 5.Nxf7? loses: 5...Qxg2 6.Rf1 Qxe4+ 7.Be2 Nf3 mate. Normal developing moves keep a good game.",
@@ -3243,8 +3293,8 @@
     "de": "1...d5 statt 1...e5"
    },
    "task": {
-    "en": "You expected 1...e5, but Black attacks your pawn at once with 1...d5. Which answers are good?",
-    "de": "Du hast 1...e5 erwartet, aber Schwarz greift deinen Bauern sofort mit 1...d5 an. Welche Antworten sind gut?"
+    "en": "You expected 1...e5, but Black attacks your pawn at once with 1...d5. Find a good answer.",
+    "de": "Du hast 1...e5 erwartet, aber Schwarz greift deinen Bauern sofort mit 1...d5 an. Finde eine gute Antwort."
    },
    "questions": [
     {
@@ -3329,7 +3379,8 @@
       },
       "move": "f2f3"
      }
-    ]
+    ],
+    "explore": true
    },
    "explanation": {
     "en": "Your preparation for 1...e5 is not needed today. Read the board: your e4 pawn is attacked. Take it, protect it while developing, or push it. All three follow the principles.",
@@ -3391,18 +3442,49 @@
     }
    ],
    "answer": {
-    "type": "move",
-    "lines": [
-     [
-      "b1c3"
-     ]
-    ]
-   },
-   "feedback": {
-    "g1f3": {
-     "en": "Develops, but does not attack the queen. Which knight can?",
-     "de": "Entwickelt, greift aber die Dame nicht an. Welcher Springer kann das?"
-    }
+    "type": "choice",
+    "options": [
+     {
+      "id": "nc3",
+      "label": {
+       "en": "Nc3",
+       "de": "Sc3"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: develops and attacks the queen.",
+       "de": "Ja: entwickelt und greift die Dame an."
+      },
+      "move": "b1c3"
+     },
+     {
+      "id": "nf3",
+      "label": {
+       "en": "Nf3",
+       "de": "Sf3"
+      },
+      "ok": false,
+      "why": {
+       "en": "Develops, but does not attack the queen.",
+       "de": "Entwickelt, greift aber die Dame nicht an."
+      },
+      "move": "g1f3"
+     },
+     {
+      "id": "d4",
+      "label": {
+       "en": "d4",
+       "de": "d4"
+      },
+      "ok": false,
+      "why": {
+       "en": "Takes the centre, but develops no piece and does not attack the queen.",
+       "de": "Nimmt das Zentrum, entwickelt aber keine Figur und greift die Dame nicht an."
+      },
+      "move": "d2d4"
+     }
+    ],
+    "explore": true
    },
    "explanation": {
     "en": "3.Nc3 develops and attacks the queen, so she has to move again. Every time you develop with tempo, you are one move further ahead.",
@@ -3435,8 +3517,8 @@
     "de": "Der übliche Zug funktioniert nicht"
    },
    "task": {
-    "en": "In the main line you play Bg5 here. But Black played 3...Bb4 instead of 3...Nf6. Which moves are good now?",
-    "de": "In der Hauptvariante spielst du hier Lg5. Aber Schwarz hat 3...Lb4 statt 3...Sf6 gespielt. Welche Züge sind jetzt gut?"
+    "en": "In the main line you play Bg5 here. But Black played 3...Bb4 instead of 3...Nf6. Find a good move now.",
+    "de": "In der Hauptvariante spielst du hier Lg5. Aber Schwarz hat 3...Lb4 statt 3...Sf6 gespielt. Finde jetzt einen guten Zug."
    },
    "questions": [
     {
@@ -3512,7 +3594,8 @@
       },
       "move": "g1f3"
      }
-    ]
+    ],
+    "explore": true
    },
    "explanation": {
     "en": "Memorised moves belong to a position. One different move from the opponent and the same move can lose a piece. Before playing your prepared move, check that the position is really the same.",
@@ -3544,8 +3627,8 @@
     "de": "Heute nicht Italienisch"
    },
    "task": {
-    "en": "You are Black and expected 3.Bc4. White played 3.Bb5 (the Spanish Game). Which moves are good?",
-    "de": "Du spielst Schwarz und hast 3.Lc4 erwartet. Weiss spielt 3.Lb5 (Spanisch). Welche Züge sind gut?"
+    "en": "You are Black and expected 3.Bc4. White played 3.Bb5 (the Spanish Game). Find a good move.",
+    "de": "Du spielst Schwarz und hast 3.Lc4 erwartet. Weiss spielt 3.Lb5 (Spanisch). Finde einen guten Zug."
    },
    "questions": [
     {
@@ -3622,7 +3705,8 @@
       },
       "move": "f7f6"
      }
-    ]
+    ],
+    "explore": true
    },
    "explanation": {
     "en": "You do not need to know the Spanish by heart. The bishop threatens to take on c6 and then e5. Simple principles help: develop, attack e4, or put the question to the bishop with ...a6.",
@@ -3730,7 +3814,8 @@
       },
       "move": "d4g7"
      }
-    ]
+    ],
+    "explore": true
    },
    "explanation": {
     "en": "Bringing the queen out early lets the opponent develop with tempo. When she is attacked, look for a square where she is safe, not for a greedy capture.",
@@ -4033,7 +4118,8 @@
       },
       "move": "a2a7"
      }
-    ]
+    ],
+    "explore": true
    },
    "explanation": {
     "en": "Black threatens ...Rd1 mate on the back rank: your king is trapped behind its own pawns. Either give the king an escape square (h3, g3) or guard the first row. Always ask what your opponent wants before you attack.",

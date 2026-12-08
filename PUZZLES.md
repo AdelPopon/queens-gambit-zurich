@@ -102,6 +102,13 @@ Answer types:
   is checked). `"mate": true` = every line ends in mate, and any mating move is accepted.
 - `{"type": "choice", "options": [{"id":"e3", "label":{en,de}, "ok":true, "why":{en,de}, "move":"e2e3"}]}`
   — several options may be right; `move` (optional) draws an arrow and is checked for legality.
+  Add `"explore": true` for "find the good moves" exercises: the learner does
+  not know how many options are right. After a right option the page asks
+  "Is this the only good option, or is there another one?" with an
+  **Only this one** button (key O in class mode). Solved when all right options
+  are found, or when "Only this one" is pressed and there was just one. A wrong
+  click after finding the only right option ends it ("that was the only one").
+  Only the option just clicked shows its explanation.
 - `{"type": "squares", "mode": "all"|"one", "squares": ["d4","e4"]}`.
 
 Every exercise in the collection was also checked with a chess engine (Stockfish)

@@ -159,16 +159,44 @@
     return l && l[s.ply] && l[s.ply] !== "*" ? l[s.ply] : null;
   }
 
-  /* choice: returns {ok, option, done} */
+  /* choice: returns {ok, option, done, result}.
+     Normal choice: the first right option solves it.
+     "explore" choice: the learner does not know how many options are right.
+       result "good"  right option, maybe more to find (not done)
+              "all"   every right option found (there were several)
+              "wrong" wrong option, keep looking
+              "onlyWas" wrong option after finding the only right one (done) */
+  function okIds(s) { return (s.puzzle.answer.options || []).filter(function (o) { return o.ok; }).map(function (o) { return o.id; }); }
+  function foundOk(s) { var ok = okIds(s); return s.picked.filter(function (id) { return ok.indexOf(id) > -1; }); }
   function choose(s, id) {
-    var opts = s.puzzle.answer.options || [];
+    var a = s.puzzle.answer, opts = a.options || [];
     var o = null;
     for (var i = 0; i < opts.length; i++) if (opts[i].id === id) o = opts[i];
-    if (!o || s.done) return { ok: false, option: o };
-    if (s.picked.indexOf(id) < 0) s.picked.push(id);
-    if (o.ok) s.done = true; else s.mistakes++;
-    return { ok: !!o.ok, option: o, done: s.done };
+    if (!o || s.done || s.picked.indexOf(id) > -1) return { ok: false, option: o, result: "none" };
+    s.picked.push(id);
+    if (!a.explore) {
+      if (o.ok) s.done = true; else s.mistakes++;
+      return { ok: !!o.ok, option: o, done: s.done, result: o.ok ? "all" : "wrong" };
+    }
+    var all = okIds(s).length, found = foundOk(s).length;
+    if (o.ok) {
+      if (all > 1 && found === all) { s.done = true; return { ok: true, option: o, done: true, result: "all" }; }
+      return { ok: true, option: o, done: false, result: "good" };
+    }
+    s.mistakes++;
+    if (found && found === all) { s.done = true; return { ok: false, option: o, done: true, result: "onlyWas" }; }
+    return { ok: false, option: o, done: false, result: "wrong" };
   }
+  /* explore choice, "Only this one": {ok, done, result: "only"|"more"|"none"} */
+  function confirmOnly(s) {
+    if (s.done) return { ok: false, result: "none" };
+    var all = okIds(s).length, found = foundOk(s).length;
+    if (!found) return { ok: false, result: "none" };
+    if (found === all) { s.done = true; return { ok: true, done: true, result: "only" }; }
+    s.mistakes++;
+    return { ok: false, done: false, result: "more" };
+  }
+  function foundCount(s) { return foundOk(s).length; }
 
   /* squares: returns {ok, done, repeat} */
   function tap(s, sq) {
@@ -309,6 +337,6 @@
     START_FEN: START_FEN, text: text, positionOf: positionOf, lineSan: lineSan, san: san,
     start: start, fen: fen, lastMove: lastMove, inCheckSquare: inCheckSquare, targets: targets,
     isPromotion: isPromotion, tryMove: tryMove, nextSolutionMove: nextSolutionMove,
-    choose: choose, tap: tap, validatePuzzle: validatePuzzle, validateCollection: validateCollection
+    choose: choose, confirmOnly: confirmOnly, foundCount: foundCount, tap: tap, validatePuzzle: validatePuzzle, validateCollection: validateCollection
   };
 })(typeof window !== "undefined" ? window : globalThis);
