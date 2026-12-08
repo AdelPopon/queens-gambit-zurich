@@ -1,0 +1,30 @@
+{
+ "name": "QGZ Chess Puzzles",
+ "short_name": "QGZ Puzzles",
+ "description": "Free chess puzzles by Queen's Gambit Zürich: strategic principles and plans, key openings from both sides, and tactics step by step with guiding questions and hints. Class mode for group lessons. No account needed.",
+ "lang": "en",
+ "start_url": "/en/puzzles/",
+ "scope": "/en/puzzles/",
+ "id": "/en/puzzles/",
+ "display": "standalone",
+ "background_color": "#FFFFFF",
+ "theme_color": "#101D40",
+ "icons": [
+  {
+   "src": "/assets/brand/puzzles-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/brand/puzzles-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/brand/puzzles-icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

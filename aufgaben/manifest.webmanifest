@@ -1,0 +1,30 @@
+{
+ "name": "QGZ Schachaufgaben",
+ "short_name": "QGZ Aufgaben",
+ "description": "Kostenlose Schachaufgaben von Queen's Gambit Zürich: strategische Prinzipien und Pläne, wichtige Eröffnungen von beiden Seiten und Taktik Schritt für Schritt mit Fragen und Tipps. Klassenmodus für Gruppenunterricht. Ohne Konto.",
+ "lang": "de-CH",
+ "start_url": "/aufgaben/",
+ "scope": "/aufgaben/",
+ "id": "/aufgaben/",
+ "display": "standalone",
+ "background_color": "#FFFFFF",
+ "theme_color": "#101D40",
+ "icons": [
+  {
+   "src": "/assets/brand/puzzles-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/brand/puzzles-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/brand/puzzles-icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

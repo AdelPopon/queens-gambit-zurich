@@ -79,6 +79,7 @@
   };
 
   /* Arrows (e.g. plans and hints): list of "e2e4" strings or {from, to, cls}.
+     Line width in squares: board.arrowWidth (default .1); opacity via CSS.
      Drawn in an SVG layer above the squares; redrawn when the board is flipped. */
   Board.prototype.setArrows = function (list) {
     this.arrowList = (list || []).map(function (a) {
@@ -102,16 +103,16 @@
     this.arrowList.forEach(function (a) {
       var p = xy(a.from), q = xy(a.to), dx = q[0] - p[0], dy = q[1] - p[1], len = Math.hypot(dx, dy);
       if (!len) return;
-      var ux = dx / len, uy = dy / len, head = .42, w = .13;
+      var ux = dx / len, uy = dy / len, w = self.arrowWidth || .1, head = .2 + w * 1.6, hw = .1 + w * 1.1;
       var ex = q[0] - ux * head, ey = q[1] - uy * head, sx = p[0] + ux * .2, sy = p[1] + uy * .2;
       var g = document.createElementNS(NS, "g");
       g.setAttribute("class", "qb__arrow " + (a.cls || ""));
       var line = document.createElementNS(NS, "line");
       line.setAttribute("x1", sx); line.setAttribute("y1", sy); line.setAttribute("x2", ex); line.setAttribute("y2", ey);
-      line.setAttribute("stroke-width", w * 1.6); line.setAttribute("stroke-linecap", "round");
+      line.setAttribute("stroke-width", w); line.setAttribute("stroke-linecap", "round");
       var tip = document.createElementNS(NS, "polygon");
       var px = -uy, py = ux;
-      tip.setAttribute("points", [q[0] - ux * .08, q[1] - uy * .08, ex + px * .28, ey + py * .28, ex - px * .28, ey - py * .28].join(" "));
+      tip.setAttribute("points", [q[0] - ux * .1, q[1] - uy * .1, ex + px * hw, ey + py * hw, ex - px * hw, ey - py * hw].join(" "));
       g.appendChild(line); g.appendChild(tip); svg.appendChild(g);
     });
     this.el.appendChild(svg);
