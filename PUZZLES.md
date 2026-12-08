@@ -137,3 +137,18 @@ when it was written, so that the "right" answers are really good moves.
 ## Developer notes
 - `python3 tools/build.py` validates the puzzles, rebuilds the pages and bundles
   the editor (`tools/puzzle_editor_src.html` → `tools/puzzle-editor.html`).
+
+## Automatic tests
+
+Mechanical checks run by themselves on every push and pull request
+(GitHub Actions, workflow "Puzzle tests"); only the teaching quality needs a
+human eye.
+
+| Command | What it checks |
+|---|---|
+| `npm run test:data` | Every exercise: EN and DE texts, legal positions, every solution line playable (any reply included), mates, good moves vs best move, choice/explore and squares logic, web app files |
+| `npm run test:e2e` | Headless browser, EN and DE: every exercise played like a user (wrong answer → feedback, good move → hint, best move → solved, "why" question → explanation); arrow settings; manifest, icons and service worker; class mode keys; phone selectors and scrolling; layouts at 1440×900, 768×1024 and 375×812 in normal and class mode (no horizontal overflow, board and controls on screen, no console errors) |
+
+Locally: `npm install`, `npx playwright install chromium`, then `npm test`.
+Pages are served from the repository by the test itself (no server needed).
+The workflow also checks that the built puzzle pages match `tools/build.py`.

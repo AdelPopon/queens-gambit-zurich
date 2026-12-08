@@ -1,0 +1,13 @@
+{
+  "name": "queens-gambit-zurich-site",
+  "private": true,
+  "description": "Automatic tests for the QGZ website (puzzle section). Not part of the published site.",
+  "scripts": {
+    "test": "npm run test:data && npm run test:e2e",
+    "test:data": "node --test tests/data/puzzles.test.js",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
