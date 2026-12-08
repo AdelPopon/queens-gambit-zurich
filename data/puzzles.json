@@ -2140,8 +2140,8 @@
     "de": "Italienisch 6: Den Plan ausführen"
    },
    "task": {
-    "en": "You are White. Play the move that 4.c3 prepared.",
-    "de": "Du spielst Weiss. Spiel den Zug, den 4.c3 vorbereitet hat."
+    "en": "You are White. Play the move that 4.c3 prepared, and finish the plan.",
+    "de": "Du spielst Weiss. Spiel den Zug, den 4.c3 vorbereitet hat, und führe den Plan zu Ende."
    },
    "questions": [
     {
@@ -2173,7 +2173,9 @@
     "type": "move",
     "lines": [
      [
-      "d2d4"
+      "d2d4",
+      "e5d4",
+      "c3d4"
      ]
     ],
     "goodMoves": [
@@ -2232,6 +2234,22 @@
      "de": "Derselbe Springer zieht zweimal, und nach ...O-O ist f7 sicher."
     }
    },
+   "steps": [
+    {
+     "en": "Attack e5 and claim the centre.",
+     "de": "e5 angreifen und das Zentrum beanspruchen."
+    },
+    {
+     "en": "Two pawns side by side in the centre: the plan is complete.",
+     "de": "Zwei Bauern nebeneinander im Zentrum: Der Plan ist vollendet."
+    }
+   ],
+   "prompts": [
+    {
+     "en": "Black took on d4. How do you keep two pawns in the centre?",
+     "de": "Schwarz hat auf d4 geschlagen. Wie behältst du zwei Bauern im Zentrum?"
+    }
+   ],
    "explanation": {
     "en": "5.d4 attacks e5 and opens lines. If 5...exd4 6.cxd4, White has the ideal centre and Black's bishop has to move again.",
     "de": "5.d4 greift e5 an und öffnet Linien. Nach 5...exd4 6.cxd4 hat Weiss das ideale Zentrum und der schwarze Läufer muss noch einmal ziehen."
@@ -5363,10 +5381,28 @@
     "type": "move",
     "lines": [
      [
-      "f2f4"
+      "f2f4",
+      "*",
+      "f4e5"
      ]
     ]
    },
+   "steps": [
+    {
+     "en": "Attack the pinned knight with a pawn.",
+     "de": "Den gefesselten Springer mit einem Bauern angreifen."
+    },
+    {
+     "en": "It could not run away: take it.",
+     "de": "Er konnte nicht fliehen: Schlag ihn."
+    }
+   ],
+   "prompts": [
+    {
+     "en": "Black moved. Is the knight still stuck? Finish the job.",
+     "de": "Schwarz hat gezogen. Steckt der Springer noch fest? Bring es zu Ende."
+    }
+   ],
    "explanation": {
     "en": "The knight on e5 is pinned: if it moved, your rook would give check to the king, and that is not allowed. f4 attacks it with a pawn, and the knight cannot run away. This is called a pin.",
     "de": "Der Springer e5 ist gefesselt: Wenn er zöge, würde dein Turm dem König Schach geben, und das ist nicht erlaubt. f4 greift ihn mit einem Bauern an, und der Springer kann nicht fliehen. Das nennt man Fesselung."
@@ -5420,10 +5456,28 @@
     "type": "move",
     "lines": [
      [
-      "d4d5"
+      "d4d5",
+      "*",
+      "d5c6"
      ]
     ]
    },
+   "steps": [
+    {
+     "en": "Attack the pinned knight with a pawn.",
+     "de": "Den gefesselten Springer mit einem Bauern angreifen."
+    },
+    {
+     "en": "Take the knight.",
+     "de": "Den Springer schlagen."
+    }
+   ],
+   "prompts": [
+    {
+     "en": "Could the knight escape? Collect it.",
+     "de": "Konnte der Springer fliehen? Hol ihn dir."
+    }
+   ],
    "explanation": {
     "en": "d5 attacks the pinned knight on c6. It cannot move without exposing the king, so it is lost.",
     "de": "d5 greift den gefesselten Springer c6 an. Er kann nicht ziehen, ohne den König freizugeben, also geht er verloren."

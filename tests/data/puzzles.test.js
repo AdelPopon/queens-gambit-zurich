@@ -38,6 +38,7 @@ test("every text exists in English and German (also new fields)", () => {
     (p.hints || []).forEach((h, i) => texts(h.text, `${p.id}.hint${i}`, out));
     Object.entries(p.feedback || {}).forEach(([m, t]) => texts(t, `${p.id}.feedback.${m}`, out));
     (p.steps || []).forEach((st, i) => texts(st, `${p.id}.step${i}`, out));
+    (p.prompts || []).forEach((st, i) => texts(st, `${p.id}.prompt${i}`, out));
     const a = p.answer;
     (a.options || []).forEach(o => { texts(o.label, `${p.id}.${o.id}.label`, out); texts(o.why, `${p.id}.${o.id}.why`, out); });
     (a.goodMoves || []).forEach(g => texts(g.text, `${p.id}.good.${g.move}`, out));
@@ -178,4 +179,14 @@ test("titles do not give away the answer (no solution or hint squares, no soluti
     });
   });
   assert.deepEqual(out, []);
+});
+
+test("guided sequences: prompts only between the learner's moves", () => {
+  const guided = col.puzzles.filter(p => p.prompts);
+  assert.ok(guided.length >= 3, "some exercises are guided sequences");
+  guided.forEach(p => {
+    const mine = Math.ceil(p.answer.lines[0].length / 2);
+    assert.ok(mine >= 2 && mine <= 3, `${p.id}: 2-3 moves for the learner`);
+    assert.ok(p.prompts.length <= mine - 1, `${p.id}: one prompt per opponent reply at most`);
+  });
 });

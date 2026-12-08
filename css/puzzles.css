@@ -117,6 +117,10 @@
 .pz-actions { display: grid; grid-template-columns: auto 1fr 1fr; gap: .5rem; }
 .pz-actions .btn { min-height: 50px; padding-inline: .9rem; justify-content: center; text-align: center; }
 .pz-act--prev { min-width: 50px; }
+.pz-explore-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.pz-explore-row .btn { min-height: 40px; font-size: .88rem; }
+.pz--exploring .pz-board .qb { box-shadow: 0 0 0 3px rgba(198, 245, 0, .9), 0 0 18px rgba(198, 245, 0, .45); border-radius: 6px; }
+.pz--class .pz-explore-row { display: contents; }
 @media (max-width: 899px) { .pz-actions { order: 1; max-width: 640px; width: 100%; margin-inline: auto; } .pz-panel { order: 2; } }
 
 .pz-panel {
