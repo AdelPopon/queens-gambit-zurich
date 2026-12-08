@@ -12,7 +12,7 @@
 (function (root) {
   "use strict";
   var P = root.QGZPuzzle;
-  var KEYS = "Q A H M S R F B L O";
+  var KEYS = "Q A H M S R F B L O E U";
 
   var UI = {
     en: {
@@ -28,6 +28,8 @@
       boardOnly: "Board only", showText: "Show text", move: "Next move", explain: "Explanation",
       fullscreen: "Full screen", keys: "Keys", empty: "No exercises match this choice.",
       loading: "Loading exercises…", error: "The exercises could not be loaded. Please reload the page.",
+      explore: "Explore position", exploreBack: "Back to the exercise", exploreUndo: "Undo",
+      exploring: "Free play: move both colours to try your own ideas.",
       path: "Path", topic: "Topic", allLevels: "All levels", settings: "Settings", arrows: "Arrows", arrowWidth: "Arrow thickness",
       arrowOpacity: "Arrow transparency", install: "Install app", installIos: "Tap Share, then \u201cAdd to Home Screen\u201d.",
       about: "About the puzzles", whyTitle: "One more question", close: "Close",
@@ -51,6 +53,8 @@
       boardOnly: "Nur Brett", showText: "Text zeigen", move: "Nächster Zug", explain: "Erklärung",
       fullscreen: "Vollbild", keys: "Tasten", empty: "Keine Aufgaben für diese Auswahl.",
       loading: "Aufgaben werden geladen…", error: "Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.",
+      explore: "Stellung weiterspielen", exploreBack: "Zurück zur Aufgabe", exploreUndo: "Zug zurück",
+      exploring: "Freies Spiel: Ziehe mit beiden Farben und probiere eigene Ideen aus.",
       path: "Pfad", topic: "Thema", allLevels: "Alle Stufen", settings: "Einstellungen", arrows: "Pfeile", arrowWidth: "Pfeildicke",
       arrowOpacity: "Pfeiltransparenz", install: "App installieren", installIos: "Tippe auf Teilen und dann auf \u201eZum Home-Bildschirm\u201c.",
       about: "Über die Aufgaben", whyTitle: "Noch eine Frage", close: "Schliessen",
@@ -329,6 +333,8 @@
 
   App.prototype.load = function (p) {
     this.clearTimers();
+    this.exploring = null;
+    if (this.root) this.root.classList.remove("pz--exploring");
     this.puzzle = p;
     this.s = P.start(p);
     this.qShown = 0; this.hShown = 0; this.answersShown = {};
@@ -472,6 +478,8 @@
       html += btn("m", "M", p.answer.type === "move" ? t.move : t.solution, this.s.done);
       html += btn("s", "S", t.explain, (this.s.done || this.revealed) && !this.needWhy());
       html += btn("r", "R", t.again, false);
+      if (this.s.done) html += btn(this.exploring ? "ex" : "e", "E", this.exploring ? t.exploreBack : t.explore, false);
+      if (this.exploring) html += btn("u", "U", t.exploreUndo, !this.exploring.history().length);
       html += btn("f", "F", t.flip, false);
       html += btn("b", "B", this.textOff ? t.showText : t.boardOnly, false);
       if (p.line && p.line.length) html += btn("l", "L", t.replay, false);
@@ -485,6 +493,11 @@
         html += btn("r", "", t.again, false, null, "btn--ghost");
       }
       html += btn("next", "", t.next + " →", false, null, this.s.done || this.revealed ? "btn--primary" : "btn--ghost");
+      if (this.s.done) {
+        html += '<span class="pz-explore-row">' + btn(this.exploring ? "ex" : "e", "", this.exploring ? t.exploreBack : t.explore, false, null, "btn--ghost btn--sm") +
+          (this.exploring ? btn("u", "", t.exploreUndo, !this.exploring.history().length, null, "btn--ghost btn--sm") : "") + "</span>";
+      }
+
     }
     this.actions.innerHTML = html;
     [].forEach.call(this.actions.querySelectorAll("[data-act]"), function (b) {
@@ -517,6 +530,9 @@
     if (a === "f") { this.board.setOrientation(this.board.orientation === "w" ? "b" : "w"); this.markLast(P.lastMove(this.s) || (p.line && p.line[p.line.length - 1])); this.showHintMarks(); return; }
     if (a === "b") { this.textOff = !this.textOff; this.root.classList.toggle("pz--textoff", this.textOff); return this.renderActions(); }
     if (a === "l") return this.replayLine();
+    if (a === "e") return this.startExplore();
+    if (a === "ex") return this.stopExplore();
+    if (a === "u") return this.exploreUndo();
     if (a === "help") {
       var st = this.helpStage();
       if (!st) return;
@@ -603,6 +619,7 @@
   /* ---------------- Board input ---------------- */
   App.prototype.canMoveFrom = function (sq) {
     if (this.classMode && !this.boardInput) return false;
+    if (this.exploring) return this.exploreTargets(sq).length > 0;
     return this.puzzle && this.puzzle.answer.type === "move" && P.targets(this.s, sq).length > 0;
   };
   App.prototype.selectSq = function (sq) {
@@ -610,12 +627,13 @@
     this.selected = sq;
     this.board.clearMarks("is-sel is-dot is-cap");
     this.board.mark(sq, "is-sel");
-    P.targets(this.s, sq).forEach(function (t) { self.board.mark(t, self.board.pieces[t] ? "is-cap" : "is-dot"); });
+    (this.exploring ? this.exploreTargets(sq) : P.targets(this.s, sq)).forEach(function (t) { self.board.mark(t, self.board.pieces[t] ? "is-cap" : "is-dot"); });
   };
   App.prototype.unselect = function () { this.selected = null; this.board.clearMarks("is-sel is-dot is-cap"); };
 
   App.prototype.onSquare = function (sq) {
     var a = this.puzzle && this.puzzle.answer;
+    if (this.exploring) return this.exploreSquare(sq);
     if (!a || this.s.done) return;
     if (this.classMode && !this.boardInput) return;
     if (a.type === "squares") return this.tapSquare(sq);
@@ -629,6 +647,7 @@
   };
   App.prototype.onDrop = function (from, to) {
     this.unselect();
+    if (this.exploring) { if (this.exploreTargets(from).indexOf(to) > -1) this.exploreMove(from + to); return; }
     if (P.targets(this.s, from).indexOf(to) < 0) return;
     this.playMove(from + to + (P.isPromotion(this.s, from, to) ? "q" : ""));
   };
@@ -663,7 +682,11 @@
       this.later(function () {
         self.board.setFen(P.fen(self.s));
         self.markLast(r.reply.uci);
-        if (!self.s.done) self.feedback = { kind: "ok", text: t.reply + ": " + self.san(r.reply.san) + ". " + t.yourTurn };
+        if (!self.s.done) {
+          var mine = self.s.log.filter(function (m) { return m.by === "player"; }).length;
+          var prompt = p.prompts && p.prompts[mine - 1];
+          self.feedback = { kind: prompt ? "hint" : "ok", text: t.reply + ": " + self.san(r.reply.san) + ". " + (prompt ? self.tx(prompt) : t.yourTurn) };
+        }
         self.render();
       }, 550);
     } else {
@@ -734,6 +757,69 @@
       if (r.done) this.finish(false);
       else this.feedback = { kind: "ok", text: fmt(this.t.foundSq, { n: a.squares.length - this.s.found.length }) };
     }
+    this.render();
+  };
+
+  /* ---------------- Free play after solving ---------------- */
+  App.prototype.startExplore = function () {
+    if (!this.s.done) return;
+    this.clearTimers();
+    this.exploring = new root.Chess(P.fen(this.s));
+    this.root.classList.add("pz--exploring");
+    this.board.setArrows([]);
+    this.board.clearMarks("is-hint is-sel is-dot is-cap");
+    this.feedback = { kind: "hint", text: this.t.exploring };
+    this.render();
+    this.scrollToBoard();
+  };
+  App.prototype.stopExplore = function () {
+    if (!this.exploring) return;
+    this.exploring = null;
+    this.root.classList.remove("pz--exploring");
+    this.unselect();
+    this.board.setFen(P.fen(this.s));
+    this.markLast(P.lastMove(this.s));
+    this.feedback = null;
+    this.render();
+  };
+  App.prototype.exploreTargets = function (sq) {
+    var c = this.exploring, pc = c && c.get(sq);
+    if (!pc || pc.color !== c.turn()) return [];
+    return c.moves({ square: sq, verbose: true }).map(function (m) { return m.to; });
+  };
+  App.prototype.exploreSquare = function (sq) {
+    if (this.classMode && !this.boardInput) return;
+    if (this.selected && this.selected !== sq && this.exploreTargets(this.selected).indexOf(sq) > -1) {
+      var from = this.selected; this.unselect(); return this.exploreMove(from + sq);
+    }
+    if (this.exploreTargets(sq).length) return this.selectSq(sq);
+    this.unselect();
+  };
+  App.prototype.exploreMove = function (uci) {
+    var c = this.exploring, pc = c.get(uci.slice(0, 2)), m;
+    var promo = pc && pc.type === "p" && (uci[3] === "8" || uci[3] === "1") ? "q" : undefined;
+    try { m = c.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: promo }); } catch (e) { m = null; }
+    if (!m) return;
+    this.afterExplore(m.from + m.to);
+  };
+  App.prototype.exploreUndo = function () {
+    if (!this.exploring || !this.exploring.history().length) return;
+    this.exploring.undo();
+    var h = this.exploring.history({ verbose: true }), last = h[h.length - 1];
+    this.afterExplore(last ? last.from + last.to : null);
+  };
+  App.prototype.afterExplore = function (uci) {
+    var c = this.exploring;
+    this.board.setFen(c.fen());
+    this.board.clearMarks("is-last is-check");
+    if (uci) { this.board.mark(uci.slice(0, 2), "is-last"); this.board.mark(uci.slice(2, 4), "is-last"); }
+    if (c.inCheck()) {
+      var b = c.board(), turn = c.turn();
+      for (var r = 0; r < 8; r++) for (var f = 0; f < 8; f++) { var x = b[r][f]; if (x && x.type === "k" && x.color === turn) this.board.mark("abcdefgh"[f] + (8 - r), "is-check"); }
+    }
+    var self = this, sans = c.history();
+    var text = this.t.exploring + (sans.length ? " " + this.t.moves + ": " + sans.map(function (x) { return self.san(x); }).join(" ") : "");
+    this.feedback = { kind: "hint", text: text };
     this.render();
   };
 
@@ -900,10 +986,11 @@
   };
 
   App.prototype.onKey = function (e) {
+    if (e.key === "Escape" && this.exploring && !this.classMode) { this.stopExplore(); return; }
     if (!this.classMode || e.ctrlKey || e.metaKey || e.altKey) return;
     var tag = (e.target && e.target.tagName) || "";
     if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
-    if (e.key === "Escape") { if (!document.fullscreenElement) this.exitClass(); return; }
+    if (e.key === "Escape") { if (this.exploring) return this.stopExplore(); if (!document.fullscreenElement) this.exitClass(); return; }
     var inBoard = e.target && e.target.closest && e.target.closest(".qb");
     if (!inBoard && e.key === "ArrowRight") { e.preventDefault(); return this.act("next"); }
     if (!inBoard && e.key === "ArrowLeft") { e.preventDefault(); return this.act("prev"); }
@@ -912,6 +999,7 @@
       e.preventDefault();
       if (k === "L" && !(this.puzzle.line && this.puzzle.line.length)) return;
       if (k === "O") return this.confirmOnly();
+      if (k === "E") return this.act(this.exploring ? "ex" : "e");
       this.act(k.toLowerCase());
     }
   };

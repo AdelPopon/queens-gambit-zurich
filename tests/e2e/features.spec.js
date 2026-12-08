@@ -114,7 +114,10 @@ test.describe("class mode", () => {
 
   test("best move: why question, then explanation (S skips it)", async ({ page }) => {
     await openPuzzle(page, "en", "ita-w-d4", true);
-    await page.keyboard.press("m");
+    await page.keyboard.press("m");                 // 5.d4 exd4 (guided sequence)
+    await expect(page.locator(".pz-log li")).toHaveCount(2);
+    await page.waitForTimeout(700);
+    await page.keyboard.press("m");                 // 6.cxd4
     await expect(page.locator(".pz-why")).toBeVisible();
     await page.keyboard.press("s");
     await expect(page.locator(".pz-explain")).toBeVisible();
@@ -144,5 +147,50 @@ test.describe("phones", () => {
     const top = await page.locator(".pz-board").evaluate(e => e.getBoundingClientRect().top);
     expect(top).toBeGreaterThanOrEqual(0);
     expect(top).toBeLessThan(200);
+  });
+});
+
+test.describe("after solving: free play and guided sequences", () => {
+  test("Explore position: both colours move, Undo, back to the exercise (normal page)", async ({ page }) => {
+    await openPuzzle(page, "en", "loose-free-piece");
+    await playMove(page, "d1d5");
+    await expect(page.locator(".pz-explain")).toBeVisible();
+    await page.locator(".pz-act--e").click();
+    await expect(page.locator(".pz--exploring")).toHaveCount(1);
+    await playMove(page, "e8e7");                       // Black moves too
+    await playMove(page, "d5d7");
+    await expect(page.locator(".pz-feedback")).toContainText("Ke7 Rd7+");
+    await page.locator(".pz-act--u").click();
+    await expect(page.locator(".pz-feedback")).toContainText("Ke7");
+    await expect(page.locator(".pz-feedback")).not.toContainText("Rd7");
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".pz--exploring")).toHaveCount(0);
+    await expect(page.locator('.pz .qb__sq[data-sq="d5"] img')).toHaveCount(1);   // back to the final position
+    await expect(page.locator('.pz .qb__sq[data-sq="e8"] img')).toHaveCount(1);
+  });
+
+  test("Explore position in class mode with keys E and U (German)", async ({ page }) => {
+    await openPuzzle(page, "de", "loose-free-piece", true);
+    await page.keyboard.press("m");
+    await expect(page.locator(".pz-explain")).toBeVisible();
+    await page.keyboard.press("e");
+    await expect(page.locator(".pz-act--ex")).toContainText("Zurück zur Aufgabe");
+    await playMove(page, "e8e7");
+    await expect(page.locator(".pz-feedback")).toContainText("Ke7");
+    await page.keyboard.press("u");
+    await expect(page.locator(".pz-feedback")).not.toContainText("Ke7");
+    await page.keyboard.press("e");
+    await expect(page.locator(".pz--exploring")).toHaveCount(0);
+    await expect(page.locator(".pz--class")).toHaveCount(1);
+  });
+
+  test("guided sequence: prompt after the reply, then the second move", async ({ page }) => {
+    await openPuzzle(page, "en", "ita-w-d4");
+    await playMove(page, "d2d4");
+    await expect(page.locator(".pz-feedback")).toContainText("How do you keep two pawns in the centre?");
+    await expect(page.locator(".pz-panel")).not.toHaveClass(/is-done/);
+    await page.waitForTimeout(600);
+    await playMove(page, "c3d4");
+    await expect(page.locator(".pz-why")).toBeVisible();
   });
 });

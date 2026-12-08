@@ -307,6 +307,11 @@
         if (!wo.some(function (o) { return o.ok; })) E("whyBest has no correct option");
         wo.forEach(function (o, i) { needText(o.label, "whyBest option " + (i + 1), errs); needText(o.why, "whyBest option " + (i + 1) + " (why)", errs, true); });
       }
+      if (p.prompts) {
+        var mineP = a.lines[0] ? Math.ceil(a.lines[0].length / 2) : 0;
+        if (p.prompts.length > mineP - 1) E("more prompts than opponent replies in line 1");
+        p.prompts.forEach(function (st, i) { needText(st, "prompt " + (i + 1), errs); });
+      }
       if (p.steps) {
         var mine = a.lines[0] ? Math.ceil(a.lines[0].length / 2) : 0;
         if (p.steps.length > mine) E("more step comments than player moves in line 1");

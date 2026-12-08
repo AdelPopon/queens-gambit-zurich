@@ -33,6 +33,8 @@ header or distractions. The teacher controls everything by hand:
 | F | Flip board | Turns the board |
 | B | Board only | Hides the text ("What do you see?") |
 | L | Replay the moves | Replays the opening line that led to the position |
+| E | Explore position | After solving: free play with both colours (E again or Esc to return) |
+| U | Undo | Takes back a move in free play |
 | ← / → | Previous / Next | Other exercises (when the board does not have focus) |
 | Esc | Exit | Back to the normal page |
 
@@ -108,6 +110,7 @@ The editor saves work in progress in your own browser only.
 | `answer` | One of the three types below |
 | `feedback` | `move` only: `{ "d7d6": {en,de} }` explanation for a typical wrong first move |
 | `steps` | `move` only: `[{en,de}]` one comment per learner move of the first line |
+| `prompts` | `move` only: `[{en,de}]` short Socratic question shown after each opponent reply, before the learner's next move (guided 2–3 move sequences) |
 
 Answer types:
 
