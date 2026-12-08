@@ -8,8 +8,8 @@ Exercises: `data/puzzles.json` (format version 2). Editor: `tools/puzzle-editor.
 | Path (`track`) | Topics | Idea |
 |---|---|---|
 | `principles` Principles and Plans | centre, development, king, activity, plans | What to do when there is no tactic: centre, development, king safety, active pieces, simple plans |
-| `openings` Openings: Understand, Don't Memorise | italian, queens-gambit, flexibility | Italian Game and Queen's Gambit from both sides: the plan behind the moves, the right answers, and what to do when the opponent leaves your preparation |
-| `tactics` Tactics, Step by Step | safety, mate, fork, lines, combos | Loose pieces and threats, mating patterns, forks, pins/skewers/discoveries, first combinations |
+| `openings` Openings: Understand, Don't Memorise | italian, queens-gambit, sicilian, french-caro, london, flexibility | Italian Game, Queen's Gambit, Sicilian, French, Caro-Kann and London from both sides: the plan behind the moves, the right answers, and what to do when the opponent leaves your preparation (early queen attacks, Petroff, King's Gambit, moving one piece twice) |
+| `tactics` Tactics, Step by Step | safety, mate, fork, lines, discovered, defence, combos | Loose pieces and threats, mating patterns, forks and double attacks, pins and skewers, discovered attacks and checks, active defence and counterattack, first combinations |
 
 Every exercise is taught the Socratic way: the help button first asks the
 **questions** (each can have an answer the learner reveals), then gives the
