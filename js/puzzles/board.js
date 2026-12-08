@@ -116,6 +116,7 @@
       g.appendChild(line); g.appendChild(tip); svg.appendChild(g);
     });
     this.el.appendChild(svg);
+    this.arrowSvg = svg;
   };
 
   Board.prototype.setFen = function (fen) { this.pieces = parseFen(fen); this.render(); };
