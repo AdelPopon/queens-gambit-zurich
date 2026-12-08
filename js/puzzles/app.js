@@ -66,6 +66,18 @@
       on: "an", off: "aus"
     }
   };
+  /* Universal icons for the most frequent actions (24x24, stroke). */
+  var ICONS = {
+    prev: '<path d="M15 5l-7 7 7 7"/>',
+    next: '<path d="M9 5l7 7-7 7"/>',
+    restart: '<path d="M4 4v6h6"/><path d="M5.6 15a7 7 0 1 0 1.3-7.6L4 10"/>',
+    undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+    replay: '<path d="M8 5v14l11-7z"/>',
+    board: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>'
+  };
+  function icon(name) {
+    return '<svg class="pz-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ICONS[name] + "</svg>";
+  }
   var SAN_DE = { N: "S", B: "L", R: "T", Q: "D", K: "K" };
 
   var SETTINGS_KEY = "qgz-puzzles-settings";
@@ -160,11 +172,8 @@
         b.addEventListener("click", function () { self.filter.level = lv; self.applyFilter(); });
         self.levelBar.appendChild(b);
       });
-      var cb = el("button", "btn btn--ghost pz-classbtn", esc(t.classMode));
-      cb.type = "button";
-      cb.addEventListener("click", function () { self.enterClass(); });
       var row = el("div", "pz-filterrow");
-      row.appendChild(this.levelBar); row.appendChild(cb);
+      row.appendChild(this.levelBar);
       bar.appendChild(this.topicBar); bar.appendChild(row);
       this.root.appendChild(bar);
 
@@ -173,8 +182,7 @@
       this.selBar.innerHTML =
         '<label><span class="pz-visually-hidden">' + esc(t.path) + '</span><select data-s="track"></select></label>' +
         '<label><span class="pz-visually-hidden">' + esc(t.topic) + '</span><select data-s="topic"></select></label>' +
-        '<label><span class="pz-visually-hidden">' + esc(t.level) + '</span><select data-s="level"></select></label>' +
-        '<button type="button" class="pz-classlink" data-s="class">' + esc(t.classMode) + "</button>";
+        '<label><span class="pz-visually-hidden">' + esc(t.level) + '</span><select data-s="level"></select></label>';
       this.root.appendChild(this.selBar);
       this.selBar.addEventListener("change", function (e) {
         var k = e.target.dataset.s, v = e.target.value;
@@ -183,7 +191,6 @@
         if (k === "level") self.filter.level = +v;
         self.applyFilter();
       });
-      this.selBar.querySelector('[data-s="class"]').addEventListener("click", function () { self.enterClass(); });
     }
 
     // Class mode top bar (hidden on the normal page)
@@ -477,25 +484,25 @@
       html += btn("h", "H", fmt(t.hintN, { n: Math.min(this.hShown + 1, nh), t: nh }), this.hShown >= nh || this.s.done);
       html += btn("m", "M", p.answer.type === "move" ? t.move : t.solution, this.s.done);
       html += btn("s", "S", t.explain, (this.s.done || this.revealed) && !this.needWhy());
-      html += btn("r", "R", t.again, false);
+      html += ibtn("r", "R", "restart", t.again, false);
       if (this.s.done) html += btn(this.exploring ? "ex" : "e", "E", this.exploring ? t.exploreBack : t.explore, false);
-      if (this.exploring) html += btn("u", "U", t.exploreUndo, !this.exploring.history().length);
+      if (this.exploring) html += ibtn("u", "U", "undo", t.exploreUndo, !this.exploring.history().length);
       html += btn("f", "F", t.flip, false);
       html += btn("b", "B", this.textOff ? t.showText : t.boardOnly, false);
-      if (p.line && p.line.length) html += btn("l", "L", t.replay, false);
-      html += '<span class="pz-actions__nav">' + btn("prev", "←", t.prev, false) + btn("next", "→", t.next, false) + "</span>";
+      if (p.line && p.line.length) html += ibtn("l", "L", "replay", t.replay, false);
+      html += '<span class="pz-actions__nav">' + ibtn("prev", "←", "prev", t.prev, false) + ibtn("next", "→", "next", t.next, false) + "</span>";
     } else {
-      html += btn("prev", "", "←", false, t.prev);
+      html += ibtn("prev", "", "prev", t.prev, false);
       if (st) {
         var label = st.kind === "q" ? (this.qShown ? fmt(t.questionN, st) : t.question) : st.kind === "h" ? fmt(t.hintN, st) : t.solution;
         html += btn("help", "", label, false, null, st.kind === "s" ? "btn--ghost" : "btn--primary");
       } else {
-        html += btn("r", "", t.again, false, null, "btn--ghost");
+        html += ibtn("r", "", "restart", t.again, false);
       }
-      html += btn("next", "", t.next + " →", false, null, this.s.done || this.revealed ? "btn--primary" : "btn--ghost");
+      html += ibtn("next", "", "next", t.next, false, this.s.done || this.revealed ? "btn--primary" : "btn--ghost");
       if (this.s.done) {
         html += '<span class="pz-explore-row">' + btn(this.exploring ? "ex" : "e", "", this.exploring ? t.exploreBack : t.explore, false, null, "btn--ghost btn--sm") +
-          (this.exploring ? btn("u", "", t.exploreUndo, !this.exploring.history().length, null, "btn--ghost btn--sm") : "") + "</span>";
+          (this.exploring ? ibtn("u", "", "undo", t.exploreUndo, !this.exploring.history().length, "btn--ghost btn--sm") : "") + "</span>";
       }
 
     }
@@ -503,6 +510,12 @@
     [].forEach.call(this.actions.querySelectorAll("[data-act]"), function (b) {
       b.addEventListener("click", function () { if (b.getAttribute("aria-disabled") !== "true") self.act(b.dataset.act); });
     });
+    /* Icon button: the label goes to aria-label and title (localized). */
+    function ibtn(act, key, name, label, disabled, cls) {
+      return '<button type="button" class="btn ' + (cls || "btn--ghost") + ' pz-act pz-act--icon pz-act--' + act + '" data-act="' + act + '"' +
+        (disabled ? ' aria-disabled="true"' : "") + ' aria-label="' + esc(label) + '" title="' + esc(label) + (key ? " (" + key + ")" : "") + '">' +
+        (key ? '<kbd class="pz-kbd" aria-hidden="true">' + key + "</kbd>" : "") + icon(name) + "</button>";
+    }
     function btn(act, key, label, disabled, aria, cls) {
       return '<button type="button" class="btn ' + (cls || "btn--ghost") + ' pz-act pz-act--' + act + '" data-act="' + act + '"' +
         (disabled ? ' aria-disabled="true"' : "") + (aria ? ' aria-label="' + esc(aria) + '"' : "") + ">" +
@@ -513,7 +526,7 @@
   App.prototype.renderBoardBar = function () {
     var n = this.index + 1, tot = this.list.length, solved = this.solvedIds[this.puzzle.id];
     var html = '<span class="pz-count">' + esc(this.t.exercise) + " " + n + " " + esc(this.t.of) + " " + tot + (solved ? ' <span class="pz-count__ok" aria-hidden="true">✓</span>' : "") + "</span>";
-    if (!this.classMode && this.puzzle.line && this.puzzle.line.length) html += '<button type="button" class="pz-linkbtn" data-replay>' + esc(this.t.replay) + "</button>";
+    if (!this.classMode && this.puzzle.line && this.puzzle.line.length) html += '<button type="button" class="pz-iconbtn" data-replay aria-label="' + esc(this.t.replay) + '" title="' + esc(this.t.replay) + '">' + icon("replay") + "</button>";
     this.boardBar.innerHTML = html;
     var self = this, rb = this.boardBar.querySelector("[data-replay]");
     if (rb) rb.addEventListener("click", function () { self.replayLine(); });
@@ -874,16 +887,24 @@
     this.selBar.querySelector('[data-s="level"]').innerHTML = opts([[0, t.allLevels]].concat(t.levels.map(function (l, i) { return [i + 1, "★★★".slice(0, i + 1) + " " + l]; })), f.level);
   };
 
+  /* One row under the title: "About the puzzles" (left, opens the intro
+     below the row) and "Class mode" (right). */
   App.prototype.setupIntro = function () {
-    var head = document.querySelector(".pzp__head");
-    if (!head || head.querySelector(".pzp__more")) return;
+    var self = this, head = document.querySelector(".pzp__head");
+    if (!head || head.querySelector(".pzp__bar")) return;
+    var bar = el("div", "pzp__bar");
     var b = el("button", "pzp__more", esc(this.t.about));
     b.type = "button"; b.setAttribute("aria-expanded", "false");
     b.addEventListener("click", function () {
       var open = head.classList.toggle("is-open");
       b.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    head.appendChild(b);
+    var c = el("button", "pz-classbtn", icon("board") + "<span>" + esc(this.t.classMode) + "</span>");
+    c.type = "button";
+    c.addEventListener("click", function () { self.enterClass(); });
+    bar.appendChild(b); bar.appendChild(c);
+    var title = head.querySelector(".pzp__title");
+    if (title && title.nextSibling) head.insertBefore(bar, title.nextSibling); else head.appendChild(bar);
   };
 
   App.prototype.setupInstall = function () {

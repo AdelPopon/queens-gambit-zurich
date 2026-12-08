@@ -172,8 +172,9 @@
    Builds on site.css + glass.css variables; Deep Navy for interaction,
    Electric Lime only as a small focus/active accent. */
 
-.pzp { padding-block: clamp(1.75rem, 5vw, 4rem) clamp(3rem, 8vw, 6rem); }
-.pzp__head { display: grid; gap: .6rem; max-width: 48rem; margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+.pzp { padding-block: clamp(1rem, 3vw, 2rem) clamp(2.5rem, 6vw, 4.5rem); }
+.pzp__head { display: grid; gap: .45rem; margin-bottom: clamp(.75rem, 2vw, 1.1rem); }
+.pzp__head > .pzp__lead, .pzp__head > .pzp__note { max-width: 48rem; }
 .pzp__title { font-size: clamp(1.9rem, 4vw + .6rem, 2.8rem); line-height: 1; letter-spacing: var(--track-tight); text-transform: uppercase; }
 .pzp__lead { font-size: clamp(1rem, .4vw + .95rem, 1.15rem); color: var(--muted); }
 .pzp__note { font-size: var(--fs-small); color: var(--muted); max-width: 42rem; }
@@ -185,7 +186,7 @@
 .pz button:focus-visible, .pz select:focus-visible { outline: 2px solid var(--pz-navy); outline-offset: 2px; box-shadow: 0 0 0 5px rgba(198, 245, 0, .55); }
 
 /* ---------- Learning paths ---------- */
-.pz-tracks { display: grid; gap: .75rem; margin-bottom: 1rem; }
+.pz-tracks { display: grid; gap: .6rem; margin-bottom: .6rem; }
 @media (min-width: 760px) { .pz-tracks { grid-template-columns: repeat(3, 1fr); } }
 .pz-track {
   display: grid; gap: .35rem; align-content: start; text-align: left; cursor: pointer;
@@ -204,7 +205,7 @@
 }
 
 /* ---------- Topic and level filters ---------- */
-.pz-filters { display: grid; gap: .6rem; margin-bottom: clamp(1rem, 3vw, 1.5rem); }
+.pz-filters { display: grid; gap: .4rem; margin-bottom: clamp(.6rem, 1.6vw, 1rem); }
 .pz-topics { display: flex; gap: .45rem; overflow-x: auto; padding: .1rem .1rem .4rem; scrollbar-width: thin; }
 .pz-filterrow { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; }
 .pz-levels { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
@@ -222,32 +223,34 @@
 .pz-stars { letter-spacing: .08em; color: #E2A400; }
 .pz-stars__off { color: rgba(32, 35, 52, .2); }
 .pz-chip[aria-pressed="true"] .pz-stars { color: #FFD45C; }
-.pz-classbtn { white-space: nowrap; }
+.pz-classbtn { display: inline-flex; align-items: center; gap: .4rem; min-height: 38px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid rgba(16, 29, 64, .22); background: rgba(255, 255, 255, .8); color: var(--qgz-navy, #101D40); font: 600 .85rem/1.2 var(--font-body); white-space: nowrap; cursor: pointer; }
+.pz-classbtn:hover { border-color: var(--qgz-navy, #101D40); }
+.pz-classbtn .pz-icon { width: 18px; height: 18px; }
+.pzp__bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
 
 /* ---------- Phones: compact selectors and intro ---------- */
 .pz-selects { display: none; }
 @media (max-width: 767px) {
   .pz-tracks, .pz-filters { display: none; }
-  .pz-selects { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: .4rem; margin-bottom: .75rem; align-items: center; }
+  .pz-selects { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: .4rem; margin-bottom: .5rem; align-items: center; }
   .pz-selects select { width: 100%; min-height: 42px; padding: .3rem 1.6rem .3rem .55rem; border-radius: 10px; border: 1px solid rgba(16, 29, 64, .25); background-color: #fff; color: var(--g-ink, #202334); font: 600 .82rem/1.2 var(--font-body); text-overflow: ellipsis; }
-  .pz-classlink { grid-column: 1 / -1; justify-self: end; padding: .15rem 0; border: 0; background: none; color: var(--muted); font: 600 .8rem/1.3 var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .pzp { padding-top: 1rem; }
-  .pzp__head { gap: .35rem; margin-bottom: .75rem; }
+  .pz-classbtn { min-height: 34px; padding: .2rem .7rem; font-size: .8rem; }
+  .pzp { padding-top: .75rem; }
+  .pzp__head { gap: .35rem; margin-bottom: .6rem; }
   .pzp__title { font-size: 1.6rem; padding-right: 48px; }
   .pz-install__btn { width: 40px; height: 40px; padding: 0; justify-content: center; }
   .pz-install__btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .pz-install__btn svg { width: 20px; height: 20px; }
   .pzp__head .eyebrow { display: none; }
-  .pzp__head:not(.is-open) .pzp__lead, .pzp__head:not(.is-open) .pzp__note { display: none; }
   .pzp__lead { font-size: .95rem; }
 }
 .pzp__head { position: relative; }
-.pzp__more { display: none; }
-@media (max-width: 767px) {
-  .pzp__more { display: inline-block; justify-self: start; padding: 0; border: 0; background: none; color: var(--pz-navy, #101D40); font: 600 .85rem/1.3 var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .pzp__more::after { content: " ▾"; }
-  .pzp__head.is-open .pzp__more::after { content: " ▴"; }
-}
+/* Intro text opens under the About/Class mode row */
+.pzp__head:has(.pzp__bar):not(.is-open) .pzp__lead, .pzp__head:has(.pzp__bar):not(.is-open) .pzp__note { display: none; }
+.pzp__bar ~ .pzp__lead, .pzp__bar ~ .pzp__note { order: 1; }
+.pzp__more { padding: .3rem 0; border: 0; background: none; color: var(--qgz-navy, #101D40); font: 600 .88rem/1.3 var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pzp__more::after { content: " ▾"; }
+.pzp__head.is-open .pzp__more::after { content: " ▴"; }
 .pz-install { position: absolute; top: 0; right: 0; }
 .pz-install__btn { display: inline-flex; align-items: center; gap: .35rem; min-height: 36px; padding: .3rem .7rem; border-radius: 999px; border: 1px solid rgba(16, 29, 64, .2); background: rgba(255, 255, 255, .85); color: #101D40; font: 600 .8rem/1 var(--font-body); cursor: pointer; }
 .pz-install__btn[hidden] { display: none; }
@@ -259,7 +262,7 @@
 .pz-install__tip .pz-linkbtn { grid-column: 2; color: #C6F500; }
 
 /* ---------- Main layout: board, actions, panel ---------- */
-.pz-main { display: grid; gap: clamp(.75rem, 2.5vw, 2rem); align-items: start; }
+.pz-main { display: grid; gap: .6rem clamp(.75rem, 2vw, 1.5rem); align-items: start; }
 @media (min-width: 900px) {
   .pz-main { grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); grid-template-areas: "board panel" "board actions"; grid-template-rows: auto 1fr; }
   .pz-board-wrap { grid-area: board; }
@@ -268,7 +271,7 @@
 }
 .pz-board-wrap { width: 100%; max-width: min(640px, calc(100svh - var(--header-h, 68px) - 6rem)); min-width: min(100%, 290px); margin-inline: auto; }
 .qb { position: relative; }
-.pz-under { position: relative; display: flex; align-items: center; gap: .5rem; margin-top: .5rem; }
+.pz-under { position: relative; display: flex; align-items: center; gap: .5rem; margin-top: .3rem; }
 .pz-under .pz-boardbar { flex: 1 1 auto; margin-top: 0; }
 .pz-settings { position: relative; flex: 0 0 auto; }
 .pz-gear { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid rgba(16, 29, 64, .2); background: rgba(255, 255, 255, .8); color: var(--pz-navy); cursor: pointer; }
@@ -283,17 +286,24 @@
 .pz-boardbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .5rem; font-size: var(--fs-small); color: var(--muted); }
 .pz-count__ok { color: var(--pz-ok); font-weight: 700; }
 
-.pz-actions { display: grid; grid-template-columns: auto 1fr 1fr; gap: .5rem; }
+.pz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.pz-act--help { flex: 1 1 auto; }
+.pz:not(.pz--class) .pz-act--next { margin-left: auto; }
+.pz-act--icon { width: 48px; padding: 0 !important; flex: 0 0 auto; }
+.pz-icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pz-act--l .pz-icon, .pz-iconbtn .pz-icon { fill: currentColor; stroke-width: 1.5; }
+.pz-iconbtn { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid rgba(16, 29, 64, .2); background: rgba(255, 255, 255, .8); color: var(--qgz-navy, #101D40); cursor: pointer; }
+.pz-iconbtn .pz-icon { width: 16px; height: 16px; }
 .pz-actions .btn { min-height: 50px; padding-inline: .9rem; justify-content: center; text-align: center; }
-.pz-act--prev { min-width: 50px; }
-.pz-explore-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.pz-act--prev { min-width: 48px; }
+.pz-explore-row { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-start; }
 .pz-explore-row .btn { min-height: 40px; font-size: .88rem; }
 .pz--exploring .pz-board .qb { box-shadow: 0 0 0 3px rgba(198, 245, 0, .9), 0 0 18px rgba(198, 245, 0, .45); border-radius: 6px; }
 .pz--class .pz-explore-row { display: contents; }
 @media (max-width: 899px) { .pz-actions { order: 1; max-width: 640px; width: 100%; margin-inline: auto; } .pz-panel { order: 2; } }
 
 .pz-panel {
-  display: grid; gap: .8rem; align-content: start; padding: clamp(1.1rem, 3vw, 1.6rem);
+  display: grid; gap: .65rem; align-content: start; padding: clamp(.9rem, 2.4vw, 1.3rem);
   border-radius: var(--g-radius, 18px); background: rgba(255, 255, 255, .78); border: 1px solid rgba(255, 255, 255, .9);
   box-shadow: 0 10px 30px rgba(32, 35, 52, .07);
 }
@@ -408,7 +418,8 @@ html.pz-classmode, html.pz-classmode body { overflow: hidden; }
 .pz--class .pz-feedback { font-size: clamp(1.1rem, .7vw + .9rem, 1.45rem); }
 .pz--class .pz-log li { font-size: 1.2rem; }
 .pz--class .pz-line { font-size: 1.05rem; }
-.pz--class .pz-actions { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.pz--class .pz-actions { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.pz--class .pz-act--icon { width: auto; padding: .3rem .7rem !important; justify-content: flex-start; gap: .5rem; }
 .pz--class .pz-actions .btn { min-height: 46px; font-size: .95rem; justify-content: flex-start; gap: .5rem; }
 .pz--class .pz-actions__nav { display: contents; }
 .pz--class .pz-kbd {
@@ -4695,6 +4706,18 @@ window.QGZ_PIECES = {
       on: "an", off: "aus"
     }
   };
+  /* Universal icons for the most frequent actions (24x24, stroke). */
+  var ICONS = {
+    prev: '<path d="M15 5l-7 7 7 7"/>',
+    next: '<path d="M9 5l7 7-7 7"/>',
+    restart: '<path d="M4 4v6h6"/><path d="M5.6 15a7 7 0 1 0 1.3-7.6L4 10"/>',
+    undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+    replay: '<path d="M8 5v14l11-7z"/>',
+    board: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>'
+  };
+  function icon(name) {
+    return '<svg class="pz-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ICONS[name] + "</svg>";
+  }
   var SAN_DE = { N: "S", B: "L", R: "T", Q: "D", K: "K" };
 
   var SETTINGS_KEY = "qgz-puzzles-settings";
@@ -4789,11 +4812,8 @@ window.QGZ_PIECES = {
         b.addEventListener("click", function () { self.filter.level = lv; self.applyFilter(); });
         self.levelBar.appendChild(b);
       });
-      var cb = el("button", "btn btn--ghost pz-classbtn", esc(t.classMode));
-      cb.type = "button";
-      cb.addEventListener("click", function () { self.enterClass(); });
       var row = el("div", "pz-filterrow");
-      row.appendChild(this.levelBar); row.appendChild(cb);
+      row.appendChild(this.levelBar);
       bar.appendChild(this.topicBar); bar.appendChild(row);
       this.root.appendChild(bar);
 
@@ -4802,8 +4822,7 @@ window.QGZ_PIECES = {
       this.selBar.innerHTML =
         '<label><span class="pz-visually-hidden">' + esc(t.path) + '</span><select data-s="track"></select></label>' +
         '<label><span class="pz-visually-hidden">' + esc(t.topic) + '</span><select data-s="topic"></select></label>' +
-        '<label><span class="pz-visually-hidden">' + esc(t.level) + '</span><select data-s="level"></select></label>' +
-        '<button type="button" class="pz-classlink" data-s="class">' + esc(t.classMode) + "</button>";
+        '<label><span class="pz-visually-hidden">' + esc(t.level) + '</span><select data-s="level"></select></label>';
       this.root.appendChild(this.selBar);
       this.selBar.addEventListener("change", function (e) {
         var k = e.target.dataset.s, v = e.target.value;
@@ -4812,7 +4831,6 @@ window.QGZ_PIECES = {
         if (k === "level") self.filter.level = +v;
         self.applyFilter();
       });
-      this.selBar.querySelector('[data-s="class"]').addEventListener("click", function () { self.enterClass(); });
     }
 
     // Class mode top bar (hidden on the normal page)
@@ -5106,25 +5124,25 @@ window.QGZ_PIECES = {
       html += btn("h", "H", fmt(t.hintN, { n: Math.min(this.hShown + 1, nh), t: nh }), this.hShown >= nh || this.s.done);
       html += btn("m", "M", p.answer.type === "move" ? t.move : t.solution, this.s.done);
       html += btn("s", "S", t.explain, (this.s.done || this.revealed) && !this.needWhy());
-      html += btn("r", "R", t.again, false);
+      html += ibtn("r", "R", "restart", t.again, false);
       if (this.s.done) html += btn(this.exploring ? "ex" : "e", "E", this.exploring ? t.exploreBack : t.explore, false);
-      if (this.exploring) html += btn("u", "U", t.exploreUndo, !this.exploring.history().length);
+      if (this.exploring) html += ibtn("u", "U", "undo", t.exploreUndo, !this.exploring.history().length);
       html += btn("f", "F", t.flip, false);
       html += btn("b", "B", this.textOff ? t.showText : t.boardOnly, false);
-      if (p.line && p.line.length) html += btn("l", "L", t.replay, false);
-      html += '<span class="pz-actions__nav">' + btn("prev", "←", t.prev, false) + btn("next", "→", t.next, false) + "</span>";
+      if (p.line && p.line.length) html += ibtn("l", "L", "replay", t.replay, false);
+      html += '<span class="pz-actions__nav">' + ibtn("prev", "←", "prev", t.prev, false) + ibtn("next", "→", "next", t.next, false) + "</span>";
     } else {
-      html += btn("prev", "", "←", false, t.prev);
+      html += ibtn("prev", "", "prev", t.prev, false);
       if (st) {
         var label = st.kind === "q" ? (this.qShown ? fmt(t.questionN, st) : t.question) : st.kind === "h" ? fmt(t.hintN, st) : t.solution;
         html += btn("help", "", label, false, null, st.kind === "s" ? "btn--ghost" : "btn--primary");
       } else {
-        html += btn("r", "", t.again, false, null, "btn--ghost");
+        html += ibtn("r", "", "restart", t.again, false);
       }
-      html += btn("next", "", t.next + " →", false, null, this.s.done || this.revealed ? "btn--primary" : "btn--ghost");
+      html += ibtn("next", "", "next", t.next, false, this.s.done || this.revealed ? "btn--primary" : "btn--ghost");
       if (this.s.done) {
         html += '<span class="pz-explore-row">' + btn(this.exploring ? "ex" : "e", "", this.exploring ? t.exploreBack : t.explore, false, null, "btn--ghost btn--sm") +
-          (this.exploring ? btn("u", "", t.exploreUndo, !this.exploring.history().length, null, "btn--ghost btn--sm") : "") + "</span>";
+          (this.exploring ? ibtn("u", "", "undo", t.exploreUndo, !this.exploring.history().length, "btn--ghost btn--sm") : "") + "</span>";
       }
 
     }
@@ -5132,6 +5150,12 @@ window.QGZ_PIECES = {
     [].forEach.call(this.actions.querySelectorAll("[data-act]"), function (b) {
       b.addEventListener("click", function () { if (b.getAttribute("aria-disabled") !== "true") self.act(b.dataset.act); });
     });
+    /* Icon button: the label goes to aria-label and title (localized). */
+    function ibtn(act, key, name, label, disabled, cls) {
+      return '<button type="button" class="btn ' + (cls || "btn--ghost") + ' pz-act pz-act--icon pz-act--' + act + '" data-act="' + act + '"' +
+        (disabled ? ' aria-disabled="true"' : "") + ' aria-label="' + esc(label) + '" title="' + esc(label) + (key ? " (" + key + ")" : "") + '">' +
+        (key ? '<kbd class="pz-kbd" aria-hidden="true">' + key + "</kbd>" : "") + icon(name) + "</button>";
+    }
     function btn(act, key, label, disabled, aria, cls) {
       return '<button type="button" class="btn ' + (cls || "btn--ghost") + ' pz-act pz-act--' + act + '" data-act="' + act + '"' +
         (disabled ? ' aria-disabled="true"' : "") + (aria ? ' aria-label="' + esc(aria) + '"' : "") + ">" +
@@ -5142,7 +5166,7 @@ window.QGZ_PIECES = {
   App.prototype.renderBoardBar = function () {
     var n = this.index + 1, tot = this.list.length, solved = this.solvedIds[this.puzzle.id];
     var html = '<span class="pz-count">' + esc(this.t.exercise) + " " + n + " " + esc(this.t.of) + " " + tot + (solved ? ' <span class="pz-count__ok" aria-hidden="true">✓</span>' : "") + "</span>";
-    if (!this.classMode && this.puzzle.line && this.puzzle.line.length) html += '<button type="button" class="pz-linkbtn" data-replay>' + esc(this.t.replay) + "</button>";
+    if (!this.classMode && this.puzzle.line && this.puzzle.line.length) html += '<button type="button" class="pz-iconbtn" data-replay aria-label="' + esc(this.t.replay) + '" title="' + esc(this.t.replay) + '">' + icon("replay") + "</button>";
     this.boardBar.innerHTML = html;
     var self = this, rb = this.boardBar.querySelector("[data-replay]");
     if (rb) rb.addEventListener("click", function () { self.replayLine(); });
@@ -5503,16 +5527,24 @@ window.QGZ_PIECES = {
     this.selBar.querySelector('[data-s="level"]').innerHTML = opts([[0, t.allLevels]].concat(t.levels.map(function (l, i) { return [i + 1, "★★★".slice(0, i + 1) + " " + l]; })), f.level);
   };
 
+  /* One row under the title: "About the puzzles" (left, opens the intro
+     below the row) and "Class mode" (right). */
   App.prototype.setupIntro = function () {
-    var head = document.querySelector(".pzp__head");
-    if (!head || head.querySelector(".pzp__more")) return;
+    var self = this, head = document.querySelector(".pzp__head");
+    if (!head || head.querySelector(".pzp__bar")) return;
+    var bar = el("div", "pzp__bar");
     var b = el("button", "pzp__more", esc(this.t.about));
     b.type = "button"; b.setAttribute("aria-expanded", "false");
     b.addEventListener("click", function () {
       var open = head.classList.toggle("is-open");
       b.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    head.appendChild(b);
+    var c = el("button", "pz-classbtn", icon("board") + "<span>" + esc(this.t.classMode) + "</span>");
+    c.type = "button";
+    c.addEventListener("click", function () { self.enterClass(); });
+    bar.appendChild(b); bar.appendChild(c);
+    var title = head.querySelector(".pzp__title");
+    if (title && title.nextSibling) head.insertBefore(bar, title.nextSibling); else head.appendChild(bar);
   };
 
   App.prototype.setupInstall = function () {
