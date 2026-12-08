@@ -1137,11 +1137,57 @@
     "lines": [
      [
       "a1d1"
-     ],
-     [
-      "f1d1"
      ]
-    ]
+    ],
+    "goodMoves": [
+     {
+      "move": "f1d1",
+      "text": {
+       "en": "Good move: the rook takes the open file! But one rook is doing nothing on a1. Which one should go, so the other stays near your king?",
+       "de": "Guter Zug: Der Turm besetzt die offene Linie! Aber ein Turm tut auf a1 gar nichts. Welcher sollte gehen, damit der andere beim König bleibt?"
+      }
+     }
+    ],
+    "whyBest": {
+     "q": {
+      "en": "Why is Rad1 a little better than Rfd1?",
+      "de": "Warum ist Tad1 etwas besser als Tfd1?"
+     },
+     "options": [
+      {
+       "id": "idle",
+       "label": {
+        "en": "It activates the idle rook; the f1 rook keeps guarding the king side.",
+        "de": "Er aktiviert den untätigen Turm; der Turm f1 bewacht weiter den Königsflügel."
+       },
+       "ok": true
+      },
+      {
+       "id": "attack",
+       "label": {
+        "en": "Rad1 attacks a black piece.",
+        "de": "Tad1 greift eine schwarze Figur an."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: on d1 the rook attacks nothing yet.",
+        "de": "Nein: Auf d1 greift der Turm noch nichts an."
+       }
+      },
+      {
+       "id": "check",
+       "label": {
+        "en": "Rfd1 would leave the king in check.",
+        "de": "Tfd1 würde den König im Schach lassen."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: both moves are legal and safe.",
+        "de": "Nein: Beide Züge sind legal und sicher."
+       }
+      }
+     ]
+    }
    },
    "explanation": {
     "en": "The d-file has no pawns on it: it is an open file. A rook on an open file controls the whole file and can later go into the opponent's camp (d7). Whoever takes the open file first usually gets the better game.",
@@ -1587,20 +1633,68 @@
      [
       "g1f3"
      ]
-    ]
+    ],
+    "goodMoves": [
+     {
+      "move": "f1c4",
+      "text": {
+       "en": "Good developing move! But can a piece develop AND attack e5 at the same time?",
+       "de": "Guter Entwicklungszug! Aber kann eine Figur entwickeln UND gleichzeitig e5 angreifen?"
+      }
+     },
+     {
+      "move": "b1c3",
+      "text": {
+       "en": "Good developing move! But which knight could also attack e5?",
+       "de": "Guter Entwicklungszug! Aber welcher Springer könnte auch e5 angreifen?"
+      }
+     }
+    ],
+    "whyBest": {
+     "q": {
+      "en": "Why is Nf3 better than Bc4 or Nc3 here?",
+      "de": "Warum ist Sf3 hier besser als Lc4 oder Sc3?"
+     },
+     "options": [
+      {
+       "id": "tempo",
+       "label": {
+        "en": "It develops and attacks e5, so Black must answer.",
+        "de": "Er entwickelt und greift e5 an, Schwarz muss also reagieren."
+       },
+       "ok": true
+      },
+      {
+       "id": "rule",
+       "label": {
+        "en": "Knights must always move before bishops.",
+        "de": "Springer müssen immer vor den Läufern ziehen."
+       },
+       "ok": false,
+       "why": {
+        "en": "Not a strict rule: here it is about the threat on e5.",
+        "de": "Keine feste Regel: Hier geht es um die Drohung auf e5."
+       }
+      },
+      {
+       "id": "queen",
+       "label": {
+        "en": "Nf3 frees the queen.",
+        "de": "Sf3 befreit die Dame."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: the queen was already free after e4.",
+        "de": "Nein: Die Dame war nach e4 schon frei."
+       }
+      }
+     ]
+    }
    },
    "feedback": {
     "d1h5": {
      "en": "The queen comes out too early: Black will chase it while developing.",
      "de": "Die Dame kommt zu früh: Schwarz vertreibt sie und entwickelt dabei."
-    },
-    "f1c4": {
-     "en": "A good developing move, but it does not attack e5.",
-     "de": "Ein guter Entwicklungszug, aber er greift e5 nicht an."
-    },
-    "b1c3": {
-     "en": "Develops, but does not attack e5.",
-     "de": "Entwickelt, greift aber e5 nicht an."
     }
    },
    "explanation": {
@@ -2081,13 +2175,58 @@
      [
       "d2d4"
      ]
-    ]
+    ],
+    "goodMoves": [
+     {
+      "move": "d2d3",
+      "text": {
+       "en": "Solid move! But c3 prepared something stronger. Which pawn move uses it now?",
+       "de": "Solider Zug! Aber c3 hat etwas Stärkeres vorbereitet. Welcher Bauernzug nutzt es jetzt?"
+      }
+     }
+    ],
+    "whyBest": {
+     "q": {
+      "en": "Why is d4 better than d3 here?",
+      "de": "Warum ist d4 hier besser als d3?"
+     },
+     "options": [
+      {
+       "id": "plan",
+       "label": {
+        "en": "It carries out the plan of c3: centre and attack on e5 at once.",
+        "de": "Es führt den Plan von c3 aus: Zentrum und Angriff auf e5 sofort."
+       },
+       "ok": true
+      },
+      {
+       "id": "loses",
+       "label": {
+        "en": "d3 loses a pawn.",
+        "de": "d3 verliert einen Bauern."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: d3 is safe, just slower.",
+        "de": "Nein: d3 ist sicher, nur langsamer."
+       }
+      },
+      {
+       "id": "develop",
+       "label": {
+        "en": "d4 develops a piece.",
+        "de": "d4 entwickelt eine Figur."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: it is a pawn move, but it opens lines.",
+        "de": "Nein: Es ist ein Bauernzug, aber er öffnet Linien."
+       }
+      }
+     ]
+    }
    },
    "feedback": {
-    "d2d3": {
-     "en": "d3 is solid and played by top players too. But c3 prepared d4: use it!",
-     "de": "d3 ist solid und wird auch von Spitzenspielern gespielt. Aber c3 hat d4 vorbereitet: Nutze es!"
-    },
     "f3g5": {
      "en": "The same knight moves twice, and after ...O-O f7 is safe.",
      "de": "Derselbe Springer zieht zweimal, und nach ...O-O ist f7 sicher."
@@ -2492,12 +2631,55 @@
      [
       "f1c4"
      ]
-    ]
-   },
-   "feedback": {
-    "d1a4": {
-     "en": "Qa4+ also wins the pawn back, but the queen comes out early. A developing move is better.",
-     "de": "Da4+ holt den Bauern auch zurück, aber die Dame kommt früh. Ein Entwicklungszug ist besser."
+    ],
+    "goodMoves": [
+     {
+      "move": "d1a4",
+      "text": {
+       "en": "Valid: Qa4+ wins the pawn back. But can you win it back and develop a new piece at the same time?",
+       "de": "Möglich: Da4+ holt den Bauern zurück. Aber kannst du ihn zurückholen und dabei eine neue Figur entwickeln?"
+      }
+     }
+    ],
+    "whyBest": {
+     "q": {
+      "en": "Why is Bxc4 better than Qa4+?",
+      "de": "Warum ist Lxc4 besser als Da4+?"
+     },
+     "options": [
+      {
+       "id": "dev",
+       "label": {
+        "en": "It wins the pawn back and develops a piece; the queen stays safe at home.",
+        "de": "Es holt den Bauern zurück und entwickelt eine Figur; die Dame bleibt sicher zu Hause."
+       },
+       "ok": true
+      },
+      {
+       "id": "check",
+       "label": {
+        "en": "Bxc4 gives check.",
+        "de": "Lxc4 gibt Schach."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: the bishop does not attack the king.",
+        "de": "Nein: Der Läufer greift den König nicht an."
+       }
+      },
+      {
+       "id": "lose",
+       "label": {
+        "en": "Qa4+ loses the queen.",
+        "de": "Da4+ verliert die Dame."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: the queen is safe, but she comes out early.",
+        "de": "Nein: Die Dame ist sicher, aber sie kommt früh heraus."
+       }
+      }
+     ]
     }
    },
    "explanation": {
@@ -2587,11 +2769,57 @@
       "a4b5",
       "c6b5",
       "d1f3"
-     ],
-     [
-      "b2b3"
      ]
-    ]
+    ],
+    "goodMoves": [
+     {
+      "move": "b2b3",
+      "text": {
+       "en": "Good idea: b3 attacks the pawn chain. But it hits its head (c4). Which pawn move hits its base?",
+       "de": "Gute Idee: b3 greift die Bauernkette an. Aber es trifft ihre Spitze (c4). Welcher Bauernzug trifft ihre Basis?"
+      }
+     }
+    ],
+    "whyBest": {
+     "q": {
+      "en": "Why is a4 stronger than b3?",
+      "de": "Warum ist a4 stärker als b3?"
+     },
+     "options": [
+      {
+       "id": "base",
+       "label": {
+        "en": "It hits the base of the chain (b5) and opens the a-file and the long diagonal.",
+        "de": "Es trifft die Basis der Kette (b5) und öffnet die a-Linie und die lange Diagonale."
+       },
+       "ok": true
+      },
+      {
+       "id": "dev",
+       "label": {
+        "en": "a4 develops a piece.",
+        "de": "a4 entwickelt eine Figur."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: it is a pawn move.",
+        "de": "Nein: Es ist ein Bauernzug."
+       }
+      },
+      {
+       "id": "lose",
+       "label": {
+        "en": "b3 loses a rook.",
+        "de": "b3 verliert einen Turm."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: b3 is fine, just less sharp.",
+        "de": "Nein: b3 ist in Ordnung, nur weniger scharf."
+       }
+      }
+     ]
+    }
    },
    "steps": [
     {

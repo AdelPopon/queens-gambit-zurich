@@ -110,6 +110,10 @@
     var ply = s.ply;
     var keep = s.lines.filter(function (l) { return l[ply] && matches(l[ply], uci); });
     var anyMate = a.mate && probe.isCheckmate();
+    if (!keep.length && !anyMate && ply === 0) {
+      var good = (a.goodMoves || []).filter(function (g) { return g.move === uci || g.move === uci.slice(0, 4); })[0];
+      if (good) { s.goodTried = (s.goodTried || 0) + 1; return { ok: false, reason: "good", note: good.text }; }
+    }
     if (!keep.length && !anyMate) {
       s.mistakes++;
       var note = ply === 0 && s.puzzle.feedback ? s.puzzle.feedback[uci] || s.puzzle.feedback[uci.slice(0, 4)] : null;
@@ -289,6 +293,20 @@
         else if (firsts.indexOf(u) > -1) E("feedback given for a correct move " + u);
         needText(p.feedback[u], "feedback " + u, errs);
       });
+      (a.goodMoves || []).forEach(function (g, i) {
+        var c = new Chess(startFen);
+        if (!g.move || !play(c, g.move)) E("good move " + (i + 1) + " (" + g.move + ") is illegal");
+        else if (firsts.indexOf(g.move) > -1) E("good move " + g.move + " is also a solution");
+        if (p.feedback && p.feedback[g.move]) E("good move " + g.move + " also has wrong-move feedback");
+        needText(g.text, "good move " + (i + 1), errs);
+      });
+      if (a.whyBest) {
+        needText(a.whyBest.q, "whyBest question", errs);
+        var wo = a.whyBest.options || [];
+        if (wo.length < 2) E("whyBest needs at least two options");
+        if (!wo.some(function (o) { return o.ok; })) E("whyBest has no correct option");
+        wo.forEach(function (o, i) { needText(o.label, "whyBest option " + (i + 1), errs); needText(o.why, "whyBest option " + (i + 1) + " (why)", errs, true); });
+      }
       if (p.steps) {
         var mine = a.lines[0] ? Math.ceil(a.lines[0].length / 2) : 0;
         if (p.steps.length > mine) E("more step comments than player moves in line 1");

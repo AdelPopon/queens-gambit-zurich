@@ -28,6 +28,9 @@
       boardOnly: "Board only", showText: "Show text", move: "Next move", explain: "Explanation",
       fullscreen: "Full screen", keys: "Keys", empty: "No exercises match this choice.",
       loading: "Loading exercises…", error: "The exercises could not be loaded. Please reload the page.",
+      path: "Path", topic: "Topic", allLevels: "All levels", settings: "Settings", arrows: "Arrows", arrowWidth: "Arrow thickness",
+      arrowOpacity: "Arrow transparency", install: "Install app", installIos: "Tap Share, then \u201cAdd to Home Screen\u201d.",
+      about: "About the puzzles", whyTitle: "One more question", close: "Close",
       good: "Good move! Is this the only good option, or is there another one?", onlyThis: "Only this one",
       onlyRight: "Right! This time there was only one good move.", allFound: "Well done: you found all the good moves!",
       moreLeft: "Not quite: there is another good move. Look again.", onlyWas: "The move you found was the only good one.",
@@ -48,6 +51,9 @@
       boardOnly: "Nur Brett", showText: "Text zeigen", move: "Nächster Zug", explain: "Erklärung",
       fullscreen: "Vollbild", keys: "Tasten", empty: "Keine Aufgaben für diese Auswahl.",
       loading: "Aufgaben werden geladen…", error: "Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.",
+      path: "Pfad", topic: "Thema", allLevels: "Alle Stufen", settings: "Einstellungen", arrows: "Pfeile", arrowWidth: "Pfeildicke",
+      arrowOpacity: "Pfeiltransparenz", install: "App installieren", installIos: "Tippe auf Teilen und dann auf \u201eZum Home-Bildschirm\u201c.",
+      about: "Über die Aufgaben", whyTitle: "Noch eine Frage", close: "Schliessen",
       good: "Guter Zug! Ist das die einzige gute Möglichkeit, oder gibt es noch eine?", onlyThis: "Nur dieser Zug",
       onlyRight: "Richtig! Diesmal gab es nur einen guten Zug.", allFound: "Gut gemacht: Du hast alle guten Züge gefunden!",
       moreLeft: "Nicht ganz: Es gibt noch einen guten Zug. Schau noch einmal.", onlyWas: "Dein gefundener Zug war der einzige gute.",
@@ -57,6 +63,19 @@
     }
   };
   var SAN_DE = { N: "S", B: "L", R: "T", Q: "D", K: "K" };
+
+  var SETTINGS_KEY = "qgz-puzzles-settings";
+  var DEFAULTS = { arrows: true, width: 0.1, opacity: 0.5 };
+  function loadSettings() {
+    var o = {};
+    try { o = JSON.parse(root.localStorage.getItem(SETTINGS_KEY) || "{}") || {}; } catch (e) { o = {}; }
+    return { arrows: o.arrows !== false, width: +o.width || DEFAULTS.width, opacity: +o.opacity || DEFAULTS.opacity };
+  }
+  function saveSettings(st) { try { root.localStorage.setItem(SETTINGS_KEY, JSON.stringify(st)); } catch (e) { /* storage unavailable */ } }
+
+  // Android/Chrome install prompt can fire before the page script mounts
+  var installEvent = null;
+  root.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEvent = e; root.dispatchEvent(new Event("qgz-installable")); });
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -74,6 +93,7 @@
     this.textOff = false;
     this.boardInput = true;
     this.timers = [];
+    this.settings = loadSettings();
   }
 
   App.prototype.tx = function (o) { return P.text(o, this.lang); };
@@ -143,6 +163,23 @@
       row.appendChild(this.levelBar); row.appendChild(cb);
       bar.appendChild(this.topicBar); bar.appendChild(row);
       this.root.appendChild(bar);
+
+      // Phones: compact selectors instead of cards and chips
+      this.selBar = el("div", "pz-selects");
+      this.selBar.innerHTML =
+        '<label><span class="pz-visually-hidden">' + esc(t.path) + '</span><select data-s="track"></select></label>' +
+        '<label><span class="pz-visually-hidden">' + esc(t.topic) + '</span><select data-s="topic"></select></label>' +
+        '<label><span class="pz-visually-hidden">' + esc(t.level) + '</span><select data-s="level"></select></label>' +
+        '<button type="button" class="pz-classlink" data-s="class">' + esc(t.classMode) + "</button>";
+      this.root.appendChild(this.selBar);
+      this.selBar.addEventListener("change", function (e) {
+        var k = e.target.dataset.s, v = e.target.value;
+        if (k === "track") { self.filter.track = v; self.filter.topic = "all"; }
+        if (k === "topic") self.filter.topic = v;
+        if (k === "level") self.filter.level = +v;
+        self.applyFilter();
+      });
+      this.selBar.querySelector('[data-s="class"]').addEventListener("click", function () { self.enterClass(); });
     }
 
     // Class mode top bar (hidden on the normal page)
@@ -170,8 +207,11 @@
     var wrap = el("div", "pz-board-wrap");
     this.boardEl = el("div", "pz-board");
     wrap.appendChild(this.boardEl);
+    var under = el("div", "pz-under");
     this.boardBar = el("div", "pz-boardbar");
-    wrap.appendChild(this.boardBar);
+    under.appendChild(this.boardBar);
+    under.appendChild(this.buildSettings());
+    wrap.appendChild(under);
     main.appendChild(wrap);
 
     this.actions = el("div", "pz-actions");
@@ -189,6 +229,9 @@
       canDrag: function (sq) { return self.canMoveFrom(sq); },
       onDragStart: function (sq) { self.selectSq(sq); }
     });
+
+    this.applySettings();
+    if (!this.opts.embedded) { this.setupIntro(); this.setupInstall(); }
 
     if (!this.opts.embedded) {
       this.keyHandler = function (e) { self.onKey(e); };
@@ -219,6 +262,7 @@
       });
       [].forEach.call(this.levelBar.querySelectorAll("[data-level]"), function (b) { b.setAttribute("aria-pressed", +b.dataset.level === f.level ? "true" : "false"); });
     }
+    if (this.selBar) this.fillSelBar(tr);
     var all = this.col.puzzles;
     if (this.opts.only) this.list = all.filter(function (p) { return p.id === self.opts.only; });
     else this.list = all.filter(function (p) {
@@ -288,6 +332,7 @@
     this.puzzle = p;
     this.s = P.start(p);
     this.qShown = 0; this.hShown = 0; this.answersShown = {};
+    this.whyDone = false; this.whyPicked = []; this.explainForced = false;
     this.feedback = null; this.revealed = false; this.revealedMove = false; this.selected = null;
     this.board.setOrientation(this.s.player);
     this.board.setFen(this.s.startFen);
@@ -362,7 +407,19 @@
       html += "</ol>";
     }
 
-    if (s.done || this.revealed) {
+    var wb = p.answer.whyBest, needWhy = this.needWhy();
+    if (needWhy) {
+      var lastW = this.whyPicked[this.whyPicked.length - 1];
+      html += '<div class="pz-why"><p class="pz-why__q">' + esc(this.tx(wb.q)) + '</p><div class="pz-options">';
+      wb.options.forEach(function (o) {
+        var picked = self.whyPicked.indexOf(o.id) > -1;
+        html += '<button type="button" class="pz-option pz-option--sm' + (picked ? (o.ok ? " is-right" : " is-wrong") : "") + '" data-why="' + esc(o.id) + '"' + (picked ? ' aria-disabled="true"' : "") + ">" +
+          '<span class="pz-option__label">' + esc(self.tx(o.label)) + "</span>" +
+          (picked && o.why && o.id === lastW ? '<span class="pz-option__why">' + esc(self.tx(o.why)) + "</span>" : "") + "</button>";
+      });
+      html += "</div></div>";
+    }
+    if ((s.done || this.revealed) && !needWhy) {
       html += '<div class="pz-explain"><p>' + esc(this.tx(p.explanation)) + "</p>" +
         (p.takeaway ? '<p class="pz-takeaway"><strong>' + esc(t.takeaway) + ":</strong> " + esc(this.tx(p.takeaway)) + "</p>" : "") + "</div>";
     }
@@ -379,8 +436,11 @@
         b.addEventListener("mouseleave", hide); b.addEventListener("blur", hide);
       }
     });
-    var focus = this.classMode && this.panel.querySelector(".pz-confirm, .pz-feedback");
+    var focus = this.classMode && this.panel.querySelector(".pz-why, .pz-confirm, .pz-feedback");
     if (focus && focus.scrollIntoView) focus.scrollIntoView({ block: "nearest" });
+    [].forEach.call(this.panel.querySelectorAll("[data-why]"), function (b) {
+      b.addEventListener("click", function () { self.pickWhy(b.dataset.why); });
+    });
     var ob = this.panel.querySelector("[data-only]");
     if (ob) ob.addEventListener("click", function () { self.confirmOnly(); });
     [].forEach.call(this.panel.querySelectorAll("[data-ans]"), function (b) {
@@ -408,7 +468,7 @@
       html += btn("a", "A", t.answer, !hasA);
       html += btn("h", "H", fmt(t.hintN, { n: Math.min(this.hShown + 1, nh), t: nh }), this.hShown >= nh || this.s.done);
       html += btn("m", "M", p.answer.type === "move" ? t.move : t.solution, this.s.done);
-      html += btn("s", "S", t.explain, this.s.done || this.revealed);
+      html += btn("s", "S", t.explain, (this.s.done || this.revealed) && !this.needWhy());
       html += btn("r", "R", t.again, false);
       html += btn("f", "F", t.flip, false);
       html += btn("b", "B", this.textOff ? t.showText : t.boardOnly, false);
@@ -474,7 +534,7 @@
       if (mv) { this.revealedMove = true; this.playMove(mv, true); }
       return;
     }
-    if (a === "s") { this.revealed = true; this.render(); this.showSolutionMarks(); }
+    if (a === "s") { this.revealed = true; this.explainForced = true; this.render(); this.showSolutionMarks(); }
   };
 
   App.prototype.showHintMarks = function () {
@@ -575,6 +635,11 @@
     var self = this, t = this.t, p = this.puzzle;
     var before = P.fen(this.s);
     var r = P.tryMove(this.s, uci);
+    if (!r.ok && r.reason === "good") {
+      this.board.flash(uci.slice(2, 4), "is-good", 900);
+      this.feedback = { kind: "good", text: this.tx(r.note) };
+      return this.render();
+    }
     if (!r.ok) {
       this.board.flash(uci.slice(2, 4), "is-bad", 650);
       var note = r.note ? this.tx(r.note) : (r.reason === "illegal" ? t.illegal : t.wrong);
@@ -608,7 +673,7 @@
   App.prototype.finish = function (byTeacher) {
     var shown = byTeacher || this.revealed || this.revealedMove;
     if (!shown) this.solvedIds[this.puzzle.id] = true;
-    this.feedback = { kind: "ok", text: shown ? this.t.shown : (this.s.mistakes === 0 && !this.hShown ? this.t.solvedFirst : this.t.solved) };
+    this.feedback = { kind: "ok", text: shown ? this.t.shown : (this.s.mistakes === 0 && !this.hShown && !this.s.goodTried ? this.t.solvedFirst : this.t.solved) };
     if (this.revealedMove) this.revealed = true;
   };
 
@@ -668,6 +733,104 @@
       else this.feedback = { kind: "ok", text: fmt(this.t.foundSq, { n: a.squares.length - this.s.found.length }) };
     }
     this.render();
+  };
+
+  /* ---------------- Best move: "why is it better?" ---------------- */
+  App.prototype.needWhy = function () {
+    return !!(this.puzzle.answer.whyBest && this.s.done && !this.whyDone && !this.explainForced);
+  };
+  App.prototype.pickWhy = function (id) {
+    var wb = this.puzzle.answer.whyBest, o = wb.options.filter(function (x) { return x.id === id; })[0];
+    if (!o || this.whyPicked.indexOf(id) > -1) return;
+    this.whyPicked.push(id);
+    if (o.ok) this.whyDone = true;
+    this.render();
+  };
+
+  /* ---------------- Phone selectors, intro, install ---------------- */
+  App.prototype.fillSelBar = function (tr) {
+    var self = this, f = this.filter, t = this.t;
+    function opts(list, cur) { return list.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(cur) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join(""); }
+    this.selBar.querySelector('[data-s="track"]').innerHTML = opts(this.tracks.map(function (x) { return [x.id, self.tx(x.title)]; }), f.track);
+    this.selBar.querySelector('[data-s="topic"]').innerHTML = opts([["all", t.all]].concat(tr.topics.filter(function (tp) {
+      return self.col.puzzles.some(function (p) { return p.track === tr.id && p.topic === tp.id; });
+    }).map(function (x) { return [x.id, self.tx(x.title)]; })), f.topic);
+    this.selBar.querySelector('[data-s="level"]').innerHTML = opts([[0, t.allLevels]].concat(t.levels.map(function (l, i) { return [i + 1, "★★★".slice(0, i + 1) + " " + l]; })), f.level);
+  };
+
+  App.prototype.setupIntro = function () {
+    var head = document.querySelector(".pzp__head");
+    if (!head || head.querySelector(".pzp__more")) return;
+    var b = el("button", "pzp__more", esc(this.t.about));
+    b.type = "button"; b.setAttribute("aria-expanded", "false");
+    b.addEventListener("click", function () {
+      var open = head.classList.toggle("is-open");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    head.appendChild(b);
+  };
+
+  App.prototype.setupInstall = function () {
+    var head = document.querySelector(".pzp__head"), t = this.t;
+    if (!head) return;
+    var standalone = (root.matchMedia && root.matchMedia("(display-mode: standalone)").matches) || root.navigator.standalone;
+    if (standalone) return;
+    var ua = root.navigator.userAgent || "";
+    var ios = /iphone|ipad|ipod/i.test(ua) || (root.navigator.platform === "MacIntel" && root.navigator.maxTouchPoints > 1);
+    var iosSafari = ios && !/crios|fxios|edgios/i.test(ua);
+    var wrap = el("div", "pz-install");
+    wrap.innerHTML = '<button type="button" class="pz-install__btn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0-4-4m4 4 4-4M5 17v3h14v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + esc(t.install) + "</span></button>" +
+      '<div class="pz-install__tip" role="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p>' + esc(t.installIos) + '</p><button type="button" class="pz-linkbtn" data-close>' + esc(t.close) + "</button></div>";
+    head.appendChild(wrap);
+    var btn = wrap.querySelector(".pz-install__btn"), tip = wrap.querySelector(".pz-install__tip");
+    function show() { btn.hidden = false; }
+    if (installEvent) show();
+    root.addEventListener("qgz-installable", show);
+    root.addEventListener("appinstalled", function () { btn.hidden = true; tip.hidden = true; });
+    if (iosSafari) show();
+    btn.addEventListener("click", function () {
+      if (installEvent) {
+        installEvent.prompt();
+        var ev = installEvent; installEvent = null;
+        (ev.userChoice || Promise.resolve()).then(function () { btn.hidden = true; });
+      } else if (iosSafari) {
+        tip.hidden = !tip.hidden;
+      }
+    });
+    tip.querySelector("[data-close]").addEventListener("click", function () { tip.hidden = true; });
+  };
+
+  /* ---------------- Settings (arrows) ---------------- */
+  App.prototype.buildSettings = function () {
+    var self = this, t = this.t, st = this.settings;
+    var box = el("div", "pz-settings");
+    box.innerHTML =
+      '<button type="button" class="pz-gear" aria-expanded="false" aria-label="' + esc(t.settings) + '" title="' + esc(t.settings) + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3 1a7.4 7.4 0 0 0-2.6-1.5L14.2 2.6h-4l-.4 2.5a7.4 7.4 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a7.4 7.4 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 2.6-1.5l2.3 1 2-3.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>' +
+      '<div class="pz-pop" role="dialog" aria-label="' + esc(t.settings) + '" hidden>' +
+      '<label class="pz-pop__row"><span>' + esc(t.arrows) + '</span><input type="checkbox" data-set="arrows"' + (st.arrows ? " checked" : "") + "></label>" +
+      '<label class="pz-pop__row pz-pop__row--range"><span>' + esc(t.arrowWidth) + '</span><input type="range" min="0.05" max="0.22" step="0.01" data-set="width" value="' + st.width + '"></label>' +
+      '<label class="pz-pop__row pz-pop__row--range"><span>' + esc(t.arrowOpacity) + '</span><input type="range" min="0.2" max="1" step="0.05" data-set="opacity" value="' + st.opacity + '"></label>' +
+      "</div>";
+    var gear = box.querySelector(".pz-gear"), pop = box.querySelector(".pz-pop");
+    gear.addEventListener("click", function () { pop.hidden = !pop.hidden; gear.setAttribute("aria-expanded", pop.hidden ? "false" : "true"); });
+    document.addEventListener("click", function (e) { if (!pop.hidden && !box.contains(e.target)) { pop.hidden = true; gear.setAttribute("aria-expanded", "false"); } });
+    box.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pop.hidden) { e.stopPropagation(); pop.hidden = true; gear.focus(); } });
+    box.addEventListener("input", function (e) {
+      var k = e.target.dataset.set;
+      if (!k) return;
+      self.settings[k] = k === "arrows" ? e.target.checked : +e.target.value;
+      saveSettings(self.settings);
+      self.applySettings();
+    });
+    return box;
+  };
+  App.prototype.applySettings = function () {
+    var st = this.settings;
+    this.root.classList.toggle("pz--noarrows", !st.arrows);
+    this.root.style.setProperty("--pz-arrow-o", st.opacity);
+    this.board.arrowWidth = st.width;
+    this.board.drawArrows();
   };
 
   /* ---------------- Class mode ---------------- */
@@ -734,6 +897,10 @@
     if (!host || host.dataset.pzManual) return;
     var v = host.getAttribute("data-pz-data") || "/data/puzzles.json";
     root.QGZPuzzles.mount(host, { url: v });
+    // Offline support for the installed app (scope: this page's folder)
+    if ("serviceWorker" in root.navigator && root.location.protocol === "https:" && /\/$/.test(root.location.pathname)) {
+      root.navigator.serviceWorker.register("sw.js").catch(function () { /* offline support unavailable */ });
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", auto); else auto();
 })(window);
