@@ -248,6 +248,22 @@ a:hover { color: var(--blue); }
   width: 40px; height: 40px; color: var(--charcoal); border-radius: var(--radius);
 }
 .site-header__ig:hover { color: var(--blue); }
+/* Quick link to the puzzles: phones only. On phones the Instagram icon goes
+   (Join already leads to the community), so logo, Puzzles, Menu and Join fit on one row. */
+.site-header__puzzles { display: none; }
+@media (max-width: 719px) {
+  .site-header .brand { margin-right: 0; }
+  .site-header__puzzles {
+    display: inline-flex; align-items: center; margin-right: auto; flex: none;
+    min-height: 34px; padding: .35rem .75rem; border: 1px solid var(--rule); border-radius: 999px;
+    font: 600 .74rem/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase;
+    color: var(--charcoal); text-decoration: none; white-space: nowrap; background: rgba(255, 255, 255, .6);
+  }
+  .site-header__puzzles:hover, .site-header__puzzles:focus-visible { color: var(--blue); border-color: currentColor; }
+  .site-header__puzzles[aria-current="page"] { border-color: var(--charcoal); }
+  .site-header__ig { display: none; }
+}
+@media (max-width: 349px) { .site-header__puzzles { padding-inline: .55rem; letter-spacing: .04em; } }
 
 /* Mobile navigation (below 1024px only; desktop navigation is unchanged) */
 @media (max-width: 1023px) {
