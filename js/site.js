@@ -837,3 +837,28 @@
     setTimeout(function () { ro.disconnect(); }, 3000);
   }
 })();
+
+/* Our Community on phones: Social chess / Coaching Sessions expand on tap
+   (collapsed by default). On wider screens the toggles are inert headings. */
+(function () {
+  var toggles = document.querySelectorAll("[data-feature-toggle]");
+  if (!toggles.length || !window.matchMedia) return;
+  var mq = window.matchMedia("(max-width: 719px)");
+  function apply() {
+    toggles.forEach(function (b) {
+      var open = b.closest(".feature").classList.contains("is-open");
+      if (mq.matches) { b.removeAttribute("tabindex"); b.setAttribute("aria-expanded", open ? "true" : "false"); }
+      else { b.setAttribute("tabindex", "-1"); b.removeAttribute("aria-expanded"); }
+    });
+  }
+  toggles.forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (!mq.matches) return;
+      var li = b.closest(".feature");
+      b.setAttribute("aria-expanded", li.classList.toggle("is-open") ? "true" : "false");
+    });
+  });
+  if (mq.addEventListener) mq.addEventListener("change", apply); else mq.addListener(apply);
+  document.documentElement.classList.add("has-ftoggle");
+  apply();
+})();

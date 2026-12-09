@@ -322,3 +322,26 @@ p.reg-dialog__title {
 .collab .text-link + .text-link { margin-top: -.25rem; }
 .collab__contact { margin-top: clamp(1.5rem, 3vw, 2rem); }
 .about__founder { margin-top: 1rem; font-weight: 600; }
+
+/* Our Community on phones: Social chess and Coaching Sessions become two
+   collapsible links under "See upcoming dates" (js/site.js). Desktop unchanged:
+   the toggle is plain heading text there. */
+.feature__toggle { all: unset; }
+@media (max-width: 719px) {
+  .has-ftoggle .community .feature:first-child { border-bottom: 0; padding-bottom: .5rem; }
+  .has-ftoggle .community .feature--sub { gap: .4rem; padding: .3rem 0; border-bottom: 0; }
+  .has-ftoggle .community .feature--sub + .feature:not(.feature--sub) { border-top: 1px solid var(--rule); }
+  .has-ftoggle .community .feature--sub:nth-child(3) { padding-bottom: 1.4rem; }
+  .has-ftoggle .feature--sub h3 { font: inherit; }
+  .has-ftoggle .feature__toggle {
+    display: inline-flex; align-items: center; gap: .45rem; cursor: pointer;
+    color: var(--g-blue); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
+  }
+  .has-ftoggle .feature__toggle::after {
+    content: ""; width: .42em; height: .42em; border: solid currentColor; border-width: 0 2px 2px 0;
+    transform: translateY(-.15em) rotate(45deg); transition: transform .2s ease;
+  }
+  .has-ftoggle .feature--sub.is-open .feature__toggle::after { transform: translateY(.1em) rotate(-135deg); }
+  .has-ftoggle .feature__toggle:active, .has-ftoggle .feature__toggle:focus-visible { color: var(--qgz-navy, var(--g-indigo)); text-decoration-color: var(--qgz-lime, currentColor); text-decoration-thickness: 3px; }
+  .has-ftoggle .community .feature--sub:not(.is-open) > p { display: none; }
+}
