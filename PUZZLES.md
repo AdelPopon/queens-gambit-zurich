@@ -156,3 +156,7 @@ human eye.
 Locally: `npm install`, `npx playwright install chromium`, then `npm test`.
 Pages are served from the repository by the test itself (no server needed).
 The workflow also checks that the built puzzle pages match `tools/build.py`.
+
+## Generator and engine checks
+
+The exercises are written as Python content in `tools/puzzle-gen/` and checked with Stockfish there. See `tools/puzzle-gen/README.md` for setup and for how to add a batch (`npm run puzzles:build`, `npm run puzzles:check`, `npm run puzzles:verify -- --module <name>`).

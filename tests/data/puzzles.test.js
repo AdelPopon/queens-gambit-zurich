@@ -248,3 +248,14 @@ test("no empty subcategory and no empty level: every topic outside the openings 
   // the same start position may be reused only for a deliberate two-step pair (find the threat, then stop it)
   assert.ok(dup.length <= 3, `few repeated start positions (${dup.length})`);
 });
+
+test("the generator and engine-check tools are in the repository", () => {
+  const fs = require("node:fs"), path = require("node:path");
+  const dir = path.join(__dirname, "..", "..", "tools", "puzzle-gen");
+  ["README.md", "h.py", "tracks.py", "build.py", "verify.py", "lab.py", "allmoves.py", "search_pawn_endings.py", "engine.py", "load.py", "content/__init__.py", "content/c_best.py"]
+    .forEach(f => assert.ok(fs.existsSync(path.join(dir, f)), `tools/puzzle-gen/${f}`));
+  const init = fs.readFileSync(path.join(dir, "content", "__init__.py"), "utf8");
+  const mods = (init.match(/"c_[a-z0-9_]+"/g) || []).map(s => s.slice(1, -1));
+  assert.ok(mods.length >= 9, "content modules listed");
+  mods.forEach(m => assert.ok(fs.existsSync(path.join(dir, "content", m + ".py")), `content/${m}.py exists`));
+});
