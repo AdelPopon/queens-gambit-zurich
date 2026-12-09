@@ -38,3 +38,18 @@ test("a1 is dark in class mode, also after flipping", async ({ page }) => {
   await page.keyboard.press("f");
   await checkColours(page);
 });
+
+const { BASE } = require("./fixtures");
+for (const path of ["/", "/en/"]) {
+  test(`home page board: a1 is dark (${path})`, async ({ page }) => {
+    await page.goto(BASE + path);
+    const sq = page.locator(".qb__sq[data-sq]");
+    await expect(sq.first()).toBeAttached({ timeout: 10000 });
+    const wrong = await sq.evaluateAll(els => els.filter(e => {
+      const s = e.dataset.sq, dark = ("abcdefgh".indexOf(s[0]) + Number(s[1])) % 2 === 1;
+      return !e.classList.contains(dark ? "qb__sq--dark" : "qb__sq--light");
+    }).map(e => e.dataset.sq));
+    expect(wrong).toEqual([]);
+    await expect(page.locator('.qb__sq[data-sq="a1"]').first()).toHaveClass(/qb__sq--dark/);
+  });
+}

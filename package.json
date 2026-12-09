@@ -5,7 +5,10 @@
   "scripts": {
     "test": "npm run test:data && npm run test:e2e",
     "test:data": "node --test tests/data/puzzles.test.js",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "puzzles:build": "python3 tools/puzzle-gen/build.py && python3 tools/build.py",
+    "puzzles:check": "python3 tools/puzzle-gen/build.py --check",
+    "puzzles:verify": "python3 tools/puzzle-gen/verify.py"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0"

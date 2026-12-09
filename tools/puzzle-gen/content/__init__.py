@@ -1,0 +1,4 @@
+"""Exercise content. MODULES lists the files in the order they appear in data/puzzles.json.
+Add a new batch as a new module at the end of this list."""
+MODULES = ["c_principles", "c_openings", "c_tactics", "c_open2", "c_tac2",
+           "c_prin2", "c_tac3", "c_end", "c_stage1"]
