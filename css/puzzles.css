@@ -288,3 +288,6 @@ html.pz-classmode, html.pz-classmode body { overflow: hidden; }
 }
 .pz--embedded .pz-main { gap: 1rem; }
 @media print { .pz-actions, .pz-filters, .pz-tracks, .pz-classbar { display: none !important; } }
+
+/* A level without exercises in the chosen topic */
+.pz-chip:disabled { opacity: .4; cursor: not-allowed; }

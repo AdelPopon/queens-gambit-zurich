@@ -20,9 +20,9 @@ test("collection passes the shared validator (positions, lines, mates, answers, 
 
 test("collection basics", () => {
   assert.equal(col.version, 2);
-  assert.ok(col.puzzles.length >= 176, "at least 176 exercises");
+  assert.ok(col.puzzles.length >= 210, "at least 210 exercises");
   const by = t => col.puzzles.filter(p => p.track === t).length;
-  assert.ok(by("principles") >= 35 && by("openings") >= 52 && by("tactics") >= 64 && by("endgames") >= 25, "every path keeps its exercises");
+  assert.ok(by("principles") >= 58 && by("openings") >= 52 && by("tactics") >= 74 && by("endgames") >= 26, "every path keeps its exercises");
   const ids = col.puzzles.map(p => p.id);
   assert.equal(new Set(ids).size, ids.length, "ids are unique");
   col.tracks.forEach(t => {
@@ -232,4 +232,19 @@ test("new topics teach the Socratic way and use good vs best moves and guided se
   const tricky = ["sacrifice", "conversion", "technique", "deflection", "removal"];
   tricky.forEach(tp => assert.ok(fresh.some(p => p.topic === tp && ((p.answer.goodMoves || []).length || p.answer.explore || p.prompts)), `${tp}: has good-move, explore or guided exercises`));
   assert.ok(fresh.filter(p => p.prompts).length >= 10, "guided 2-3 move sequences in new topics");
+});
+
+test("no empty subcategory and no empty level: every topic outside the openings has easy, medium and hard exercises", () => {
+  col.tracks.forEach(t => t.topics.forEach(tp => {
+    const list = col.puzzles.filter(p => p.track === t.id && p.topic === tp.id);
+    assert.ok(list.length >= 5, `${t.id}/${tp.id}: at least 5 exercises (has ${list.length})`);
+    if (t.id === "openings") return;
+    [1, 2, 3].forEach(lv => assert.ok(list.some(p => p.level === lv), `${t.id}/${tp.id}: has level ${lv}`));
+  }));
+  const ids = col.puzzles.map(p => p.id);
+  assert.equal(new Set(ids).size, ids.length, "unique ids");
+  const pos = col.puzzles.map(p => p.fen || p.line);
+  const dup = pos.filter((x, i) => pos.indexOf(x) !== i);
+  // the same start position may be reused only for a deliberate two-step pair (find the threat, then stop it)
+  assert.ok(dup.length <= 3, `few repeated start positions (${dup.length})`);
 });
