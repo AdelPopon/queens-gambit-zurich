@@ -259,6 +259,12 @@
   App.prototype.applyFilter = function (wantId) {
     var self = this, f = this.filter;
     var tr = this.tracks.filter(function (x) { return x.id === f.track; })[0];
+    // Exercises per level in the chosen path and topic: an empty level is disabled,
+    // and a level that became empty after a topic change falls back to "all".
+    var inTopic = this.col.puzzles.filter(function (p) { return p.track === f.track && (f.topic === "all" || p.topic === f.topic); });
+    this.levelCount = [inTopic.length, 0, 0, 0];
+    inTopic.forEach(function (p) { if (p.level >= 1 && p.level <= 3) self.levelCount[p.level]++; });
+    if (f.level && !this.levelCount[f.level]) f.level = 0;
     if (this.trackNav) {
       [].forEach.call(this.trackNav.children, function (b) { b.setAttribute("aria-selected", b.dataset.track === f.track ? "true" : "false"); });
       this.topicBar.innerHTML = "";
@@ -271,7 +277,12 @@
         b.addEventListener("click", function () { self.filter.topic = tp.id; self.applyFilter(); });
         self.topicBar.appendChild(b);
       });
-      [].forEach.call(this.levelBar.querySelectorAll("[data-level]"), function (b) { b.setAttribute("aria-pressed", +b.dataset.level === f.level ? "true" : "false"); });
+      [].forEach.call(this.levelBar.querySelectorAll("[data-level]"), function (b) {
+        var lv = +b.dataset.level, empty = lv > 0 && !self.levelCount[lv];
+        b.setAttribute("aria-pressed", lv === f.level ? "true" : "false");
+        b.disabled = empty;
+        if (empty) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled");
+      });
     }
     if (this.selBar) this.fillSelBar(tr);
     var all = this.col.puzzles;
@@ -879,12 +890,12 @@
   /* ---------------- Phone selectors, intro, install ---------------- */
   App.prototype.fillSelBar = function (tr) {
     var self = this, f = this.filter, t = this.t;
-    function opts(list, cur) { return list.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(cur) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join(""); }
+    function opts(list, cur) { return list.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(cur) ? " selected" : "") + (o[2] ? " disabled" : "") + ">" + esc(o[1]) + "</option>"; }).join(""); }
     this.selBar.querySelector('[data-s="track"]').innerHTML = opts(this.tracks.map(function (x) { return [x.id, self.tx(x.title)]; }), f.track);
     this.selBar.querySelector('[data-s="topic"]').innerHTML = opts([["all", t.all]].concat(tr.topics.filter(function (tp) {
       return self.col.puzzles.some(function (p) { return p.track === tr.id && p.topic === tp.id; });
     }).map(function (x) { return [x.id, self.tx(x.title)]; })), f.topic);
-    this.selBar.querySelector('[data-s="level"]').innerHTML = opts([[0, t.allLevels]].concat(t.levels.map(function (l, i) { return [i + 1, "★★★".slice(0, i + 1) + " " + l]; })), f.level);
+    this.selBar.querySelector('[data-s="level"]').innerHTML = opts([[0, t.allLevels]].concat(t.levels.map(function (l, i) { return [i + 1, "★★★".slice(0, i + 1) + " " + l, self.levelCount && !self.levelCount[i + 1]]; })), f.level);
   };
 
   /* One row under the title: "About the puzzles" (left, opens the intro
