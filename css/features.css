@@ -350,7 +350,7 @@ p.reg-dialog__title {
    with a small chevron, compact spacing, intro 1px smaller than the tagline,
    and no "Next chess club" line. Desktop unchanged. */
 @media (max-width: 719px) {
-  .hero__intro { font-size: calc(clamp(1.2rem, 2vw + .6rem, 1.75rem) - 1px); }
+  .hero__intro { font-size: 1rem; line-height: 1.5; margin-top: -.85rem; }
   .hero__actions { gap: .35rem 1.5rem; padding-top: 0; margin-block: -.5rem -.25rem; }
   .hero .hero__actions .btn.btn {
     display: inline-flex; align-items: center; gap: .4rem; min-height: 0; padding: .35rem 0;
