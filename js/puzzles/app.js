@@ -31,7 +31,7 @@
       explore: "Explore position", exploreBack: "Back to the exercise", exploreUndo: "Undo",
       exploring: "Free play: move both colours to try your own ideas.",
       path: "Path", topic: "Topic", allLevels: "All levels", settings: "Settings", arrows: "Arrows", arrowWidth: "Arrow thickness",
-      arrowOpacity: "Arrow transparency", install: "Install app", installIos: "Tap Share, then \u201cAdd to Home Screen\u201d.",
+      arrowOpacity: "Arrow transparency", install: "Install app", installIos: "Tap Share, then \u201cAdd to Home Screen\u201d.", installAndroid: "Open the browser menu (\u22ee), then \u201cAdd to Home screen\u201d or \u201cInstall app\u201d.",
       about: "About the puzzles", whyTitle: "One more question", close: "Close",
       good: "Good move! Is this the only good option, or is there another one?", onlyThis: "Only this one",
       onlyRight: "Right! This time there was only one good move.", allFound: "Well done: you found all the good moves!",
@@ -56,7 +56,7 @@
       explore: "Stellung weiterspielen", exploreBack: "Zurück zur Aufgabe", exploreUndo: "Zug zurück",
       exploring: "Freies Spiel: Ziehe mit beiden Farben und probiere eigene Ideen aus.",
       path: "Pfad", topic: "Thema", allLevels: "Alle Stufen", settings: "Einstellungen", arrows: "Pfeile", arrowWidth: "Pfeildicke",
-      arrowOpacity: "Pfeiltransparenz", install: "App installieren", installIos: "Tippe auf Teilen und dann auf \u201eZum Home-Bildschirm\u201c.",
+      arrowOpacity: "Pfeiltransparenz", install: "App installieren", installIos: "Tippe auf Teilen und dann auf \u201eZum Home-Bildschirm\u201c.", installAndroid: "Öffne das Browsermenü (\u22ee) und wähle \u201eZum Startbildschirm hinzufügen\u201c oder \u201eApp installieren\u201c.",
       about: "Über die Aufgaben", whyTitle: "Noch eine Frage", close: "Schliessen",
       good: "Guter Zug! Ist das die einzige gute Möglichkeit, oder gibt es noch eine?", onlyThis: "Nur dieser Zug",
       onlyRight: "Richtig! Diesmal gab es nur einen guten Zug.", allFound: "Gut gemacht: Du hast alle guten Züge gefunden!",
@@ -926,6 +926,7 @@
     var ua = root.navigator.userAgent || "";
     var ios = /iphone|ipad|ipod/i.test(ua) || (root.navigator.platform === "MacIntel" && root.navigator.maxTouchPoints > 1);
     var iosSafari = ios && !/crios|fxios|edgios/i.test(ua);
+    var android = /android/i.test(ua);
     var wrap = el("div", "pz-install");
     wrap.innerHTML = '<button type="button" class="pz-install__btn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0-4-4m4 4 4-4M5 17v3h14v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + esc(t.install) + "</span></button>" +
       '<div class="pz-install__tip" role="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p>' + esc(t.installIos) + '</p><button type="button" class="pz-linkbtn" data-close>' + esc(t.close) + "</button></div>";
@@ -935,13 +936,13 @@
     if (installEvent) show();
     root.addEventListener("qgz-installable", show);
     root.addEventListener("appinstalled", function () { btn.hidden = true; tip.hidden = true; });
-    if (iosSafari) show();
+    if (iosSafari || android) show();
     btn.addEventListener("click", function () {
       if (installEvent) {
         installEvent.prompt();
         var ev = installEvent; installEvent = null;
         (ev.userChoice || Promise.resolve()).then(function () { btn.hidden = true; });
-      } else if (iosSafari) {
+      } else if (iosSafari || android) {
         tip.hidden = !tip.hidden;
       }
     });

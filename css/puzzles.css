@@ -291,3 +291,32 @@ html.pz-classmode, html.pz-classmode body { overflow: hidden; }
 
 /* A level without exercises in the chosen topic */
 .pz-chip:disabled { opacity: .4; cursor: not-allowed; }
+
+/* ---------- Phones: focus view ----------
+   The site header is hidden on the puzzle page and a slim bar with one Exit
+   control takes its place (like class mode). Tablets and desktops keep the
+   standard page. In the installed app (standalone) there is nothing to exit to,
+   so the bar is not shown. */
+.pzp__focusbar { display: none; }
+@media (max-width: 719px) {
+  body:has(.pzp) { --header-h: 0px; }
+  body:has(.pzp) .site-header { display: none; }
+  .pzp { padding-top: 0; }
+  .pzp__focusbar {
+    display: flex; align-items: center; position: sticky; top: 0; z-index: 40;
+    margin: 0 0 .6rem; padding: calc(env(safe-area-inset-top, 0px) + .45rem) var(--gutter, 1rem) .45rem;
+    background: var(--ivory, #fff); border-bottom: 1px solid var(--rule, #e3e6ee);
+  }
+  .pzp__exit {
+    display: inline-flex; align-items: center; gap: .35rem; min-height: 40px; padding: .35rem .8rem .35rem .5rem;
+    border: 1px solid var(--rule, #d9dce6); border-radius: 999px; background: #fff;
+    font: 600 .8rem/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase;
+    color: var(--charcoal); text-decoration: none;
+  }
+  .pzp__exit svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .pzp__exit:hover, .pzp__exit:focus-visible { color: var(--blue); border-color: currentColor; }
+}
+@media (max-width: 719px) and (display-mode: standalone) {
+  .pzp__focusbar { display: none; }
+  .pzp { padding-top: env(safe-area-inset-top, 0px); }
+}
