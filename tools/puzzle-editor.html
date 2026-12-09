@@ -4090,7 +4090,7 @@ window.QGZ_PIECES = {
         var sq = sqs[r * 8 + f];
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "qb__sq " + ((FILES.indexOf(sq[0]) + +sq[1]) % 2 ? "qb__sq--light" : "qb__sq--dark");
+        b.className = "qb__sq " + ((FILES.indexOf(sq[0]) + +sq[1]) % 2 ? "qb__sq--dark" : "qb__sq--light");
         b.setAttribute("role", "gridcell");
         b.dataset.sq = sq;
         b.tabIndex = sq === this.focus ? 0 : -1;
