@@ -345,3 +345,26 @@ p.reg-dialog__title {
   .has-ftoggle .feature__toggle:active, .has-ftoggle .feature__toggle:focus-visible { color: var(--qgz-navy, var(--g-indigo)); text-decoration-color: var(--qgz-lime, currentColor); text-decoration-thickness: 3px; }
   .has-ftoggle .community .feature--sub:not(.is-open) > p { display: none; }
 }
+
+/* Hero on phones: the two actions as text links (like "See upcoming dates")
+   with a small chevron, compact spacing, intro 1px smaller than the tagline,
+   and no "Next chess club" line. Desktop unchanged. */
+@media (max-width: 719px) {
+  .hero__intro { font-size: calc(clamp(1.2rem, 2vw + .6rem, 1.75rem) - 1px); }
+  .hero__actions { gap: .35rem 1.5rem; padding-top: 0; margin-block: -.5rem -.25rem; }
+  .hero .hero__actions .btn.btn {
+    display: inline-flex; align-items: center; gap: .4rem; min-height: 0; padding: .35rem 0;
+    background: none; border: 0; border-radius: 0; box-shadow: none; transform: none;
+    color: var(--g-blue); font: 600 1rem/1.4 var(--font-body); letter-spacing: 0;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
+  }
+  .hero .hero__actions .btn.btn::after {
+    content: ""; width: .42em; height: .42em; border: solid currentColor; border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+  }
+  .hero .hero__actions .btn.btn:active, .hero .hero__actions .btn.btn:focus-visible {
+    color: var(--qgz-navy, var(--g-indigo)); text-decoration-color: var(--qgz-lime, currentColor); text-decoration-thickness: 3px;
+  }
+  .hero .hero__actions .btn.btn:focus-visible { outline: 2px solid var(--qgz-navy, var(--g-indigo)); outline-offset: 3px; }
+  .hero__next { display: none; }
+}
