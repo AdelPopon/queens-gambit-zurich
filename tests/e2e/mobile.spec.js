@@ -133,3 +133,29 @@ for (const lang of ["en", "de"]) {
     expect(prev.bw[0], "arrows keep their border").toBeGreaterThan(0);
   });
 }
+
+// Phones: after solving, previous, start again, Explore position and next share
+// one row; also while exploring (Back to the exercise + undo).
+const { playMove } = require("./fixtures");
+for (const lang of ["en", "de"]) for (const width of [390, 320]) {
+  test(`phone ${width}px: solved actions on one row (${lang})`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await openPuzzle(page, lang, "eg-rule-of-square");
+    await playMove(page, "a4a5");
+    await expect(page.locator(".pz-act--e")).toBeVisible();
+    const row = async () => {
+      const r = await page.locator(".pz-actions [data-act]").evaluateAll(els => els.map(e => { const b = e.getBoundingClientRect(); return { act: e.dataset.act, x: b.x, y: b.y + b.height / 2, w: b.width }; }));
+      const ys = r.map(o => o.y);
+      expect(Math.max(...ys) - Math.min(...ys), "one row").toBeLessThan(8);
+      const order = r.slice().sort((a, b) => a.x - b.x).map(o => o.act);
+      expect(order[0]).toBe("prev");
+      expect(order[order.length - 1]).toBe("next");
+      r.forEach(o => expect(o.x + o.w).toBeLessThanOrEqual(width));
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      return order;
+    };
+    expect(await row()).toEqual(["prev", "r", "e", "next"]);
+    await page.locator(".pz-act--e").click();
+    expect(await row()).toEqual(["prev", "r", "ex", "u", "next"]);
+  });
+}
