@@ -90,3 +90,46 @@ for (const lang of ["en", "de"]) {
     await expect(page.locator(".pz--class")).toHaveCount(0);
   });
 }
+
+// Phones: puzzle controls without boxes (no border, no filled background),
+// touch areas of at least 44px, and no extra height; desktop keeps the boxes.
+const CONTROLS = [".pz-classbtn", ".pz-selects select", ".pz-gear", ".pz-act--prev", ".pz-act--next", ".pz-act--help", ".pzp__exit"];
+const look = (page, sel) => page.locator(sel).first().evaluate(e => {
+  const cs = getComputedStyle(e), r = e.getBoundingClientRect();
+  const bw = ["Top", "Right", "Bottom", "Left"].map(s => parseFloat(cs["border" + s + "Width"]) * (cs["border" + s + "Style"] === "none" ? 0 : 1));
+  const transparent = c => c === "transparent" || /rgba\(.*,\s*0\)$/.test(c);
+  return { bw, bg: cs.backgroundColor, bgTransparent: transparent(cs.backgroundColor), w: r.width, h: r.height };
+});
+
+for (const lang of ["en", "de"]) {
+  test(`phone: puzzle controls have no boxes and keep 44px touch areas (${lang})`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await openPuzzle(page, lang, "eg-rule-of-square");
+    for (const sel of CONTROLS) {
+      const s = await look(page, sel);
+      expect(s.bgTransparent, `${sel}: no filled background (${s.bg})`).toBe(true);
+      const sides = sel === ".pz-selects select" ? [0, 1, 3] : [0, 1, 2, 3]; // selects keep a thin underline
+      sides.forEach(i => expect(s.bw[i], `${sel}: no border`).toBe(0));
+      expect(s.h, `${sel}: touch height`).toBeGreaterThanOrEqual(44);
+      expect(s.h, `${sel}: no extra height`).toBeLessThanOrEqual(48);
+      if (sel !== ".pz-act--help" && sel !== ".pz-selects select" && sel !== ".pz-classbtn" && sel !== ".pzp__exit") expect(s.w, `${sel}: touch width`).toBeGreaterThanOrEqual(44);
+    }
+    // everything still on its rows: selects in one row, actions in one row
+    const ys = await page.locator(".pz-selects select").evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().top)));
+    expect(new Set(ys).size).toBe(1);
+    const prev = await page.locator(".pz-act--prev").boundingBox(), next = await page.locator(".pz-act--next").boundingBox(), help = await page.locator(".pz-act--help").boundingBox();
+    expect(Math.abs(prev.y - next.y)).toBeLessThan(4);
+    expect(Math.abs(prev.y - help.y)).toBeLessThan(4);
+  });
+
+  test(`desktop keeps the boxed controls (${lang})`, async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await openPuzzle(page, lang, "eg-rule-of-square");
+    const help = await look(page, ".pz-act--help");
+    expect(help.bgTransparent, "Ask me a question keeps its dark box").toBe(false);
+    const cls = await look(page, ".pz-classbtn");
+    expect(cls.bw[0], "Class mode keeps its border").toBeGreaterThan(0);
+    const prev = await look(page, ".pz-act--prev");
+    expect(prev.bw[0], "arrows keep their border").toBeGreaterThan(0);
+  });
+}
