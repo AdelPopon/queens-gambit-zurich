@@ -31,6 +31,9 @@
 .pz-track__title { font: 700 1.05rem/1.25 var(--font-body); }
 .pz-track__intro { font-size: .9rem; line-height: 1.4; opacity: .85; }
 .pz-track__n { font-size: .8rem; font-weight: 600; opacity: .7; }
+/* "All paths": one slim row above the four path cards */
+.pz-track--all { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .65rem 1.1rem; }
+@media (min-width: 760px) { .pz-track--all { grid-column: 1 / -1; } }
 @media (max-width: 759px) {
   .pz-tracks { grid-auto-flow: column; grid-auto-columns: minmax(78%, 1fr); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .4rem; }
   .pz-track { scroll-snap-align: start; }
