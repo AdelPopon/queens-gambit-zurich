@@ -550,6 +550,18 @@ html.pz-classmode, html.pz-classmode body { overflow: hidden; }
   .pzp__exit:focus-visible { outline: 2px solid var(--blue, #1F5FD1); outline-offset: 2px; }
 }
 
+/* Phones: after solving, "Explore position" (or "Back to the exercise" + undo)
+   joins the action row: previous, start again, explore ..., next on one line. */
+@media (max-width: 719px) {
+  .pz:not(.pz--class) .pz-actions { flex-wrap: nowrap; gap: .25rem; }
+  .pz:not(.pz--class) .pz-act--prev { min-width: 44px; }
+  .pz:not(.pz--class) .pz-explore-row { flex: 0 1 auto; min-width: 0; order: 1; flex-wrap: nowrap; gap: 0; align-items: center; }
+  .pz:not(.pz--class) .pz-act--next { order: 2; }
+  .pz:not(.pz--class) .pz-explore-row .btn:not(.pz-act--icon) {
+    min-height: 44px; white-space: normal; text-align: left; line-height: 1.15; font-size: .88rem;
+  }
+}
+
 :root { --g-ink:#202334; --g-indigo:#3949AB; --qgz-navy:#101D40; --qgz-lime:#C6F500; --muted:#5d6072; --header-h:0px; --g-radius:16px; --g-radius-sm:10px; --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --fs-small:.875rem; --fs-label:.75rem; }
 * { box-sizing: border-box; }
 body { margin: 0; font: 15px/1.45 var(--font-body); color: var(--g-ink); background: #F3F5FB; }
