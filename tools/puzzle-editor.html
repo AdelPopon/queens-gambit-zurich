@@ -490,6 +490,63 @@ html.pz-classmode, html.pz-classmode body { overflow: hidden; }
   .pzp { padding-top: env(safe-area-inset-top, 0px); }
 }
 
+/* ---------- Phones: lighter controls ----------
+   No boxes, borders or filled backgrounds around the puzzle controls on phones:
+   Class mode, the three selects, previous/next, settings, replay and the
+   help action ("Ask me a question", "Show the solution" ...) become plain
+   text or icon actions. Touch areas stay at least 44px; heights do not grow,
+   so the spacing between the blocks stays the same. Desktop and tablet keep
+   the boxed controls; class mode keeps its own button grid. */
+@media (max-width: 719px) {
+  .pz-classbtn, .pz-classbtn:hover {
+    min-height: 44px; padding: .2rem 0; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+    color: var(--blue, #1F5FD1); font-weight: 600;
+  }
+  .pz-classbtn span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+
+  .pz-selects select {
+    min-height: 44px; padding: .3rem 1.25rem .3rem 0; border: 0; border-radius: 0; box-shadow: none;
+    -webkit-appearance: none; appearance: none;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101D40' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right .1rem center / 14px 14px;
+    color: var(--qgz-navy, #101D40);
+  }
+
+  .pz-gear, .pz-gear[aria-expanded="true"], .pz-iconbtn {
+    width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; box-shadow: none; color: var(--qgz-navy, #101D40);
+  }
+  .pz-gear[aria-expanded="true"] { color: var(--blue, #1F5FD1); }
+
+  .pz:not(.pz--class) .pz-actions .btn,
+  .pz:not(.pz--class) .pz-actions .btn:hover,
+  .pz:not(.pz--class) .pz-actions .btn:focus-visible,
+  .pz:not(.pz--class) .pz-actions .btn:active {
+    border: 0; background: transparent; box-shadow: none; transform: none;
+  }
+  .pz:not(.pz--class) .pz-actions .btn { min-height: 44px; padding-inline: .5rem; color: var(--qgz-navy, #101D40); }
+  .pz:not(.pz--class) .pz-actions .pz-act--icon { width: 44px; }
+  /* text actions read as links; the main one (help, or Next after solving) in brand blue */
+  .pz:not(.pz--class) .pz-actions .btn:not(.pz-act--icon) {
+    font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
+  }
+  .pz:not(.pz--class) .pz-actions .pz-act--help,
+  .pz:not(.pz--class) .pz-actions .btn--primary { color: var(--blue, #1F5FD1); }
+  .pz:not(.pz--class) .pz-actions .btn[aria-disabled="true"] { opacity: .35; }
+
+  .pz-classbtn:focus-visible, .pz-selects select:focus-visible, .pz-gear:focus-visible, .pz-iconbtn:focus-visible,
+  .pz:not(.pz--class) .pz-actions .btn:focus-visible { outline: 2px solid var(--blue, #1F5FD1); outline-offset: 2px; }
+}
+@media (max-width: 719px) {
+  /* no box: a thin line under each select shows where it ends, so each arrow
+     clearly belongs to its own label */
+  .pz-selects { gap: .9rem; }
+  .pz-selects select { border-bottom: 1px solid rgba(16, 29, 64, .22); }
+  /* Exit as a light text action too */
+  .pzp__exit, .pzp__exit:hover {
+    min-height: 44px; padding: .3rem .4rem .3rem 0; border: 0; border-radius: 0; background: transparent; color: var(--qgz-navy, #101D40);
+  }
+  .pzp__exit:focus-visible { outline: 2px solid var(--blue, #1F5FD1); outline-offset: 2px; }
+}
+
 :root { --g-ink:#202334; --g-indigo:#3949AB; --qgz-navy:#101D40; --qgz-lime:#C6F500; --muted:#5d6072; --header-h:0px; --g-radius:16px; --g-radius-sm:10px; --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --fs-small:.875rem; --fs-label:.75rem; }
 * { box-sizing: border-box; }
 body { margin: 0; font: 15px/1.45 var(--font-body); color: var(--g-ink); background: #F3F5FB; }
