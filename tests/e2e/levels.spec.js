@@ -4,7 +4,7 @@ const { test, expect, openPuzzle } = require("./fixtures");
 
 for (const lang of ["en", "de"]) {
   test(`never an empty exercise list (${lang})`, async ({ page }) => {
-    test.setTimeout(120000);
+    test.setTimeout(360000); // walks every path (incl. All paths), topic and level
     await page.setViewportSize({ width: 1366, height: 900 });
     await openPuzzle(page, lang, "centre-squares");
     const tracks = await page.locator(".pz-track").count();

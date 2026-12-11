@@ -200,6 +200,9 @@
 .pz-track__title { font: 700 1.05rem/1.25 var(--font-body); }
 .pz-track__intro { font-size: .9rem; line-height: 1.4; opacity: .85; }
 .pz-track__n { font-size: .8rem; font-weight: 600; opacity: .7; }
+/* "All paths": one slim row above the four path cards */
+.pz-track--all { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .65rem 1.1rem; }
+@media (min-width: 760px) { .pz-track--all { grid-column: 1 / -1; } }
 @media (max-width: 759px) {
   .pz-tracks { grid-auto-flow: column; grid-auto-columns: minmax(78%, 1fr); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .4rem; }
   .pz-track { scroll-snap-align: start; }
@@ -4760,7 +4763,7 @@ window.QGZ_PIECES = {
       loading: "Loading exercises…", error: "The exercises could not be loaded. Please reload the page.",
       explore: "Explore position", exploreBack: "Back to the exercise", exploreUndo: "Undo",
       exploring: "Free play: move both colours to try your own ideas.",
-      path: "Path", topic: "Topic", allLevels: "All levels", settings: "Settings", arrows: "Arrows", arrowWidth: "Arrow thickness",
+      path: "Path", allPaths: "All paths", topic: "Topic", allLevels: "All levels", settings: "Settings", arrows: "Arrows", arrowWidth: "Arrow thickness",
       arrowOpacity: "Arrow transparency", install: "Install app", installIos: "Tap Share, then \u201cAdd to Home Screen\u201d.", installAndroid: "Open the browser menu (\u22ee), then \u201cAdd to Home screen\u201d or \u201cInstall app\u201d.",
       about: "About the puzzles", whyTitle: "One more question", close: "Close",
       good: "Good move! Is this the only good option, or is there another one?", onlyThis: "Only this one",
@@ -4785,7 +4788,7 @@ window.QGZ_PIECES = {
       loading: "Aufgaben werden geladen…", error: "Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.",
       explore: "Stellung weiterspielen", exploreBack: "Zurück zur Aufgabe", exploreUndo: "Zug zurück",
       exploring: "Freies Spiel: Ziehe mit beiden Farben und probiere eigene Ideen aus.",
-      path: "Pfad", topic: "Thema", allLevels: "Alle Stufen", settings: "Einstellungen", arrows: "Pfeile", arrowWidth: "Pfeildicke",
+      path: "Pfad", allPaths: "Alle Pfade", topic: "Thema", allLevels: "Alle Stufen", settings: "Einstellungen", arrows: "Pfeile", arrowWidth: "Pfeildicke",
       arrowOpacity: "Pfeiltransparenz", install: "App installieren", installIos: "Tippe auf Teilen und dann auf \u201eZum Home-Bildschirm\u201c.", installAndroid: "Öffne das Browsermenü (\u22ee) und wähle \u201eZum Startbildschirm hinzufügen\u201c oder \u201eApp installieren\u201c.",
       about: "Über die Aufgaben", whyTitle: "Noch eine Frage", close: "Schliessen",
       good: "Guter Zug! Ist das die einzige gute Möglichkeit, oder gibt es noch eine?", onlyThis: "Nur dieser Zug",
@@ -4862,8 +4865,8 @@ window.QGZ_PIECES = {
     var q = new URLSearchParams(root.location.search);
     var want = this.opts.only || q.get("p");
     var first = want && col.puzzles.filter(function (p) { return p.id === want; })[0];
-    var tr = first ? first.track : q.get("track");
-    if (!this.tracks.some(function (t) { return t.id === tr; })) tr = this.tracks[0].id;
+    var tr = q.get("track") === "all" ? "all" : (first ? first.track : q.get("track"));
+    if (tr !== "all" && !this.tracks.some(function (t) { return t.id === tr; })) tr = this.tracks[0].id;
     this.filter.track = tr;
     this.build();
     this.applyFilter(first ? first.id : null);
@@ -4880,6 +4883,12 @@ window.QGZ_PIECES = {
     if (!this.opts.embedded) {
       this.trackNav = el("div", "pz-tracks");
       this.trackNav.setAttribute("role", "tablist");
+      var allBtn = el("button", "pz-track pz-track--all",
+        '<span class="pz-track__title">' + esc(t.allPaths) + "</span>" +
+        '<span class="pz-track__n">' + esc(fmt(t.count, { n: self.col.puzzles.length })) + "</span>");
+      allBtn.type = "button"; allBtn.dataset.track = "all"; allBtn.setAttribute("role", "tab");
+      allBtn.addEventListener("click", function () { self.filter.track = "all"; self.filter.topic = "all"; self.applyFilter(); });
+      this.trackNav.appendChild(allBtn);
       this.tracks.forEach(function (tr) {
         var n = self.col.puzzles.filter(function (p) { return p.track === tr.id; }).length;
         var b = el("button", "pz-track",
@@ -4986,20 +4995,34 @@ window.QGZ_PIECES = {
   };
 
   /* ---------------- Filtering and navigation ---------------- */
+  // track "all" = one path through every category; then a topic is "track/topic".
+  App.prototype.inTrackTopic = function (p) {
+    var f = this.filter;
+    if (f.track !== "all" && p.track !== f.track) return false;
+    if (f.topic === "all") return true;
+    if (f.topic.indexOf("/") > -1) return p.track + "/" + p.topic === f.topic;
+    return p.topic === f.topic;
+  };
   App.prototype.applyFilter = function (wantId) {
     var self = this, f = this.filter;
     var tr = this.tracks.filter(function (x) { return x.id === f.track; })[0];
     // Exercises per level in the chosen path and topic: an empty level is disabled,
     // and a level that became empty after a topic change falls back to "all".
-    var inTopic = this.col.puzzles.filter(function (p) { return p.track === f.track && (f.topic === "all" || p.topic === f.topic); });
+    var inTopic = this.col.puzzles.filter(function (p) { return self.inTrackTopic(p); });
     this.levelCount = [inTopic.length, 0, 0, 0];
     inTopic.forEach(function (p) { if (p.level >= 1 && p.level <= 3) self.levelCount[p.level]++; });
     if (f.level && !this.levelCount[f.level]) f.level = 0;
     if (this.trackNav) {
       [].forEach.call(this.trackNav.children, function (b) { b.setAttribute("aria-selected", b.dataset.track === f.track ? "true" : "false"); });
       this.topicBar.innerHTML = "";
-      [{ id: "all", title: null }].concat(tr.topics).forEach(function (tp) {
-        var n = self.col.puzzles.filter(function (p) { return p.track === tr.id && (tp.id === "all" || p.topic === tp.id); }).length;
+      var topics = [{ id: "all", title: null }];
+      (tr ? [tr] : self.tracks).forEach(function (x) {
+        x.topics.forEach(function (tp) { topics.push({ id: tr ? tp.id : x.id + "/" + tp.id, track: x.id, topic: tp.id, title: tp.title }); });
+      });
+      topics.forEach(function (tp) {
+        var n = self.col.puzzles.filter(function (p) {
+          return (!tr || p.track === tr.id) && (tp.id === "all" || (p.track === tp.track && p.topic === tp.topic));
+        }).length;
         if (!n) return;
         var b = el("button", "pz-chip", esc(tp.title ? self.tx(tp.title) : self.t.all) + ' <span class="pz-chip__n">' + n + "</span>");
         b.type = "button";
@@ -5018,7 +5041,7 @@ window.QGZ_PIECES = {
     var all = this.col.puzzles;
     if (this.opts.only) this.list = all.filter(function (p) { return p.id === self.opts.only; });
     else this.list = all.filter(function (p) {
-      return p.track === f.track && (f.topic === "all" || p.topic === f.topic) && (!f.level || p.level === f.level);
+      return self.inTrackTopic(p) && (!f.level || p.level === f.level);
     });
     this.fillSelect();
     if (!this.list.length) {
@@ -5029,6 +5052,13 @@ window.QGZ_PIECES = {
     var idx = 0;
     if (wantId) this.list.forEach(function (p, i) { if (p.id === wantId) idx = i; });
     this.go(idx, !wantId);
+    if (!this.opts.embedded && !this.opts.only) {
+      try {
+        var u = new URL(root.location.href), had = u.searchParams.get("track");
+        if (f.track === "all") u.searchParams.set("track", "all"); else u.searchParams.delete("track");
+        if (had !== u.searchParams.get("track")) root.history.replaceState(null, "", u.pathname + u.search);
+      } catch (e) { /* ignore */ }
+    }
   };
 
   App.prototype.fillSelect = function () {
@@ -5069,7 +5099,7 @@ window.QGZ_PIECES = {
     try {
       var u = new URL(root.location.href);
       u.searchParams.set("p", this.puzzle.id);
-      u.searchParams.delete("track");
+      if (this.filter.track === "all") u.searchParams.set("track", "all"); else u.searchParams.delete("track");
       if (this.classMode) u.searchParams.set("class", "1"); else u.searchParams.delete("class");
       root.history.replaceState(null, "", u.pathname + u.search);
     } catch (e) { /* ignore */ }
@@ -5621,10 +5651,18 @@ window.QGZ_PIECES = {
   App.prototype.fillSelBar = function (tr) {
     var self = this, f = this.filter, t = this.t;
     function opts(list, cur) { return list.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(cur) ? " selected" : "") + (o[2] ? " disabled" : "") + ">" + esc(o[1]) + "</option>"; }).join(""); }
-    this.selBar.querySelector('[data-s="track"]').innerHTML = opts(this.tracks.map(function (x) { return [x.id, self.tx(x.title)]; }), f.track);
-    this.selBar.querySelector('[data-s="topic"]').innerHTML = opts([["all", t.all]].concat(tr.topics.filter(function (tp) {
-      return self.col.puzzles.some(function (p) { return p.track === tr.id && p.topic === tp.id; });
-    }).map(function (x) { return [x.id, self.tx(x.title)]; })), f.topic);
+    this.selBar.querySelector('[data-s="track"]').innerHTML = opts([["all", t.allPaths]].concat(this.tracks.map(function (x) { return [x.id, self.tx(x.title)]; })), f.track);
+    function topicOpts(x, prefix) {
+      return x.topics.filter(function (tp) {
+        return self.col.puzzles.some(function (p) { return p.track === x.id && p.topic === tp.id; });
+      }).map(function (tp) { return [prefix + tp.id, self.tx(tp.title)]; });
+    }
+    var topicHtml = opts([["all", t.all]], f.topic);
+    if (tr) topicHtml += opts(topicOpts(tr, ""), f.topic);
+    else this.tracks.forEach(function (x) {
+      topicHtml += '<optgroup label="' + esc(self.tx(x.title)) + '">' + opts(topicOpts(x, x.id + "/"), f.topic) + "</optgroup>";
+    });
+    this.selBar.querySelector('[data-s="topic"]').innerHTML = topicHtml;
     this.selBar.querySelector('[data-s="level"]').innerHTML = opts([[0, t.allLevels]].concat(t.levels.map(function (l, i) { return [i + 1, "★★★".slice(0, i + 1) + " " + l, self.levelCount && !self.levelCount[i + 1]]; })), f.level);
   };
 
