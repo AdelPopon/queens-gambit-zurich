@@ -84,8 +84,8 @@
     "de": "Eröffnungen: Verstehen statt auswendig lernen"
    },
    "intro": {
-    "en": "Key openings from both sides (Italian, Queen's Gambit, Sicilian, French, Caro-Kann, London, Colle): the plan behind the moves, how to answer, and what to do when your opponent leaves your preparation.",
-    "de": "Wichtige Eröffnungen von beiden Seiten (Italienisch, Damengambit, Sizilianisch, Französisch, Caro-Kann, London, Colle): der Plan hinter den Zügen, die passenden Antworten und was du tust, wenn der Gegner deine Vorbereitung verlässt."
+    "en": "Key openings from both sides (Italian, Queen's Gambit, Sicilian, French, Caro-Kann, London, Colle, Grand Prix): the plan behind the moves, how to answer, and what to do when your opponent leaves your preparation.",
+    "de": "Wichtige Eröffnungen von beiden Seiten (Italienisch, Damengambit, Sizilianisch, Französisch, Caro-Kann, London, Colle, Grand Prix): der Plan hinter den Zügen, die passenden Antworten und was du tust, wenn der Gegner deine Vorbereitung verlässt."
    },
    "topics": [
     {
@@ -128,6 +128,13 @@
      "title": {
       "en": "Colle System",
       "de": "Colle-System"
+     }
+    },
+    {
+     "id": "grand-prix",
+     "title": {
+      "en": "Grand Prix Attack",
+      "de": "Grand-Prix-Angriff"
      }
     },
     {
@@ -22828,6 +22835,2416 @@
    "takeaway": {
     "en": "A centralised bishop attacks on both wings.",
     "de": "Ein zentralisierter Läufer greift auf beiden Flügeln an."
+   }
+  },
+  {
+   "id": "gp-third-move",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 1,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "A sharp choice",
+    "de": "Eine scharfe Wahl"
+   },
+   "task": {
+    "en": "White wants a Grand Prix Attack against the Sicilian: no d4, but a quick attack on the kingside. Which move fits?",
+    "de": "Weiss will gegen Sizilianisch einen Grand-Prix-Angriff: kein d4, sondern einen schnellen Angriff am Königsflügel. Welcher Zug passt?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which central square does the f-pawn control from f4?",
+      "de": "Welches Zentrumsfeld kontrolliert der f-Bauer von f4 aus?"
+     },
+     "a": {
+      "en": "e5.",
+      "de": "e5."
+     }
+    },
+    {
+     "q": {
+      "en": "Which file can open later for White's rook?",
+      "de": "Welche Linie kann sich später für den weissen Turm öffnen?"
+     },
+     "a": {
+      "en": "The f-file.",
+      "de": "Die f-Linie."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Think of a pawn that supports a kingside attack.",
+      "de": "Denk an einen Bauern, der einen Angriff am Königsflügel unterstützt."
+     }
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "f4",
+      "label": {
+       "en": "f4",
+       "de": "f4"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes. The f-pawn gains space, controls e5 and prepares Nf3, the bishop out and castling. Later f4-f5 can open the f-file.",
+       "de": "Ja. Der f-Bauer gewinnt Raum, kontrolliert e5 und bereitet Sf3, die Läuferentwicklung und die Rochade vor. Später kann f4-f5 die f-Linie öffnen."
+      }
+     },
+     {
+      "id": "d4",
+      "label": {
+       "en": "d4",
+       "de": "d4"
+      },
+      "ok": false,
+      "why": {
+       "en": "That is the Open Sicilian: a big theoretical fight in the centre, not the Grand Prix.",
+       "de": "Das ist offenes Sizilianisch: ein grosser theoretischer Kampf im Zentrum, nicht der Grand Prix."
+      }
+     },
+     {
+      "id": "g3",
+      "label": {
+       "en": "g3",
+       "de": "g3"
+      },
+      "ok": false,
+      "why": {
+       "en": "That is the Closed Sicilian, a slower plan with the bishop on g2.",
+       "de": "Das ist geschlossenes Sizilianisch, ein langsamerer Plan mit dem Läufer auf g2."
+      }
+     }
+    ]
+   },
+   "explanation": {
+    "en": "The Grand Prix Attack is built on f2-f4. White keeps the d-pawn modest (later d3), develops quickly, castles short and then uses the f-pawn and the queen against Black's king.",
+    "de": "Der Grand-Prix-Angriff beruht auf f2-f4. Weiss hält den d-Bauern bescheiden (später d3), entwickelt schnell, rochiert kurz und setzt dann den f-Bauern und die Dame gegen den schwarzen König ein."
+   },
+   "takeaway": {
+    "en": "Grand Prix: f4, quick development, kingside play.",
+    "de": "Grand Prix: f4, schnelle Entwicklung, Spiel am Königsflügel."
+   }
+  },
+  {
+   "id": "gp-knight-first",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 2,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "Why the knight first?",
+    "de": "Warum zuerst der Springer?"
+   },
+   "task": {
+    "en": "White played Nc3 before f4. Which black idea does this move order take away?",
+    "de": "Weiss hat Sc3 vor f4 gespielt. Welche schwarze Idee nimmt diese Zugfolge weg?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which white pawn does ...d5 attack?",
+      "de": "Welchen weissen Bauern greift ...d5 an?"
+     },
+     "a": {
+      "en": "The e4 pawn.",
+      "de": "Den Bauern e4."
+     }
+    },
+    {
+     "q": {
+      "en": "Which white piece protects it now?",
+      "de": "Welche weisse Figur deckt ihn jetzt?"
+     },
+     "a": {
+      "en": "The knight on c3.",
+      "de": "Der Springer c3."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Look at the square e4 and who defends it.",
+      "de": "Schau auf das Feld e4 und wer es deckt."
+     },
+     "squares": [
+      "e4",
+      "c3"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "d5",
+      "label": {
+       "en": "...d5 at once, hitting e4 (after 2.f4 d5!)",
+       "de": "Sofort ...d5 mit Angriff auf e4 (nach 2.f4 d5!)"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes. With the knight on c3, e4 is protected and ...d5 is much less effective. After 2.f4 d5 Black frees the game at once.",
+       "de": "Ja. Mit dem Springer auf c3 ist e4 gedeckt, und ...d5 wirkt viel weniger. Nach 2.f4 d5 befreit sich Schwarz sofort."
+      }
+     },
+     {
+      "id": "g6",
+      "label": {
+       "en": "The fianchetto ...g6 and ...Bg7",
+       "de": "Das Fianchetto ...g6 und ...Lg7"
+      },
+      "ok": false,
+      "why": {
+       "en": "No: Black can still fianchetto. That is one of the main lines.",
+       "de": "Nein: Schwarz kann weiter fianchettieren. Das ist eine der Hauptvarianten."
+      }
+     },
+     {
+      "id": "nc6",
+      "label": {
+       "en": "The move ...Nc6",
+       "de": "Den Zug ...Sc6"
+      },
+      "ok": false,
+      "why": {
+       "en": "No: ...Nc6 is still Black's most common reply.",
+       "de": "Nein: ...Sc6 bleibt die häufigste Antwort von Schwarz."
+      }
+     }
+    ]
+   },
+   "explanation": {
+    "en": "Move order matters. 2.f4 at once allows 2...d5!, and Black attacks e4 before White is ready. 2.Nc3 first guards e4, and only then comes f4. The aim stays the same; the order just removes Black's best counter.",
+    "de": "Die Zugfolge zählt. Sofort 2.f4 erlaubt 2...d5!, und Schwarz greift e4 an, bevor Weiss bereit ist. Zuerst 2.Sc3 deckt e4, und erst dann kommt f4. Das Ziel bleibt gleich; die Reihenfolge nimmt Schwarz nur den besten Gegenschlag."
+   },
+   "takeaway": {
+    "en": "Nc3 first: e4 is guarded before f4.",
+    "de": "Zuerst Sc3: e4 ist gedeckt, bevor f4 kommt."
+   }
+  },
+  {
+   "id": "gp-f-pawn-squares",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 1,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "What does the f-pawn watch?",
+    "de": "Was bewacht der f-Bauer?"
+   },
+   "task": {
+    "en": "Tap the two squares that the white pawn on f4 controls.",
+    "de": "Tippe die zwei Felder an, die der weisse Bauer auf f4 kontrolliert."
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which of the two squares is in the centre?",
+      "de": "Welches der beiden Felder liegt im Zentrum?"
+     },
+     "a": {
+      "en": "e5.",
+      "de": "e5."
+     }
+    },
+    {
+     "q": {
+      "en": "Which white piece will also want g5 later?",
+      "de": "Welche weisse Figur will später auch nach g5?"
+     },
+     "a": {
+      "en": "The knight from f3.",
+      "de": "Der Springer von f3."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "A pawn captures one square diagonally forward on each side.",
+      "de": "Ein Bauer schlägt je ein Feld schräg nach vorne."
+     },
+     "squares": [
+      "f4"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "squares",
+    "mode": "all",
+    "squares": [
+     "e5",
+     "g5"
+    ]
+   },
+   "explanation": {
+    "en": "From f4 the pawn controls e5 and g5. e5 is a central square: Black cannot easily play ...e5, and White can later push e4-e5 with support. g5 will matter for a knight jump (Ng5) in the attack.",
+    "de": "Von f4 aus kontrolliert der Bauer e5 und g5. e5 ist ein Zentrumsfeld: Schwarz kann ...e5 nicht leicht spielen, und Weiss kann später e4-e5 mit Unterstützung vorstossen. g5 wird für einen Springersprung (Sg5) im Angriff wichtig."
+   },
+   "takeaway": {
+    "en": "f4 controls e5 and g5.",
+    "de": "f4 kontrolliert e5 und g5."
+   }
+  },
+  {
+   "id": "gp-bishop-squares",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 1,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4",
+    "g7g6",
+    "g1f3",
+    "f8g7"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "Two homes for a bishop",
+    "de": "Zwei Felder für einen Läufer"
+   },
+   "task": {
+    "en": "White's light-squared bishop develops before castling. Tap the two typical squares for it in the Grand Prix.",
+    "de": "Der weisse hellfeldrige Läufer entwickelt sich vor der Rochade. Tippe die zwei typischen Felder für ihn im Grand Prix an."
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which black piece can Bb5 exchange?",
+      "de": "Welche schwarze Figur kann Lb5 tauschen?"
+     },
+     "a": {
+      "en": "The knight on c6.",
+      "de": "Den Springer c6."
+     }
+    },
+    {
+     "q": {
+      "en": "Which black pawn does Bc4 aim at?",
+      "de": "Auf welchen schwarzen Bauern zielt Lc4?"
+     },
+     "a": {
+      "en": "f7.",
+      "de": "f7."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "One square pins a knight, the other aims at f7.",
+      "de": "Ein Feld fesselt einen Springer, das andere zielt auf f7."
+     },
+     "squares": [
+      "c6",
+      "f7"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "squares",
+    "mode": "all",
+    "squares": [
+     "b5",
+     "c4"
+    ]
+   },
+   "explanation": {
+    "en": "Bb5 pins or trades the c6 knight and can damage Black's pawns (Bxc6). Bc4 aims at f7 and e6 and supports a later f4-f5. Both clear the way for castling short. Be2 is too passive here, and the bishop must not block the d-pawn on d3.",
+    "de": "Lb5 fesselt oder tauscht den Springer c6 und kann die schwarzen Bauern schwächen (Lxc6). Lc4 zielt auf f7 und e6 und unterstützt später f4-f5. Beide machen den Weg für die kurze Rochade frei. Le2 ist hier zu passiv, und der Läufer darf den d-Bauern auf d3 nicht blockieren."
+   },
+   "takeaway": {
+    "en": "Bishop to b5 or c4, then castle.",
+    "de": "Läufer nach b5 oder c4, dann rochieren."
+   }
+  },
+  {
+   "id": "gp-answer-knight-jump",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 2,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4",
+    "g7g6",
+    "g1f3",
+    "f8g7",
+    "f1b5",
+    "c6d4"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "A knight in your face",
+    "de": "Ein Springer im Gesicht"
+   },
+   "task": {
+    "en": "Black's knight jumped to d4 and hits the bishop on b5. What is White's calm, typical answer?",
+    "de": "Der schwarze Springer ist nach d4 gesprungen und greift den Läufer b5 an. Was ist die ruhige, typische Antwort von Weiss?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "How many times has Black's knight moved?",
+      "de": "Wie oft hat der schwarze Springer gezogen?"
+     },
+     "a": {
+      "en": "Twice; taking on b5 would be the third move.",
+      "de": "Zweimal; das Schlagen auf b5 wäre der dritte Zug."
+     }
+    },
+    {
+     "q": {
+      "en": "Which white piece recaptures on b5?",
+      "de": "Welche weisse Figur schlägt auf b5 zurück?"
+     },
+     "a": {
+      "en": "The knight on c3.",
+      "de": "Der Springer c3."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Count tempi: who is ahead in development?",
+      "de": "Zähle Tempi: Wer ist in der Entwicklung voraus?"
+     }
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "castle",
+      "label": {
+       "en": "Castle: if ...Nxb5, then Nxb5 and the knight returns to c3",
+       "de": "Rochieren: Nach ...Sxb5 folgt Sxb5, und der Springer kehrt nach c3 zurück"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes. Black gets the bishop pair, but has used three knight moves for it. White is castled and well developed.",
+       "de": "Ja. Schwarz bekommt das Läuferpaar, hat dafür aber drei Springerzüge gebraucht. Weiss ist rochiert und gut entwickelt."
+      }
+     },
+     {
+      "id": "bd3",
+      "label": {
+       "en": "Bd3, keeping the bishop at any cost",
+       "de": "Ld3, um den Läufer um jeden Preis zu behalten"
+      },
+      "ok": false,
+      "why": {
+       "en": "The bishop would block the d-pawn and the c1 bishop. Keeping it is not worth that.",
+       "de": "Der Läufer würde den d-Bauern und den Läufer c1 blockieren. Das ist es nicht wert."
+      }
+     },
+     {
+      "id": "kf2",
+      "label": {
+       "en": "Kf2, so the king guards f3",
+       "de": "Kf2, damit der König f3 deckt"
+      },
+      "ok": false,
+      "why": {
+       "en": "The king walks into the open f-file and gives up castling.",
+       "de": "Der König läuft auf die offene f-Linie und verzichtet auf die Rochade."
+      }
+     }
+    ]
+   },
+   "explanation": {
+    "en": "In the Bb5 line Black often plays ...Nd4 to win the bishop pair. White does not panic: castling first and recapturing with the knight keeps the development lead. Then Nc3, d3, Qe1 and the usual kingside plan follow.",
+    "de": "In der Lb5-Variante spielt Schwarz oft ...Sd4, um das Läuferpaar zu gewinnen. Weiss gerät nicht in Panik: Zuerst rochieren und mit dem Springer zurückschlagen erhält den Entwicklungsvorsprung. Danach folgen Sc3, d3, De1 und der übliche Königsflügelplan."
+   },
+   "takeaway": {
+    "en": "Against ...Nd4: castle and keep the development lead.",
+    "de": "Gegen ...Sd4: rochieren und den Entwicklungsvorsprung behalten."
+   }
+  },
+  {
+   "id": "gp-why-d3",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 2,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4",
+    "g7g6",
+    "g1f3",
+    "f8g7",
+    "f1b5",
+    "c6d4",
+    "e1g1",
+    "d4b5",
+    "c3b5",
+    "d7d6",
+    "d2d3"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "A modest pawn move",
+    "de": "Ein bescheidener Bauernzug"
+   },
+   "task": {
+    "en": "White played d3, not d4. Why does this fit the Grand Prix?",
+    "de": "Weiss hat d3 gespielt, nicht d4. Warum passt das zum Grand Prix?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which black piece would love an open centre?",
+      "de": "Welche schwarze Figur hätte gern ein offenes Zentrum?"
+     },
+     "a": {
+      "en": "The bishop on g7.",
+      "de": "Der Läufer g7."
+     }
+    },
+    {
+     "q": {
+      "en": "Which white bishop does d3 free?",
+      "de": "Welchen weissen Läufer befreit d3?"
+     },
+     "a": {
+      "en": "The one on c1.",
+      "de": "Den auf c1."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Look at the long diagonal a1-h8.",
+      "de": "Schau auf die lange Diagonale a1-h8."
+     },
+     "squares": [
+      "g7",
+      "d4"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "solid",
+      "label": {
+       "en": "d3 holds e4 and frees the c1 bishop without opening the centre for the g7 bishop",
+       "de": "d3 hält e4 und befreit den Läufer c1, ohne das Zentrum für den Läufer g7 zu öffnen"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes. The fight happens on the kingside; the centre stays closed and solid.",
+       "de": "Ja. Gekämpft wird am Königsflügel; das Zentrum bleibt geschlossen und fest."
+      }
+     },
+     {
+      "id": "pawn",
+      "label": {
+       "en": "d4 would simply lose a pawn",
+       "de": "d4 würde einfach einen Bauern verlieren"
+      },
+      "ok": false,
+      "why": {
+       "en": "Not the point: d4 is possible, but it opens lines for Black's pieces.",
+       "de": "Nicht der Punkt: d4 ist möglich, aber es öffnet Linien für die schwarzen Figuren."
+      }
+     },
+     {
+      "id": "queen",
+      "label": {
+       "en": "d3 prepares Qa4 and a queenside attack",
+       "de": "d3 bereitet Da4 und einen Damenflügelangriff vor"
+      },
+      "ok": false,
+      "why": {
+       "en": "No: White's queen heads for e1 and h4, towards Black's king.",
+       "de": "Nein: Die weisse Dame will nach e1 und h4, zum schwarzen König."
+      }
+     }
+    ]
+   },
+   "explanation": {
+    "en": "After d3 the e4 pawn is safe, the c1 bishop can come to e3, d2 or h6, and the centre stays closed, so the long diagonal of the g7 bishop does not open. White keeps the centre closed and attacks where Black's king lives.",
+    "de": "Nach d3 ist der Bauer e4 sicher, der Läufer c1 kann nach e3, d2 oder h6, und das Zentrum bleibt geschlossen, also öffnet sich die lange Diagonale des Läufers g7 nicht. Weiss hält das Zentrum geschlossen und greift dort an, wo der schwarze König wohnt."
+   },
+   "takeaway": {
+    "en": "d3: solid centre, play on the kingside.",
+    "de": "d3: festes Zentrum, Spiel am Königsflügel."
+   }
+  },
+  {
+   "id": "gp-plan-order",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 2,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4",
+    "g7g6",
+    "g1f3",
+    "f8g7",
+    "f1c4",
+    "e7e6",
+    "e1g1",
+    "g8e7",
+    "d2d3",
+    "e8g8"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "The order of the plan",
+    "de": "Die Reihenfolge des Plans"
+   },
+   "task": {
+    "en": "Both sides have castled. Which order of ideas fits the Grand Prix best?",
+    "de": "Beide Seiten haben rochiert. Welche Reihenfolge der Ideen passt am besten zum Grand Prix?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which white piece can reach h4 in two moves?",
+      "de": "Welche weisse Figur kann h4 in zwei Zügen erreichen?"
+     },
+     "a": {
+      "en": "The queen, via e1.",
+      "de": "Die Dame, über e1."
+     }
+    },
+    {
+     "q": {
+      "en": "Where is Black's king, and which piece defends it best?",
+      "de": "Wo steht der schwarze König, und welche Figur verteidigt ihn am besten?"
+     },
+     "a": {
+      "en": "On g8; the bishop on g7 is its best defender.",
+      "de": "Auf g8; der Läufer g7 ist sein bester Verteidiger."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Pieces first, pawn break later.",
+      "de": "Zuerst Figuren, später der Bauernhebel."
+     },
+     "squares": [
+      "e1",
+      "h4"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "queen",
+      "label": {
+       "en": "Qe1, then Qh4; prepare f5 and Bh6 when the pieces are ready",
+       "de": "De1, dann Dh4; f5 und Lh6 vorbereiten, wenn die Figuren bereit sind"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes. First the queen comes over, then the pawn break and the bishop trade.",
+       "de": "Ja. Zuerst kommt die Dame herüber, dann folgen der Bauernhebel und der Läufertausch."
+      }
+     },
+     {
+      "id": "f5now",
+      "label": {
+       "en": "f5 at once, before the queen can help",
+       "de": "Sofort f5, bevor die Dame helfen kann"
+      },
+      "ok": false,
+      "why": {
+       "en": "Too early: after ...gxf5 White has no pieces ready to use the open lines.",
+       "de": "Zu früh: Nach ...gxf5 hat Weiss keine Figuren bereit, um die offenen Linien zu nutzen."
+      }
+     },
+     {
+      "id": "queenside",
+      "label": {
+       "en": "a4 and a5 on the queenside",
+       "de": "a4 und a5 am Damenflügel"
+      },
+      "ok": false,
+      "why": {
+       "en": "That is Black's side of the board here. White's chances are near Black's king.",
+       "de": "Das ist hier die Seite von Schwarz. Die weissen Chancen liegen beim schwarzen König."
+      }
+     }
+    ]
+   },
+   "explanation": {
+    "en": "An attack needs pieces before pawns. The queen travels e1-h4, the c1 bishop gets ready for h6, and only then f4-f5 opens lines. A pawn break without support just gives Black squares.",
+    "de": "Ein Angriff braucht Figuren vor Bauern. Die Dame reist e1-h4, der Läufer c1 macht sich für h6 bereit, und erst dann öffnet f4-f5 die Linien. Ein Bauernhebel ohne Unterstützung schenkt Schwarz nur Felder."
+   },
+   "takeaway": {
+    "en": "Queen over, then f5 and Bh6.",
+    "de": "Dame herüber, dann f5 und Lh6."
+   }
+  },
+  {
+   "id": "gp-vs-fianchetto",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 2,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4",
+    "g7g6",
+    "g1f3",
+    "f8g7",
+    "f1b5",
+    "c6d4",
+    "e1g1",
+    "d4b5",
+    "c3b5",
+    "d7d6",
+    "d2d3",
+    "g8f6",
+    "b5c3",
+    "e8g8",
+    "d1e1",
+    "c8d7",
+    "e1h4",
+    "a8c8"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "Remove the guard",
+    "de": "Den Wächter entfernen"
+   },
+   "task": {
+    "en": "Black's best defender is the bishop on g7. White wants to trade it with Bh6, supported by the queen on h4. Tap the white piece that is still in the bishop's way.",
+    "de": "Der beste Verteidiger von Schwarz ist der Läufer g7. Weiss will ihn mit Lh6 tauschen, gedeckt von der Dame auf h4. Tippe die weisse Figur an, die dem Läufer noch im Weg steht."
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Where is Black's king, and which piece defends it best?",
+      "de": "Wo steht der schwarze König, und welche Figur verteidigt ihn am besten?"
+     },
+     "a": {
+      "en": "On g8; the bishop on g7 is its best defender.",
+      "de": "Auf g8; der Läufer g7 ist sein bester Verteidiger."
+     }
+    },
+    {
+     "q": {
+      "en": "Which diagonal does the c1 bishop need?",
+      "de": "Welche Diagonale braucht der Läufer c1?"
+     },
+     "a": {
+      "en": "c1-h6.",
+      "de": "c1-h6."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Follow the diagonal from c1 to h6.",
+      "de": "Folge der Diagonale von c1 nach h6."
+     },
+     "squares": [
+      "c1",
+      "h6"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "squares",
+    "mode": "one",
+    "squares": [
+     "f4"
+    ]
+   },
+   "explanation": {
+    "en": "The c1 bishop reaches h6 only along c1-h6, and the f4 pawn blocks that diagonal. That is why f4-f5 and Bh6 belong together: the pawn break opens the way, then the bishop offers the trade. Without the g7 bishop the squares f6, g7 and h6 around Black's king become weak, and the queen can land on h6 itself.",
+    "de": "Der Läufer c1 erreicht h6 nur über die Diagonale c1-h6, und der Bauer f4 blockiert sie. Darum gehören f4-f5 und Lh6 zusammen: Der Bauernhebel öffnet den Weg, dann bietet der Läufer den Tausch an. Ohne den Läufer g7 werden die Felder f6, g7 und h6 um den schwarzen König schwach, und die Dame kann selbst auf h6 landen."
+   },
+   "takeaway": {
+    "en": "Against the fianchetto: trade the g7 bishop with Bh6.",
+    "de": "Gegen das Fianchetto: den Läufer g7 mit Lh6 tauschen."
+   }
+  },
+  {
+   "id": "gp-vs-early-d5",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 2,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4",
+    "d7d5"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "A strike in the centre",
+    "de": "Ein Schlag im Zentrum"
+   },
+   "task": {
+    "en": "Black hits e4 with ...d5. Which moves are good answers?",
+    "de": "Schwarz greift e4 mit ...d5 an. Welche Züge sind gute Antworten?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "What does ...d5 attack?",
+      "de": "Was greift ...d5 an?"
+     },
+     "a": {
+      "en": "The e4 pawn.",
+      "de": "Den Bauern e4."
+     }
+    },
+    {
+     "q": {
+      "en": "Which white pieces can take on d5?",
+      "de": "Welche weissen Figuren können auf d5 schlagen?"
+     },
+     "a": {
+      "en": "The e4 pawn and the c3 knight.",
+      "de": "Der Bauer e4 und der Springer c3."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Take the pawn that attacks you.",
+      "de": "Schlage den Bauern, der dich angreift."
+     },
+     "squares": [
+      "d5"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "exd5",
+      "label": {
+       "en": "exd5",
+       "de": "exd5"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: White takes and the d-pawn is gone; Black has to spend time getting it back.",
+       "de": "Ja: Weiss schlägt, und der d-Bauer ist weg; Schwarz braucht Zeit, um ihn zurückzuholen."
+      },
+      "move": "e4d5"
+     },
+     {
+      "id": "nxd5",
+      "label": {
+       "en": "Nxd5",
+       "de": "Sxd5"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: the knight takes and stands in the centre.",
+       "de": "Ja: Der Springer schlägt und steht im Zentrum."
+      },
+      "move": "c3d5"
+     },
+     {
+      "id": "e5",
+      "label": {
+       "en": "e5",
+       "de": "e5"
+      },
+      "ok": false,
+      "why": {
+       "en": "This blocks the centre at a bad moment: ...Bf5 or ...Bg4 and the d5 pawn is strong. With the black pawn already on d5, the push gives Black an easy game.",
+       "de": "Das schliesst das Zentrum im falschen Moment: ...Lf5 oder ...Lg4, und der Bauer d5 ist stark. Mit dem schwarzen Bauern schon auf d5 bekommt Schwarz ein leichtes Spiel."
+      },
+      "move": "e4e5"
+     }
+    ],
+    "explore": true
+   },
+   "explanation": {
+    "en": "When Black breaks with ...d5 early, White simply takes. The f4 pawn has weakened e5 a little, but Black's development is behind too, and the open position favours the side that is quicker. Pushing e5 here only gives Black a good French-type position.",
+    "de": "Wenn Schwarz früh mit ...d5 hebelt, schlägt Weiss einfach. Der Bauer f4 hat e5 etwas geschwächt, aber auch Schwarz ist in der Entwicklung zurück, und die offene Stellung hilft der schnelleren Seite. Hier e5 zu ziehen gibt Schwarz nur eine gute französische Stellung."
+   },
+   "takeaway": {
+    "en": "Early ...d5: take it.",
+    "de": "Frühes ...d5: schlagen."
+   }
+  },
+  {
+   "id": "gp-vs-e6-d5",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 2,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "e7e6",
+    "f2f4",
+    "d7d5",
+    "g1f3",
+    "g8f6"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "Space or exchange?",
+    "de": "Raum oder Tausch?"
+   },
+   "task": {
+    "en": "Black chose ...e6 and ...d5 and attacks e4 again. Which plan keeps Black's pieces passive?",
+    "de": "Schwarz hat ...e6 und ...d5 gewählt und greift e4 erneut an. Welcher Plan hält die schwarzen Figuren passiv?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which white pawn would support a pawn on e5?",
+      "de": "Welcher weisse Bauer würde einen Bauern auf e5 stützen?"
+     },
+     "a": {
+      "en": "The f4 pawn.",
+      "de": "Der Bauer f4."
+     }
+    },
+    {
+     "q": {
+      "en": "Which black bishop is shut in by its own pawn on e6?",
+      "de": "Welcher schwarze Läufer ist durch den eigenen Bauern e6 eingesperrt?"
+     },
+     "a": {
+      "en": "The bishop on c8.",
+      "de": "Der Läufer c8."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "A pawn move with tempo, supported by f4.",
+      "de": "Ein Bauernzug mit Tempo, gestützt von f4."
+     },
+     "squares": [
+      "e5",
+      "f6"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "space",
+      "label": {
+       "en": "Push e5: gain space with tempo, supported by f4",
+       "de": "e5 ziehen: Raum mit Tempo gewinnen, gestützt von f4"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes. The f6 knight must move, and the c8 bishop stays locked behind e6.",
+       "de": "Ja. Der Springer f6 muss ziehen, und der Läufer c8 bleibt hinter e6 eingesperrt."
+      }
+     },
+     {
+      "id": "open",
+      "label": {
+       "en": "Take on d5 and open the centre",
+       "de": "Auf d5 schlagen und das Zentrum öffnen"
+      },
+      "ok": false,
+      "why": {
+       "en": "After exd5 exd5 Black gets free development, an open e-file and a strong centre pawn.",
+       "de": "Nach exd5 exd5 bekommt Schwarz freie Entwicklung, eine offene e-Linie und einen starken Zentrumsbauern."
+      }
+     },
+     {
+      "id": "queen",
+      "label": {
+       "en": "Defend e4 with the queen from e2",
+       "de": "e4 mit der Dame von e2 aus decken"
+      },
+      "ok": false,
+      "why": {
+       "en": "Playable, but the queen blocks the f1 bishop, and Black keeps the choice of when to take on e4.",
+       "de": "Spielbar, aber die Dame blockiert den Läufer f1, und Schwarz entscheidet weiter, wann er auf e4 schlägt."
+      }
+     }
+    ]
+   },
+   "explanation": {
+    "en": "e5 kicks the f6 knight, and the f4 pawn supports e5. The light-squared bishop on c8 stays locked behind e6. White's plan then: d4 or g3, kingside space, and later f4-f5. After exd5 exd5 Black would get free development and an open e-file.",
+    "de": "e5 vertreibt den Springer f6, und der Bauer f4 stützt e5. Der hellfeldrige Läufer c8 bleibt hinter e6 eingesperrt. Danach plant Weiss d4 oder g3, Raum am Königsflügel und später f4-f5. Nach exd5 exd5 bekäme Schwarz freie Entwicklung und eine offene e-Linie."
+   },
+   "takeaway": {
+    "en": "Against ...e6/...d5: e5 with f4 behind it.",
+    "de": "Gegen ...e6/...d5: e5 mit f4 dahinter."
+   }
+  },
+  {
+   "id": "gp-vs-queenside-push",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 2,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4",
+    "g7g6",
+    "g1f3",
+    "f8g7",
+    "f1c4",
+    "a7a6",
+    "e1g1",
+    "b7b5"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "The pawns are coming",
+    "de": "Die Bauern kommen"
+   },
+   "task": {
+    "en": "Black played ...a6 and ...b5 and attacks the bishop on c4. Which retreats are fine?",
+    "de": "Schwarz hat ...a6 und ...b5 gespielt und greift den Läufer c4 an. Welche Rückzüge sind in Ordnung?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "After Bb3, which black pawn can move forward with a threat?",
+      "de": "Welcher schwarze Bauer kann nach Lb3 mit Drohung vorrücken?"
+     },
+     "a": {
+      "en": "The c5 pawn: ...c4.",
+      "de": "Der Bauer c5: ...c4."
+     }
+    },
+    {
+     "q": {
+      "en": "Which white pawn move would have stopped that?",
+      "de": "Welcher weisse Bauernzug hätte das verhindert?"
+     },
+     "a": {
+      "en": "d3, so that dxc4 is possible.",
+      "de": "d3, damit dxc4 möglich ist."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Check where Black's pawns can follow the bishop.",
+      "de": "Prüfe, wohin die schwarzen Bauern dem Läufer folgen können."
+     },
+     "squares": [
+      "c5",
+      "b5"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "bd5",
+      "label": {
+       "en": "Bd5",
+       "de": "Ld5"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: the bishop stays active in the centre and can take on c6.",
+       "de": "Ja: Der Läufer bleibt aktiv im Zentrum und kann auf c6 schlagen."
+      },
+      "move": "c4d5"
+     },
+     {
+      "id": "be2",
+      "label": {
+       "en": "Be2",
+       "de": "Le2"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: safe and solid, though more passive.",
+       "de": "Ja: sicher und solide, wenn auch passiver."
+      },
+      "move": "c4e2"
+     },
+     {
+      "id": "bb3",
+      "label": {
+       "en": "Bb3",
+       "de": "Lb3"
+      },
+      "ok": false,
+      "why": {
+       "en": "A trap: ...c4! cuts the bishop off, and it is almost lost behind Black's pawns.",
+       "de": "Eine Falle: ...c4! schneidet den Läufer ab, und er ist hinter den schwarzen Bauern fast verloren."
+      },
+      "move": "c4b3"
+     }
+    ],
+    "explore": true
+   },
+   "explanation": {
+    "en": "Black's queenside pawns gain space with tempo. The bishop must not walk into a cage: on b3 it is shut out by ...c4, since d3 has not been played yet. Bd5 keeps it active, Be2 keeps it safe.",
+    "de": "Die schwarzen Damenflügelbauern gewinnen Raum mit Tempo. Der Läufer darf nicht in einen Käfig laufen: Auf b3 wird er durch ...c4 ausgesperrt, weil d3 noch nicht gespielt ist. Ld5 hält ihn aktiv, Le2 hält ihn sicher."
+   },
+   "takeaway": {
+    "en": "Against ...a6/...b5: don't let the bishop be caged.",
+    "de": "Gegen ...a6/...b5: Lass den Läufer nicht einsperren."
+   }
+  },
+  {
+   "id": "gp-vs-a6",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 1,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4",
+    "a7a6",
+    "g1f3",
+    "g7g6"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "A small pawn move",
+    "de": "Ein kleiner Bauernzug"
+   },
+   "task": {
+    "en": "Black played ...a6 early. Where can White's light-squared bishop go now?",
+    "de": "Schwarz hat früh ...a6 gespielt. Wohin kann der weisse hellfeldrige Läufer jetzt?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which square does the a6 pawn control?",
+      "de": "Welches Feld kontrolliert der Bauer a6?"
+     },
+     "a": {
+      "en": "b5.",
+      "de": "b5."
+     }
+    },
+    {
+     "q": {
+      "en": "Which pawn move could Black prepare with ...a6?",
+      "de": "Welchen Bauernzug kann Schwarz mit ...a6 vorbereiten?"
+     },
+     "a": {
+      "en": "...b5.",
+      "de": "...b5."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Look at the squares the a6 pawn attacks.",
+      "de": "Schau auf die Felder, die der Bauer a6 angreift."
+     },
+     "squares": [
+      "a6",
+      "b5"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "bc4",
+      "label": {
+       "en": "Bc4",
+       "de": "Lc4"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: the bishop aims at f7; watch out for ...b5 later.",
+       "de": "Ja: Der Läufer zielt auf f7; achte später auf ...b5."
+      },
+      "move": "f1c4"
+     },
+     {
+      "id": "be2",
+      "label": {
+       "en": "Be2",
+       "de": "Le2"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: modest but safe.",
+       "de": "Ja: bescheiden, aber sicher."
+      },
+      "move": "f1e2"
+     },
+     {
+      "id": "bb5",
+      "label": {
+       "en": "Bb5",
+       "de": "Lb5"
+      },
+      "ok": false,
+      "why": {
+       "en": "...axb5! The a6 pawn guards b5, and White loses a bishop for a pawn.",
+       "de": "...axb5! Der Bauer a6 deckt b5, und Weiss verliert einen Läufer für einen Bauern."
+      },
+      "move": "f1b5"
+     }
+    ],
+    "explore": true
+   },
+   "explanation": {
+    "en": "...a6 is a small move with a clear idea: it takes the b5 square away from White's bishop (and prepares ...b5). Always check which squares a pawn move covers before putting a piece there.",
+    "de": "...a6 ist ein kleiner Zug mit klarer Idee: Er nimmt dem weissen Läufer das Feld b5 weg (und bereitet ...b5 vor). Prüfe immer, welche Felder ein Bauernzug deckt, bevor du eine Figur dorthin stellst."
+   },
+   "takeaway": {
+    "en": "After ...a6, b5 is no longer a safe bishop square.",
+    "de": "Nach ...a6 ist b5 kein sicheres Läuferfeld mehr."
+   }
+  },
+  {
+   "id": "gp-bishop-attacked",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 2,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4",
+    "g7g6",
+    "g1f3",
+    "f8g7",
+    "f1c4",
+    "e7e6",
+    "e1g1",
+    "g8e7",
+    "d2d3",
+    "e8g8",
+    "d1e1",
+    "d7d5"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "Under attack in the centre",
+    "de": "Im Zentrum angegriffen"
+   },
+   "task": {
+    "en": "Black played ...d5 and attacks the bishop on c4. Find the retreat that keeps the bishop useful.",
+    "de": "Schwarz hat ...d5 gespielt und greift den Läufer c4 an. Finde den Rückzug, der den Läufer nützlich hält."
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which diagonal is the bishop on?",
+      "de": "Auf welcher Diagonale steht der Läufer?"
+     },
+     "a": {
+      "en": "a2-g8.",
+      "de": "a2-g8."
+     }
+    },
+    {
+     "q": {
+      "en": "Why is ...c4 not a problem here?",
+      "de": "Warum ist ...c4 hier kein Problem?"
+     },
+     "a": {
+      "en": "d3 is played, so dxc4 is possible.",
+      "de": "d3 ist gespielt, also ist dxc4 möglich."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Stay on the same diagonal.",
+      "de": "Bleib auf derselben Diagonale."
+     },
+     "squares": [
+      "c4",
+      "g8"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "move",
+    "lines": [
+     [
+      "c4b3"
+     ]
+    ],
+    "goodMoves": [
+     {
+      "move": "e4d5",
+      "text": {
+       "en": "Possible, but after ...exd5 the centre opens: the g7 bishop and Black's rooks get lines, and the c4 bishop is hit again. Is there a calmer way to keep the bishop?",
+       "de": "Möglich, aber nach ...exd5 öffnet sich das Zentrum: Der Läufer g7 und die schwarzen Türme bekommen Linien, und der Läufer c4 wird wieder angegriffen. Gibt es einen ruhigeren Weg, den Läufer zu behalten?"
+      }
+     }
+    ],
+    "whyBest": {
+     "q": {
+      "en": "Why is Bb3 better than exd5?",
+      "de": "Warum ist Lb3 besser als exd5?"
+     },
+     "options": [
+      {
+       "id": "closed",
+       "label": {
+        "en": "It keeps the centre closed and the bishop on its diagonal.",
+        "de": "Es hält das Zentrum geschlossen und den Läufer auf seiner Diagonale."
+       },
+       "ok": true
+      },
+      {
+       "id": "loses",
+       "label": {
+        "en": "exd5 loses a piece.",
+        "de": "exd5 verliert eine Figur."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: material stays level; it is about open lines for Black.",
+        "de": "Nein: Das Material bleibt gleich; es geht um offene Linien für Schwarz."
+       }
+      },
+      {
+       "id": "rule",
+       "label": {
+        "en": "Bishops must never be exchanged.",
+        "de": "Läufer dürfen nie getauscht werden."
+       },
+       "ok": false,
+       "why": {
+        "en": "No such rule; here the point is the structure.",
+        "de": "Diese Regel gibt es nicht; hier geht es um die Struktur."
+       }
+      }
+     ]
+    }
+   },
+   "explanation": {
+    "en": "Bb3! The bishop stays on the a2-g8 diagonal and keeps pressure on d5 and e6. Here d3 is already played, so ...c4 can be answered by dxc4. exd5 would open lines for Black's pieces and the g7 bishop; Bb5 runs into ...a6.",
+    "de": "Lb3! Der Läufer bleibt auf der Diagonale a2-g8 und hält den Druck auf d5 und e6. Hier ist d3 schon gespielt, also kann Weiss ...c4 mit dxc4 beantworten. exd5 würde Linien für die schwarzen Figuren und den Läufer g7 öffnen; Lb5 läuft in ...a6."
+   },
+   "takeaway": {
+    "en": "Retreat along the diagonal, keep the pressure.",
+    "de": "Entlang der Diagonale zurück, Druck halten."
+   }
+  },
+  {
+   "id": "gp-guard-c2",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 3,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4",
+    "g7g6",
+    "g1f3",
+    "f8g7",
+    "f1c4",
+    "e7e6",
+    "e1g1",
+    "g8e7",
+    "d2d3",
+    "e8g8",
+    "d1e1",
+    "c6d4"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "A fork in the air",
+    "de": "Eine Gabel liegt in der Luft"
+   },
+   "task": {
+    "en": "Black's knight jumped to d4. What is it threatening, and how does White deal with it?",
+    "de": "Der schwarze Springer ist nach d4 gesprungen. Was droht er, und wie geht Weiss damit um?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which square can the knight jump to next?",
+      "de": "Auf welches Feld kann der Springer als Nächstes springen?"
+     },
+     "a": {
+      "en": "c2.",
+      "de": "c2."
+     }
+    },
+    {
+     "q": {
+      "en": "Which two white pieces would it fork there?",
+      "de": "Welche zwei weissen Figuren würde er dort gabeln?"
+     },
+     "a": {
+      "en": "The queen on e1 and the rook on a1.",
+      "de": "Die Dame e1 und den Turm a1."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "First find the threat, then take the knight or guard the square.",
+      "de": "Finde zuerst die Drohung, dann schlage den Springer oder decke das Feld."
+     },
+     "squares": [
+      "c2",
+      "e1",
+      "a1"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "move",
+    "lines": [
+     [
+      "f3d4"
+     ],
+     [
+      "c4b3"
+     ]
+    ]
+   },
+   "explanation": {
+    "en": "The knight threatens ...Nxc2, forking the queen on e1 and the rook on a1 (and ...Nxf3+ is also possible). Nxd4 removes it at once (after ...cxd4 the knight goes to e2); Bb3 guards c2 and keeps the bishop on its diagonal. Moving the queen away (Qf2, Qd1) or pushing f5 loses time or material.",
+    "de": "Der Springer droht ...Sxc2 mit Gabel auf die Dame e1 und den Turm a1 (und auch ...Sxf3+ ist möglich). Sxd4 entfernt ihn sofort (nach ...cxd4 geht der Springer nach e2); Lb3 deckt c2 und hält den Läufer auf seiner Diagonale. Die Dame wegzuziehen (Df2, Dd1) oder f5 zu ziehen kostet Zeit oder Material."
+   },
+   "takeaway": {
+    "en": "Before attacking, check Black's knight jumps.",
+    "de": "Vor dem Angriff die schwarzen Springersprünge prüfen."
+   }
+  },
+  {
+   "id": "gp-queen-route",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 1,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4",
+    "g7g6",
+    "g1f3",
+    "f8g7",
+    "f1c4",
+    "d7d6",
+    "e1g1",
+    "g8f6",
+    "d2d3",
+    "e8g8"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "The queen's journey",
+    "de": "Die Reise der Dame"
+   },
+   "task": {
+    "en": "White's queen wants to join the kingside attack. Tap the two squares of its typical route.",
+    "de": "Die weisse Dame will sich dem Angriff am Königsflügel anschliessen. Tippe die zwei Felder ihres typischen Wegs an."
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Why is the diagonal e1-h4 open?",
+      "de": "Warum ist die Diagonale e1-h4 offen?"
+     },
+     "a": {
+      "en": "The f-pawn has left f2.",
+      "de": "Der f-Bauer hat f2 verlassen."
+     }
+    },
+    {
+     "q": {
+      "en": "Which black pawn does the queen eye from h4?",
+      "de": "Auf welchen schwarzen Bauern zielt die Dame von h4?"
+     },
+     "a": {
+      "en": "h7.",
+      "de": "h7."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "First one step to the side, then along the diagonal.",
+      "de": "Zuerst ein Schritt zur Seite, dann entlang der Diagonale."
+     },
+     "squares": [
+      "d1"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "squares",
+    "mode": "all",
+    "squares": [
+     "e1",
+     "h4"
+    ]
+   },
+   "explanation": {
+    "en": "Qd1-e1-h4 is the classic Grand Prix manoeuvre. On e1 the queen stays behind the pawns and supports f4; on h4 it eyes h7 and h6 and works with f5, Bh6 and Ng5. The diagonal e1-h4 is open because the f-pawn is on f4.",
+    "de": "Dd1-e1-h4 ist das klassische Grand-Prix-Manöver. Auf e1 bleibt die Dame hinter den Bauern und stützt f4; auf h4 zielt sie auf h7 und h6 und arbeitet mit f5, Lh6 und Sg5 zusammen. Die Diagonale e1-h4 ist offen, weil der f-Bauer auf f4 steht."
+   },
+   "takeaway": {
+    "en": "Qe1-h4: the queen joins the attack.",
+    "de": "De1-h4: Die Dame schliesst sich dem Angriff an."
+   }
+  },
+  {
+   "id": "gp-no-rush",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 2,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4",
+    "g7g6",
+    "g1f3",
+    "f8g7",
+    "f1c4",
+    "d7d6",
+    "e1g1",
+    "g8f6",
+    "d2d3",
+    "e8g8"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "Not too fast",
+    "de": "Nicht zu schnell"
+   },
+   "task": {
+    "en": "White wants to attack, but without overextending. Which moves keep the position healthy?",
+    "de": "Weiss will angreifen, aber ohne sich zu übernehmen. Welche Züge halten die Stellung gesund?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which black piece gains most if the centre opens?",
+      "de": "Welche schwarze Figur gewinnt am meisten, wenn sich das Zentrum öffnet?"
+     },
+     "a": {
+      "en": "The bishop on g7.",
+      "de": "Der Läufer g7."
+     }
+    },
+    {
+     "q": {
+      "en": "Which white pieces are not yet in the game?",
+      "de": "Welche weissen Figuren sind noch nicht im Spiel?"
+     },
+     "a": {
+      "en": "The queen and the c1 bishop.",
+      "de": "Die Dame und der Läufer c1."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Prefer moves that bring pieces closer without weakening squares.",
+      "de": "Bevorzuge Züge, die Figuren heranbringen, ohne Felder zu schwächen."
+     },
+     "squares": [
+      "d1",
+      "c1"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "qe1",
+      "label": {
+       "en": "Qe1",
+       "de": "De1"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: the queen starts its trip to h4, and nothing is weakened.",
+       "de": "Ja: Die Dame beginnt ihre Reise nach h4, und nichts wird geschwächt."
+      },
+      "move": "d1e1"
+     },
+     {
+      "id": "kh1",
+      "label": {
+       "en": "Kh1",
+       "de": "Kh1"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: a useful safety move; the king leaves the a7-g1 diagonal.",
+       "de": "Ja: ein nützlicher Sicherheitszug; der König verlässt die Diagonale a7-g1."
+      },
+      "move": "g1h1"
+     },
+     {
+      "id": "e5",
+      "label": {
+       "en": "e5",
+       "de": "e5"
+      },
+      "ok": false,
+      "why": {
+       "en": "Too early: after ...dxe5 fxe5 the pawn on e5 is weak, the g7 bishop's diagonal opens and White's pieces are not ready.",
+       "de": "Zu früh: Nach ...dxe5 fxe5 ist der Bauer e5 schwach, die Diagonale des Läufers g7 öffnet sich, und die weissen Figuren sind nicht bereit."
+      },
+      "move": "e4e5"
+     }
+    ],
+    "explore": true
+   },
+   "explanation": {
+    "en": "The Grand Prix centre (e4, f4, d3) is strong while it stands still. Pushing e5 before the pieces are ready gives Black the d5 and e5 squares and frees the g7 bishop. First bring the queen and the c1 bishop, then choose the break.",
+    "de": "Das Grand-Prix-Zentrum (e4, f4, d3) ist stark, solange es steht. Zieht Weiss e5, bevor die Figuren bereit sind, bekommt Schwarz die Felder d5 und e5, und der Läufer g7 wird frei. Zuerst Dame und Läufer c1 bringen, dann den Hebel wählen."
+   },
+   "takeaway": {
+    "en": "Strong centre: keep it, bring pieces first.",
+    "de": "Starkes Zentrum: halten, zuerst Figuren bringen."
+   }
+  },
+  {
+   "id": "gp-why-h4",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 2,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4",
+    "g7g6",
+    "g1f3",
+    "f8g7",
+    "f1c4",
+    "d7d6",
+    "e1g1",
+    "g8f6",
+    "d2d3",
+    "e8g8",
+    "d1e1",
+    "c8d7",
+    "e1h4"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "A queen on the edge",
+    "de": "Eine Dame am Rand"
+   },
+   "task": {
+    "en": "White's queen has arrived on h4. What is it doing there?",
+    "de": "Die weisse Dame ist auf h4 angekommen. Was macht sie dort?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Where is Black's king, and which piece defends it best?",
+      "de": "Wo steht der schwarze König, und welche Figur verteidigt ihn am besten?"
+     },
+     "a": {
+      "en": "On g8; the bishop on g7 is its best defender.",
+      "de": "Auf g8; der Läufer g7 ist sein bester Verteidiger."
+     }
+    },
+    {
+     "q": {
+      "en": "Which white bishop can help the queen next?",
+      "de": "Welcher weisse Läufer kann der Dame als Nächstes helfen?"
+     },
+     "a": {
+      "en": "The c1 bishop, via h6.",
+      "de": "Der Läufer c1, über h6."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Look at the squares next to Black's king.",
+      "de": "Schau auf die Felder neben dem schwarzen König."
+     },
+     "squares": [
+      "h7",
+      "h6"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "attack",
+      "label": {
+       "en": "It eyes h7 and h6 and prepares f5 and Bh6 against Black's king",
+       "de": "Sie zielt auf h7 und h6 und bereitet f5 und Lh6 gegen den schwarzen König vor"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes. Together with f5, Bh6 and Ng5 the queen becomes the heart of the attack.",
+       "de": "Ja. Zusammen mit f5, Lh6 und Sg5 wird die Dame zum Herz des Angriffs."
+      }
+     },
+     {
+      "id": "defend",
+      "label": {
+       "en": "It defends the queenside",
+       "de": "Sie verteidigt den Damenflügel"
+      },
+      "ok": false,
+      "why": {
+       "en": "From h4 the queen is far from the queenside.",
+       "de": "Von h4 aus ist die Dame weit weg vom Damenflügel."
+      }
+     },
+     {
+      "id": "trade",
+      "label": {
+       "en": "It wants to trade queens on d8",
+       "de": "Sie will auf d8 die Damen tauschen"
+      },
+      "ok": false,
+      "why": {
+       "en": "No: White wants to keep the queen for the attack.",
+       "de": "Nein: Weiss will die Dame für den Angriff behalten."
+      }
+     }
+    ]
+   },
+   "explanation": {
+    "en": "The queen on h4 is a typical Grand Prix picture. Next come f5 (to open lines), Bh6 (to trade the g7 bishop) and sometimes Ng5 (to hit h7). Each move adds one more attacker near Black's king.",
+    "de": "Die Dame auf h4 ist ein typisches Grand-Prix-Bild. Danach kommen f5 (um Linien zu öffnen), Lh6 (um den Läufer g7 zu tauschen) und manchmal Sg5 (um h7 anzugreifen). Jeder Zug bringt einen weiteren Angreifer zum schwarzen König."
+   },
+   "takeaway": {
+    "en": "Qh4 + f5 + Bh6: the attacking team.",
+    "de": "Dh4 + f5 + Lh6: das Angriffsteam."
+   }
+  },
+  {
+   "id": "gp-open-f-file",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 2,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4",
+    "g7g6",
+    "g1f3",
+    "f8g7",
+    "f1c4",
+    "d7d6",
+    "e1g1",
+    "g8f6",
+    "d2d3",
+    "e8g8",
+    "d1e1",
+    "c8d7",
+    "e1h4",
+    "d8c7"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "Time for the pawn",
+    "de": "Zeit für den Bauern"
+   },
+   "task": {
+    "en": "The queen is on h4 and the rook waits on f1. Find the pawn break that opens lines towards Black's king.",
+    "de": "Die Dame steht auf h4, und der Turm wartet auf f1. Finde den Bauernhebel, der Linien zum schwarzen König öffnet."
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which white rook waits for an open file?",
+      "de": "Welcher weisse Turm wartet auf eine offene Linie?"
+     },
+     "a": {
+      "en": "The rook on f1.",
+      "de": "Der Turm f1."
+     }
+    },
+    {
+     "q": {
+      "en": "Which black pawn does f5 attack?",
+      "de": "Welchen schwarzen Bauern greift f5 an?"
+     },
+     "a": {
+      "en": "g6.",
+      "de": "g6."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "The f-pawn moves one step and hits g6.",
+      "de": "Der f-Bauer zieht einen Schritt und greift g6 an."
+     },
+     "squares": [
+      "f4",
+      "g6"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "move",
+    "lines": [
+     [
+      "f4f5"
+     ]
+    ],
+    "goodMoves": [
+     {
+      "move": "c1d2",
+      "text": {
+       "en": "A useful developing move, but the f4 pawn still blocks the bishop's way to h6. Is there a move that opens lines right now?",
+       "de": "Ein nützlicher Entwicklungszug, aber der Bauer f4 blockiert weiter den Weg des Läufers nach h6. Gibt es einen Zug, der jetzt sofort Linien öffnet?"
+      }
+     },
+     {
+      "move": "a2a4",
+      "text": {
+       "en": "A useful queenside move, but it does nothing near Black's king. The pieces are ready: is there a break that opens lines now?",
+       "de": "Ein nützlicher Zug am Damenflügel, aber er tut nichts beim schwarzen König. Die Figuren sind bereit: Gibt es einen Hebel, der jetzt Linien öffnet?"
+      }
+     },
+     {
+      "move": "a1b1",
+      "text": {
+       "en": "Calm and solid, but slow. While the queen waits on h4, is there a pawn break that opens lines?",
+       "de": "Ruhig und solide, aber langsam. Während die Dame auf h4 wartet: Gibt es einen Bauernhebel, der Linien öffnet?"
+      }
+     },
+     {
+      "move": "c1e3",
+      "text": {
+       "en": "The bishop develops, but on e3 it does not reach h6 while f4 blocks the way. Is there a move that opens lines first?",
+       "de": "Der Läufer entwickelt sich, aber von e3 aus erreicht er h6 nicht, solange f4 den Weg versperrt. Gibt es einen Zug, der zuerst Linien öffnet?"
+      }
+     }
+    ],
+    "whyBest": {
+     "q": {
+      "en": "Why is f5 better than Bd2 here?",
+      "de": "Warum ist f5 hier besser als Ld2?"
+     },
+     "options": [
+      {
+       "id": "lines",
+       "label": {
+        "en": "The pieces are ready, and f5 opens lines and the c1-h6 diagonal at once.",
+        "de": "Die Figuren sind bereit, und f5 öffnet sofort Linien und die Diagonale c1-h6."
+       },
+       "ok": true
+      },
+      {
+       "id": "wins",
+       "label": {
+        "en": "f5 wins a pawn by force.",
+        "de": "f5 gewinnt zwingend einen Bauern."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: it is about lines, not material.",
+        "de": "Nein: Es geht um Linien, nicht um Material."
+       }
+      },
+      {
+       "id": "always",
+       "label": {
+        "en": "f5 is always the best move in the Grand Prix.",
+        "de": "f5 ist im Grand Prix immer der beste Zug."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: too early, f5 just gives Black squares.",
+        "de": "Nein: Zu früh schenkt f5 Schwarz nur Felder."
+       }
+      }
+     ]
+    }
+   },
+   "explanation": {
+    "en": "f5! Now the pieces are ready. If Black takes or allows fxg6, the f-file opens for the rook on f1, and the bishop can go to h6 or g5. The pawn on f5 also takes the e6 and g6 squares from Black.",
+    "de": "f5! Jetzt sind die Figuren bereit. Schlägt Schwarz oder lässt fxg6 zu, öffnet sich die f-Linie für den Turm f1, und der Läufer kann nach h6 oder g5. Der Bauer auf f5 nimmt Schwarz ausserdem die Felder e6 und g6."
+   },
+   "takeaway": {
+    "en": "Pieces ready? Then f5 opens the f-file.",
+    "de": "Figuren bereit? Dann öffnet f5 die f-Linie."
+   }
+  },
+  {
+   "id": "gp-break-and-trade",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 3,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4",
+    "g7g6",
+    "g1f3",
+    "f8g7",
+    "f1c4",
+    "d7d6",
+    "e1g1",
+    "g8f6",
+    "d2d3",
+    "e8g8",
+    "d1e1",
+    "c8d7",
+    "e1h4",
+    "d8c7",
+    "f4f5",
+    "g6f5"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "Remove the defender",
+    "de": "Den Verteidiger entfernen"
+   },
+   "task": {
+    "en": "After f5 gxf5 the diagonal c1-h6 is open. Use it against Black's best defender. (2 moves)",
+    "de": "Nach f5 gxf5 ist die Diagonale c1-h6 offen. Nutze sie gegen den besten Verteidiger von Schwarz. (2 Züge)"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Where is Black's king, and which piece defends it best?",
+      "de": "Wo steht der schwarze König, und welche Figur verteidigt ihn am besten?"
+     },
+     "a": {
+      "en": "On g8; the bishop on g7 is its best defender.",
+      "de": "Auf g8; der Läufer g7 ist sein bester Verteidiger."
+     }
+    },
+    {
+     "q": {
+      "en": "Which white piece protects h6?",
+      "de": "Welche weisse Figur deckt h6?"
+     },
+     "a": {
+      "en": "The queen on h4.",
+      "de": "Die Dame auf h4."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "A bishop move along the opened diagonal, protected by the queen.",
+      "de": "Ein Läuferzug auf der geöffneten Diagonale, gedeckt von der Dame."
+     },
+     "squares": [
+      "c1",
+      "h6",
+      "g7"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "move",
+    "lines": [
+     [
+      "c1h6",
+      "g7h6",
+      "h4h6"
+     ]
+    ],
+    "goodMoves": [
+     {
+      "move": "f3g5",
+      "text": {
+       "en": "A strong attacking move, but Black's g7 bishop still guards the dark squares. Can you remove it first?",
+       "de": "Ein starker Angriffszug, aber der Läufer g7 deckt noch die dunklen Felder. Kannst du ihn zuerst entfernen?"
+      }
+     },
+     {
+      "move": "c3d5",
+      "text": {
+       "en": "Active: the knight hits the queen on c7. But the g7 bishop still guards Black's king. Which move removes that defender?",
+       "de": "Aktiv: Der Springer greift die Dame c7 an. Aber der Läufer g7 bewacht weiter den schwarzen König. Welcher Zug entfernt diesen Verteidiger?"
+      }
+     }
+    ],
+    "whyBest": {
+     "q": {
+      "en": "Why is Bh6 better than Ng5 here?",
+      "de": "Warum ist Lh6 hier besser als Sg5?"
+     },
+     "options": [
+      {
+       "id": "guard",
+       "label": {
+        "en": "It removes the g7 bishop, the best defender of Black's king.",
+        "de": "Es entfernt den Läufer g7, den besten Verteidiger des schwarzen Königs."
+       },
+       "ok": true
+      },
+      {
+       "id": "mate",
+       "label": {
+        "en": "It forces mate at once.",
+        "de": "Es erzwingt sofort Matt."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: it improves the attack, it does not mate.",
+        "de": "Nein: Es verbessert den Angriff, es setzt nicht matt."
+       }
+      },
+      {
+       "id": "bad",
+       "label": {
+        "en": "Ng5 loses the knight.",
+        "de": "Sg5 verliert den Springer."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: Ng5 is playable, just less strong.",
+        "de": "Nein: Sg5 ist spielbar, nur weniger stark."
+       }
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "en": "Offer the bishop trade.",
+     "de": "Den Läufertausch anbieten."
+    },
+    {
+     "en": "Take back with the queen.",
+     "de": "Mit der Dame zurückschlagen."
+    }
+   ],
+   "prompts": [
+    {
+     "en": "Black took the bishop. Take back so the queen lands next to the king.",
+     "de": "Schwarz hat den Läufer genommen. Schlage zurück, damit die Dame neben dem König landet."
+    }
+   ],
+   "explanation": {
+    "en": "Bh6! offers the trade of Black's g7 bishop, protected by the queen. After ...Bxh6 Qxh6 the queen sits next to Black's king, and the dark squares f6, g7 and h6 have no defender left. Ng5 (hitting h7) is the next idea.",
+    "de": "Lh6! bietet den Tausch des schwarzen Läufers g7 an, gedeckt von der Dame. Nach ...Lxh6 Dxh6 steht die Dame neben dem schwarzen König, und die dunklen Felder f6, g7 und h6 haben keinen Verteidiger mehr. Sg5 (gegen h7) ist die nächste Idee."
+   },
+   "takeaway": {
+    "en": "Trade the defender, then attack the king.",
+    "de": "Den Verteidiger tauschen, dann den König angreifen."
+   }
+  },
+  {
+   "id": "gp-another-attacker",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 3,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4",
+    "g7g6",
+    "g1f3",
+    "f8g7",
+    "f1c4",
+    "d7d6",
+    "e1g1",
+    "g8f6",
+    "d2d3",
+    "e8g8",
+    "d1e1",
+    "c8d7",
+    "e1h4",
+    "d8c7",
+    "f4f5",
+    "g6f5",
+    "c1h6",
+    "g7h6",
+    "h4h6",
+    "c6e5"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "One more attacker",
+    "de": "Ein Angreifer mehr"
+   },
+   "task": {
+    "en": "The dark-squared bishops are gone and White's queen is on h6. Find the move that brings one more piece into the attack.",
+    "de": "Die dunkelfeldrigen Läufer sind getauscht, und die weisse Dame steht auf h6. Finde den Zug, der eine weitere Figur in den Angriff bringt."
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which black pawn is the target next to the king?",
+      "de": "Welcher schwarze Bauer neben dem König ist das Ziel?"
+     },
+     "a": {
+      "en": "h7.",
+      "de": "h7."
+     }
+    },
+    {
+     "q": {
+      "en": "Which white piece already attacks it?",
+      "de": "Welche weisse Figur greift ihn schon an?"
+     },
+     "a": {
+      "en": "The queen on h6.",
+      "de": "Die Dame auf h6."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Count attackers and defenders of h7.",
+      "de": "Zähle Angreifer und Verteidiger von h7."
+     },
+     "squares": [
+      "h7",
+      "h6"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "move",
+    "lines": [
+     [
+      "f3g5"
+     ]
+    ],
+    "goodMoves": [
+     {
+      "move": "a1e1",
+      "text": {
+       "en": "A good idea: the rook joins the centre. But it does not touch Black's king yet. Is there a piece that can hit h7 right now?",
+       "de": "Eine gute Idee: Der Turm kommt ins Zentrum. Aber er berührt den schwarzen König noch nicht. Welche Figur kann h7 sofort angreifen?"
+      }
+     }
+    ],
+    "whyBest": {
+     "q": {
+      "en": "Why is Ng5 stronger than Rae1?",
+      "de": "Warum ist Sg5 stärker als Tae1?"
+     },
+     "options": [
+      {
+       "id": "h7",
+       "label": {
+        "en": "It adds a second attacker on h7 at once and forces Black to defend.",
+        "de": "Es bringt sofort einen zweiten Angreifer gegen h7 und zwingt Schwarz zur Verteidigung."
+       },
+       "ok": true
+      },
+      {
+       "id": "mate",
+       "label": {
+        "en": "It mates in one.",
+        "de": "Es setzt in einem Zug matt."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: the f6 knight still defends h7.",
+        "de": "Nein: Der Springer f6 deckt h7 noch."
+       }
+      },
+      {
+       "id": "trade",
+       "label": {
+        "en": "It trades knights.",
+        "de": "Es tauscht Springer."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: the knight goes forward, not into a trade.",
+        "de": "Nein: Der Springer geht nach vorne, nicht in einen Tausch."
+       }
+      }
+     ]
+    }
+   },
+   "explanation": {
+    "en": "Ng5! The knight attacks h7 together with the queen: two attackers against the f6 knight as the only defender. Black must spend moves on defence (...Neg4 and ...Kg7 hit the queen), while White adds exf5 and the rook on f1. The same knight on f3 now joins the attack instead of watching it.",
+    "de": "Sg5! Der Springer greift zusammen mit der Dame h7 an: zwei Angreifer gegen den Springer f6 als einzigen Verteidiger. Schwarz muss Züge für die Verteidigung ausgeben (...Seg4 und ...Kg7 greifen die Dame an), während Weiss exf5 und den Turm f1 dazuholt. Derselbe Springer f3 schliesst sich jetzt dem Angriff an, statt zuzuschauen."
+   },
+   "takeaway": {
+    "en": "Attack with many pieces, not just the queen.",
+    "de": "Mit vielen Figuren angreifen, nicht nur mit der Dame."
+   }
+  },
+  {
+   "id": "gp-centre-strike",
+   "track": "openings",
+   "topic": "grand-prix",
+   "level": 3,
+   "line": [
+    "e2e4",
+    "c7c5",
+    "b1c3",
+    "b8c6",
+    "f2f4",
+    "g7g6",
+    "g1f3",
+    "f8g7",
+    "f1b5",
+    "c6d4",
+    "e1g1",
+    "d4b5",
+    "c3b5",
+    "d7d6",
+    "d2d3",
+    "g8f6",
+    "b5c3",
+    "e8g8",
+    "d1e1",
+    "c8d7",
+    "e1h4",
+    "d8c7"
+   ],
+   "opening": {
+    "en": "Grand Prix Attack",
+    "de": "Grand-Prix-Angriff"
+   },
+   "title": {
+    "en": "The centre speaks",
+    "de": "Das Zentrum spricht"
+   },
+   "task": {
+    "en": "The queen is on h4 and Black's queen stands on c7. Find the central break that suddenly creates threats on two sides.",
+    "de": "Die Dame steht auf h4, und die schwarze Dame steht auf c7. Finde den Zentrumshebel, der plötzlich Drohungen auf zwei Seiten schafft."
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which black piece does e5 attack?",
+      "de": "Welche schwarze Figur greift e5 an?"
+     },
+     "a": {
+      "en": "The knight on f6.",
+      "de": "Den Springer f6."
+     }
+    },
+    {
+     "q": {
+      "en": "Which square could the c3 knight jump to next?",
+      "de": "Auf welches Feld könnte der Springer c3 danach springen?"
+     },
+     "a": {
+      "en": "d5, hitting c7 and e7.",
+      "de": "d5, mit Angriff auf c7 und e7."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "A pawn push with tempo opens d5 for a knight.",
+      "de": "Ein Bauernzug mit Tempo öffnet d5 für einen Springer."
+     },
+     "squares": [
+      "e4",
+      "d5",
+      "c7"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "move",
+    "lines": [
+     [
+      "e4e5"
+     ]
+    ],
+    "goodMoves": [
+     {
+      "move": "f4f5",
+      "text": {
+       "en": "The typical break, and not bad. But here a central push creates threats against the queen on c7 too. Can you find it?",
+       "de": "Der typische Hebel, und nicht schlecht. Aber hier schafft ein Zentrumsvorstoss auch Drohungen gegen die Dame c7. Findest du ihn?"
+      }
+     }
+    ],
+    "whyBest": {
+     "q": {
+      "en": "Why is e5 stronger than f5 here?",
+      "de": "Warum ist e5 hier stärker als f5?"
+     },
+     "options": [
+      {
+       "id": "two",
+       "label": {
+        "en": "It hits f6 and opens d5 for the knight, with threats against c7 and e7.",
+        "de": "Es greift f6 an und öffnet d5 für den Springer, mit Drohungen gegen c7 und e7."
+       },
+       "ok": true
+      },
+      {
+       "id": "pawn",
+       "label": {
+        "en": "It wins the d6 pawn at once.",
+        "de": "Es gewinnt sofort den Bauern d6."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: the point is the knight jump to d5.",
+        "de": "Nein: Der Punkt ist der Springersprung nach d5."
+       }
+      },
+      {
+       "id": "safe",
+       "label": {
+        "en": "f5 would lose material.",
+        "de": "f5 würde Material verlieren."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: f5 is playable, just less strong.",
+        "de": "Nein: f5 ist spielbar, nur weniger stark."
+       }
+      }
+     ]
+    }
+   },
+   "explanation": {
+    "en": "e5! The pawn hits the f6 knight. After ...Ng4 or ...Ne8, Nd5 hits the queen on c7 and the pawn on e7 at once. After ...dxe5 fxe5 the f-file opens. Here the centre break works because the pieces (queen, knights, rook) are ready, unlike in the early middlegame.",
+    "de": "e5! Der Bauer greift den Springer f6 an. Nach ...Sg4 oder ...Se8 greift Sd5 gleichzeitig die Dame c7 und den Bauern e7 an. Nach ...dxe5 fxe5 öffnet sich die f-Linie. Hier funktioniert der Zentrumshebel, weil die Figuren (Dame, Springer, Turm) bereit sind, anders als im frühen Mittelspiel."
+   },
+   "takeaway": {
+    "en": "Break in the centre when the pieces are ready.",
+    "de": "Im Zentrum hebeln, wenn die Figuren bereit sind."
    }
   }
  ]
