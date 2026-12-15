@@ -53,3 +53,17 @@ for (const [lang, name] of [["en", "Colle System"], ["de", "Colle-System"]]) {
     await expect(page.locator(".pz-panel .pz-title")).toBeVisible();
   });
 }
+
+for (const [lang, name] of [["en", "Grand Prix Attack"], ["de", "Grand-Prix-Angriff"]]) {
+  test(`openings path shows the ${name} topic (${lang})`, async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await openPuzzle(page, lang, "gp-third-move");
+    await page.locator('.pz-track[data-track="openings"]').click();
+    const chip = page.locator(".pz-topics button", { hasText: name });
+    await expect(chip).toHaveCount(1);
+    await chip.click();
+    const n = Number((await chip.locator(".pz-chip__n").textContent()).trim());
+    expect(n).toBeGreaterThanOrEqual(20);
+    await expect(page.locator(".pz-panel .pz-title")).toBeVisible();
+  });
+}

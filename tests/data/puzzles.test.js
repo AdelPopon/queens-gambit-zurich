@@ -20,9 +20,9 @@ test("collection passes the shared validator (positions, lines, mates, answers, 
 
 test("collection basics", () => {
   assert.equal(col.version, 2);
-  assert.ok(col.puzzles.length >= 235, "at least 235 exercises");
+  assert.ok(col.puzzles.length >= 256, "at least 256 exercises");
   const by = t => col.puzzles.filter(p => p.track === t).length;
-  assert.ok(by("principles") >= 58 && by("openings") >= 77 && by("tactics") >= 74 && by("endgames") >= 26, "every path keeps its exercises");
+  assert.ok(by("principles") >= 58 && by("openings") >= 98 && by("tactics") >= 74 && by("endgames") >= 26, "every path keeps its exercises");
   const ids = col.puzzles.map(p => p.id);
   assert.equal(new Set(ids).size, ids.length, "ids are unique");
   col.tracks.forEach(t => {
@@ -197,7 +197,7 @@ test("category structure: four paths, openings unchanged, new topics with at lea
   const ids = col.tracks.map(t => t.id);
   assert.deepEqual(ids, ["principles", "openings", "tactics", "endgames"]);
   const topics = id => col.tracks.find(t => t.id === id).topics.map(tp => tp.id);
-  assert.deepEqual(topics("openings"), ["italian", "queens-gambit", "sicilian", "french-caro", "london", "colle", "flexibility"], "openings: existing topics unchanged, Colle added");
+  assert.deepEqual(topics("openings"), ["italian", "queens-gambit", "sicilian", "french-caro", "london", "colle", "grand-prix", "flexibility"], "openings: existing topics unchanged, Colle and Grand Prix added");
   assert.deepEqual(topics("principles"), ["centre", "development", "king", "activity", "plans", "structure", "prophylaxis", "sacrifice", "conversion"]);
   assert.deepEqual(topics("tactics"), ["safety", "mate", "fork", "lines", "discovered", "defence", "combos", "deflection", "removal"]);
   assert.deepEqual(topics("endgames"), ["opposition", "pawn-endings", "rook-endings", "minor-endings", "technique"]);
@@ -277,5 +277,30 @@ test("Colle System: at least 25 exercises, bilingual, Socratic, with good moves 
   assert.ok(list.filter(p => p.prompts).length >= 2, "guided sequences");
   // the other openings keep their exercises
   const others = { italian: 7, "queens-gambit": 10, sicilian: 8, "french-caro": 8, london: 5, flexibility: 14 };
+  Object.entries(others).forEach(([t, n]) => assert.equal(col.puzzles.filter(p => p.track === "openings" && p.topic === t).length, n, `${t} unchanged`));
+});
+
+test("Grand Prix Attack: at least 20 exercises, mostly for White, bilingual, Socratic, all levels", () => {
+  const tr = col.tracks.find(t => t.id === "openings");
+  const tp = tr.topics.find(t => t.id === "grand-prix");
+  assert.ok(tp, "topic grand-prix exists");
+  assert.equal(tp.title.en, "Grand Prix Attack");
+  assert.equal(tp.title.de, "Grand-Prix-Angriff");
+  const list = col.puzzles.filter(p => p.track === "openings" && p.topic === "grand-prix");
+  assert.ok(list.length >= 20, `at least 20 Grand Prix exercises (${list.length})`);
+  [1, 2, 3].forEach(lv => assert.ok(list.filter(p => p.level === lv).length >= 3, `Grand Prix level ${lv} has at least 3 exercises`));
+  const white = list.filter(p => (p.line || []).length % 2 === 0).length;
+  assert.ok(white >= Math.ceil(list.length * 0.8), `mostly played by White (${white}/${list.length})`);
+  list.forEach(p => {
+    ["title", "task", "explanation", "takeaway"].forEach(k => assert.ok(p[k] && p[k].en && p[k].de && p[k].en !== p[k].de, `${p.id}: ${k} EN/DE`));
+    assert.equal(p.opening.en, "Grand Prix Attack");
+    assert.equal(p.opening.de, "Grand-Prix-Angriff");
+    assert.ok((p.questions || []).length >= 1 && (p.hints || []).length >= 1, `${p.id}: questions and hints`);
+  });
+  const types = new Set(list.map(p => p.answer.type + (p.answer.explore ? "-explore" : "")));
+  ["move", "choice", "choice-explore", "squares"].forEach(t => assert.ok(types.has(t), `answer type ${t} used`));
+  assert.ok(list.filter(p => (p.answer.goodMoves || []).length && p.answer.whyBest).length >= 3, "good moves with a why-question");
+  assert.ok(list.some(p => p.prompts && p.answer.lines[0].length >= 3), "guided sequence");
+  const others = { italian: 7, "queens-gambit": 10, sicilian: 8, "french-caro": 8, london: 5, colle: 25, flexibility: 14 };
   Object.entries(others).forEach(([t, n]) => assert.equal(col.puzzles.filter(p => p.track === "openings" && p.topic === t).length, n, `${t} unchanged`));
 });
