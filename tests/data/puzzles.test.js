@@ -20,9 +20,9 @@ test("collection passes the shared validator (positions, lines, mates, answers, 
 
 test("collection basics", () => {
   assert.equal(col.version, 2);
-  assert.ok(col.puzzles.length >= 210, "at least 210 exercises");
+  assert.ok(col.puzzles.length >= 235, "at least 235 exercises");
   const by = t => col.puzzles.filter(p => p.track === t).length;
-  assert.ok(by("principles") >= 58 && by("openings") >= 52 && by("tactics") >= 74 && by("endgames") >= 26, "every path keeps its exercises");
+  assert.ok(by("principles") >= 58 && by("openings") >= 77 && by("tactics") >= 74 && by("endgames") >= 26, "every path keeps its exercises");
   const ids = col.puzzles.map(p => p.id);
   assert.equal(new Set(ids).size, ids.length, "ids are unique");
   col.tracks.forEach(t => {
@@ -197,7 +197,7 @@ test("category structure: four paths, openings unchanged, new topics with at lea
   const ids = col.tracks.map(t => t.id);
   assert.deepEqual(ids, ["principles", "openings", "tactics", "endgames"]);
   const topics = id => col.tracks.find(t => t.id === id).topics.map(tp => tp.id);
-  assert.deepEqual(topics("openings"), ["italian", "queens-gambit", "sicilian", "french-caro", "london", "flexibility"], "openings untouched");
+  assert.deepEqual(topics("openings"), ["italian", "queens-gambit", "sicilian", "french-caro", "london", "colle", "flexibility"], "openings: existing topics unchanged, Colle added");
   assert.deepEqual(topics("principles"), ["centre", "development", "king", "activity", "plans", "structure", "prophylaxis", "sacrifice", "conversion"]);
   assert.deepEqual(topics("tactics"), ["safety", "mate", "fork", "lines", "discovered", "defence", "combos", "deflection", "removal"]);
   assert.deepEqual(topics("endgames"), ["opposition", "pawn-endings", "rook-endings", "minor-endings", "technique"]);
@@ -258,4 +258,24 @@ test("the generator and engine-check tools are in the repository", () => {
   const mods = (init.match(/"c_[a-z0-9_]+"/g) || []).map(s => s.slice(1, -1));
   assert.ok(mods.length >= 9, "content modules listed");
   mods.forEach(m => assert.ok(fs.existsSync(path.join(dir, "content", m + ".py")), `content/${m}.py exists`));
+});
+
+test("Colle System: at least 25 exercises, bilingual, Socratic, with good moves and guided lines", () => {
+  const tr = col.tracks.find(t => t.id === "openings");
+  const tp = tr.topics.find(t => t.id === "colle");
+  assert.ok(tp, "topic colle exists");
+  assert.equal(tp.title.en, "Colle System");
+  assert.equal(tp.title.de, "Colle-System");
+  const list = col.puzzles.filter(p => p.track === "openings" && p.topic === "colle");
+  assert.ok(list.length >= 25, `at least 25 Colle exercises (${list.length})`);
+  [1, 2, 3].forEach(lv => assert.ok(list.some(p => p.level === lv), `Colle level ${lv}`));
+  list.forEach(p => {
+    ["title", "task", "explanation", "takeaway"].forEach(k => assert.ok(p[k] && p[k].en && p[k].de, `${p.id}: ${k} EN/DE`));
+    assert.ok((p.questions || []).length >= 1 && (p.hints || []).length >= 1, `${p.id}: questions and hints`);
+  });
+  assert.ok(list.filter(p => (p.answer.goodMoves || []).length && p.answer.whyBest).length >= 3, "good moves with a why-question");
+  assert.ok(list.filter(p => p.prompts).length >= 2, "guided sequences");
+  // the other openings keep their exercises
+  const others = { italian: 7, "queens-gambit": 10, sicilian: 8, "french-caro": 8, london: 5, flexibility: 14 };
+  Object.entries(others).forEach(([t, n]) => assert.equal(col.puzzles.filter(p => p.track === "openings" && p.topic === t).length, n, `${t} unchanged`));
 });
