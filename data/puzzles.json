@@ -84,8 +84,8 @@
     "de": "Eröffnungen: Verstehen statt auswendig lernen"
    },
    "intro": {
-    "en": "Key openings from both sides (Italian, Queen's Gambit, Sicilian, French, Caro-Kann, London): the plan behind the moves, how to answer, and what to do when your opponent leaves your preparation.",
-    "de": "Wichtige Eröffnungen von beiden Seiten (Italienisch, Damengambit, Sizilianisch, Französisch, Caro-Kann, London): der Plan hinter den Zügen, die passenden Antworten und was du tust, wenn der Gegner deine Vorbereitung verlässt."
+    "en": "Key openings from both sides (Italian, Queen's Gambit, Sicilian, French, Caro-Kann, London, Colle): the plan behind the moves, how to answer, and what to do when your opponent leaves your preparation.",
+    "de": "Wichtige Eröffnungen von beiden Seiten (Italienisch, Damengambit, Sizilianisch, Französisch, Caro-Kann, London, Colle): der Plan hinter den Zügen, die passenden Antworten und was du tust, wenn der Gegner deine Vorbereitung verlässt."
    },
    "topics": [
     {
@@ -121,6 +121,13 @@
      "title": {
       "en": "London System",
       "de": "Londoner System"
+     }
+    },
+    {
+     "id": "colle",
+     "title": {
+      "en": "Colle System",
+      "de": "Colle-System"
      }
     },
     {
@@ -19999,6 +20006,2828 @@
    "takeaway": {
     "en": "King and rook on one line: skewer them.",
     "de": "König und Turm auf einer Linie: Spiess sie auf."
+   }
+  },
+  {
+   "id": "colle-first-move",
+   "track": "openings",
+   "topic": "colle",
+   "level": 1,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "A quiet start",
+    "de": "Ein ruhiger Beginn"
+   },
+   "task": {
+    "en": "White wants a calm set-up: pawns on c3, d4 and e3, bishop on d3, and later the push e4. Which move starts it?",
+    "de": "Weiss will einen ruhigen Aufbau: Bauern auf c3, d4 und e3, Läufer auf d3 und später der Vorstoss e4. Welcher Zug beginnt ihn?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which bishop does e3 free?",
+      "de": "Welchen Läufer befreit e3?"
+     },
+     "a": {
+      "en": "The light-squared bishop on f1.",
+      "de": "Den hellfeldrigen Läufer f1."
+     }
+    },
+    {
+     "q": {
+      "en": "Which bishop does e3 block for now?",
+      "de": "Welchen Läufer sperrt e3 vorerst ein?"
+     },
+     "a": {
+      "en": "The dark-squared bishop on c1.",
+      "de": "Den dunkelfeldrigen Läufer c1."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Think of the pawn triangle c3, d4, e3.",
+      "de": "Denk an das Bauerndreieck c3, d4, e3."
+     }
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "e3",
+      "label": {
+       "en": "e3",
+       "de": "e3"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes. e3 opens the way for the light bishop to d3 and supports d4. This is the Colle System.",
+       "de": "Ja. e3 öffnet dem hellen Läufer den Weg nach d3 und stützt d4. Das ist das Colle-System."
+      }
+     },
+     {
+      "id": "bf4",
+      "label": {
+       "en": "Bf4",
+       "de": "Lf4"
+      },
+      "ok": false,
+      "why": {
+       "en": "A good move too, but it is the London System: the bishop goes out before e3.",
+       "de": "Auch ein guter Zug, aber das ist das Londoner System: Der Läufer geht vor e3 hinaus."
+      }
+     },
+     {
+      "id": "c4",
+      "label": {
+       "en": "c4",
+       "de": "c4"
+      },
+      "ok": false,
+      "why": {
+       "en": "That is the Queen's Gambit, a sharper fight for the centre.",
+       "de": "Das ist das Damengambit, ein schärferer Kampf ums Zentrum."
+      }
+     }
+    ]
+   },
+   "explanation": {
+    "en": "In the Colle White builds a solid triangle (c3, d4, e3), develops the pieces behind it and prepares one break: e3-e4. The dark-squared bishop stays at home for now; it will be freed when the centre opens.",
+    "de": "Im Colle baut Weiss ein festes Dreieck (c3, d4, e3), entwickelt die Figuren dahinter und bereitet einen Hebel vor: e3-e4. Der dunkelfeldrige Läufer bleibt vorerst zu Hause; er wird frei, wenn sich das Zentrum öffnet."
+   },
+   "takeaway": {
+    "en": "Colle: c3-d4-e3, pieces behind, then e4.",
+    "de": "Colle: c3-d4-e3, Figuren dahinter, dann e4."
+   }
+  },
+  {
+   "id": "colle-key-square",
+   "track": "openings",
+   "topic": "colle",
+   "level": 1,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "One break to remember",
+    "de": "Ein Hebel zum Merken"
+   },
+   "task": {
+    "en": "White's bishop is on d3. Tap the square where White's key pawn break wants to go.",
+    "de": "Der weisse Läufer steht auf d3. Tippe das Feld an, auf das der wichtigste weisse Bauernhebel will."
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which pawn break is White preparing?",
+      "de": "Welchen Bauernhebel bereitet Weiss vor?"
+     },
+     "a": {
+      "en": "e3-e4: it opens the centre for the pieces aimed at Black's king.",
+      "de": "e3-e4: Er öffnet das Zentrum für die Figuren, die auf den schwarzen König zielen."
+     }
+    },
+    {
+     "q": {
+      "en": "Which white pieces already help that square?",
+      "de": "Welche weissen Figuren helfen schon auf diesem Feld?"
+     },
+     "a": {
+      "en": "The bishop on d3.",
+      "de": "Der Läufer d3."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "The e-pawn wants one step further.",
+      "de": "Der e-Bauer will einen Schritt weiter."
+     }
+    }
+   ],
+   "answer": {
+    "type": "squares",
+    "mode": "one",
+    "squares": [
+     "e4"
+    ]
+   },
+   "explanation": {
+    "en": "The whole Colle points at e3-e4. Once that pawn arrives on e4, the centre opens, the bishop on d3 looks at h7, and the c1 bishop gets free lines. Every developing move should help that push: Nbd2, Bd3, Qe2 or Qc2, Re1.",
+    "de": "Das ganze Colle zielt auf e3-e4. Kommt der Bauer auf e4 an, öffnet sich das Zentrum, der Läufer d3 schaut auf h7, und der Läufer c1 bekommt freie Linien. Jeder Entwicklungszug soll diesen Vorstoss unterstützen: Sbd2, Ld3, De2 oder Dc2, Te1."
+   },
+   "takeaway": {
+    "en": "Colle: everything prepares e4.",
+    "de": "Colle: Alles bereitet e4 vor."
+   }
+  },
+  {
+   "id": "colle-pawn-triangle",
+   "track": "openings",
+   "topic": "colle",
+   "level": 1,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "c2c3"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "The pawn triangle",
+    "de": "Das Bauerndreieck"
+   },
+   "task": {
+    "en": "Tap the three white pawns that form the Colle triangle.",
+    "de": "Tippe die drei weissen Bauern an, die das Colle-Dreieck bilden."
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which pawns protect d4?",
+      "de": "Welche Bauern decken d4?"
+     },
+     "a": {
+      "en": "c3 and e3.",
+      "de": "c3 und e3."
+     }
+    },
+    {
+     "q": {
+      "en": "What makes the set-up active later?",
+      "de": "Was macht den Aufbau später aktiv?"
+     },
+     "a": {
+      "en": "The e4 push.",
+      "de": "Der Vorstoss e4."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Three pawns, each touching the next.",
+      "de": "Drei Bauern, jeder berührt den nächsten."
+     }
+    }
+   ],
+   "answer": {
+    "type": "squares",
+    "mode": "all",
+    "squares": [
+     "c3",
+     "d4",
+     "e3"
+    ]
+   },
+   "explanation": {
+    "en": "c3, d4 and e3 protect each other: d4 is held by both c3 and e3. Behind this wall White develops calmly. The weak side of the triangle: it is passive until White plays e4 (or, against ...c5, sometimes dxc5).",
+    "de": "c3, d4 und e3 schützen sich gegenseitig: d4 wird von c3 und e3 gehalten. Hinter dieser Mauer entwickelt sich Weiss in Ruhe. Die Schwäche des Dreiecks: Es ist passiv, bis Weiss e4 spielt (oder gegen ...c5 manchmal dxc5)."
+   },
+   "takeaway": {
+    "en": "c3-d4-e3: solid first, active later with e4.",
+    "de": "c3-d4-e3: zuerst fest, später aktiv mit e4."
+   }
+  },
+  {
+   "id": "colle-knight-route",
+   "track": "openings",
+   "topic": "colle",
+   "level": 1,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "c2c3",
+    "b8c6"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "Where does this knight belong?",
+    "de": "Wohin gehört dieser Springer?"
+   },
+   "task": {
+    "en": "Where does White's queen's knight belong in the Colle?",
+    "de": "Wohin gehört der weisse Damenspringer im Colle?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Why can't the knight go to c3?",
+      "de": "Warum kann der Springer nicht nach c3?"
+     },
+     "a": {
+      "en": "Your own pawn stands there.",
+      "de": "Dort steht dein eigener Bauer."
+     }
+    },
+    {
+     "q": {
+      "en": "Which pawn break is White preparing?",
+      "de": "Welchen Bauernhebel bereitet Weiss vor?"
+     },
+     "a": {
+      "en": "e3-e4: it opens the centre for the pieces aimed at Black's king.",
+      "de": "e3-e4: Er öffnet das Zentrum für die Figuren, die auf den schwarzen König zielen."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Pick a square from which the knight helps e4.",
+      "de": "Wähle ein Feld, von dem der Springer e4 hilft."
+     },
+     "squares": [
+      "e4"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "d2",
+      "label": {
+       "en": "To d2, behind the e4 square",
+       "de": "Nach d2, hinter dem Feld e4"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: from d2 the knight supports the e4 push and stays flexible (later Nb3 or Nf1-g3).",
+       "de": "Ja: Von d2 unterstützt der Springer den Vorstoss e4 und bleibt flexibel (später Sb3 oder Sf1-g3)."
+      }
+     },
+     {
+      "id": "a3",
+      "label": {
+       "en": "To a3, then c2",
+       "de": "Nach a3, dann c2"
+      },
+      "ok": false,
+      "why": {
+       "en": "On the edge and then behind the c3 pawn, the knight does nothing for e4.",
+       "de": "Am Rand und dann hinter dem Bauern c3 tut der Springer nichts für e4."
+      }
+     },
+     {
+      "id": "home",
+      "label": {
+       "en": "It stays on b1 until the middlegame",
+       "de": "Er bleibt bis zum Mittelspiel auf b1"
+      },
+      "ok": false,
+      "why": {
+       "en": "An undeveloped knight blocks the rooks and does not help the centre.",
+       "de": "Ein unentwickelter Springer blockiert die Türme und hilft dem Zentrum nicht."
+      }
+     }
+    ]
+   },
+   "explanation": {
+    "en": "With the pawn on c3, the queen's knight cannot go to c3. Its natural square in the Colle is d2: from there it supports e4. Moves that do nothing for e4 cost time.",
+    "de": "Mit dem Bauern auf c3 kann der Damenspringer nicht nach c3. Sein natürliches Feld im Colle ist d2: Von dort unterstützt er e4. Züge, die nichts für e4 tun, kosten Zeit."
+   },
+   "takeaway": {
+    "en": "In the Colle the knight goes to d2, behind e4.",
+    "de": "Im Colle geht der Springer nach d2, hinter e4."
+   }
+  },
+  {
+   "id": "colle-e4-helpers",
+   "track": "openings",
+   "topic": "colle",
+   "level": 2,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "c2c3",
+    "b8c6",
+    "b1d2",
+    "f8d6",
+    "e1g1",
+    "e8g8"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "Who supports the push?",
+    "de": "Wer unterstützt den Vorstoss?"
+   },
+   "task": {
+    "en": "Tap the two white pieces that already defend the square e4.",
+    "de": "Tippe die zwei weissen Figuren an, die das Feld e4 schon verteidigen."
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which black pieces control e4?",
+      "de": "Welche schwarzen Figuren kontrollieren e4?"
+     },
+     "a": {
+      "en": "The d5 pawn and the f6 knight.",
+      "de": "Der Bauer d5 und der Springer f6."
+     }
+    },
+    {
+     "q": {
+      "en": "Which move would add a third white helper?",
+      "de": "Welcher Zug würde einen dritten weissen Helfer bringen?"
+     },
+     "a": {
+      "en": "Re1, Qe2 or Qc2.",
+      "de": "Te1, De2 oder Dc2."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Look at the pieces right next to e4.",
+      "de": "Schau auf die Figuren direkt neben e4."
+     },
+     "squares": [
+      "e4"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "squares",
+    "mode": "all",
+    "squares": [
+     "d2",
+     "d3"
+    ]
+   },
+   "explanation": {
+    "en": "The knight on d2 and the bishop on d3 both guard e4. Black watches e4 with the d5 pawn and the f6 knight: two against two. That is why White usually adds a third supporter (Re1, Qe2 or Qc2) or first plays dxc5 before pushing.",
+    "de": "Der Springer d2 und der Läufer d3 decken beide e4. Schwarz bewacht e4 mit dem Bauern d5 und dem Springer f6: zwei gegen zwei. Darum fügt Weiss meist einen dritten Helfer hinzu (Te1, De2 oder Dc2) oder spielt vor dem Vorstoss zuerst dxc5."
+   },
+   "takeaway": {
+    "en": "Count supporters of e4 before you push.",
+    "de": "Zähle die Helfer von e4, bevor du vorstösst."
+   }
+  },
+  {
+   "id": "colle-main-plan",
+   "track": "openings",
+   "topic": "colle",
+   "level": 2,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "c2c3",
+    "b8c6",
+    "b1d2",
+    "f8d6",
+    "e1g1",
+    "e8g8"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "Before the break",
+    "de": "Vor dem Hebel"
+   },
+   "task": {
+    "en": "Both sides have castled. Which moves follow the Colle plan?",
+    "de": "Beide Seiten haben rochiert. Welche Züge folgen dem Colle-Plan?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which pawn break is White preparing?",
+      "de": "Welchen Bauernhebel bereitet Weiss vor?"
+     },
+     "a": {
+      "en": "e3-e4: it opens the centre for the pieces aimed at Black's king.",
+      "de": "e3-e4: Er öffnet das Zentrum für die Figuren, die auf den schwarzen König zielen."
+     }
+    },
+    {
+     "q": {
+      "en": "After Ne5, which black pieces can take on e5?",
+      "de": "Welche schwarzen Figuren können nach Se5 auf e5 schlagen?"
+     },
+     "a": {
+      "en": "The knight on c6 and the bishop on d6.",
+      "de": "Der Springer c6 und der Läufer d6."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Choose moves that prepare e4 or remove Black's pressure.",
+      "de": "Wähle Züge, die e4 vorbereiten oder den schwarzen Druck nehmen."
+     },
+     "squares": [
+      "e4",
+      "d4"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "dxc5",
+      "label": {
+       "en": "dxc5",
+       "de": "dxc5"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: White releases the tension, and after ...Bxc5 the e4 push comes.",
+       "de": "Ja: Weiss löst die Spannung, und nach ...Lxc5 kommt der Vorstoss e4."
+      },
+      "move": "d4c5"
+     },
+     {
+      "id": "re1",
+      "label": {
+       "en": "Re1",
+       "de": "Te1"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: the rook supports e4 from behind.",
+       "de": "Ja: Der Turm unterstützt e4 von hinten."
+      },
+      "move": "f1e1"
+     },
+     {
+      "id": "ne5",
+      "label": {
+       "en": "Ne5",
+       "de": "Se5"
+      },
+      "ok": false,
+      "why": {
+       "en": "Premature: ...Nxe5 dxe5 Bxe5 and White has lost a pawn.",
+       "de": "Verfrüht: ...Sxe5 dxe5 Lxe5, und Weiss hat einen Bauern verloren."
+      },
+      "move": "f3e5"
+     }
+    ],
+    "explore": true
+   },
+   "explanation": {
+    "en": "White's moves all serve one goal: e3-e4 at the right moment. dxc5 first removes the pressure on d4, Re1 adds a supporter. A knight jump like Ne5 needs f4 or other support, otherwise it simply loses material.",
+    "de": "Alle weissen Züge dienen einem Ziel: e3-e4 im richtigen Moment. dxc5 nimmt zuerst den Druck von d4, Te1 bringt einen Helfer. Ein Springersprung wie Se5 braucht f4 oder andere Unterstützung, sonst verliert er einfach Material."
+   },
+   "takeaway": {
+    "en": "Prepare e4; don't jump in early.",
+    "de": "Bereite e4 vor; spring nicht zu früh hinein."
+   }
+  },
+  {
+   "id": "colle-why-dxc5",
+   "track": "openings",
+   "topic": "colle",
+   "level": 2,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "c2c3",
+    "b8c6",
+    "b1d2",
+    "f8d6",
+    "e1g1",
+    "e8g8",
+    "d4c5",
+    "d6c5"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "A capture before the push",
+    "de": "Ein Schlag vor dem Vorstoss"
+   },
+   "task": {
+    "en": "White first played dxc5, and only now prepares e4. What was the point of taking on c5?",
+    "de": "Weiss hat zuerst dxc5 gespielt und bereitet erst jetzt e4 vor. Was war der Sinn des Schlags auf c5?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which black pawn pressed on d4 before?",
+      "de": "Welcher schwarze Bauer hat vorher auf d4 gedrückt?"
+     },
+     "a": {
+      "en": "The c5 pawn.",
+      "de": "Der Bauer c5."
+     }
+    },
+    {
+     "q": {
+      "en": "Where did Black's bishop end up?",
+      "de": "Wo ist der schwarze Läufer gelandet?"
+     },
+     "a": {
+      "en": "On c5, where b4 can attack it.",
+      "de": "Auf c5, wo b4 ihn angreifen kann."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Think about d4 before and after the capture.",
+      "de": "Denk an d4 vor und nach dem Schlag."
+     },
+     "squares": [
+      "d4"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "tension",
+      "label": {
+       "en": "It removes the pressure on d4, so e4 can follow without the centre falling apart",
+       "de": "Es nimmt den Druck von d4, damit e4 folgen kann, ohne dass das Zentrum zerfällt"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes. With the c5 pawn gone, ...cxd4 is no longer possible. The bishop on c5 can later be hit by b4.",
+       "de": "Ja. Ohne den Bauern c5 ist ...cxd4 nicht mehr möglich. Den Läufer c5 kann Weiss später mit b4 angreifen."
+      }
+     },
+     {
+      "id": "pawn",
+      "label": {
+       "en": "It wins a pawn",
+       "de": "Es gewinnt einen Bauern"
+      },
+      "ok": false,
+      "why": {
+       "en": "No: the bishop simply takes back.",
+       "de": "Nein: Der Läufer schlägt einfach zurück."
+      }
+     },
+     {
+      "id": "castle",
+      "label": {
+       "en": "It prepares castling",
+       "de": "Es bereitet die Rochade vor"
+      },
+      "ok": false,
+      "why": {
+       "en": "White has already castled.",
+       "de": "Weiss hat schon rochiert."
+      }
+     }
+    ]
+   },
+   "explanation": {
+    "en": "Before opening the centre with e4, White clears up the tension on d4. The trade also brings the black bishop to c5, where b4 can attack it with tempo. Now e4 is the natural next step.",
+    "de": "Bevor Weiss das Zentrum mit e4 öffnet, klärt er die Spannung auf d4. Der Tausch bringt ausserdem den schwarzen Läufer nach c5, wo b4 ihn mit Tempo angreifen kann. Jetzt ist e4 der natürliche nächste Schritt."
+   },
+   "takeaway": {
+    "en": "Clear the tension, then break with e4.",
+    "de": "Spannung klären, dann mit e4 hebeln."
+   }
+  },
+  {
+   "id": "colle-recapture-knight",
+   "track": "openings",
+   "topic": "colle",
+   "level": 2,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "c2c3",
+    "b8c6",
+    "b1d2",
+    "f8d6",
+    "e1g1",
+    "e8g8",
+    "d4c5",
+    "d6c5",
+    "e3e4",
+    "d5e4"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "Which piece takes back?",
+    "de": "Welche Figur schlägt zurück?"
+   },
+   "task": {
+    "en": "Black took on e4. Take back and keep the Colle pieces working. (2 moves)",
+    "de": "Schwarz hat auf e4 geschlagen. Schlage zurück und halte die Colle-Figuren aktiv. (2 Züge)"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "What does Black's pawn on e4 attack?",
+      "de": "Was greift der schwarze Bauer e4 an?"
+     },
+     "a": {
+      "en": "The bishop on d3 and the knight on f3.",
+      "de": "Den Läufer d3 und den Springer f3."
+     }
+    },
+    {
+     "q": {
+      "en": "Which white piece is least useful right now?",
+      "de": "Welche weisse Figur ist gerade am wenigsten nützlich?"
+     },
+     "a": {
+      "en": "The knight on d2.",
+      "de": "Der Springer d2."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Take back with the piece that is doing least.",
+      "de": "Schlage mit der Figur zurück, die am wenigsten tut."
+     },
+     "squares": [
+      "e4"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "move",
+    "lines": [
+     [
+      "d2e4",
+      "f6e4",
+      "d3e4"
+     ]
+    ],
+    "goodMoves": [
+     {
+      "move": "d3e4",
+      "text": {
+       "en": "Possible: the bishop takes back. But now the d2 knight is still passive and the bishop has left d3 early. Is there a piece that should take first?",
+       "de": "Möglich: Der Läufer schlägt zurück. Aber jetzt bleibt der Springer d2 passiv, und der Läufer hat d3 früh verlassen. Welche Figur sollte zuerst schlagen?"
+      }
+     }
+    ],
+    "whyBest": {
+     "q": {
+      "en": "Why is Nxe4 better than Bxe4?",
+      "de": "Warum ist Sxe4 besser als Lxe4?"
+     },
+     "options": [
+      {
+       "id": "active",
+       "label": {
+        "en": "It activates the passive d2 knight and keeps the bishop for later.",
+        "de": "Es aktiviert den passiven Springer d2 und behält den Läufer für später."
+       },
+       "ok": true
+      },
+      {
+       "id": "lose",
+       "label": {
+        "en": "Bxe4 loses a piece.",
+        "de": "Lxe4 verliert eine Figur."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: Bxe4 is safe, just less active.",
+        "de": "Nein: Lxe4 ist sicher, nur weniger aktiv."
+       }
+      },
+      {
+       "id": "rule",
+       "label": {
+        "en": "Knights must always take first.",
+        "de": "Springer müssen immer zuerst schlagen."
+       },
+       "ok": false,
+       "why": {
+        "en": "No rule says so; here it is about which piece is doing least.",
+        "de": "Keine Regel sagt das; hier geht es darum, welche Figur am wenigsten tut."
+       }
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "en": "Retake with the knight.",
+     "de": "Mit dem Springer zurückschlagen."
+    },
+    {
+     "en": "Retake with the bishop.",
+     "de": "Mit dem Läufer zurückschlagen."
+    }
+   ],
+   "prompts": [
+    {
+     "en": "Black traded knights. Take back again.",
+     "de": "Schwarz hat die Springer getauscht. Schlage wieder zurück."
+    }
+   ],
+   "explanation": {
+    "en": "Nxe4! The knight comes into the centre and the bishop stays on the b1-h7 diagonal. After ...Nxe4 Bxe4 the bishop is centralised and eyes h7 and the knight on c6. Taking with the bishop first is also possible, but it gives up the bishop's diagonal for a knight that has not moved.",
+    "de": "Sxe4! Der Springer kommt ins Zentrum, und der Läufer bleibt auf der Diagonale b1-h7. Nach ...Sxe4 Lxe4 steht der Läufer zentral und zielt auf h7 und den Springer c6. Mit dem Läufer zuerst zu schlagen geht auch, aber dann verlässt er seine Diagonale für einen Springer, der noch nicht gezogen hat."
+   },
+   "takeaway": {
+    "en": "Recapture with the piece that gains most.",
+    "de": "Schlage mit der Figur zurück, die am meisten gewinnt."
+   }
+  },
+  {
+   "id": "colle-recapture-pawn",
+   "track": "openings",
+   "topic": "colle",
+   "level": 2,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "c2c3",
+    "b8c6",
+    "b1d2",
+    "c5d4"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "Open a file for a bishop",
+    "de": "Eine Linie für einen Läufer öffnen"
+   },
+   "task": {
+    "en": "Black exchanged on d4. Take back in the Colle spirit.",
+    "de": "Schwarz hat auf d4 getauscht. Schlage im Geist des Colle zurück."
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which white bishop is blocked by the e3 pawn?",
+      "de": "Welcher weisse Läufer ist vom Bauern e3 eingesperrt?"
+     },
+     "a": {
+      "en": "The one on c1.",
+      "de": "Der auf c1."
+     }
+    },
+    {
+     "q": {
+      "en": "Which capture frees it?",
+      "de": "Welcher Schlag befreit ihn?"
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Capture with the pawn that blocks a bishop.",
+      "de": "Schlage mit dem Bauern, der einen Läufer blockiert."
+     },
+     "squares": [
+      "e3",
+      "c1"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "move",
+    "lines": [
+     [
+      "e3d4"
+     ]
+    ],
+    "goodMoves": [
+     {
+      "move": "c3d4",
+      "text": {
+       "en": "Also playable: a symmetrical centre. But the c1 bishop stays locked behind e3. Is there a capture that frees it?",
+       "de": "Auch spielbar: ein symmetrisches Zentrum. Aber der Läufer c1 bleibt hinter e3 eingesperrt. Gibt es einen Schlag, der ihn befreit?"
+      }
+     }
+    ],
+    "whyBest": {
+     "q": {
+      "en": "Why is exd4 better than cxd4?",
+      "de": "Warum ist exd4 besser als cxd4?"
+     },
+     "options": [
+      {
+       "id": "bishop",
+       "label": {
+        "en": "It frees the c1 bishop and half-opens the e-file.",
+        "de": "Es befreit den Läufer c1 und öffnet die e-Linie halb."
+       },
+       "ok": true
+      },
+      {
+       "id": "pawn",
+       "label": {
+        "en": "cxd4 loses a pawn.",
+        "de": "cxd4 verliert einen Bauern."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: material stays equal.",
+        "de": "Nein: Das Material bleibt gleich."
+       }
+      },
+      {
+       "id": "always",
+       "label": {
+        "en": "Always capture towards the edge.",
+        "de": "Schlage immer zum Rand hin."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: here the point is the bishop and the e-file.",
+        "de": "Nein: Hier geht es um den Läufer und die e-Linie."
+       }
+      }
+     ]
+    }
+   },
+   "explanation": {
+    "en": "exd4! The e-file half-opens for a rook (Re1), the c1 bishop is suddenly free, and d4 is still held by c3. This is the most common answer in the Colle. White can later use the e5 square for a knight.",
+    "de": "exd4! Die e-Linie öffnet sich halb für einen Turm (Te1), der Läufer c1 ist plötzlich frei, und d4 wird weiter von c3 gehalten. Das ist die häufigste Antwort im Colle. Später kann Weiss das Feld e5 für einen Springer nutzen."
+   },
+   "takeaway": {
+    "en": "Choose the recapture that frees a piece.",
+    "de": "Wähle das Zurückschlagen, das eine Figur befreit."
+   }
+  },
+  {
+   "id": "colle-vs-early-bishop",
+   "track": "openings",
+   "topic": "colle",
+   "level": 2,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "c8f5"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "The bishop came out first",
+    "de": "Der Läufer kam zuerst heraus"
+   },
+   "task": {
+    "en": "Black developed the light bishop before playing ...e6. What is a good way for White to react?",
+    "de": "Schwarz hat den hellen Läufer vor ...e6 entwickelt. Wie reagiert Weiss gut?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which black pawn lost its defender?",
+      "de": "Welcher schwarze Bauer hat seinen Verteidiger verloren?"
+     },
+     "a": {
+      "en": "b7.",
+      "de": "b7."
+     }
+    },
+    {
+     "q": {
+      "en": "Which squares does the f5 bishop control?",
+      "de": "Welche Felder kontrolliert der Läufer f5?"
+     },
+     "a": {
+      "en": "Among others e4 and d3.",
+      "de": "Unter anderem e4 und d3."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Meet the bishop on its own diagonal.",
+      "de": "Triff den Läufer auf seiner eigenen Diagonale."
+     },
+     "squares": [
+      "f5",
+      "d3"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "bd3",
+      "label": {
+       "en": "Bd3, offering to trade Black's best bishop (and later c4 and Qb3 against b7)",
+       "de": "Ld3, um den besten Läufer von Schwarz zum Tausch anzubieten (und später c4 und Db3 gegen b7)"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes. Black's bishop is no longer guarding b7, and Bd3 challenges it on the b1-h7 diagonal.",
+       "de": "Ja. Der schwarze Läufer bewacht b7 nicht mehr, und Ld3 fordert ihn auf der Diagonale b1-h7 heraus."
+      }
+     },
+     {
+      "id": "ignore",
+      "label": {
+       "en": "Ignore it and push e4 at once",
+       "de": "Ihn ignorieren und sofort e4 ziehen"
+      },
+      "ok": false,
+      "why": {
+       "en": "e4 is not prepared yet: the bishop on f5 and the d5 pawn both control e4.",
+       "de": "e4 ist noch nicht vorbereitet: Der Läufer f5 und der Bauer d5 kontrollieren e4."
+      }
+     },
+     {
+      "id": "chase",
+      "label": {
+       "en": "Chase it with g4",
+       "de": "Ihn mit g4 jagen"
+      },
+      "ok": false,
+      "why": {
+       "en": "g4 weakens White's own king for nothing.",
+       "de": "g4 schwächt den eigenen König ohne Grund."
+      }
+     }
+    ]
+   },
+   "explanation": {
+    "en": "When Black plays ...Bf5 before ...e6, the bishop escapes the pawn chain, but b7 loses a defender. White can challenge the bishop with Bd3 and later aim at b7 with c4 and Qb3. The e4 break still needs preparation.",
+    "de": "Spielt Schwarz ...Lf5 vor ...e6, entkommt der Läufer der Bauernkette, aber b7 verliert einen Verteidiger. Weiss kann den Läufer mit Ld3 herausfordern und später mit c4 und Db3 auf b7 zielen. Der Hebel e4 braucht weiterhin Vorbereitung."
+   },
+   "takeaway": {
+    "en": "Early ...Bf5: trade it, and remember b7.",
+    "de": "Frühes ...Lf5: tauschen, und an b7 denken."
+   }
+  },
+  {
+   "id": "colle-vs-pin",
+   "track": "openings",
+   "topic": "colle",
+   "level": 2,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "c8g4"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "A pin on the knight",
+    "de": "Eine Fesselung des Springers"
+   },
+   "task": {
+    "en": "Black pinned the f3 knight with ...Bg4. Which plan makes most sense?",
+    "de": "Schwarz hat den Springer f3 mit ...Lg4 gefesselt. Welcher Plan ist am sinnvollsten?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "What does the pin on f3 stop?",
+      "de": "Was verhindert die Fesselung auf f3?"
+     },
+     "a": {
+      "en": "The knight cannot move without losing the queen.",
+      "de": "Der Springer kann nicht ziehen, ohne die Dame zu verlieren."
+     }
+    },
+    {
+     "q": {
+      "en": "Which black pawn is weaker after ...Bg4?",
+      "de": "Welcher schwarze Bauer ist nach ...Lg4 schwächer?"
+     },
+     "a": {
+      "en": "b7.",
+      "de": "b7."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Look at Black's queenside after the bishop left.",
+      "de": "Schau auf den schwarzen Damenflügel, nachdem der Läufer weg ist."
+     },
+     "squares": [
+      "b7",
+      "d5"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "c4",
+      "label": {
+       "en": "Play c4 (like a Queen's Gambit) or Be2 to break the pin calmly",
+       "de": "c4 spielen (wie im Damengambit) oder Le2, um die Fesselung ruhig zu lösen"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes. With the bishop on g4, Black's queenside is lighter: c4 puts pressure on d5 and b7.",
+       "de": "Ja. Mit dem Läufer auf g4 ist der schwarze Damenflügel schwächer: c4 drückt auf d5 und b7."
+      }
+     },
+     {
+      "id": "h3g4",
+      "label": {
+       "en": "h3 and g4 to trap the bishop",
+       "de": "h3 und g4, um den Läufer zu fangen"
+      },
+      "ok": false,
+      "why": {
+       "en": "The bishop simply retreats, and White's king has lost its shelter.",
+       "de": "Der Läufer zieht einfach zurück, und der weisse König hat seinen Schutz verloren."
+      }
+     },
+     {
+      "id": "ignore",
+      "label": {
+       "en": "Keep the Colle plan with c3 and e4 at any price",
+       "de": "Den Colle-Plan mit c3 und e4 um jeden Preis durchziehen"
+      },
+      "ok": false,
+      "why": {
+       "en": "Plans must adapt: against ...Bg4 the queenside often offers more.",
+       "de": "Pläne müssen sich anpassen: Gegen ...Lg4 bietet der Damenflügel oft mehr."
+      }
+     }
+    ]
+   },
+   "explanation": {
+    "en": "The Colle is a set-up, not a script. When Black's bishop leaves c8 early, c4 is a strong option because b7 and d5 lose support. Be2 is the calm way to unpin; h3 asks the bishop where it wants to go.",
+    "de": "Das Colle ist ein Aufbau, kein Drehbuch. Verlässt der schwarze Läufer c8 früh, ist c4 eine starke Option, weil b7 und d5 an Halt verlieren. Le2 ist der ruhige Weg, die Fesselung zu lösen; h3 fragt den Läufer, wohin er will."
+   },
+   "takeaway": {
+    "en": "Adapt the set-up to Black's choice.",
+    "de": "Passe den Aufbau an die Wahl von Schwarz an."
+   }
+  },
+  {
+   "id": "colle-vs-fianchetto",
+   "track": "openings",
+   "topic": "colle",
+   "level": 2,
+   "line": [
+    "d2d4",
+    "g8f6",
+    "g1f3",
+    "g7g6",
+    "e2e3",
+    "f8g7",
+    "f1d3",
+    "e8g8",
+    "e1g1",
+    "d7d6"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "A bishop on the long diagonal",
+    "de": "Ein Läufer auf der langen Diagonale"
+   },
+   "task": {
+    "en": "Black chose a King's Indian set-up with ...g6 and ...Bg7. What is White's plan?",
+    "de": "Schwarz hat einen königsindischen Aufbau mit ...g6 und ...Lg7 gewählt. Was ist der Plan von Weiss?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Is there a black pawn on d5 controlling e4?",
+      "de": "Gibt es einen schwarzen Bauern auf d5, der e4 kontrolliert?"
+     },
+     "a": {
+      "en": "No.",
+      "de": "Nein."
+     }
+    },
+    {
+     "q": {
+      "en": "Which black piece will press on d4?",
+      "de": "Welche schwarze Figur wird auf d4 drücken?"
+     },
+     "a": {
+      "en": "The bishop on g7.",
+      "de": "Der Läufer g7."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Without ...d5, e4 is easier.",
+      "de": "Ohne ...d5 ist e4 leichter."
+     },
+     "squares": [
+      "e4",
+      "d5"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "e4",
+      "label": {
+       "en": "Still aim for e4 (with c3 and Nbd2), now as a full pawn centre",
+       "de": "Weiterhin e4 anstreben (mit c3 und Sbd2), jetzt als volles Bauernzentrum"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes. Black has no pawn on d5 to stop it, so White can build e4 and d4 together.",
+       "de": "Ja. Schwarz hat keinen Bauern auf d5, der das verhindert, also kann Weiss e4 und d4 zusammen aufbauen."
+      }
+     },
+     {
+      "id": "bh7",
+      "label": {
+       "en": "Attack h7 with the bishop and queen",
+       "de": "h7 mit Läufer und Dame angreifen"
+      },
+      "ok": false,
+      "why": {
+       "en": "The bishop on g7 and the pawn on g6 shield h7 well; the typical Colle attack works less here.",
+       "de": "Läufer g7 und Bauer g6 schützen h7 gut; der typische Colle-Angriff wirkt hier weniger."
+      }
+     },
+     {
+      "id": "trade",
+      "label": {
+       "en": "Trade all pieces quickly",
+       "de": "Schnell alle Figuren tauschen"
+      },
+      "ok": false,
+      "why": {
+       "en": "That gives up White's space advantage.",
+       "de": "Damit gibt Weiss seinen Raumvorteil auf."
+      }
+     }
+    ]
+   },
+   "explanation": {
+    "en": "Against a fianchetto the h7 attack is less promising, but the central idea stays: with c3, Nbd2 and e4, White gets a broad centre. The g7 bishop then bites on d4, so keep it well protected.",
+    "de": "Gegen ein Fianchetto ist der Angriff auf h7 weniger aussichtsreich, aber die Zentrumsidee bleibt: Mit c3, Sbd2 und e4 bekommt Weiss ein breites Zentrum. Der Läufer g7 beisst dann auf d4, also halte d4 gut gedeckt."
+   },
+   "takeaway": {
+    "en": "Against a fianchetto: build the full centre.",
+    "de": "Gegen ein Fianchetto: Baue das volle Zentrum."
+   }
+  },
+  {
+   "id": "colle-vs-queen-b6",
+   "track": "openings",
+   "topic": "colle",
+   "level": 1,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "c7c5",
+    "c2c3",
+    "d8b6"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "A pawn under fire",
+    "de": "Ein Bauer unter Beschuss"
+   },
+   "task": {
+    "en": "Black's queen attacks the b2 pawn. What is a sensible answer?",
+    "de": "Die schwarze Dame greift den Bauern b2 an. Was ist eine vernünftige Antwort?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Why is b2 weak in the Colle?",
+      "de": "Warum ist b2 im Colle schwach?"
+     },
+     "a": {
+      "en": "The c1 bishop is shut in behind e3 and does not guard it.",
+      "de": "Der Läufer c1 ist hinter e3 eingesperrt und deckt ihn nicht."
+     }
+    },
+    {
+     "q": {
+      "en": "Which queen move also helps e4?",
+      "de": "Welcher Damenzug hilft auch e4?"
+     },
+     "a": {
+      "en": "Qc2.",
+      "de": "Dc2."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Defend with a move that also helps your plan.",
+      "de": "Verteidige mit einem Zug, der auch deinem Plan hilft."
+     },
+     "squares": [
+      "b2"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "protect",
+      "label": {
+       "en": "Protect b2 calmly, for example with Qc2 or Qb3",
+       "de": "b2 ruhig decken, zum Beispiel mit Dc2 oder Db3"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes. Qc2 also supports a later e4; Qb3 offers a queen trade.",
+       "de": "Ja. Dc2 unterstützt auch ein späteres e4; Db3 bietet einen Damentausch an."
+      }
+     },
+     {
+      "id": "ignore",
+      "label": {
+       "en": "Ignore it and play for the attack",
+       "de": "Ihn ignorieren und angreifen"
+      },
+      "ok": false,
+      "why": {
+       "en": "Giving a pawn without a clear reason is a gamble; first look after b2.",
+       "de": "Einen Bauern ohne klaren Grund zu geben ist ein Glücksspiel; zuerst um b2 kümmern."
+      }
+     },
+     {
+      "id": "b4",
+      "label": {
+       "en": "Push b4",
+       "de": "b4 ziehen"
+      },
+      "ok": false,
+      "why": {
+       "en": "It leaves c3 and the queenside weak and does not stop ...c4 or ...a5 ideas.",
+       "de": "Es schwächt c3 und den Damenflügel und verhindert ...c4 oder ...a5 nicht."
+      }
+     }
+    ]
+   },
+   "explanation": {
+    "en": "In the Colle, ...Qb6 is Black's typical try against b2, because the c1 bishop no longer guards it. A calm queen move (Qc2, Qb3) solves the problem and keeps the e4 plan alive.",
+    "de": "Im Colle ist ...Db6 der typische Versuch von Schwarz gegen b2, weil der Läufer c1 ihn nicht mehr deckt. Ein ruhiger Damenzug (Dc2, Db3) löst das Problem und hält den e4-Plan am Leben."
+   },
+   "takeaway": {
+    "en": "Answer ...Qb6 with a calm, useful queen move.",
+    "de": "Beantworte ...Db6 mit einem ruhigen, nützlichen Damenzug."
+   }
+  },
+  {
+   "id": "colle-vs-c4",
+   "track": "openings",
+   "topic": "colle",
+   "level": 2,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "c2c3",
+    "b8c6",
+    "b1d2",
+    "f8d6",
+    "e1g1",
+    "e8g8",
+    "f1e1",
+    "c5c4"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "Black closes the queenside",
+    "de": "Schwarz schliesst den Damenflügel"
+   },
+   "task": {
+    "en": "Black played ...c4 and attacks your bishop. Which moves are good?",
+    "de": "Schwarz hat ...c4 gespielt und greift deinen Läufer an. Welche Züge sind gut?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "What does ...c4 attack?",
+      "de": "Was greift ...c4 an?"
+     },
+     "a": {
+      "en": "The bishop on d3.",
+      "de": "Den Läufer d3."
+     }
+    },
+    {
+     "q": {
+      "en": "Which diagonal should the bishop keep?",
+      "de": "Welche Diagonale soll der Läufer behalten?"
+     },
+     "a": {
+      "en": "b1-h7.",
+      "de": "b1-h7."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "First the threat, then the plan.",
+      "de": "Zuerst die Drohung, dann der Plan."
+     },
+     "squares": [
+      "d3"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "bc2",
+      "label": {
+       "en": "Bc2",
+       "de": "Lc2"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: the bishop stays on the b1-h7 diagonal, and e4 comes later with more force.",
+       "de": "Ja: Der Läufer bleibt auf der Diagonale b1-h7, und e4 kommt später mit mehr Kraft."
+      },
+      "move": "d3c2"
+     },
+     {
+      "id": "bb1",
+      "label": {
+       "en": "Bb1",
+       "de": "Lb1"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: also on the diagonal; Qc2 can form a battery against h7.",
+       "de": "Ja: Auch auf der Diagonale; Dc2 kann eine Batterie gegen h7 bilden."
+      },
+      "move": "d3b1"
+     },
+     {
+      "id": "e4",
+      "label": {
+       "en": "e4",
+       "de": "e4"
+      },
+      "ok": false,
+      "why": {
+       "en": "The bishop on d3 is attacked: ...cxd3 wins a piece.",
+       "de": "Der Läufer d3 ist angegriffen: ...cxd3 gewinnt eine Figur."
+      },
+      "move": "e3e4"
+     },
+     {
+      "id": "b3",
+      "label": {
+       "en": "b3",
+       "de": "b3"
+      },
+      "ok": false,
+      "why": {
+       "en": "It ignores the attack on d3: ...cxd3 wins the bishop.",
+       "de": "Es ignoriert den Angriff auf d3: ...cxd3 gewinnt den Läufer."
+      },
+      "move": "b2b3"
+     }
+    ],
+    "explore": true
+   },
+   "explanation": {
+    "en": "...c4 gains space but releases the pressure on d4, so e4 becomes even more attractive for White. First save the bishop, keeping it on the diagonal towards h7, then prepare e4.",
+    "de": "...c4 gewinnt Raum, nimmt aber den Druck von d4, also wird e4 für Weiss noch attraktiver. Rette zuerst den Läufer und lass ihn auf der Diagonale nach h7, dann bereite e4 vor."
+   },
+   "takeaway": {
+    "en": "Against ...c4: keep the bishop on b1-h7, then e4.",
+    "de": "Gegen ...c4: Läufer auf b1-h7 halten, dann e4."
+   }
+  },
+  {
+   "id": "colle-black-meets-e4",
+   "track": "openings",
+   "topic": "colle",
+   "level": 2,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "c2c3",
+    "b8c6",
+    "b1d2",
+    "f8d6",
+    "e1g1",
+    "e8g8",
+    "d4c5",
+    "d6c5",
+    "e3e4"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "Black's answer to the break",
+    "de": "Die schwarze Antwort auf den Hebel"
+   },
+   "task": {
+    "en": "You are Black. White just played e4. Which moves are good?",
+    "de": "Du spielst Schwarz. Weiss hat gerade e4 gespielt. Welche Züge sind gut?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "What happens to the f6 knight if White plays e5?",
+      "de": "Was passiert mit dem Springer f6, wenn Weiss e5 spielt?"
+     },
+     "a": {
+      "en": "It must move, and h7 loses a defender.",
+      "de": "Er muss ziehen, und h7 verliert einen Verteidiger."
+     }
+    },
+    {
+     "q": {
+      "en": "Which black moves control e5 or g5?",
+      "de": "Welche schwarzen Züge kontrollieren e5 oder g5?"
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Think about e5 and h7.",
+      "de": "Denk an e5 und h7."
+     },
+     "squares": [
+      "e5",
+      "h7"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "qc7",
+      "label": {
+       "en": "...Qc7",
+       "de": "...Dc7"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: the queen develops and watches e5, so White's e5 push becomes harder.",
+       "de": "Ja: Die Dame entwickelt sich und bewacht e5, sodass der weisse Vorstoss e5 schwerer wird."
+      },
+      "move": "d8c7"
+     },
+     {
+      "id": "h6",
+      "label": {
+       "en": "...h6",
+       "de": "...h6"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: a useful safety move against bishop and knight ideas on h7 and g5.",
+       "de": "Ja: Ein nützlicher Sicherheitszug gegen Läufer- und Springerideen auf h7 und g5."
+      },
+      "move": "h7h6"
+     },
+     {
+      "id": "d4",
+      "label": {
+       "en": "...d4",
+       "de": "...d4"
+      },
+      "ok": false,
+      "why": {
+       "en": "It gives up the centre: e4 is free for White and the knight on f6 loses its support square.",
+       "de": "Es gibt das Zentrum auf: e4 ist frei für Weiss, und der Springer f6 verliert seinen Stützpunkt."
+      },
+      "move": "d5d4"
+     }
+    ],
+    "explore": true
+   },
+   "explanation": {
+    "en": "After e4 Black must watch two ideas: e4-e5 kicking the f6 knight (then h7 is weak), and pieces swinging to the kingside. ...Qc7 controls e5, ...h6 takes g5 away. Closing the centre with ...d4 hands White the e4 square.",
+    "de": "Nach e4 muss Schwarz zwei Ideen beachten: e4-e5, das den Springer f6 vertreibt (dann ist h7 schwach), und Figuren, die zum Königsflügel schwenken. ...Dc7 kontrolliert e5, ...h6 nimmt g5 weg. Das Zentrum mit ...d4 zu schliessen schenkt Weiss das Feld e4."
+   },
+   "takeaway": {
+    "en": "Against the Colle break: watch e5 and h7.",
+    "de": "Gegen den Colle-Hebel: auf e5 und h7 achten."
+   }
+  },
+  {
+   "id": "colle-vs-e5",
+   "track": "openings",
+   "topic": "colle",
+   "level": 2,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "b8d7",
+    "e1g1",
+    "f8d6",
+    "b1d2",
+    "e8g8",
+    "c2c3",
+    "e6e5"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "Black strikes first",
+    "de": "Schwarz schlägt zuerst zu"
+   },
+   "task": {
+    "en": "Black played ...e5 in the centre. Which moves are good for White?",
+    "de": "Schwarz hat im Zentrum ...e5 gespielt. Welche Züge sind gut für Weiss?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "What does Black threaten with the e-pawn?",
+      "de": "Was droht Schwarz mit dem e-Bauern?"
+     },
+     "a": {
+      "en": "...e4, forking bishop and knight.",
+      "de": "...e4, eine Gabel gegen Läufer und Springer."
+     }
+    },
+    {
+     "q": {
+      "en": "Which white moves stop it?",
+      "de": "Welche weissen Züge verhindern das?"
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Imagine the black pawn one step further.",
+      "de": "Stell dir den schwarzen Bauern einen Schritt weiter vor."
+     },
+     "squares": [
+      "e4",
+      "d3",
+      "f3"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "e4",
+      "label": {
+       "en": "e4",
+       "de": "e4"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: White meets the centre break with its own, and ...e4 is no longer possible.",
+       "de": "Ja: Weiss beantwortet den Zentrumshebel mit dem eigenen, und ...e4 ist nicht mehr möglich."
+      },
+      "move": "e3e4"
+     },
+     {
+      "id": "dxe5",
+      "label": {
+       "en": "dxe5",
+       "de": "dxe5"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: the trade removes the e5 pawn before it can go further.",
+       "de": "Ja: Der Tausch entfernt den Bauern e5, bevor er weiterziehen kann."
+      },
+      "move": "d4e5"
+     },
+     {
+      "id": "qc2",
+      "label": {
+       "en": "Qc2",
+       "de": "Dc2"
+      },
+      "ok": false,
+      "why": {
+       "en": "...e4 forks the bishop on d3 and the knight on f3.",
+       "de": "...e4 gabelt den Läufer d3 und den Springer f3."
+      },
+      "move": "d1c2"
+     },
+     {
+      "id": "re1",
+      "label": {
+       "en": "Re1",
+       "de": "Te1"
+      },
+      "ok": false,
+      "why": {
+       "en": "Same problem: ...e4 forks bishop and knight.",
+       "de": "Dasselbe Problem: ...e4 gabelt Läufer und Springer."
+      },
+      "move": "f1e1"
+     }
+    ],
+    "explore": true
+   },
+   "explanation": {
+    "en": "Black's ...e5 threatens ...e4, a pawn fork against the d3 bishop and the f3 knight. White must answer now: e4 (the Colle break, just in time) or dxe5. Slow moves lose a piece.",
+    "de": "Das schwarze ...e5 droht ...e4, eine Bauerngabel gegen Läufer d3 und Springer f3. Weiss muss jetzt antworten: e4 (der Colle-Hebel, gerade rechtzeitig) oder dxe5. Langsame Züge verlieren eine Figur."
+   },
+   "takeaway": {
+    "en": "Before your plan, check the opponent's pawn forks.",
+    "de": "Vor deinem Plan: Prüfe die Bauerngabeln des Gegners."
+   }
+  },
+  {
+   "id": "colle-zukertort",
+   "track": "openings",
+   "topic": "colle",
+   "level": 3,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "b2b3",
+    "b8c6",
+    "e1g1",
+    "f8d6",
+    "c1b2",
+    "e8g8"
+   ],
+   "opening": {
+    "en": "Colle-Zukertort",
+    "de": "Colle-Zukertort"
+   },
+   "title": {
+    "en": "The other bishop's version",
+    "de": "Die Version mit dem anderen Läufer"
+   },
+   "task": {
+    "en": "White played b3 and Bb2 instead of c3 (the Colle-Zukertort). What is the typical plan?",
+    "de": "Weiss hat b3 und Lb2 statt c3 gespielt (Colle-Zukertort). Was ist der typische Plan?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Where do the two white bishops point?",
+      "de": "Wohin zielen die beiden weissen Läufer?"
+     },
+     "a": {
+      "en": "At g7 and h7, Black's king side.",
+      "de": "Auf g7 und h7, den schwarzen Königsflügel."
+     }
+    },
+    {
+     "q": {
+      "en": "Which pawn would support a knight on e5?",
+      "de": "Welcher Bauer würde einen Springer auf e5 stützen?"
+     },
+     "a": {
+      "en": "d4, and later f4.",
+      "de": "d4, und später f4."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Follow both bishops' diagonals.",
+      "de": "Folge den Diagonalen beider Läufer."
+     },
+     "squares": [
+      "g7",
+      "h7"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "ne5",
+      "label": {
+       "en": "Ne5 and f4, then a kingside attack with the b2 bishop on the long diagonal",
+       "de": "Se5 und f4, dann ein Königsangriff mit dem Läufer b2 auf der langen Diagonale"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes. The knight on e5 is supported by d4 and f4, the b2 bishop aims at g7, the d3 bishop at h7.",
+       "de": "Ja. Der Springer e5 wird von d4 und f4 gestützt, der Läufer b2 zielt auf g7, der Läufer d3 auf h7."
+      }
+     },
+     {
+      "id": "queenside",
+      "label": {
+       "en": "A pawn storm on the queenside",
+       "de": "Ein Bauernsturm am Damenflügel"
+      },
+      "ok": false,
+      "why": {
+       "en": "White's pieces point at the kingside.",
+       "de": "Die weissen Figuren zielen auf den Königsflügel."
+      }
+     },
+     {
+      "id": "trade",
+      "label": {
+       "en": "Trade the b2 bishop as soon as possible",
+       "de": "Den Läufer b2 so schnell wie möglich tauschen"
+      },
+      "ok": false,
+      "why": {
+       "en": "The b2 bishop is one of White's key attackers in this set-up.",
+       "de": "Der Läufer b2 ist in diesem Aufbau einer der wichtigsten weissen Angreifer."
+      }
+     }
+    ]
+   },
+   "explanation": {
+    "en": "In the Zukertort version the dark bishop comes out to b2 instead of staying at home behind c3. Both bishops aim at Black's king. A knight on e5, supported by f4, completes the picture; e4 can still come later.",
+    "de": "In der Zukertort-Version kommt der dunkle Läufer nach b2, statt hinter c3 zu Hause zu bleiben. Beide Läufer zielen auf den schwarzen König. Ein Springer auf e5, gestützt von f4, vervollständigt das Bild; e4 kann später noch kommen."
+   },
+   "takeaway": {
+    "en": "Zukertort: Bb2, Ne5, f4 and both bishops at the king.",
+    "de": "Zukertort: Lb2, Se5, f4 und beide Läufer gegen den König."
+   }
+  },
+  {
+   "id": "colle-e5-gain-space",
+   "track": "openings",
+   "topic": "colle",
+   "level": 2,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "c2c3",
+    "b8c6",
+    "b1d2",
+    "f8d6",
+    "e1g1",
+    "e8g8",
+    "d4c5",
+    "d6c5",
+    "e3e4",
+    "d8c7",
+    "d1e2",
+    "f8d8"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "The pawn goes one step further",
+    "de": "Der Bauer geht einen Schritt weiter"
+   },
+   "task": {
+    "en": "White's pawn stands on e4. Find the move that gains space with tempo.",
+    "de": "Der weisse Bauer steht auf e4. Finde den Zug, der Raum mit Tempo gewinnt."
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which black piece defends h7 right now?",
+      "de": "Welche schwarze Figur verteidigt h7 gerade?"
+     },
+     "a": {
+      "en": "The knight on f6 (and the king).",
+      "de": "Der Springer f6 (und der König)."
+     }
+    },
+    {
+     "q": {
+      "en": "Can the pawn attack that piece?",
+      "de": "Kann der Bauer diese Figur angreifen?"
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Attack the defender of h7 with a pawn.",
+      "de": "Greife den Verteidiger von h7 mit einem Bauern an."
+     },
+     "squares": [
+      "f6",
+      "h7"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "move",
+    "lines": [
+     [
+      "e4e5"
+     ]
+    ],
+    "goodMoves": [
+     {
+      "move": "h2h3",
+      "text": {
+       "en": "A useful waiting move, but Black gets time to organise. Is there a move that gains space and time right now?",
+       "de": "Ein nützlicher Wartezug, aber Schwarz bekommt Zeit, sich zu organisieren. Gibt es einen Zug, der sofort Raum und Zeit gewinnt?"
+      }
+     }
+    ],
+    "whyBest": {
+     "q": {
+      "en": "Why is e5 better than h3?",
+      "de": "Warum ist e5 besser als h3?"
+     },
+     "options": [
+      {
+       "id": "tempo",
+       "label": {
+        "en": "It kicks the f6 knight away from h7 and gains space at once.",
+        "de": "Er vertreibt den Springer f6 von h7 und gewinnt sofort Raum."
+       },
+       "ok": true
+      },
+      {
+       "id": "lose",
+       "label": {
+        "en": "h3 loses material.",
+        "de": "h3 verliert Material."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: h3 is safe, just slow.",
+        "de": "Nein: h3 ist sicher, nur langsam."
+       }
+      },
+      {
+       "id": "mate",
+       "label": {
+        "en": "e5 mates by force.",
+        "de": "e5 setzt forciert matt."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: it gives a lasting attack, not a forced mate.",
+        "de": "Nein: Es gibt einen dauerhaften Angriff, kein forciertes Matt."
+       }
+      }
+     ]
+    }
+   },
+   "explanation": {
+    "en": "e5! The pawn attacks the f6 knight, which must leave: then h7 loses its best defender, and White's pieces (Bd3, Qe2, later Ng5 or Qe4) aim at the king. The black rook on d8 has moved away from the kingside, which makes the push stronger.",
+    "de": "e5! Der Bauer greift den Springer f6 an, der wegziehen muss: Dann verliert h7 seinen besten Verteidiger, und die weissen Figuren (Ld3, De2, später Sg5 oder De4) zielen auf den König. Der schwarze Turm auf d8 hat den Königsflügel verlassen, das macht den Vorstoss stärker."
+   },
+   "takeaway": {
+    "en": "e4-e5 kicks the f6 knight and points at h7.",
+    "de": "e4-e5 vertreibt den Springer f6 und zielt auf h7."
+   }
+  },
+  {
+   "id": "colle-e5-wrong-moment",
+   "track": "openings",
+   "topic": "colle",
+   "level": 3,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "c2c3",
+    "b8c6",
+    "b1d2",
+    "f8d6",
+    "e1g1",
+    "e8g8",
+    "d4c5",
+    "d6c5",
+    "e3e4",
+    "d8c7",
+    "d1e2",
+    "f6d7"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "Is the push still good?",
+    "de": "Ist der Vorstoss noch gut?"
+   },
+   "task": {
+    "en": "This time Black's knight is already on d7. Which moves are good for White?",
+    "de": "Diesmal steht der schwarze Springer schon auf d7. Welche Züge sind gut für Weiss?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "What would e5 attack here?",
+      "de": "Was würde e5 hier angreifen?"
+     },
+     "a": {
+      "en": "Nothing: no piece stands on f6 or d6.",
+      "de": "Nichts: Auf f6 oder d6 steht keine Figur."
+     }
+    },
+    {
+     "q": {
+      "en": "Which black pieces could attack a pawn on e5?",
+      "de": "Welche schwarzen Figuren könnten einen Bauern auf e5 angreifen?"
+     },
+     "a": {
+      "en": "Both knights and the queen.",
+      "de": "Beide Springer und die Dame."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Ask what the push attacks before you play it.",
+      "de": "Frag, was der Vorstoss angreift, bevor du ihn spielst."
+     },
+     "squares": [
+      "e5"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "nb3",
+      "label": {
+       "en": "Nb3",
+       "de": "Sb3"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: the knight hits the c5 bishop and heads for d4.",
+       "de": "Ja: Der Springer greift den Läufer c5 an und strebt nach d4."
+      },
+      "move": "d2b3"
+     },
+     {
+      "id": "h3",
+      "label": {
+       "en": "h3",
+       "de": "h3"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: a calm useful move; White keeps all options.",
+       "de": "Ja: Ein ruhiger, nützlicher Zug; Weiss behält alle Optionen."
+      },
+      "move": "h2h3"
+     },
+     {
+      "id": "e5",
+      "label": {
+       "en": "e5",
+       "de": "e5"
+      },
+      "ok": false,
+      "why": {
+       "en": "Now e5 attacks nothing: the pawn is weak there, and Black's knights can attack it (...Ndxe5).",
+       "de": "Jetzt greift e5 nichts an: Der Bauer ist dort schwach, und die schwarzen Springer können ihn angreifen (...Sdxe5)."
+      },
+      "move": "e4e5"
+     }
+    ],
+    "explore": true
+   },
+   "explanation": {
+    "en": "A pawn push is good when it achieves something. With the f6 knight already gone to d7, e5 kicks nothing and the pawn becomes a target for both black knights. Improve pieces first (Nb3, h3) and choose the moment.",
+    "de": "Ein Bauernvorstoss ist gut, wenn er etwas erreicht. Steht der Springer schon auf d7, vertreibt e5 nichts, und der Bauer wird zum Ziel beider schwarzer Springer. Verbessere zuerst die Figuren (Sb3, h3) und wähle den Moment."
+   },
+   "takeaway": {
+    "en": "Push only when the push achieves something.",
+    "de": "Stoss nur vor, wenn der Vorstoss etwas erreicht."
+   }
+  },
+  {
+   "id": "colle-sacrifice-fails",
+   "track": "openings",
+   "topic": "colle",
+   "level": 3,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "c2c3",
+    "b8c6",
+    "b1d2",
+    "f8d6",
+    "e1g1",
+    "e8g8",
+    "d4c5",
+    "d6c5",
+    "e3e4",
+    "d8e7",
+    "e4e5",
+    "f6d7"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "Does the sacrifice work here?",
+    "de": "Klappt das Opfer hier?"
+   },
+   "task": {
+    "en": "After e5 the h7 pawn looks weak. Which moves are good for White?",
+    "de": "Nach e5 sieht der Bauer h7 schwach aus. Welche Züge sind gut für Weiss?"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "After Bxh7+ Kxh7, which white piece should follow with check?",
+      "de": "Welche weisse Figur soll nach Lxh7+ Kxh7 mit Schach folgen?"
+     },
+     "a": {
+      "en": "The knight from f3 to g5.",
+      "de": "Der Springer von f3 nach g5."
+     }
+    },
+    {
+     "q": {
+      "en": "Which black piece guards g5?",
+      "de": "Welche schwarze Figur deckt g5?"
+     },
+     "a": {
+      "en": "The queen on e7.",
+      "de": "Die Dame e7."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Check who controls g5 before you sacrifice.",
+      "de": "Prüfe vor dem Opfer, wer g5 kontrolliert."
+     },
+     "squares": [
+      "g5",
+      "e7"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "choice",
+    "options": [
+     {
+      "id": "qe2",
+      "label": {
+       "en": "Qe2",
+       "de": "De2"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: the queen supports e5 and prepares to join the attack.",
+       "de": "Ja: Die Dame stützt e5 und bereitet den Angriff vor."
+      },
+      "move": "d1e2"
+     },
+     {
+      "id": "nb3",
+      "label": {
+       "en": "Nb3",
+       "de": "Sb3"
+      },
+      "ok": true,
+      "why": {
+       "en": "Yes: the knight hits the c5 bishop and improves.",
+       "de": "Ja: Der Springer greift den Läufer c5 an und verbessert sich."
+      },
+      "move": "d2b3"
+     },
+     {
+      "id": "bxh7",
+      "label": {
+       "en": "Bxh7+",
+       "de": "Lxh7+"
+      },
+      "ok": false,
+      "why": {
+       "en": "Kxh7 Ng5+ and the queen on e7 takes on g5: the attack is over and White is a piece down.",
+       "de": "Kxh7 Sg5+, und die Dame e7 schlägt auf g5: Der Angriff ist vorbei, und Weiss hat eine Figur weniger."
+      },
+      "move": "d3h7"
+     }
+    ],
+    "explore": true
+   },
+   "explanation": {
+    "en": "The bishop sacrifice on h7 needs the knight jump Ng5+ to work. Here Black's queen on e7 covers g5, so the knight would just be taken. Before every sacrifice, check the follow-up squares: who controls g5 and h5?",
+    "de": "Das Läuferopfer auf h7 braucht den Springersprung Sg5+. Hier deckt die schwarze Dame auf e7 das Feld g5, also würde der Springer einfach geschlagen. Prüfe vor jedem Opfer die Folgefelder: Wer kontrolliert g5 und h5?"
+   },
+   "takeaway": {
+    "en": "Before Bxh7+: check g5 and h5.",
+    "de": "Vor Lxh7+: Prüfe g5 und h5."
+   }
+  },
+  {
+   "id": "colle-sacrifice-works",
+   "track": "openings",
+   "topic": "colle",
+   "level": 3,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "c2c3",
+    "b8c6",
+    "b1d2",
+    "f8d6",
+    "e1g1",
+    "e8g8",
+    "d4c5",
+    "d6c5",
+    "e3e4",
+    "d8c7",
+    "d1e2",
+    "b7b6",
+    "e4e5",
+    "f6d7"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "Now the queen is far away",
+    "de": "Jetzt ist die Dame weit weg"
+   },
+   "task": {
+    "en": "Same idea, different position: Black's queen is on c7. Find the strongest move.",
+    "de": "Gleiche Idee, andere Stellung: Die schwarze Dame steht auf c7. Finde den stärksten Zug."
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which black piece could cover g5?",
+      "de": "Welche schwarze Figur könnte g5 decken?"
+     },
+     "a": {
+      "en": "None: the queen is on c7.",
+      "de": "Keine: Die Dame steht auf c7."
+     }
+    },
+    {
+     "q": {
+      "en": "Which white pieces can join after the sacrifice?",
+      "de": "Welche weissen Figuren kommen nach dem Opfer dazu?"
+     },
+     "a": {
+      "en": "The knight (g5) and the queen.",
+      "de": "Der Springer (g5) und die Dame."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Check g5 and h5 first; then sacrifice.",
+      "de": "Prüfe zuerst g5 und h5; dann opfere."
+     },
+     "squares": [
+      "h7",
+      "g5"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "move",
+    "lines": [
+     [
+      "d3h7"
+     ]
+    ],
+    "goodMoves": [
+     {
+      "move": "b2b4",
+      "text": {
+       "en": "A good move: b4 attacks the c5 bishop with tempo. But the black king is open to a sacrifice right now. Can you use it first?",
+       "de": "Ein guter Zug: b4 greift den Läufer c5 mit Tempo an. Aber der schwarze König ist gerade offen für ein Opfer. Kannst du das zuerst nutzen?"
+      }
+     },
+     {
+      "move": "f1e1",
+      "text": {
+       "en": "A solid move that supports e5. But the black king is open to a sacrifice right now. Can you use it?",
+       "de": "Ein solider Zug, der e5 stützt. Aber der schwarze König ist gerade offen für ein Opfer. Kannst du das nutzen?"
+      }
+     }
+    ],
+    "whyBest": {
+     "q": {
+      "en": "Why is Bxh7+ better than Re1 here?",
+      "de": "Warum ist Lxh7+ hier besser als Te1?"
+     },
+     "options": [
+      {
+       "id": "now",
+       "label": {
+        "en": "Nothing guards g5 now: the sacrifice wins at least a pawn with attack.",
+        "de": "Nichts deckt g5: Das Opfer gewinnt mindestens einen Bauern mit Angriff."
+       },
+       "ok": true
+      },
+      {
+       "id": "always",
+       "label": {
+        "en": "Bxh7+ always works in the Colle.",
+        "de": "Lxh7+ klappt im Colle immer."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: the previous exercise shows a case where it fails.",
+        "de": "Nein: Die vorige Aufgabe zeigt einen Fall, in dem es scheitert."
+       }
+      },
+      {
+       "id": "lose",
+       "label": {
+        "en": "Re1 loses a piece.",
+        "de": "Te1 verliert eine Figur."
+       },
+       "ok": false,
+       "why": {
+        "en": "No: Re1 is fine, just less strong.",
+        "de": "Nein: Te1 ist in Ordnung, nur weniger stark."
+       }
+      }
+     ]
+    }
+   },
+   "explanation": {
+    "en": "Bxh7+! This time nothing black covers g5: after ...Kxh7 Ng5+ the knight and the queen (Qh5 or Qd3) attack the bare king. That is why Black's best is ...Kh8, and White has won a pawn with a lasting attack. The difference to the previous exercise is one square: the black queen no longer guards g5.",
+    "de": "Lxh7+! Diesmal deckt keine schwarze Figur g5: Nach ...Kxh7 Sg5+ greifen Springer und Dame (Dh5 oder Dd3) den entblössten König an. Darum ist ...Kh8 am besten, und Weiss hat einen Bauern mit dauerhaftem Angriff gewonnen. Der Unterschied zur vorigen Aufgabe ist ein Feld: Die schwarze Dame bewacht g5 nicht mehr."
+   },
+   "takeaway": {
+    "en": "The Greek gift: one square (g5) decides.",
+    "de": "Das griechische Geschenk: Ein Feld (g5) entscheidet."
+   }
+  },
+  {
+   "id": "colle-trap-the-queen",
+   "track": "openings",
+   "topic": "colle",
+   "level": 3,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "c2c3",
+    "b8c6",
+    "b1d2",
+    "f8d6",
+    "e1g1",
+    "e8g8",
+    "d4c5",
+    "d6c5",
+    "e3e4",
+    "d5e4",
+    "d2e4",
+    "f6e4",
+    "d3e4",
+    "d8f6"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "Where can the queen go?",
+    "de": "Wohin kann die Dame?"
+   },
+   "task": {
+    "en": "Black's queen came to f6. Find the move that traps it. (2 moves)",
+    "de": "Die schwarze Dame ist nach f6 gekommen. Finde den Zug, der sie fängt. (2 Züge)"
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which squares could the black queen escape to?",
+      "de": "Auf welche Felder könnte die schwarze Dame fliehen?"
+     },
+     "a": {
+      "en": "Check e5, f5, g6, f4, h6, e7 and d8 one by one.",
+      "de": "Prüfe e5, f5, g6, f4, h6, e7 und d8 einzeln."
+     }
+    },
+    {
+     "q": {
+      "en": "Which white piece has not moved yet?",
+      "de": "Welche weisse Figur hat noch nicht gezogen?"
+     },
+     "a": {
+      "en": "The bishop on c1.",
+      "de": "Der Läufer c1."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Attack the queen with the piece that has not played yet.",
+      "de": "Greife die Dame mit der Figur an, die noch nicht gespielt hat."
+     },
+     "squares": [
+      "c1",
+      "f6"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "move",
+    "lines": [
+     [
+      "c1g5",
+      "c5e7",
+      "g5f6"
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "en": "Attack the queen.",
+     "de": "Die Dame angreifen."
+    },
+    {
+     "en": "Take it.",
+     "de": "Sie schlagen."
+    }
+   ],
+   "prompts": [
+    {
+     "en": "Black blocked with the bishop. The queen is still trapped: take it.",
+     "de": "Schwarz hat mit dem Läufer verstellt. Die Dame ist weiter gefangen: Schlag sie."
+    }
+   ],
+   "explanation": {
+    "en": "Bg5! The bishop, protected by the f3 knight, attacks the queen, and she has no safe square: e5 is covered by the knight, f5 and g6 by the e4 bishop, f4 and h6 by the g5 bishop, e7 and d8 lie on the bishop's diagonal, and ...Qd4, ...Qxc3 or ...Qxf3 run into pawns. Black's best is ...Be7, and Bxf6 wins the queen for a bishop. In the Colle the c1 bishop wakes up as soon as the centre opens.",
+    "de": "Lg5! Der Läufer, gedeckt vom Springer f3, greift die Dame an, und sie hat kein sicheres Feld: e5 deckt der Springer, f5 und g6 der Läufer e4, f4 und h6 der Läufer g5, e7 und d8 liegen auf der Läuferdiagonale, und ...Dd4, ...Dxc3 oder ...Dxf3 laufen in Bauern. Am besten ist ...Le7, und Lxf6 gewinnt die Dame für einen Läufer. Im Colle erwacht der Läufer c1, sobald sich das Zentrum öffnet."
+   },
+   "takeaway": {
+    "en": "Before attacking the queen, count its escape squares.",
+    "de": "Bevor du die Dame angreifst, zähle ihre Fluchtfelder."
+   }
+  },
+  {
+   "id": "colle-h7-target",
+   "track": "openings",
+   "topic": "colle",
+   "level": 1,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "c2c3",
+    "b8c6",
+    "b1d2",
+    "f8d6",
+    "e1g1",
+    "e8g8",
+    "d4c5",
+    "d6c5",
+    "e3e4",
+    "b7b6",
+    "e4e5",
+    "f6d7"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "The defender has left",
+    "de": "Der Verteidiger ist weg"
+   },
+   "task": {
+    "en": "White's e5 push drove the knight from f6 to d7. Tap the black square near the king that is now weakest.",
+    "de": "Der weisse Vorstoss e5 hat den Springer von f6 nach d7 vertrieben. Tippe das Feld beim schwarzen König an, das jetzt am schwächsten ist."
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which white piece aims at h7?",
+      "de": "Welche weisse Figur zielt auf h7?"
+     },
+     "a": {
+      "en": "The bishop on d3.",
+      "de": "Der Läufer d3."
+     }
+    },
+    {
+     "q": {
+      "en": "Who defends h7 now?",
+      "de": "Wer verteidigt h7 jetzt?"
+     },
+     "a": {
+      "en": "Only the king.",
+      "de": "Nur der König."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Follow the bishop's diagonal to the king.",
+      "de": "Folge der Läuferdiagonale bis zum König."
+     },
+     "squares": [
+      "d3"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "squares",
+    "mode": "one",
+    "squares": [
+     "h7"
+    ]
+   },
+   "explanation": {
+    "en": "h7 is defended only by the king now, and the bishop on d3 points straight at it. That is the classic Colle target. But a target is not yet a win: before sacrificing, check whether Ng5 and Qh5 can follow (here the queen on d8 still covers g5).",
+    "de": "h7 wird jetzt nur noch vom König verteidigt, und der Läufer d3 zielt direkt darauf. Das ist das klassische Colle-Ziel. Aber ein Ziel ist noch kein Gewinn: Prüfe vor einem Opfer, ob Sg5 und Dh5 folgen können (hier deckt die Dame d8 noch g5)."
+   },
+   "takeaway": {
+    "en": "After e5: h7 is the target, but check before sacrificing.",
+    "de": "Nach e5: h7 ist das Ziel, aber prüfe vor dem Opfer."
+   }
+  },
+  {
+   "id": "colle-blockade-d4",
+   "track": "openings",
+   "topic": "colle",
+   "level": 2,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "c2c3",
+    "b8c6",
+    "b1d2",
+    "f8d6",
+    "e1g1",
+    "e8g8",
+    "d4c5",
+    "d6c5",
+    "e3e4",
+    "d8c7",
+    "e4d5",
+    "e6d5"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "A square in front of the pawn",
+    "de": "Ein Feld vor dem Bauern"
+   },
+   "task": {
+    "en": "After the exchanges Black has an isolated pawn on d5. Tap the square where a white knight would blockade it.",
+    "de": "Nach den Tauschen hat Schwarz einen isolierten Bauern auf d5. Tippe das Feld an, auf dem ein weisser Springer ihn blockieren würde."
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which black pawns could attack d4?",
+      "de": "Welche schwarzen Bauern könnten d4 angreifen?"
+     },
+     "a": {
+      "en": "Only pawns on c5 or e5, and there are none.",
+      "de": "Nur Bauern auf c5 oder e5, und es gibt keine."
+     }
+    },
+    {
+     "q": {
+      "en": "Which white knight can reach it quickly?",
+      "de": "Welcher weisse Springer erreicht es schnell?"
+     },
+     "a": {
+      "en": "The d2 knight via b3.",
+      "de": "Der Springer d2 über b3."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "The square directly in front of the pawn.",
+      "de": "Das Feld direkt vor dem Bauern."
+     },
+     "squares": [
+      "d5"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "squares",
+    "mode": "one",
+    "squares": [
+     "d4"
+    ]
+   },
+   "explanation": {
+    "en": "d4, right in front of the isolated pawn, cannot be attacked by any black pawn. A knight there (often via Nb3-d4) stops the pawn and is very strong. This is another typical Colle middlegame: White plays against the isolated pawn.",
+    "de": "d4, direkt vor dem isolierten Bauern, kann von keinem schwarzen Bauern angegriffen werden. Ein Springer dort (oft über Sb3-d4) stoppt den Bauern und steht sehr stark. Das ist ein weiteres typisches Colle-Mittelspiel: Weiss spielt gegen den isolierten Bauern."
+   },
+   "takeaway": {
+    "en": "Blockade an isolated pawn with a knight.",
+    "de": "Blockiere einen isolierten Bauern mit einem Springer."
+   }
+  },
+  {
+   "id": "colle-centre-bishop",
+   "track": "openings",
+   "topic": "colle",
+   "level": 1,
+   "line": [
+    "d2d4",
+    "d7d5",
+    "g1f3",
+    "g8f6",
+    "e2e3",
+    "e7e6",
+    "f1d3",
+    "c7c5",
+    "c2c3",
+    "b8c6",
+    "b1d2",
+    "f8d6",
+    "e1g1",
+    "e8g8",
+    "d4c5",
+    "d6c5",
+    "e3e4",
+    "d5e4",
+    "d2e4",
+    "f6e4",
+    "d3e4"
+   ],
+   "opening": {
+    "en": "Colle System",
+    "de": "Colle-System"
+   },
+   "title": {
+    "en": "The bishop in the centre",
+    "de": "Der Läufer im Zentrum"
+   },
+   "task": {
+    "en": "White's bishop recaptured on e4. Tap the two black targets it attacks now.",
+    "de": "Der weisse Läufer hat auf e4 zurückgeschlagen. Tippe die zwei schwarzen Ziele an, die er jetzt angreift."
+   },
+   "questions": [
+    {
+     "q": {
+      "en": "Which diagonals start at e4?",
+      "de": "Welche Diagonalen beginnen auf e4?"
+     },
+     "a": {
+      "en": "e4-d5-c6 and e4-f5-g6-h7 (and the two going back).",
+      "de": "e4-d5-c6 und e4-f5-g6-h7 (und die zwei nach hinten)."
+     }
+    },
+    {
+     "q": {
+      "en": "Which black pieces stand on them?",
+      "de": "Welche schwarzen Figuren stehen darauf?"
+     },
+     "a": {
+      "en": "The knight c6 and the pawn h7.",
+      "de": "Der Springer c6 und der Bauer h7."
+     }
+    }
+   ],
+   "hints": [
+    {
+     "text": {
+      "en": "Follow both forward diagonals of the bishop.",
+      "de": "Folge beiden Vorwärtsdiagonalen des Läufers."
+     },
+     "squares": [
+      "e4"
+     ]
+    }
+   ],
+   "answer": {
+    "type": "squares",
+    "mode": "all",
+    "squares": [
+     "c6",
+     "h7"
+    ]
+   },
+   "explanation": {
+    "en": "From e4 the bishop hits the knight on c6 (through d5) and the pawn on h7 (through f5 and g6). Centralised, the Colle bishop works on both wings. Black must keep both covered: c6 by the b7 pawn, h7 by the king.",
+    "de": "Von e4 trifft der Läufer den Springer c6 (über d5) und den Bauern h7 (über f5 und g6). Zentralisiert wirkt der Colle-Läufer auf beiden Flügeln. Schwarz muss beide gedeckt halten: c6 durch den Bauern b7, h7 durch den König."
+   },
+   "takeaway": {
+    "en": "A centralised bishop attacks on both wings.",
+    "de": "Ein zentralisierter Läufer greift auf beiden Flügeln an."
    }
   }
  ]
