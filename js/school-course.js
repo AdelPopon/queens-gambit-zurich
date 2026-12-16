@@ -142,6 +142,31 @@
 
   /* ----- Price (same layout as the parent price calculator) ----- */
   var shownTotal = null;
+
+  // Children registered earlier in this tab with the same email for the same
+  // course make the new children siblings (−5%), as the script counts them.
+  var REGISTERED = "qgz-school-course-registered";
+  function regKey() { return course ? course.id + "|" + form.elements.email.value.trim().toLowerCase() : ""; }
+  function earlierSiblings() {
+    try { return (JSON.parse(sessionStorage.getItem(REGISTERED) || "{}")[regKey()]) || 0; } catch (e) { return 0; }
+  }
+  function rememberRegistered(n) {
+    try {
+      var m = JSON.parse(sessionStorage.getItem(REGISTERED) || "{}");
+      m[regKey()] = (m[regKey()] || 0) + n;
+      sessionStorage.setItem(REGISTERED, JSON.stringify(m));
+    } catch (e) {}
+  }
+  // Price of `kids` new children when `earlier` siblings are already registered
+  // (same rules as the script: per-child prices, family total rounded to CHF 0.05)
+  function quote(n, kids, yearly, earlier) {
+    if (!earlier) return Price.calculate(n, kids, yearly);
+    var all = Price.calculate(n, kids + earlier, yearly), mine = all.children.slice(earlier);
+    var exact = mine.reduce(function (s, c) { return s + c.exact; }, 0);
+    var total = Math.floor((Math.round(exact * 10000) + 250) / 500) * 5;
+    var full = 2700 * n * kids;
+    return { children: mine, total: total, fullPrice: full, saved: full - total, sibling: true };
+  }
   function renderPrice() {
     if (!course) return;
     var kids = childBoxes().length, p = plan(), lines = $("[data-scr-lines]");
@@ -155,14 +180,15 @@
       if (p) $("[data-scr-summary-line]").textContent += " · " + msg("noPrice");
       return;
     }
-    var r = Price.calculate(n, kids, p === "year");
+    var earlier = earlierSiblings();
+    var r = quote(n, kids, p === "year", earlier);
     shownTotal = r.total;
     var names = readChildren();
     r.children.forEach(function (c, i) {
       var row = document.createElement("div");
       var dt = document.createElement("dt");
       var nm = names[i] && names[i].first;
-      dt.textContent = i === 0 ? (nm || msg("first1")) : (nm ? msg("siblingN", { name: nm }) : msg("firstN", { n: i + 1 }));
+      dt.textContent = i === 0 && !earlier ? (nm || msg("first1")) : (nm ? msg("siblingN", { name: nm }) : msg("firstN", { n: i + 1 + earlier }));
       var hint = document.createElement("span"); hint.className = "ksp-breakdown__hint";
       hint.textContent = msg("perLesson", { price: Price.chf(c.perLesson), w: n });
       dt.appendChild(hint);
@@ -292,6 +318,7 @@
           $("[data-scr-done-title]").textContent = msg(wait ? "doneTitleWait" : "doneTitle");
           $("[data-scr-done-text]").textContent = msg(wait ? "doneWait" : "done", { children: names(first), isAre: msg(first.length > 1 ? "are" : "is"), email: body.email });
           clearDraft();
+          rememberRegistered(kids.length);
           $("[data-scr-conditions]").hidden = true;          // already accepted: not repeated on the thank-you screen
           form.hidden = true; closedBox.hidden = true; done.hidden = false; done.focus();
           window.scrollTo({ top: root.getBoundingClientRect().top + window.pageYOffset - 80, behavior: "smooth" });
