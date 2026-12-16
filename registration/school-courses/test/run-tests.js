@@ -232,7 +232,7 @@ test("emails: German (Sie) and English confirmation, lessons in English, events 
   assert.strictEqual(de.subject, "Anmeldung erhalten: Kids Chess an der Rudolf Steiner Schule Zürich");
   ["Guten Tag Anna Muster", "Lina und Noah", "Lina Muster (7 Jahre)", "Mittwoch, 13:30–14:30", "Raum 4",
     "Bis Ende Schuljahr: 15 Lektionen (10 % Rabatt)", "Mittwoch, 3. März 2027", "CHF 710.80", "Geschwisterrabatt 5 %",
-    "TWINT oder Banküberweisung", "Der Unterricht findet auf Englisch statt.", "Kids-Chess-Anlässe", "Ihr QGZ Kids Team"]
+    "TWINT oder Banküberweisung", "Der Unterricht findet auf Englisch statt.", "Kids-Chess-Anlässen. Keine Werbung.", "Ihr QGZ Kids Team"]
     .forEach((s) => assert(de.body.includes(s), "DE body: " + s));
   assert(!/\bdu\b|\bdein/i.test(de.body), "formal Sie");
   assert(!/Klasse|Kindern statt/.test(de.body), "no class, no minimum");
@@ -243,7 +243,7 @@ test("emails: German (Sie) and English confirmation, lessons in English, events 
   post(e, base({ lang: "en", email: "en+regtest@example.com", plan: "next5" }));
   const en = e.mails.find((m) => m.to === "en+regtest@example.com");
   ["Dear Anna Muster", "Wednesday, 3 March 2027", "The next 5 lessons", "CHF 135.00", "TWINT or bank transfer",
-    "The lessons are taught in English.", "Kids Chess events", "Your QGZ Kids Team"]
+    "The lessons are taught in English.", "Kids Chess event invitations. No advertising.", "Your QGZ Kids Team"]
     .forEach((s) => assert(en.body.includes(s), "EN body: " + s));
   const before = e.mails.length;
   post(e, base({ website: "bot" }));
