@@ -95,3 +95,7 @@
 .scr-siblings__title .ksp-icon { color: var(--ksp-blue); }
 .scr-siblings .ksp-field__hint, .scr-pay .ksp-field__hint { margin: 0; }
 .scr-calc .ksp-result__main:empty::before { content: "–"; }
+
+/* Age: a short number field; out of range (5–12) it turns red with a note */
+.scr .reg-field input.scr-age { max-width: 8rem; }
+.scr .reg-field input.scr-age[aria-invalid="true"] { border-color: #B3261E; box-shadow: 0 0 0 3px rgba(179, 38, 30, .12); color: #B3261E; }
