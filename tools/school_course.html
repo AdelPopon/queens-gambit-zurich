@@ -173,17 +173,7 @@
               </div>
               <div class="reg-field">
                 <label data-for="age">Age <span class="reg-req" aria-hidden="true">*</span></label>
-                <select data-name="age" required>
-                  <option value="">Please choose</option>
-                  <option value="5">5 years</option>
-                  <option value="6">6 years</option>
-                  <option value="7">7 years</option>
-                  <option value="8">8 years</option>
-                  <option value="9">9 years</option>
-                  <option value="10">10 years</option>
-                  <option value="11">11 years</option>
-                  <option value="12">12 years</option>
-                </select>
+<input data-name="age" type="number" inputmode="numeric" min="5" max="12" step="1" autocomplete="off" required class="scr-age">
                 <p class="reg-field__error" data-error-for="age" hidden></p>
               </div>
             </div>
@@ -198,7 +188,8 @@
           <span data-msg="school">Please choose the school.</span>
           <span data-msg="childFirst">Please enter your child's first name.</span>
           <span data-msg="childLast">Please enter your child's last name.</span>
-          <span data-msg="age">Please choose your child's age (5 to 12 years).</span>
+          <span data-msg="age">Please enter your child's age.</span>
+          <span data-msg="ageRange">This age is not suitable for these courses, which are for children aged 5 to 12. Please get in touch at kids@queensgambitzurich.ch and we will help you find a suitable class.</span>
           <span data-msg="parentFirst">Please enter your first name.</span>
           <span data-msg="parentLast">Please enter your last name.</span>
           <span data-msg="email">Please enter a valid email address.</span>

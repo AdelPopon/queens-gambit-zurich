@@ -76,6 +76,9 @@
       var lab = $('[data-for="' + nm + '"]', node); if (lab) lab.setAttribute("for", el.id);
       el.addEventListener("input", renderPrice); el.addEventListener("change", renderPrice);
     });
+    var ageIn = $('[data-name="age"]', node);
+    ageIn.addEventListener("input", function () { checkAge(ageIn, false); });
+    ageIn.addEventListener("blur", function () { checkAge(ageIn, false); });
     $("[data-scr-remove]", node).addEventListener("click", function () { node.remove(); renumber(); renderPrice(); });
     box.appendChild(node);
     renumber(); renderPrice();
@@ -92,7 +95,7 @@
   function readChildren() {
     return childBoxes().map(function (b) {
       return { box: b, first: $('[data-name="first"]', b).value.trim(), last: $('[data-name="last"]', b).value.trim(),
-        age: $('[data-name="age"]', b).value };
+        age: $('[data-name="age"]', b).value.trim() };
     });
   }
 
@@ -170,6 +173,21 @@
   }
 
   /* ----- Validation ----- */
+  // Age 5–12: anything else is marked red at once with a note to get in touch.
+  function ageState(v) {
+    v = String(v).trim();
+    if (!v) return "empty";
+    var n = Number(v);
+    return n % 1 === 0 && n >= 5 && n <= 12 ? "ok" : "range";
+  }
+  function checkAge(input, required) {
+    var st = ageState(input.value), err = $('[data-error-for="age"]', input.closest("[data-scr-child-box]"));
+    var bad = st === "range" || (required && st === "empty");
+    if (bad) { input.setAttribute("aria-invalid", "true"); setError(err, st === "range" ? "ageRange" : "age", true); }
+    else { input.removeAttribute("aria-invalid"); setError(err, "", false); }
+    return !bad;
+  }
+
   function setError(el, key, show) { if (el) { el.textContent = show ? msg(key) : ""; el.hidden = !show; } }
   function checker(scope) {
     var st = { ok: true, firstBad: null };
@@ -188,7 +206,8 @@
       var b = c.box;
       if (!/\p{L}/u.test(c.first)) st.bad($('[data-name="first"]', b), $('[data-error-for="childFirst"]', b), "childFirst");
       if (!/\p{L}/u.test(c.last)) st.bad($('[data-name="last"]', b), $('[data-error-for="childLast"]', b), "childLast");
-      if (!c.age) st.bad($('[data-name="age"]', b), $('[data-error-for="age"]', b), "age");
+      var ageSt = ageState(c.age);
+      if (ageSt !== "ok") st.bad($('[data-name="age"]', b), $('[data-error-for="age"]', b), ageSt === "range" ? "ageRange" : "age");
     });
   }
   function validateStep1() {
