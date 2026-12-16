@@ -82,7 +82,7 @@
     ageIn.addEventListener("change", function () { checkAge(ageIn, false); });
     ageIn.addEventListener("blur", function () { checkAge(ageIn, false); });
     ageIn.addEventListener("input", function () { if (ageIn.getAttribute("aria-invalid") && ageState(ageIn.value) === "ok") checkAge(ageIn, false); });
-    $("[data-scr-remove]", node).addEventListener("click", function () { node.remove(); renumber(); renderPrice(); });
+    $("[data-scr-remove]", node).addEventListener("click", function () { node.remove(); renumber(); renderPrice(); saveDraft(); });
     box.appendChild(node);
     renumber(); renderPrice();
     return node;
@@ -238,7 +238,7 @@
   function names(list) {
     return list.length < 2 ? list[0] : list.slice(0, -1).join(", ") + " " + msg("and") + " " + list[list.length - 1];
   }
-  function goStep2() {
+  function goStep2(quiet) {
     if (!validateStep1()) return;
     course = courses.filter(function (c) { return c.id === schoolSel.value; })[0];
     if (!course) return;
@@ -249,13 +249,16 @@
     stage1.hidden = true; stage2.hidden = false; alertBox.hidden = true;
     $("[data-scr-conditions]").hidden = false;
     renderCourse();
+    saveDraft();
     var card = $("[data-scr-course]");
+    if (quiet === true) return;
     window.scrollTo({ top: card.getBoundingClientRect().top + window.pageYOffset - 90, behavior: "smooth" });
     card.focus({ preventScroll: true });
   }
   function goStep1() {
     stage2.hidden = true; stage1.hidden = false; alertBox.hidden = true;
     $("[data-scr-conditions]").hidden = true;
+    saveDraft();
     if (!closedBox.classList.contains("is-info")) closedBox.hidden = true;
     schoolSel.focus();
   }
@@ -288,6 +291,7 @@
           var wait = res.status === "waitlist";
           $("[data-scr-done-title]").textContent = msg(wait ? "doneTitleWait" : "doneTitle");
           $("[data-scr-done-text]").textContent = msg(wait ? "doneWait" : "done", { children: names(first), isAre: msg(first.length > 1 ? "are" : "is"), email: body.email });
+          clearDraft();
           form.hidden = true; closedBox.hidden = true; done.hidden = false; done.focus();
           window.scrollTo({ top: root.getBoundingClientRect().top + window.pageYOffset - 80, behavior: "smooth" });
           return;
@@ -315,6 +319,49 @@
     $('[data-name="first"]', c1).focus();
   });
 
+  /* ----- Draft: kept while switching language (same tab only) -----
+     The details typed so far are kept in sessionStorage of this browser tab,
+     so the DE/EN switch does not start the form again. Nothing is sent
+     anywhere; the draft is deleted after registering and when the tab is
+     closed. */
+  var DRAFT = "qgz-school-course-draft", restoring = false;
+  function saveDraft() {
+    if (restoring) return;
+    try {
+      var f = form.elements;
+      sessionStorage.setItem(DRAFT, JSON.stringify({
+        school: schoolSel.value, stage: stage2.hidden ? 1 : 2, plan: plan(), terms: f.terms.checked,
+        parentFirst: f.parentFirst.value, parentLast: f.parentLast.value, email: f.email.value, phone: f.phone.value,
+        children: readChildren().map(function (c) { return { first: c.first, last: c.last, age: c.age }; })
+      }));
+    } catch (e) { /* storage unavailable: the form still works */ }
+  }
+  function clearDraft() { try { sessionStorage.removeItem(DRAFT); } catch (e) {} }
+  function restoreDraft() {
+    var d = null;
+    try { d = JSON.parse(sessionStorage.getItem(DRAFT) || "null"); } catch (e) {}
+    if (!d) return;
+    restoring = true;
+    var f = form.elements;
+    if (d.school && courses.some(function (c) { return c.id === d.school; })) schoolSel.value = d.school;
+    ["parentFirst", "parentLast", "email", "phone"].forEach(function (k) { if (d[k]) f[k].value = d[k]; });
+    (d.children || []).forEach(function (c, i) {
+      var box = i === 0 ? childBoxes()[0] : addChild(moreBox);
+      if (!box) return;
+      $('[data-name="first"]', box).value = c.first || "";
+      $('[data-name="last"]', box).value = c.last || "";
+      $('[data-name="age"]', box).value = c.age || "";
+    });
+    var r = d.plan && $('input[name="plan"][value="' + d.plan + '"]');
+    if (r) r.checked = true;
+    f.terms.checked = !!d.terms;
+    restoring = false;
+    if (d.stage === 2 && validateStep1()) goStep2(true);
+    else renderPrice();
+  }
+  form.addEventListener("input", saveDraft);
+  form.addEventListener("change", saveDraft);
+
   /* ----- Load the open courses ----- */
   function preselect() {
     var q = new URLSearchParams(location.search);
@@ -336,6 +383,7 @@
         if (keep && courses.some(function (c) { return c.id === keep; })) schoolSel.value = keep;
         if (course) course = courses.filter(function (c) { return c.id === course.id; })[0] || null;
         loading.hidden = true; form.hidden = false;
+        if (!course) restoreDraft();
       })
       .catch(function () { showClosed("network"); });
   }
