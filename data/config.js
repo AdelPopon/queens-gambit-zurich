@@ -52,6 +52,16 @@ window.QGZ_CONFIG = {
   // null = the button opens an email to info@ instead.
   volunteer: { endpoint: "https://script.google.com/macros/s/AKfycbwC0YVpC1ig585ggrkCbzkhqbLcY058T1qGvna3DVaGTF1tjH-Xbh8_8Apw9x9mke_J/exec" },
 
+  // QGZ Kids school courses (registration/school-courses, Sheet "QGZ Kids –
+  // School Courses"). Separate script and Sheet from WINZ, Zollikon and the
+  // newsletter. The page /kids/kurs/<id>/ reads the lesson dates from it.
+  // While endpoint is null the page shows "Registration opens soon".
+  // Setup: registration/school-courses/README.md
+  schoolCourses: {
+    endpoint: "https://script.google.com/macros/s/AKfycbyEIKNQQss5XgGF4-H3ZX51FR13mqSJpldF_nvcPvDsUuEegsH5yLCnh74kitM4iBXOow/exec",
+    open: true
+  },
+
   // Kids Chess workshop registration (Zollikon Kids Chess, /kids/zollikon/).
   // The URL of the deployed Kids Chess Apps Script web app ("…/exec"), a
   // separate script and Sheet from the WINZ registration above. Like that
@@ -59,16 +69,6 @@ window.QGZ_CONFIG = {
   // are full, but never returns stored data. While it is null, the
   // registration page shows no form and the Kids Chess "Register" button
   // keeps its fallback. Setup: registration/kids-chess/README.md
-  // QGZ Kids school courses (registration/school-courses, Sheet "QGZ Kids –
-  // School Courses"). Separate script and Sheet from WINZ, Zollikon and the
-  // newsletter. The page /kids/kurs/<id>/ reads the lesson dates from it.
-  // While endpoint is null the page shows "Registration opens soon".
-  // Setup: registration/school-courses/README.md
-  schoolCourses: {
-    endpoint: null,
-    open: true
-  },
-
   kidsChess: {
     endpoint: "https://script.google.com/macros/s/AKfycbx6P4P_y_yHfGL5wGcaEjloJhFeifZsG_-OL1BXsmbYlqFBGk5rZOfVUz3WwWRLDLev/exec",
     page: { en: "/en/kids/zollikon/", de: "/kids/zollikon/" },
