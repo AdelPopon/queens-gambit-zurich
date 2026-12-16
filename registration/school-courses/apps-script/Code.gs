@@ -453,6 +453,17 @@ function dateLong_(iso, lang) {
   return lang === 'de' ? weekday_(iso, lang) + ', ' + p[2] + '. ' + MONTHS.de[p[1] - 1] + ' ' + p[0]
     : weekday_(iso, lang) + ', ' + p[2] + ' ' + MONTHS.en[p[1] - 1] + ' ' + p[0];
 }
+// Lesson dates grouped by month, one line each: "March: 3, 10, 17" / "März: 3., 10., 17."
+function datesByMonth_(list, lang) {
+  var out = [], cur = null;
+  list.forEach(function (iso) {
+    var p = iso.split('-').map(Number), key = p[0] + '-' + p[1], day = lang === 'de' ? p[2] + '.' : String(p[2]);
+    if (!cur || cur.key !== key) { cur = { key: key, month: MONTHS[lang][p[1] - 1], days: [] }; out.push(cur); }
+    cur.days.push(day);
+  });
+  return out;
+}
+
 function dateShort_(iso, lang) {
   var p = iso.split('-').map(Number);
   return lang === 'de' ? p[2] + '.' + p[1] + '.' : p[2] + ' ' + MONTHS.en[p[1] - 1].slice(0, 3);
@@ -547,7 +558,12 @@ function sendConfirmation_(r) {
     email: SETTINGS.REPLY_TO, min: c.min || 5, n: r.lessons.length, isAre: firstNames.length > 1 ? t.are : t.is };
   var when = weekday_(r.lessons[0], lang) + ', ' + c.time;
   var planText = fill_(t.plan[r.plan], vars);
-  var dates = r.lessons.map(function (d) { return dateShort_(d, lang); }).join(', ');
+  var months = datesByMonth_(r.lessons, lang);
+  var dates = '\n  ' + months.map(function (m) { return m.month + ': ' + m.days.join(', '); }).join('\n  ');
+  var datesHtml = months.map(function (m) {
+    return '<span style="display:inline-block;min-width:5.6em;font-weight:bold">' + esc_(m.month) + '</span>' + esc_(m.days.join(', '));
+  }).join('<br>');
+  datesHtml = '<div style="line-height:1.75">' + datesHtml + '</div>';
   var lines = r.children.map(function (x, i) {
     var q = r.quote.children[i];
     return fill_(t.perChild, { child: x.first, n: r.lessons.length, per: chf_(q.perLesson), total: chf_(q.total) }) + (q.sibling ? t.sibling : '');
@@ -577,7 +593,7 @@ function sendConfirmation_(r) {
     (c.room ? row_(t.where, esc_(c.room)) : '') +
     row_(t.lessons, esc_(planText)) +
     row_(t.first, '<strong>' + esc_(dateLong_(r.lessons[0], lang)) + '</strong>') +
-    row_(t.dates, esc_(dates)) +
+    row_(t.dates, datesHtml) +
     (showPrice ? row_(t.total, '<strong>' + esc_(chf_(r.quote.payable)) + '</strong><br><span style="color:#4E5470;font-size:13px">' +
       lines.map(esc_).join('<br>') + (r.earlier > 0 ? '<br>' + esc_(t.extraSibling) : '') + '</span>') : '') +
     row_(t.reference, esc_(r.familyId)) +
