@@ -1,0 +1,272 @@
+<!-- Source of the QGZ Kids school course registration pages (English).
+     tools/build.py inserts it into /en/kids/course/<id>/ and, translated with
+     i18n/de.json (kids_strings: formal "Sie"), into /kids/kurs/<id>/.
+     The title and the facts come from SCHOOL_COURSE_PAGES in tools/build.py;
+     lesson dates, open/closed and price rules from the school course Apps
+     Script (data/config.js → schoolCourses.endpoint, Courses tab of the
+     Sheet). Prices: js/kids-parents.js. Behaviour: js/school-course.js. -->
+  <section class="section kreg scr" id="top-of-page" aria-labelledby="kreg-title" data-scr data-course-id="{course_id}">
+    <div class="container kreg__inner">
+      <header class="kreg__head">
+        <p class="eyebrow">Kids Chess · Course at school</p>
+        <h1 class="kreg__title" id="kreg-title"><!--TITLE--></h1>
+        <p class="kreg__lead">A weekly chess course for children in classes 1 to 6, at school, with QGZ Kids. Register your child here.</p>
+<!--FACTS-->
+      </header>
+
+      <section class="scr-prices" aria-labelledby="scr-prices-title" data-scr-prices>
+        <h2 class="kreg-inc__title" id="scr-prices-title">Prices</h2>
+        <div class="kreg-inc__grid">
+          <div class="kreg-inc__card">
+            <h3>CHF 27 per lesson</h3>
+            <p>You choose how many lessons, at least 5.</p>
+          </div>
+          <div class="kreg-inc__card kreg-inc__card--package">
+            <h3>10% discount</h3>
+            <p>When you book all lessons until the end of the school year.</p>
+          </div>
+          <div class="kreg-inc__card">
+            <h3>5% sibling discount</h3>
+            <p>For the second and each further child of the same family.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="kreg__panel" data-scr-panel>
+        <noscript><p class="reg-form__alert">Please enable JavaScript to register, or email kids@queensgambitzurich.ch.</p></noscript>
+        <p class="reg-form__alert kreg__closed" data-scr-closed hidden></p>
+        <p class="scr-loading" data-scr-loading>Loading the course dates…</p>
+
+        <form class="reg-form kreg-form" data-scr-form novalidate hidden>
+          <fieldset class="kreg-step">
+            <legend class="kreg-step__title"><span class="kreg-step__num" aria-hidden="true">1</span>Lessons <span class="reg-req" aria-hidden="true">*</span></legend>
+            <div class="reg-field scr-first">
+              <label for="scr-first">First lesson</label>
+              <select id="scr-first" name="firstLesson" data-scr-first></select>
+            </div>
+            <div class="scr-plans" role="radiogroup" aria-label="How many lessons" aria-describedby="scr-plan-error">
+              <label class="scr-plan" data-scr-plan-year>
+                <input type="radio" name="plan" value="year" checked>
+                <span class="scr-plan__body">
+                  <span class="scr-plan__title">Until the end of the school year <span class="scr-badge">−10%</span></span>
+                  <span class="scr-plan__hint" data-scr-year-hint></span>
+                </span>
+              </label>
+              <label class="scr-plan" data-scr-plan-lessons>
+                <input type="radio" name="plan" value="lessons">
+                <span class="scr-plan__body">
+                  <span class="scr-plan__title">A shorter period</span>
+                  <span class="scr-plan__hint" data-scr-lessons-hint></span>
+                  <span class="scr-stepper" data-scr-stepper hidden>
+                    <button type="button" class="scr-stepper__btn" data-scr-step="-1" aria-label="One lesson less">−</button>
+                    <input type="number" inputmode="numeric" name="lessons" data-scr-lessons aria-label="Number of lessons" min="5" step="1">
+                    <button type="button" class="scr-stepper__btn" data-scr-step="1" aria-label="One lesson more">+</button>
+                    <span class="scr-stepper__unit">lessons</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <p class="reg-field__error" id="scr-plan-error" data-error-for="lessons" hidden></p>
+            <div class="scr-dates" aria-live="polite">
+              <p class="scr-dates__title">Lesson dates for this booking</p>
+              <ul class="scr-dates__list" data-scr-dates></ul>
+            </div>
+          </fieldset>
+
+          <fieldset class="kreg-step">
+            <legend class="kreg-step__title"><span class="kreg-step__num" aria-hidden="true">2</span>Your child</legend>
+            <div class="scr-children" data-scr-children></div>
+            <button type="button" class="btn btn--ghost scr-add" data-scr-add>+ Add a brother or sister</button>
+            <p class="kreg-step__hint">Brothers and sisters get a 5% discount, also when registered later.</p>
+          </fieldset>
+
+          <div class="kreg-summary scr-summary" data-scr-summary aria-live="polite" hidden>
+            <p class="kreg-summary__total" data-scr-total></p>
+            <ul class="kreg-summary__inc" data-scr-lines></ul>
+            <p class="scr-summary__saving" data-scr-saving hidden></p>
+          </div>
+
+          <fieldset class="kreg-step">
+            <legend class="kreg-step__title"><span class="kreg-step__num" aria-hidden="true">3</span>Parent or guardian</legend>
+            <div class="kreg-grid">
+              <div class="reg-field">
+                <label for="scr-parent-first">First name <span class="reg-req" aria-hidden="true">*</span></label>
+                <input id="scr-parent-first" name="parentFirst" type="text" maxlength="60" autocomplete="given-name" required aria-describedby="scr-parent-first-error">
+                <p class="reg-field__error" id="scr-parent-first-error" data-error-for="parentFirst" hidden></p>
+              </div>
+              <div class="reg-field">
+                <label for="scr-parent-last">Last name <span class="reg-req" aria-hidden="true">*</span></label>
+                <input id="scr-parent-last" name="parentLast" type="text" maxlength="60" autocomplete="family-name" required aria-describedby="scr-parent-last-error">
+                <p class="reg-field__error" id="scr-parent-last-error" data-error-for="parentLast" hidden></p>
+              </div>
+              <div class="reg-field">
+                <label for="scr-email">Email address <span class="reg-req" aria-hidden="true">*</span></label>
+                <input id="scr-email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required aria-describedby="scr-email-error">
+                <p class="reg-field__error" id="scr-email-error" data-error-for="email" hidden></p>
+              </div>
+              <div class="reg-field">
+                <label for="scr-phone">Phone number <span class="reg-req" aria-hidden="true">*</span></label>
+                <input id="scr-phone" name="phone" type="tel" maxlength="25" autocomplete="tel" inputmode="tel" required aria-describedby="scr-phone-error">
+                <p class="reg-field__error" id="scr-phone-error" data-error-for="phone" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Spam protection: real visitors never see or fill this field -->
+          <div class="reg-form__hp" aria-hidden="true">
+            <label for="scr-website">Website</label>
+            <input id="scr-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <fieldset class="kreg-step">
+            <legend class="kreg-step__title"><span class="kreg-step__num" aria-hidden="true">4</span>Photos and message</legend>
+            <div class="reg-field kreg-choice" role="radiogroup" aria-labelledby="scr-photo-label" aria-describedby="scr-photo-hint scr-photo-error">
+              <p class="kreg-choice__label" id="scr-photo-label">Photo consent <span class="reg-req" aria-hidden="true">*</span></p>
+              <p class="kreg-step__hint" id="scr-photo-hint">We may take photos during the lessons. Children's faces will never be identifiable on public social media.</p>
+              <div class="kreg-choice__options">
+                <label class="kreg-pill"><input type="radio" name="photo" value="yes" required><span>Yes, I consent</span></label>
+                <label class="kreg-pill"><input type="radio" name="photo" value="no"><span>No, I do not consent</span></label>
+              </div>
+              <p class="reg-field__error" id="scr-photo-error" data-error-for="photo" hidden></p>
+            </div>
+            <div class="reg-field">
+              <label for="scr-notes">Message <span class="reg-optional">(optional)</span></label>
+              <textarea id="scr-notes" name="notes" rows="3" maxlength="1000"></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset class="kreg-step kreg-step--consent">
+            <legend class="kreg-step__title"><span class="kreg-step__num" aria-hidden="true">5</span>Consent</legend>
+            <div class="reg-field reg-field--check">
+              <input id="scr-terms" name="terms" type="checkbox" required aria-describedby="scr-terms-error">
+              <label for="scr-terms">I have read the <a href="#conditions">course conditions</a> and agree to them. <span class="reg-req" aria-hidden="true">*</span></label>
+              <p class="reg-field__error" id="scr-terms-error" data-error-for="terms" hidden></p>
+            </div>
+            <p class="reg-form__privacy">We use these details only to organise the course, send the invoice and contact you about it. They are stored in Google Sheets and deleted no later than three months after the last lesson.</p>
+            <div class="reg-field reg-field--check">
+              <input id="scr-consent" name="consent" type="checkbox" required aria-describedby="scr-consent-error">
+              <label for="scr-consent">I agree to the processing of these details as described in the <a data-link="privacy" href="/en/privacy/" target="_blank" rel="noopener">Privacy Policy</a>. <span class="reg-req" aria-hidden="true">*</span></label>
+              <p class="reg-field__error" id="scr-consent-error" data-error-for="consent" hidden></p>
+            </div>
+            <div class="reg-field reg-field--check">
+              <input id="scr-marketing" name="marketing" type="checkbox">
+              <label for="scr-marketing"><span class="reg-optional">Optional:</span> I would like to receive emails about future QGZ Kids courses, workshops and camps.</label>
+            </div>
+          </fieldset>
+
+          <p class="kreg-paynote">After registering you will receive the invoice by email, payable by TWINT or bank transfer. The course takes place with at least 5 children. If it does not take place, there is no cost to you.</p>
+          <p class="kreg-total" data-scr-total-line aria-live="polite" hidden></p>
+          <p class="reg-form__alert" role="alert" tabindex="-1" data-scr-alert hidden></p>
+          <button class="btn btn--primary reg-form__submit kreg-form__submit" type="submit" data-scr-submit>Register</button>
+          <p class="reg-form__note"><span aria-hidden="true">*</span> Required field</p>
+        </form>
+
+        <div class="reg-done kreg-done" tabindex="-1" data-scr-success hidden>
+          <p class="kreg-done__badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+          <h2 class="kreg-done__title" data-scr-done-title></h2>
+          <p data-scr-done-text></p>
+          <button class="btn btn--ghost" type="button" data-scr-another>Register another child</button>
+        </div>
+
+        <template data-scr-child>
+          <div class="scr-child" data-scr-child-box>
+            <div class="scr-child__head">
+              <p class="scr-child__title" data-scr-child-title></p>
+              <button type="button" class="scr-child__remove" data-scr-remove>Remove</button>
+            </div>
+            <div class="kreg-grid">
+              <div class="reg-field">
+                <label data-for="first">First name <span class="reg-req" aria-hidden="true">*</span></label>
+                <input data-name="first" type="text" maxlength="60" autocomplete="off" required>
+                <p class="reg-field__error" data-error-for="childFirst" hidden></p>
+              </div>
+              <div class="reg-field">
+                <label data-for="last">Last name <span class="reg-req" aria-hidden="true">*</span></label>
+                <input data-name="last" type="text" maxlength="60" autocomplete="off" required>
+                <p class="reg-field__error" data-error-for="childLast" hidden></p>
+              </div>
+              <div class="reg-field">
+                <label data-for="cls">Class <span class="reg-req" aria-hidden="true">*</span></label>
+                <select data-name="cls" required>
+                  <option value="">Please choose</option>
+                  <option value="1">1st grade</option>
+                  <option value="2">2nd grade</option>
+                  <option value="3">3rd grade</option>
+                  <option value="4">4th grade</option>
+                  <option value="5">5th grade</option>
+                  <option value="6">6th grade</option>
+                </select>
+                <p class="reg-field__error" data-error-for="class" hidden></p>
+              </div>
+            </div>
+            <div class="reg-field kreg-choice" role="radiogroup">
+              <p class="kreg-choice__label">Chess experience <span class="reg-req" aria-hidden="true">*</span></p>
+              <div class="kreg-choice__options">
+                <label class="kreg-pill"><input type="radio" data-name="experience" value="never"><span>Never played before</span></label>
+                <label class="kreg-pill"><input type="radio" data-name="experience" value="beginner"><span>Beginner</span></label>
+                <label class="kreg-pill"><input type="radio" data-name="experience" value="basic"><span>Knows the basic rules</span></label>
+                <label class="kreg-pill"><input type="radio" data-name="experience" value="regular"><span>Plays regularly</span></label>
+              </div>
+              <p class="reg-field__error" data-error-for="experience" hidden></p>
+            </div>
+          </div>
+        </template>
+
+        <template data-scr-messages>
+          <span data-msg="child1">Child</span>
+          <span data-msg="childN">Child {n}</span>
+          <span data-msg="childFirst">Please enter your child's first name.</span>
+          <span data-msg="childLast">Please enter your child's last name.</span>
+          <span data-msg="class">Please choose the class (1st to 6th grade).</span>
+          <span data-msg="experience">Please choose your child's chess experience.</span>
+          <span data-msg="parentFirst">Please enter your first name.</span>
+          <span data-msg="parentLast">Please enter your last name.</span>
+          <span data-msg="email">Please enter a valid email address.</span>
+          <span data-msg="phone">Please enter a phone number we can reach you on.</span>
+          <span data-msg="photo">Please choose whether you consent to photos.</span>
+          <span data-msg="terms">Please accept the course conditions to register.</span>
+          <span data-msg="consent">Please agree to the Privacy Policy to register.</span>
+          <span data-msg="lessons">Please choose between {min} and {max} lessons, or book until the end of the school year.</span>
+          <span data-msg="yearHint">{n} lessons · {from} to {to}</span>
+          <span data-msg="lessonsHint">At least {min} lessons, starting with the first lesson</span>
+          <span data-msg="lessonsShort">Fewer than {min} lessons are left: please book until the end of the school year.</span>
+          <span data-msg="total">Total: {price}</span>
+          <span data-msg="totalShort">{n} lessons · {price}</span>
+          <span data-msg="line">{child}: {n} × {per} = {price}</span>
+          <span data-msg="siblingNote">(sibling discount)</span>
+          <span data-msg="saving">You save {saving} compared with the full price of {full}.</span>
+          <span data-msg="noPrice">{n} lessons. The price will follow with the invoice.</span>
+          <span data-msg="doneTitle">Registration received</span>
+          <span data-msg="done">Thank you. {children} {isAre} registered. We have sent a confirmation to {email}. You will receive the invoice by email in the next few days. If the confirmation does not arrive within a few minutes, please check your spam folder.</span>
+          <span data-msg="doneTitleWait">On the waiting list</span>
+          <span data-msg="doneWait">Thank you. The course is currently full, so {children} {isAre} on the waiting list. We have sent a confirmation to {email} and will contact you as soon as a place becomes available.</span>
+          <span data-msg="is">is</span>
+          <span data-msg="are">are</span>
+          <span data-msg="and">and</span>
+          <span data-msg="full">The course is currently full. You can still register: your child will be put on the waiting list.</span>
+          <span data-msg="price">The prices have just been updated. Please check the total and submit again.</span>
+          <span data-msg="sending">Sending…</span>
+          <span data-msg="duplicate">This child is already registered with this email address. To change the registration, please email kids@queensgambitzurich.ch.</span>
+          <span data-msg="closed">Registration for this course is not open at the moment. Questions: kids@queensgambitzurich.ch</span>
+          <span data-msg="soon">Registration opens soon. Questions: kids@queensgambitzurich.ch</span>
+          <span data-msg="rate">Too many attempts. Please wait a few minutes and try again.</span>
+          <span data-msg="server">The registration could not be saved. Please try again later or email kids@queensgambitzurich.ch.</span>
+          <span data-msg="network">We could not reach the registration service. Please check your connection and try again, or email kids@queensgambitzurich.ch.</span>
+          <span data-msg="invalid">Please check the highlighted fields.</span>
+        </template>
+      </div>
+
+      <section class="scr-conditions" id="conditions" aria-labelledby="scr-cond-title">
+        <h2 class="kreg-inc__title" id="scr-cond-title">Course conditions</h2>
+        <ul>
+          <li>The registration is binding for the lessons booked. You choose the first lesson and either all lessons until the end of the school year (10% discount) or at least 5 lessons in a row.</li>
+          <li>You can register at any time during the school year, also after the course has started.</li>
+          <li>After registering you receive the invoice by email. It can be paid by TWINT or bank transfer.</li>
+          <li>The course takes place with at least 5 children. If it does not take place, there is no cost to you and any amount already paid is refunded in full.</li>
+          <li>Lessons that QGZ Kids cancels are refunded or made up.</li>
+          <li>Lessons that your child misses are not refunded. A refund for the remaining lessons is possible only for reasons beyond your control, such as a longer illness, an accident or a move, on presentation of a certificate or proof.</li>
+          <li>The sibling discount of 5% applies to the second and each further child of the same family registered for the course.</li>
+        </ul>
+      </section>
+    </div>
+  </section>

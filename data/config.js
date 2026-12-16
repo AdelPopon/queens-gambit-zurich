@@ -59,6 +59,16 @@ window.QGZ_CONFIG = {
   // are full, but never returns stored data. While it is null, the
   // registration page shows no form and the Kids Chess "Register" button
   // keeps its fallback. Setup: registration/kids-chess/README.md
+  // QGZ Kids school courses (registration/school-courses, Sheet "QGZ Kids –
+  // School Courses"). Separate script and Sheet from WINZ, Zollikon and the
+  // newsletter. The page /kids/kurs/<id>/ reads the lesson dates from it.
+  // While endpoint is null the page shows "Registration opens soon".
+  // Setup: registration/school-courses/README.md
+  schoolCourses: {
+    endpoint: null,
+    open: true
+  },
+
   kidsChess: {
     endpoint: "https://script.google.com/macros/s/AKfycbx6P4P_y_yHfGL5wGcaEjloJhFeifZsG_-OL1BXsmbYlqFBGk5rZOfVUz3WwWRLDLev/exec",
     page: { en: "/en/kids/zollikon/", de: "/kids/zollikon/" },

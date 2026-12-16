@@ -707,6 +707,64 @@ PARENT_PAGES = {
 }
 
 
+# QGZ Kids school courses: /kids/kurs/<id>/ (DE) and /en/kids/course/<id>/ (EN).
+# One page per school, shared by link and QR code (flyer): noindex, not in the
+# sitemap. Source tools/school_course.html, script js/school-course.js (prices
+# with js/kids-parents.js), styles css/school-course.css. The id must be the
+# Course ID in the Courses tab of the Sheet (registration/school-courses).
+SCHOOL_COURSE_PAGES = {
+    "rssz": {
+        "school": "Rudolf Steiner Schule Zürich",
+        "en": {"slug": "en/kids/course/rssz", "title": "Chess at Rudolf Steiner Schule Zürich",
+               "description": "Kids Chess course at Rudolf Steiner Schule Zürich for classes 1 to 6: Wednesdays 13:30–14:30 from 3 March 2027. Registration for parents.",
+               "facts": [("When", "Wednesdays, 13:30–14:30"), ("Where", "Room 4"), ("Start", "3 March 2027"), ("For", "Classes 1–6")]},
+        "de": {"slug": "kids/kurs/rssz", "title": "Schach an der Rudolf Steiner Schule Zürich",
+               "description": "Kids-Chess-Kurs an der Rudolf Steiner Schule Zürich für die 1. bis 6. Klasse: mittwochs 13:30–14:30 ab 3. März 2027. Anmeldung für Eltern.",
+               "facts": [("Wann", "Mittwochs, 13:30–14:30"), ("Wo", "Raum 4"), ("Start", "3. März 2027"), ("Für", "1.–6. Klasse")]},
+    },
+}
+
+
+def school_course_pages(home_html, lang):
+    styles, scripts, header, footer = shell(home_html, lang, ("kids-registration", "school-course"))
+    v = re.search(r"\?v=([0-9-]+)", home_html).group(1)
+    scripts += f'\n<script src="/js/kids-parents.js?v={v}"></script>\n<script src="/js/school-course.js?v={v}"></script>'
+    src = (ROOT / "tools" / "school_course.html").read_text()
+    src = re.sub(r"^<!--.*?-->\n", "", src, count=1, flags=re.S)       # source note
+    if lang == "de":
+        data = json.loads((ROOT / "i18n" / "de.json").read_text())
+        src, missing = translate_html(src, {**data["strings"], **data.get("kids_strings", {})}, set(data["_keep"]))
+        if missing:
+            sys.exit("Missing German translations in i18n/de.json (tools/school_course.html):\n  - " + "\n  - ".join(missing))
+        src = src.replace('href="/en/privacy/"', 'href="/datenschutz/"')
+    template = KIDS_PAGE.replace("(Kids Chess registration page) from tools/kids_registration.html",
+                                 "(QGZ Kids school course registration) from tools/school_course.html"
+                                 ).replace('<meta name="robots" content="index, follow">',
+                                           '<meta name="robots" content="noindex, nofollow">')
+    assert "noindex, nofollow" in template
+    template = template.replace("/assets/brand/qgz-social-1200x630.jpg", "/assets/brand/qgz-kids-social-1200x630.jpg")
+    for cid, cfg in SCHOOL_COURSE_PAGES.items():
+        meta = cfg[lang]
+        en_slug, de_slug = cfg["en"]["slug"], cfg["de"]["slug"]
+        hdr = set_lang_switch(header, lang, f"/{en_slug}/", f"/{de_slug}/")
+        hdr = hdr.replace('<header class="site-header" id="top">', '<header class="site-header is-kids" id="top">', 1)
+        hdr = hdr.replace('<img class="brand__logo" src="/assets/brand/qgz-logo.png" alt=""',
+                          '<img class="brand__logo" src="/assets/brand/qgz-logo.png" alt="" hidden', 1)
+        hdr = hdr.replace('<span class="brand__kids" aria-hidden="true" hidden>', '<span class="brand__kids" aria-hidden="true">', 1)
+        facts = "        <dl class=\"kreg__facts\">\n" + "".join(
+            f"          <div><dt>{_html.escape(k)}</dt><dd>{_html.escape(val)}</dd></div>\n" for k, val in meta["facts"]) + "        </dl>"
+        content = (src.rstrip().replace("{course_id}", cid)
+                   .replace("<!--TITLE-->", _html.escape(meta["title"])).replace("<!--FACTS-->", facts))
+        page = template.format(
+            lang=lang, site=SITE, slug=meta["slug"], en_slug=en_slug, de_slug=de_slug,
+            title=meta["title"], description=meta["description"],
+            og_locale="de_CH" if lang == "de" else "en_GB", event_ld="",
+            header=hdr, footer=footer, styles=styles, scripts=scripts, content=content)
+        out = ROOT / meta["slug"] / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(page)
+
+
 # QGZ Chess Puzzles: /aufgaben/ (DE) and /en/puzzles/ (EN). Public and in the
 # sitemap. Source tools/puzzles.html, exercises data/puzzles.json (checked by
 # tools/validate_puzzles.js on every build), editor tools/puzzle-editor.html.
@@ -994,6 +1052,8 @@ if __name__ == "__main__":
     school_pages(de_html, "de")
     parent_pages(en_html, "en")
     parent_pages(de_html, "de")
+    school_course_pages(en_html, "en")
+    school_course_pages(de_html, "de")
     validate_puzzles()
     puzzle_editor()
     puzzle_pages(en_html, "en")

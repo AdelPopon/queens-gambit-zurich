@@ -1,0 +1,71 @@
+/* ==========================================================================
+   QGZ Kids · School course registration page (/kids/kurs/<id>/)
+   Loaded after css/kids-registration.css (header, facts, panel, steps, form
+   fields). Only what this page adds: lesson plans, dates, children blocks.
+   ========================================================================== */
+
+.scr .kreg__inner { max-width: 820px; }
+.scr .kreg__facts { grid-template-columns: 1fr 1fr; }
+.scr .kreg__facts > div:nth-child(2) { grid-column: auto; }
+@media (min-width: 720px) { .scr .kreg__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.scr-loading { margin: 0; color: var(--muted); }
+.kreg__closed.is-info { background: var(--kids-yellow-soft); border-color: #FDE68A; color: var(--ink, #202334); }
+
+/* Prices and conditions */
+.scr-prices .kreg-inc__card p, .scr-conditions p { margin: 0; color: var(--muted); }
+.scr-conditions ul { margin: .6rem 0 0; padding-left: 1.2rem; display: grid; gap: .45rem; color: var(--muted); }
+.scr-conditions { scroll-margin-top: 90px; }
+
+/* First lesson */
+.scr-first select { max-width: 22rem; }
+
+/* Plans */
+.scr-plans { display: grid; gap: .7rem; }
+@media (min-width: 640px) { .scr-plans { grid-template-columns: 1fr 1fr; } }
+.scr-plan {
+  position: relative; display: flex; gap: .7rem; align-items: flex-start; cursor: pointer;
+  padding: 1rem 1.1rem; border-radius: 16px; background: #fff;
+  border: 1.5px solid rgba(57, 73, 171, .18); transition: border-color .15s, box-shadow .15s;
+}
+.scr-plan:has(input:checked) { border-color: #0070B4; box-shadow: 0 0 0 3px rgba(0, 112, 180, .12); }
+.scr-plan:has(input:disabled) { opacity: .55; cursor: not-allowed; }
+.scr-plan input { margin-top: .25rem; accent-color: #0070B4; }
+.scr-plan__body { display: grid; gap: .3rem; min-width: 0; }
+.scr-plan__title { font-weight: 700; }
+.scr-plan__hint { font-size: .92rem; color: var(--muted); }
+.scr-badge {
+  display: inline-block; margin-left: .3rem; padding: .05rem .45rem; border-radius: 99px;
+  background: var(--kids-yellow-strong); color: #202334; font-size: .8rem; font-weight: 700; vertical-align: .1em;
+}
+.scr-stepper { display: inline-flex; align-items: center; gap: .4rem; margin-top: .3rem; }
+.scr-stepper input { width: 4.2rem; text-align: center; padding: .45rem .3rem; }
+.scr-stepper__btn {
+  width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid rgba(57, 73, 171, .25);
+  background: #fff; font-size: 1.15rem; line-height: 1; cursor: pointer; color: #0070B4;
+}
+.scr-stepper__unit { color: var(--muted); font-size: .92rem; }
+
+/* Dates of the booking */
+.scr-dates__title { margin: 0 0 .4rem; font-size: .92rem; color: var(--muted); font-weight: 600; }
+.scr-dates__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.scr-dates__list li {
+  padding: .25rem .6rem; border-radius: 99px; background: #EAF3FF; color: #0F3D6E; font-size: .88rem; font-weight: 600;
+}
+.scr-dates__list li.is-off { background: transparent; color: var(--muted); text-decoration: line-through; font-weight: 400; border: 1px dashed rgba(57, 73, 171, .25); }
+
+/* Children */
+.scr-children { display: grid; gap: 1rem; }
+.scr-child {
+  display: grid; gap: .9rem; padding: 1rem 1.1rem; border-radius: 16px;
+  background: rgba(255, 255, 255, .7); border: 1px solid rgba(57, 73, 171, .14);
+}
+.scr-child__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.scr-child__title { margin: 0; font-weight: 700; }
+.scr-child__remove { background: none; border: 0; color: #8C1D18; text-decoration: underline; cursor: pointer; font: inherit; font-size: .9rem; }
+.scr-add { justify-self: start; }
+.scr .kreg-grid select { width: 100%; }
+
+/* Summary */
+.scr-summary { margin-top: -.5rem; }
+.scr-summary__saving { margin: .4rem 0 0; color: #0F5C2E; font-weight: 600; font-size: .95rem; }
