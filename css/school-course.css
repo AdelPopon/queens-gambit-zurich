@@ -1,13 +1,35 @@
 /* ==========================================================================
-   QGZ Kids · School course registration page (/kids/kurs/<id>/)
+   QGZ Kids · School course registration page (/kids/kurs/, /en/kids/course/)
    Loaded after css/kids-registration.css (header, facts, panel, steps, form
    fields). Only what this page adds: lesson plans, dates, children blocks.
    ========================================================================== */
 
 .scr .kreg__inner { max-width: 820px; }
-.scr .kreg__facts { grid-template-columns: 1fr 1fr; }
-.scr .kreg__facts > div:nth-child(2) { grid-column: auto; }
-@media (min-width: 720px) { .scr .kreg__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Steps */
+.scr-stage { display: grid; gap: inherit; }
+.scr-stage[hidden] { display: none; }
+.kreg-form .scr-stage { gap: 1.6rem; }
+
+/* Step 2: the school's course */
+.scr-course {
+  display: grid; gap: .8rem; padding: 1.2rem 1.25rem; border-radius: 18px;
+  background: #EAF3FF; border: 1px solid rgba(0, 112, 180, .18); outline: none;
+}
+.scr-course__kicker { margin: 0; font-size: .85rem; font-weight: 700; color: #0070B4; }
+.scr-course__school { margin: 0; font-size: clamp(1.25rem, 3.5vw, 1.6rem); line-height: 1.2; }
+.scr .scr-course__facts { margin: 0; grid-template-columns: 1fr 1fr; }
+.scr .scr-course__facts > div:nth-child(2) { grid-column: auto; }
+@media (min-width: 720px) { .scr .scr-course__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.scr-course .scr-dates__list li { background: #fff; }
+.scr-recap {
+  display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: baseline; justify-content: space-between;
+  padding: .75rem 1rem; border-radius: 14px; background: rgba(255, 255, 255, .7); border: 1px solid rgba(57, 73, 171, .14);
+}
+.scr-recap__text { margin: 0; color: var(--muted); font-size: .95rem; min-width: 0; overflow-wrap: anywhere; }
+.scr-recap__edit { background: none; border: 0; padding: 0; color: #0070B4; text-decoration: underline; cursor: pointer; font: inherit; font-size: .95rem; }
+.scr-plan__price { font-weight: 700; color: #0F3D6E; }
+.scr-plan[hidden] { display: none; }
 
 .scr-loading { margin: 0; color: var(--muted); }
 .kreg__closed.is-info { background: var(--kids-yellow-soft); border-color: #FDE68A; color: var(--ink, #202334); }
@@ -17,8 +39,8 @@
 .scr-conditions ul { margin: .6rem 0 0; padding-left: 1.2rem; display: grid; gap: .45rem; color: var(--muted); }
 .scr-conditions { scroll-margin-top: 90px; }
 
-/* First lesson */
-.scr-first select { max-width: 22rem; }
+/* School */
+#scr-school { max-width: 28rem; width: 100%; }
 
 /* Plans */
 .scr-plans { display: grid; gap: .7rem; }
@@ -38,14 +60,6 @@
   display: inline-block; margin-left: .3rem; padding: .05rem .45rem; border-radius: 99px;
   background: var(--kids-yellow-strong); color: #202334; font-size: .8rem; font-weight: 700; vertical-align: .1em;
 }
-.scr-stepper { display: inline-flex; align-items: center; gap: .4rem; margin-top: .3rem; }
-.scr-stepper input { width: 4.2rem; text-align: center; padding: .45rem .3rem; }
-.scr-stepper__btn {
-  width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid rgba(57, 73, 171, .25);
-  background: #fff; font-size: 1.15rem; line-height: 1; cursor: pointer; color: #0070B4;
-}
-.scr-stepper__unit { color: var(--muted); font-size: .92rem; }
-
 /* Dates of the booking */
 .scr-dates__title { margin: 0 0 .4rem; font-size: .92rem; color: var(--muted); font-weight: 600; }
 .scr-dates__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
@@ -68,4 +82,3 @@
 
 /* Summary */
 .scr-summary { margin-top: -.5rem; }
-.scr-summary__saving { margin: .4rem 0 0; color: #0F5C2E; font-weight: 600; font-size: .95rem; }

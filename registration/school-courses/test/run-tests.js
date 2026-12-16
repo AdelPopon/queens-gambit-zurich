@@ -20,13 +20,13 @@ let n = 0;
 function base(over) {
   n++;
   return Object.assign({
-    courseId: "rssz", plan: "year", firstLesson: "2027-03-03",
-    children: [{ first: "Lina", last: "Muster", cls: 2, experience: "never" }],
+    courseId: "rssz", plan: "year",
+    children: [{ first: "Lina", last: "Muster", age: 7 }],
     parentFirst: "Anna", parentLast: "Muster", email: "parent" + n + "+regtest@example.com", phone: "+41 79 123 45 67",
-    photo: "no", notes: "", consent: true, terms: true, marketing: false, lang: "de",
-    website: "", elapsedMs: 9000
+    terms: true, lang: "de", website: "", elapsedMs: 9000
   }, over || {});
 }
+const kid = (first, age, last) => ({ first, last: last || "Muster", age: age || 7 });
 function rows(env) {
   const sh = env.ss._sheets.Registrations, head = sh._data[0];
   return sh._data.slice(1).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]]))).filter((r) => r["Registration ID"]);
@@ -56,17 +56,16 @@ test("pricing is identical to the parent calculator (js/kids-parents.js) for eve
   }
 });
 
-test("setup creates Courses (3 starting rows), Registrations, Dashboard, Log, Marketing Contacts", () => {
+test("setup creates Courses (3 starting rows), Registrations, Dashboard, Log, Kids Contacts", () => {
   const e = fresh();
-  ["Courses", "Registrations", "Dashboard", "Log", "Marketing Contacts"].forEach((s) => assert(e.ss._sheets[s], s));
+  ["Courses", "Registrations", "Dashboard", "Log", "Kids Contacts"].forEach((s) => assert(e.ss._sheets[s], s));
   assert(!e.ss._sheets.Sheet1, "empty default tab removed");
   const c = e.ctx.readCourses_();
   assert.strictEqual(Object.keys(c).join(), "rssz,serendipity-zollikon,serendipity-horgen");
   assert.strictEqual(JSON.stringify(c.rssz.dates), JSON.stringify(RSSZ));
-  assert.strictEqual(c.rssz.start, "2027-03-03"); assert.strictEqual(c.rssz.end, "2027-07-14");
-  assert.strictEqual(c.rssz.max, null); assert.strictEqual(c.rssz.min, 5);
-  assert.strictEqual(c.rssz.classes.join(), "1,6"); assert.strictEqual(c.rssz.open, true); assert.strictEqual(c.rssz.publish, true);
-  assert.strictEqual(c["serendipity-zollikon"].max, 10); assert.strictEqual(c["serendipity-zollikon"].open, false);
+  assert.strictEqual(c.rssz.max, null); assert.strictEqual(c.rssz.open, true); assert.strictEqual(c.rssz.publish, true);
+  assert.strictEqual(c.rssz.lang, "ENGLISH");
+  assert.strictEqual(c["serendipity-zollikon"].open, false);
   assert.strictEqual(c["serendipity-zollikon"].dates.length, 0, "unknown data left empty");
   assert.strictEqual(e.ctx.courseProblems_().length, 0, e.ctx.courseProblems_().join("|"));
   assert.strictEqual(e.triggers.filter((t) => t === "dailyCheck").length, 1);
@@ -75,70 +74,89 @@ test("setup creates Courses (3 starting rows), Registrations, Dashboard, Log, Ma
   assert.strictEqual(Object.keys(e.ctx.readCourses_()).length, 3);
 });
 
-test("GET: course facts and remaining lessons, no personal data", () => {
+test("setup rewrites an empty Registrations header (old columns go) and removes an empty old contacts tab", () => {
   const e = fresh();
-  const r = get(e, { course: "RSSZ" });
-  assert.strictEqual(r.ok, true); assert.strictEqual(r.course.school, "Rudolf Steiner Schule Zürich");
-  assert.strictEqual(r.course.time, "13:30–14:30"); assert.strictEqual(r.course.room, "Raum 4");
-  assert.deepStrictEqual(r.course.lessons, RSSZ); assert.strictEqual(r.course.open, true); assert.strictEqual(r.course.full, false);
-  assert.deepStrictEqual(r.pricing, { currency: "CHF", perLesson: 27, yearDiscount: 10, siblingDiscount: 5 });
-  assert.strictEqual(get(e, { course: "nope" }).code, "unknown");
-  e.ctx._today = "2027-06-01";
-  assert.deepStrictEqual(get(e, { course: "rssz" }).course.lessons, RSSZ.slice(8), "only lessons from today");
-  courseCell(e, "rssz", "Publish prices", "No");
-  assert.strictEqual(get(e, { course: "rssz" }).pricing, null);
+  const sh = e.ss._sheets.Registrations;
+  sh._data[0] = ["Registration ID", "Class", "Chess Experience", "Photo Consent"];
+  e.ss.insertSheet("Marketing Contacts").appendRow(["x"]);
+  e.ctx.setup();
+  assert.strictEqual(sh._data[0].filter(String).join("|"), e.ctx.HEADERS.join("|"));
+  assert(!e.ss._sheets["Marketing Contacts"], "old empty tab removed");
 });
 
-test("until the end of the school year: 15 lessons with 10% discount, siblings −5%", () => {
+test("GET without a course: the open courses with remaining lessons and prices; no personal data", () => {
   const e = fresh();
-  const r = post(e, base({ children: [{ first: "Lina", last: "Muster", cls: 2, experience: "never" }, { first: "Noah", last: "Muster", cls: 5, experience: "basic" }],
-    expectedTotal: Parents.calculate(15, 2, true).total }));
+  post(e, base());
+  const r = get(e, {});
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(r.courses.length, 1, "only open courses");
+  const c = r.courses[0];
+  assert.strictEqual(c.id, "rssz"); assert.strictEqual(c.school, "Rudolf Steiner Schule Zürich");
+  assert.strictEqual(c.time, "13:30–14:30"); assert.strictEqual(c.room, "Raum 4"); assert.strictEqual(c.language, "ENGLISH");
+  assert.deepStrictEqual(c.lessons, RSSZ); assert.strictEqual(c.shortLessons, 5); assert.strictEqual(c.full, false);
+  assert.deepStrictEqual(r.pricing, { currency: "CHF", perLesson: 27, yearDiscount: 10, siblingDiscount: 5 });
+  assert(!/Muster|regtest/.test(JSON.stringify(r)), "no personal data");
+  courseCell(e, "serendipity-zollikon", "Lesson dates", "2027-03-04, 2027-03-11");
+  courseCell(e, "serendipity-zollikon", "Registration open", "Yes");
+  assert.strictEqual(get(e, {}).courses.map((x) => x.id).join(), "rssz,serendipity-zollikon", "sorted by school");
+  e.ctx._today = "2027-06-01";
+  assert.deepStrictEqual(get(e, { course: "RSSZ" }).course.lessons, RSSZ.slice(8), "only lessons from today");
+  assert.strictEqual(get(e, { course: "nope" }).code, "unknown");
+  e.ctx._today = "2027-08-01";
+  assert.strictEqual(get(e, {}).courses.length, 0, "no lessons left: not listed");
+});
+
+test("until the end of the school year: all remaining lessons, 10% discount, siblings −5%", () => {
+  const e = fresh();
+  const r = post(e, base({ children: [kid("Lina", 7), kid("Noah", 10)], expectedTotal: Parents.calculate(15, 2, true).total }));
   assert.strictEqual(r.ok, true, JSON.stringify(r)); assert.strictEqual(r.status, "confirmed");
-  assert.strictEqual(r.lessons, 15); assert.strictEqual(r.total, 71080);        // 364.50 + 346.275 = 710.775 → 710.80 (CHF 0.05)
+  assert.strictEqual(r.lessons, 15); assert.strictEqual(r.total, 71080);        // 364.50 + 346.275 = 710.775 → 710.80
   const rs = rows(e);
   assert.strictEqual(rs.length, 2);
+  assert.strictEqual(rs[0]["Age"], 7); assert.strictEqual(rs[1]["Age"], 10);
   assert.strictEqual(rs[0]["Price"], 364.5); assert.strictEqual(rs[1]["Price"], 346.28);
-  assert.strictEqual(rs[0]["Price per Lesson"], 24.3); assert.strictEqual(rs[1]["Price per Lesson"], 23.09);
   assert.strictEqual(rs[0]["Family Total"], 710.8); assert.strictEqual(rs[1]["Family Total"], "");
   assert.strictEqual(rs[1]["Sibling Discount"], "Yes"); assert.strictEqual(rs[0]["Family ID"], rs[1]["Family ID"]);
   assert.strictEqual(rs[0]["Plan"], "Until the end of the school year");
   assert.strictEqual(rs[0]["First Lesson"], "2027-03-03"); assert.strictEqual(rs[0]["Last Lesson"], "2027-07-14");
   assert.strictEqual(rs[0]["Registration Status"], "Confirmed"); assert.strictEqual(rs[0]["Payment Status"], "Open");
   assert.strictEqual(rs[0]["Parent Phone"], "+41 79 123 45 67");
+  ["Class", "Chess Experience", "Photo Consent", "Marketing Consent"].forEach((h) => assert(!(h in rs[0]), h + " removed"));
 });
 
-test("number of lessons: at least 5, fewer than the remaining lessons, no 10% discount", () => {
+test("next 5 lessons: always the next five dates, full price", () => {
   const e = fresh();
-  assert.strictEqual(post(e, base({ plan: "lessons", lessons: 4 })).field, "lessons");
-  assert.strictEqual(post(e, base({ plan: "lessons", lessons: 15 })).field, "lessons", "all lessons = the discounted option");
-  const r = post(e, base({ plan: "lessons", lessons: 5, firstLesson: "2027-03-10", expectedTotal: 13500 }));
+  const r = post(e, base({ plan: "next5", expectedTotal: 13500 }));
   assert.strictEqual(r.ok, true, JSON.stringify(r)); assert.strictEqual(r.total, 13500);
   const row = rows(e)[0];
-  assert.strictEqual(row["First Lesson"], "2027-03-10"); assert.strictEqual(row["Last Lesson"], "2027-04-14");
-  assert.strictEqual(row["Lessons"], 5); assert.strictEqual(row["Plan"], "Number of lessons");
+  assert.strictEqual(row["First Lesson"], "2027-03-03"); assert.strictEqual(row["Last Lesson"], "2027-03-31");
+  assert.strictEqual(row["Lessons"], 5); assert.strictEqual(row["Plan"], "Next 5 lessons");
+  e.ctx._today = "2027-03-11";
+  post(e, base({ plan: "next5" }));
+  assert.strictEqual(rows(e)[1]["First Lesson"], "2027-03-17"); assert.strictEqual(rows(e)[1]["Last Lesson"], "2027-05-19");
+  assert.strictEqual(post(e, base({ plan: "lessons", lessons: 6 })).field, "plan", "free numbers are not offered");
 });
 
-test("joining later: any lesson from today, the discount option covers the remaining lessons", () => {
+test("joining later: the year option covers the remaining lessons; with 5 or fewer left only that option", () => {
   const e = fresh();
   e.ctx._today = "2027-06-01";
-  assert.strictEqual(post(e, base({ firstLesson: "2027-03-03" })).field, "firstLesson", "past lesson");
-  assert.strictEqual(post(e, base({ firstLesson: "2027-06-03" })).field, "firstLesson", "not a lesson date");
-  const r = post(e, base({ firstLesson: "2027-06-02" }));
+  const r = post(e, base());
   assert.strictEqual(r.ok, true); assert.strictEqual(r.lessons, 7); assert.strictEqual(r.total, Parents.calculate(7, 1, true).total);
-  // five lessons left: only the option until the end of the school year
-  assert.strictEqual(post(e, base({ firstLesson: "2027-06-16", plan: "lessons", lessons: 5 })).field, "lessons");
-  assert.strictEqual(post(e, base({ firstLesson: "2027-06-16", plan: "year" })).lessons, 5);
+  e.ctx._today = "2027-06-16";
+  assert.strictEqual(post(e, base({ plan: "next5" })).field, "plan");
+  assert.strictEqual(post(e, base()).lessons, 5);
+  e.ctx._today = "2027-07-15";
+  assert.strictEqual(post(e, base()).code, "closed");
 });
 
 test("a sibling registered later still gets the 5% discount; never more than the shown total", () => {
   const e = fresh();
   const email = "family+regtest@example.com";
   assert(post(e, base({ email })).ok);
-  const r = post(e, base({ email, children: [{ first: "Noah", last: "Muster", cls: 4, experience: "beginner" }], expectedTotal: Parents.calculate(15, 1, true).total }));
+  const r = post(e, base({ email, children: [kid("Noah", 9)], expectedTotal: Parents.calculate(15, 1, true).total }));
   assert.strictEqual(r.ok, true); assert.strictEqual(r.siblingsEarlier, 1);
   assert.strictEqual(r.total, 34630);                       // 23.085 × 15 = 346.275 → 346.30
   assert.strictEqual(rows(e)[1]["Sibling Discount"], "Yes");
-  // a total higher than shown is refused
   const e2 = fresh();
   assert.strictEqual(post(e2, base({ expectedTotal: 30000 })).code, "price");
   assert.strictEqual(rows(e2).length, 0);
@@ -152,7 +170,7 @@ test("duplicates refused (same course, email and child); cancelled rows do not c
   const sh = e.ss._sheets.Registrations, c = sh._data[0].indexOf("Registration Status");
   sh._data[1][c] = "Cancelled";
   assert(post(e, Object.assign({}, b)).ok);
-  assert.strictEqual(post(e, base({ children: [{ first: "Lina", last: "Muster", cls: 2, experience: "never" }, { first: "lina", last: "muster", cls: 2, experience: "never" }] })).field, "children");
+  assert.strictEqual(post(e, base({ children: [kid("Lina"), kid("lina", 7, "muster")] })).field, "children");
 });
 
 test("spam protection: honeypot, too fast, rate limit per email", () => {
@@ -161,24 +179,21 @@ test("spam protection: honeypot, too fast, rate limit per email", () => {
   assert.strictEqual(post(e, base({ elapsedMs: 500 })).code, "invalid");
   assert.strictEqual(rows(e).length, 0);
   const email = "many+regtest@example.com";
-  for (let i = 0; i < 6; i++) post(e, base({ email, children: [{ first: "Kid" + "abcdef"[i], last: "X", cls: 1, experience: "never" }] }));
-  assert.strictEqual(post(e, base({ email, children: [{ first: "Kidz", last: "X", cls: 1, experience: "never" }] })).code, "rate");
+  for (let i = 0; i < 6; i++) post(e, base({ email, children: [kid("Kid" + "abcdef"[i])] }));
+  assert.strictEqual(post(e, base({ email, children: [kid("Kidz")] })).code, "rate");
 });
 
-test("validation: class 1–6, experience, names, email, phone, consent, terms, closed course", () => {
+test("validation: age 5–12, names, email, phone, terms, plan, closed course", () => {
   const e = fresh();
-  const kid = (o) => [Object.assign({ first: "Lina", last: "M", cls: 2, experience: "never" }, o)];
-  assert.strictEqual(post(e, base({ children: kid({ cls: 7 }) })).field, "class");
-  assert.strictEqual(post(e, base({ children: kid({ cls: 0 }) })).field, "class");
-  assert.strictEqual(post(e, base({ children: kid({ experience: "x" }) })).field, "experience");
-  assert.strictEqual(post(e, base({ children: kid({ first: "123" }) })).field, "childFirst");
+  assert.strictEqual(post(e, base({ children: [kid("Lina", 4)] })).field, "age");
+  assert.strictEqual(post(e, base({ children: [kid("Lina", 13)] })).field, "age");
+  assert.strictEqual(post(e, base({ children: [kid("Lina", 7.5)] })).field, "age");
+  assert.strictEqual(post(e, base({ children: [kid("123")] })).field, "childFirst");
   assert.strictEqual(post(e, base({ children: [] })).field, "children");
-  assert.strictEqual(post(e, base({ children: Array.from({ length: 6 }, (_, i) => ({ first: "K" + "abcdef"[i], last: "M", cls: 1, experience: "never" })) })).field, "children");
+  assert.strictEqual(post(e, base({ children: Array.from({ length: 6 }, (_, i) => kid("K" + "abcdef"[i])) })).field, "children");
   assert.strictEqual(post(e, base({ email: "no" })).field, "email");
   assert.strictEqual(post(e, base({ phone: "12" })).field, "phone");
-  assert.strictEqual(post(e, base({ consent: false })).field, "consent");
   assert.strictEqual(post(e, base({ terms: false })).field, "terms");
-  assert.strictEqual(post(e, base({ photo: "" })).field, "photo");
   assert.strictEqual(post(e, base({ plan: "x" })).field, "plan");
   assert.strictEqual(post(e, base({ courseId: "serendipity-zollikon" })).code, "closed");
   assert.strictEqual(post(e, base({ courseId: "nope" })).code, "closed");
@@ -189,9 +204,8 @@ test("validation: class 1–6, experience, names, email, phone, consent, terms, 
 
 test("formula injection is neutralised", () => {
   const e = fresh();
-  assert(post(e, base({ parentFirst: "=HYPERLINK(1)", children: [{ first: "Lina", last: "+Muster", cls: 2, experience: "never" }] })).ok);
+  assert(post(e, base({ parentFirst: "=HYPERLINK(1)", children: [kid("Lina", 7, "+Muster")] })).ok);
   const r = rows(e)[0];
-  // stored as text (the mock turns unprotected "=..." into a formula object)
   assert.strictEqual(r["Parent First Name"], "=HYPERLINK(1)");
   assert.strictEqual(r["Child Last Name"], "+Muster");
 });
@@ -200,44 +214,57 @@ test("places: a course with a maximum puts the family on the waiting list when f
   const e = fresh();
   courseCell(e, "rssz", "Max places", 2);
   assert.strictEqual(post(e, base()).status, "confirmed");
-  const r = post(e, base({ children: [{ first: "A", last: "B", cls: 1, experience: "never" }, { first: "C", last: "B", cls: 1, experience: "never" }] }));
+  const r = post(e, base({ children: [kid("A", 6, "B"), kid("C", 8, "B")] }));
   assert.strictEqual(r.status, "waitlist", "two children, one place left");
-  const rs = rows(e);
-  assert.strictEqual(rs[1]["Registration Status"], "Waiting list"); assert.strictEqual(rs[1]["Payment Status"], "");
-  assert.strictEqual(get(e, { course: "rssz" }).course.full, false);
+  assert.strictEqual(rows(e)[1]["Payment Status"], "");
   assert.strictEqual(post(e, base()).status, "confirmed");
   assert.strictEqual(get(e, { course: "rssz" }).course.full, true);
   assert(e.mails.some((m) => /^Warteliste:/.test(m.subject)));
 });
 
-test("emails: German (Sie) and English confirmation, notice to QGZ Kids, no false confirmation", () => {
+test("emails: German (Sie) and English confirmation, lessons in English, events notice, notice to QGZ Kids", () => {
   const e = fresh();
-  post(e, base({ lang: "de", email: "de+regtest@example.com",
-    children: [{ first: "Lina", last: "Muster", cls: 2, experience: "never" }, { first: "Noah", last: "Muster", cls: 5, experience: "basic" }] }));
+  post(e, base({ lang: "de", email: "de+regtest@example.com", children: [kid("Lina", 7), kid("Noah", 10)] }));
   const de = e.mails.find((m) => m.to === "de+regtest@example.com");
   assert(de, "parent email");
   assert.strictEqual(de.subject, "Anmeldung erhalten: Kids Chess an der Rudolf Steiner Schule Zürich");
-  ["Guten Tag Anna Muster", "Lina und Noah", "Mittwoch, 13:30–14:30", "Raum 4", "Bis Ende Schuljahr (10 % Rabatt)",
-    "Mittwoch, 3. März 2027", "CHF 710.80", "Geschwisterrabatt 5 %", "TWINT oder Banküberweisung", "ab 5 Kindern", "Ihr QGZ Kids Team"]
+  ["Guten Tag Anna Muster", "Lina und Noah", "Lina Muster (7 Jahre)", "Mittwoch, 13:30–14:30", "Raum 4",
+    "Bis Ende Schuljahr: 15 Lektionen (10 % Rabatt)", "Mittwoch, 3. März 2027", "CHF 710.80", "Geschwisterrabatt 5 %",
+    "TWINT oder Banküberweisung", "Der Unterricht findet auf Englisch statt.", "Kids-Chess-Anlässe", "Ihr QGZ Kids Team"]
     .forEach((s) => assert(de.body.includes(s), "DE body: " + s));
   assert(!/\bdu\b|\bdein/i.test(de.body), "formal Sie");
+  assert(!/Klasse|Kindern statt/.test(de.body), "no class, no minimum");
   assert.strictEqual(de.replyTo, "kids@queensgambitzurich.ch"); assert.strictEqual(de.name, "QGZ Kids");
   const admin = e.mails.find((m) => m.to === "kids@queensgambitzurich.ch");
   assert(admin && /RSSZ registration: Lina Muster, Noah Muster · CHF 710.80/.test(admin.subject), admin && admin.subject);
-  assert(/To do: send the invoice/.test(admin.body));
-  post(e, base({ lang: "en", email: "en+regtest@example.com", plan: "lessons", lessons: 6 }));
+  assert(/Lina Muster, 7 years/.test(admin.body) && /To do: send the invoice/.test(admin.body));
+  post(e, base({ lang: "en", email: "en+regtest@example.com", plan: "next5" }));
   const en = e.mails.find((m) => m.to === "en+regtest@example.com");
-  ["Dear Anna Muster", "Wednesday, 3 March 2027", "6 lessons", "CHF 162.00", "TWINT or bank transfer", "Your QGZ Kids Team"]
+  ["Dear Anna Muster", "Wednesday, 3 March 2027", "The next 5 lessons", "CHF 135.00", "TWINT or bank transfer",
+    "The lessons are taught in English.", "Kids Chess events", "Your QGZ Kids Team"]
     .forEach((s) => assert(en.body.includes(s), "EN body: " + s));
   const before = e.mails.length;
   post(e, base({ website: "bot" }));
   assert.strictEqual(e.mails.length, before, "no email when nothing was stored");
 });
 
+test("Kids Contacts: each parent once, kept after the data retention", () => {
+  const e = fresh();
+  post(e, base({ email: "same+regtest@example.com" }));
+  post(e, base({ email: "SAME+regtest@example.com", children: [kid("Noah", 9)] }));
+  post(e, base({ email: "other+regtest@example.com", lang: "en" }));
+  const mk = e.ss._sheets["Kids Contacts"]._data;
+  assert.strictEqual(mk.length, 3);
+  assert.strictEqual(mk[0].join("|"), "Parent First Name|Parent Last Name|Parent Email|Language|Added|Source|Unsubscribed");
+  assert.strictEqual(mk[1][2], "same+regtest@example.com"); assert.strictEqual(mk[2][3], "EN");
+  assert.strictEqual(mk[1][5], "Kids Chess Rudolf Steiner Schule Zürich");
+});
+
 test("lesson reminder: two days before the first lesson, once per family", () => {
   const e = fresh();
-  post(e, base({ email: "rem+regtest@example.com", children: [{ first: "Lina", last: "M", cls: 2, experience: "never" }, { first: "Noah", last: "M", cls: 3, experience: "never" }] }));
-  post(e, base({ email: "later+regtest@example.com", firstLesson: "2027-03-10" }));
+  post(e, base({ email: "rem+regtest@example.com", children: [kid("Lina", 7, "M"), kid("Noah", 9, "M")] }));
+  e.ctx._today = "2027-03-05";
+  post(e, base({ email: "later+regtest@example.com" }));              // first lesson 10 March
   e.mails.length = 0;
   e.ctx._today = "2027-02-28"; e.ctx.dailyCheck();
   assert.strictEqual(e.mails.length, 0, "too early");
@@ -251,7 +278,7 @@ test("lesson reminder: two days before the first lesson, once per family", () =>
   assert.strictEqual(e.mails.filter((m) => /Erinnerung/.test(m.subject) && m.to === "later+regtest@example.com").length, 1);
 });
 
-test("dashboard: confirmed, waiting list, minimum, amounts paid and open", () => {
+test("dashboard: confirmed children, amounts paid and open, second group hint", () => {
   const e = fresh();
   post(e, base()); post(e, base());
   const sh = e.ss._sheets.Registrations, head = sh._data[0];
@@ -260,43 +287,40 @@ test("dashboard: confirmed, waiting list, minimum, amounts paid and open", () =>
   const d = e.ss._sheets.Dashboard._data, hdr = d[3], row = d.find((r) => r[0] === "rssz");
   const v = (h) => row[hdr.indexOf(h)];
   assert.strictEqual(v("Children (confirmed)"), 2); assert.strictEqual(v("Max places"), "no limit");
-  assert.strictEqual(v("Minimum reached?"), "No, 3 missing");
   assert.strictEqual(v("Expected CHF"), 729); assert.strictEqual(v("Paid CHF"), 364.5); assert.strictEqual(v("Open CHF"), 364.5);
   for (let i = 0; i < 9; i++) post(e, base());
   e.ctx.refreshDashboard();
   const row2 = e.ss._sheets.Dashboard._data.find((r) => r[0] === "rssz");
-  assert.strictEqual(row2[hdr.indexOf("Minimum reached?")], "Yes");
   assert(/second group/.test(row2[hdr.indexOf("Note")]));
 });
 
-test("attendance list: confirmed children, sorted, a column per lesson, – outside the booking", () => {
+test("attendance list: confirmed children, sorted, age, a column per lesson, – outside the booking", () => {
   const e = fresh();
-  post(e, base({ children: [{ first: "Zoe", last: "Weber", cls: 3, experience: "never" }] }));
-  post(e, base({ children: [{ first: "Ali", last: "Amann", cls: 1, experience: "never" }], plan: "lessons", lessons: 5 }));
+  post(e, base({ children: [kid("Zoe", 9, "Weber")] }));
+  post(e, base({ children: [kid("Ali", 6, "Amann")], plan: "next5" }));
   const r = e.ctx.attendanceList_("rssz");
   assert.strictEqual(r.children, 2);
   const d = e.ss._sheets["Attendance RSSZ"]._data;
-  assert.strictEqual(d[3][4], "3.3."); assert.strictEqual(d[3].length, 4 + 15);
-  assert.strictEqual(d[4][1], "Amann Ali"); assert.strictEqual(d[5][1], "Weber Zoe");
+  assert.strictEqual(d[3][2], "Age"); assert.strictEqual(d[3][4], "3.3."); assert.strictEqual(d[3].length, 4 + 15);
+  assert.strictEqual(d[4][1], "Amann Ali"); assert.strictEqual(d[4][2], 6); assert.strictEqual(d[5][1], "Weber Zoe");
   assert.strictEqual(d[4][4], ""); assert.strictEqual(d[4][4 + 5], "–", "Ali booked 5 lessons only");
 });
 
-test("data retention: three months after the last lesson, marketing contacts kept, other courses untouched", () => {
+test("data retention: three months after the last lesson; contacts kept; other courses untouched", () => {
   const e = fresh();
-  post(e, base({ marketing: true, email: "keep+regtest@example.com" }));
+  post(e, base({ email: "keep+regtest@example.com" }));
   post(e, base());
   courseCell(e, "serendipity-zollikon", "Lesson dates", "2027-08-19, 2027-08-26");
   courseCell(e, "serendipity-zollikon", "Registration open", "Yes");
   e.ctx._today = "2027-08-18";
-  assert(post(e, base({ courseId: "serendipity-zollikon", firstLesson: "2027-08-19" })).ok);
+  assert(post(e, base({ courseId: "serendipity-zollikon" })).ok);
   e.mails.length = 0;
   e.ctx._today = "2027-10-07"; e.ctx.dailyCheck();
   assert(e.mails.some((m) => /RSSZ: registrations will be deleted on 2027-10-14/.test(m.subject)), "notice a week before");
   e.ctx._today = "2027-10-14"; e.ctx.dailyCheck();
   const left = rows(e);
   assert.strictEqual(left.length, 1); assert.strictEqual(left[0]["Course ID"], "serendipity-zollikon");
-  const mk = e.ss._sheets["Marketing Contacts"]._data;
-  assert.strictEqual(mk.length, 2); assert.strictEqual(mk[1][2], "keep+regtest@example.com");
+  assert.strictEqual(e.ss._sheets["Kids Contacts"]._data.length, 4, "contacts stay");
   assert(e.mails.some((m) => /RSSZ: registrations deleted/.test(m.subject)));
 });
 
@@ -309,14 +333,13 @@ test("course checks: lessons count vs dates, open without dates, ID format", () 
   assert(p.some((x) => /serendipity-horgen: registration is open but there are no lesson dates/.test(x)));
 });
 
-test("Classes turned into a date by Sheets (\"1-6\" → 1 June) is still read as classes 1–6, and setup repairs it", () => {
+test("times and dates typed into the Courses tab stay text; a date in Classes is repaired", () => {
   const e = fresh();
-  courseCell(e, "rssz", "Classes", require("vm").runInContext("new Date(Date.UTC(2026, 5, 1))", e.ctx));   // a Date of the script's own realm, like Sheets
-  const g = get(e, { course: "rssz" });
-  assert.strictEqual(JSON.stringify(g.course.classes), "[1,6]");
+  courseCell(e, "rssz", "Classes", require("vm").runInContext("new Date(Date.UTC(2026, 5, 1))", e.ctx));
   e.ctx.setup();
   const d = e.ss._sheets.Courses._data, c = d[0].indexOf("Classes");
   assert.strictEqual(d.find((r) => r[0] === "rssz")[c], "1-6");
+  assert.strictEqual(get(e, { course: "rssz" }).course.time, "13:30–14:30");
 });
 
 test("test emails menu sends DE and EN to the owner only, stores nothing", () => {

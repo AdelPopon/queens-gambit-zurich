@@ -10,44 +10,47 @@ address.
 |---|---|
 | Script (backend) | `registration/school-courses/apps-script/Code.gs` |
 | Tests | `node registration/school-courses/test/run-tests.js` |
-| Local preview | `node registration/school-courses/test/serve.js` → http://localhost:8080/kids/kurs/rssz/ |
-| Page (DE / EN) | `/kids/kurs/<id>/`, `/en/kids/course/<id>/`, made by `python3 tools/build.py` from `tools/school_course.html` |
+| Local preview | `node registration/school-courses/test/serve.js` → http://localhost:8080/kids/kurs/ |
+| Page (DE / EN) | `/kids/kurs/`, `/en/kids/course/`, made by `python3 tools/build.py` from `tools/school_course.html` |
 | Page script | `js/school-course.js` (prices with `js/kids-parents.js`) |
 | Web app address | `data/config.js` → `schoolCourses.endpoint` |
-| Privacy text (draft) | `registration/school-courses/PRIVACY_DRAFT.md` |
 
 ## How it works
 
-* **Courses tab:** one row per course. The **Course ID** (for example `rssz`)
-  is also the end of the page address. Adding a school = adding a row: no
-  code change and no new deployment. Only the page itself needs one entry in
-  `SCHOOL_COURSE_PAGES` in `tools/build.py` (school name and the four facts
-  shown at the top) and a run of `python3 tools/build.py`.
+* **One page for all schools:** `/kids/kurs/` (DE) and `/en/kids/course/`
+  (EN). Step 1: school (menu), child (first and last name, age 5–12), parent
+  (name, email, phone). Step 2: the school's day, time, place and remaining
+  lesson dates; the booking; more children; the price; the conditions.
+* **Short link per school** (for QR codes): `/kids/kurs/<id>/` opens the page
+  with that school chosen (`?schule=<id>`). Listed in `SCHOOL_COURSE_LINKS` in
+  `tools/build.py`; a link to `/kids/kurs/?schule=<id>` works without it.
+* **Courses tab:** one row per school. The **Course ID** (for example `rssz`)
+  is the value in the links. A school with *Registration open* = Yes and
+  lesson dates left appears in the menu. **Adding a school = adding a row:
+  no code change, no build, no new deployment.**
 * **Lesson dates** (column *Lesson dates*, for example
-  `2027-03-03, 2027-03-10, …`) are what counts: the number of lessons, the
-  start and the end come from them. The column *Lessons* is only a check
-  (menu **QGZ Kids ▸ Check courses** warns when it does not match).
-* **Prices** are the same as the parent price calculator: CHF 27 per lesson;
-  −10% when the lessons until the end of the school year are booked; −5% for
-  the second and each further child of the same family, also when registered
-  later. Otherwise at least 5 lessons in a row. Total rounded to CHF 0.05.
-  The script recalculates the price and never charges more than the page
-  showed. A test checks that the script and `js/kids-parents.js` give the same
-  result for every combination.
-* **Places:** *Max places* empty = no limit (RSSZ). With a number, the family
-  goes on the **waiting list** when the course is full (the parent sees this,
-  not "full"). The dashboard says when a course has more than 10 children,
-  as a hint to open a second group.
-* **Emails:** confirmation to the parent at once (German with "Sie", or
-  English), notice to kids@queensgambitzurich.ch for every registration,
-  reminder to the parent 2 days before the first lesson (daily, 7:00).
-  Sender: kids@queensgambitzurich.ch when the Google account may send as this
-  address (step 6 below); otherwise the Google account's own address, with
-  replies going to kids@.
+  `2027-03-03, 2027-03-10, …`) are what counts. Menu **QGZ Kids ▸ Check
+  courses** warns when *Lessons* does not match them.
+* **Booking**, always from the next lesson on: **the next 5 lessons**
+  (CHF 27 per lesson) or **until the end of the school year** (all remaining
+  lessons, −10%). With 5 or fewer lessons left only the second is offered.
+  −5% for the second and each further child of the same family, also when
+  registered later. Total rounded to CHF 0.05. Same rules as the parent price
+  calculator (`js/kids-parents.js`); the script recalculates and never
+  charges more than the page showed.
+* **Places:** *Max places* empty = no limit. With a number, families go on
+  the **waiting list** when the course is full. The dashboard says when a
+  course has more than 10 children (hint for a second group).
+* **Emails:** confirmation to the parent (German with "Sie", or English),
+  notice to kids@queensgambitzurich.ch, reminder 2 days before the first
+  lesson (daily, 7:00).
+* **Kids Contacts tab:** every registering parent once (name, email,
+  language). The form and the confirmation say that QGZ Kids emails them about
+  Kids Chess events and that they can unsubscribe; write a date in
+  *Unsubscribed* when someone does.
 * **Data retention:** three months after the last lesson of a course, its
   registrations are deleted automatically (a week before, kids@ gets a
-  reminder to export what accounting needs). Parents with marketing consent
-  stay in "Marketing Contacts".
+  reminder to export what accounting needs). Kids Contacts stay.
 * **Protection:** hidden honeypot field, minimum time to fill in the form,
   limits per hour (overall and per email address), duplicates refused (same
   course, email and child), places checked on the server, no formulas can be
@@ -69,7 +72,7 @@ the other registrations.
    QGZ account, "Advanced", "Go to … (unsafe)", Allow. This is normal for
    your own script. Back in the Sheet you now have the tabs Courses (with
    RSSZ and the two Serendipity rows), Registrations, Dashboard, Log and
-   Marketing Contacts, and a menu **QGZ Kids** (reload the Sheet if it is not
+   Kids Contacts, and a menu **QGZ Kids** (reload the Sheet if it is not
    there).
 4. **Check the Courses tab.** RSSZ has its 15 lesson dates. Fill in what is
    still empty for the other schools when you know it. Menu QGZ Kids ▸ Check
@@ -113,9 +116,10 @@ address stays the same.
 
 ## Adding a school
 
-1. A new row in the Courses tab (Course ID in lowercase letters, numbers and
-   "-", lesson dates, time, room, *Registration open* = Yes).
-2. In `tools/build.py`, `SCHOOL_COURSE_PAGES`: copy the `rssz` entry, change
-   the id, school, titles, description and the four facts.
-3. `python3 tools/build.py`, then pull request. The page is at
-   `/kids/kurs/<id>/` and `/en/kids/course/<id>/`.
+1. A new row in the Courses tab: Course ID (lowercase letters, numbers and
+   "-"), school, day, time, room, lesson dates, *Language* English,
+   *Registration open* = Yes, *Publish prices* = Yes. It appears in the menu
+   at once.
+2. Optional, for a QR code: add the ID to `SCHOOL_COURSE_LINKS` in
+   `tools/build.py` and run `python3 tools/build.py` (short link
+   `/kids/kurs/<id>/`), or use `https://queensgambitzurich.ch/kids/kurs/?schule=<id>`.

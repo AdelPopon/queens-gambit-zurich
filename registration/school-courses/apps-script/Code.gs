@@ -19,14 +19,17 @@
  *   validate + spam checks → lock → duplicates, places → write the rows →
  *   read them back → only then email the parent and QGZ Kids.
  *
- * Public endpoints
+ * Public endpoints (one page for all schools: /kids/kurs/, /en/kids/course/)
  *   POST  a registration (one or more children)  → { ok, code? }
- *   GET   ?course=<id>  → course facts, remaining lesson dates, open/full,
- *         price rules when "Publish prices" is Yes. Never personal data.
+ *   GET   → the open courses (school, day, time, place, remaining lesson
+ *         dates) and the price rules. ?course=<id> → that course only.
+ *         Never personal data.
  *
- * Prices: the same rules as the parent price calculator (js/kids-parents.js):
- * CHF 27 per lesson; −10% when the lessons until the end of the school year
- * are booked; −5% for the second and each further child of the same family.
+ * Two bookings, always from the next lesson on:
+ *   next5  the next 5 lessons, CHF 27 per lesson;
+ *   year   all lessons until the end of the school year, −10%.
+ * −5% for the second and each further child of the same family. The same
+ * rules as the parent price calculator (js/kids-parents.js).
  * The functions in "Pricing" below are a copy of js/kids-parents.js; the
  * test registration/school-courses/test/run-tests.js compares both for every
  * combination, so they cannot drift apart.
@@ -39,12 +42,12 @@ var SETTINGS = {
   SHEET_NAME: 'Registrations',
   DASHBOARD_SHEET: 'Dashboard',
   LOG_SHEET: 'Log',
-  MARKETING_SHEET: 'Marketing Contacts',
+  MARKETING_SHEET: 'Kids Contacts',       // parents informed about Kids Chess events (unsubscribe on request)
   FROM: 'kids@queensgambitzurich.ch',       // used when it is a "Send mail as" alias of the account
   REPLY_TO: 'kids@queensgambitzurich.ch',
   ADMIN_EMAIL: 'kids@queensgambitzurich.ch',
   SENDER_NAME: 'QGZ Kids',
-  MIN_LESSONS: 5,             // smallest booking when not booking until the end of the school year
+  SHORT_LESSONS: 5,           // "next 5 lessons" booking (offered while more than 5 lessons are left)
   MAX_CHILDREN: 5,            // children in one registration
   LESSON_REMINDER_DAYS: 2,    // reminder to parents before their first lesson
   RETENTION_MONTHS: 3,        // registrations of a course are deleted this long after its last lesson
@@ -65,27 +68,26 @@ var START_COURSES = [
     'Room / place': 'Raum 4', 'Lessons': 15,
     'Lesson dates': '2027-03-03, 2027-03-10, 2027-03-17, 2027-03-24, 2027-03-31, 2027-04-14, 2027-05-19, 2027-05-26, ' +
                     '2027-06-02, 2027-06-09, 2027-06-16, 2027-06-23, 2027-06-30, 2027-07-07, 2027-07-14',
-    'Max places': '', 'Minimum to start': 5, 'Classes': '1-6', 'Language': 'DE',
+    'Max places': '', 'Minimum to start': '', 'Classes': '', 'Language': 'English',
     'Registration open': 'Yes', 'Publish prices': 'Yes', 'School contact (internal)': 'Rhea Dietschi',
     'Notes': 'Lessons per RSSZ calendar 2026/27: no lessons in the spring holidays (21 and 28 Apr, 5 May) nor on 7 Apr (Musik-Projektwoche) and 12 May (Projektwoche Eurythmie). To be confirmed with the school.' },
   { 'Course ID': 'serendipity-zollikon', 'School': 'Serendipity Montessori School Zollikon', 'Day': 'Thursday', 'Time': '15:45–16:45',
-    'Max places': 10, 'Minimum to start': 5, 'Classes': '1-6', 'Registration open': 'No', 'Publish prices': 'No' },
+    'Language': 'English', 'Registration open': 'No', 'Publish prices': 'Yes' },
   { 'Course ID': 'serendipity-horgen', 'School': 'Serendipity Montessori School Horgen (Trinity)', 'Day': 'Monday', 'Time': '16:00–17:00',
-    'Max places': 10, 'Minimum to start': 5, 'Classes': '1-6', 'Registration open': 'No', 'Publish prices': 'No' }
+    'Language': 'English', 'Registration open': 'No', 'Publish prices': 'Yes' }
 ];
 
-var EXPERIENCE = { never: 'Never played before', beginner: 'Beginner', basic: 'Knows the basic rules', regular: 'Plays regularly' };
-var EXPERIENCE_DE = { never: 'Hat noch nie gespielt', beginner: 'Anfänger/in', basic: 'Kennt die Grundregeln', regular: 'Spielt regelmässig' };
+var AGES = [5, 12];
 var STATUS = { confirmed: 'Confirmed', waitlist: 'Waiting list', cancelled: 'Cancelled' };
 var PAYMENT = ['Open', 'Paid', 'Refunded'];
-var PLAN = { year: 'Until the end of the school year', lessons: 'Number of lessons' };
+var PLAN = { year: 'Until the end of the school year', next5: 'Next 5 lessons' };
 
 var HEADERS = ['Registration ID', 'Family ID', 'Registration Date', 'Course ID', 'School',
-  'Child First Name', 'Child Last Name', 'Class', 'Chess Experience', 'Photo Consent',
+  'Child First Name', 'Child Last Name', 'Age',
   'Parent First Name', 'Parent Last Name', 'Parent Email', 'Parent Phone',
   'Plan', 'First Lesson', 'Last Lesson', 'Lessons', 'Sibling Discount', 'Price per Lesson', 'Price', 'Family Total',
   'Registration Status', 'Payment Status', 'Invoice Sent', 'Lesson Reminder Sent',
-  'Marketing Consent', 'Terms Accepted', 'Language', 'Parent Message', 'Notes'];
+  'Terms Accepted', 'Language', 'Notes'];
 
 /* ---------------------------------------------------------------------- */
 /* Pricing: copy of js/kids-parents.js (keep identical; see the test)      */
@@ -185,6 +187,7 @@ function doPost(e) {
   if (!stored) { log_('error', 'storage: rows not confirmed', r.email); return reply_({ ok: false, code: 'server' }); }
 
   var mailOk = true;
+  try { addContact_(r, timestamp); } catch (err) { log_('error', 'contacts: ' + err, r.email); }
   try { sendConfirmation_(r); } catch (err) { mailOk = false; log_('error', 'confirmation email: ' + err, r.email); }
   try { sendAdminNotice_(r, timestamp); } catch (err) { log_('error', 'admin email: ' + err, r.email); }
   try { refreshDashboard_(); } catch (err) { log_('error', 'dashboard: ' + err, ''); }
@@ -196,21 +199,26 @@ function doPost(e) {
 
 function doGet(e) {
   var id = key_(e && e.parameter && e.parameter.course);
-  if (!id) return reply_({ ok: true, service: 'qgz-kids-school-courses' });
   try {
-    var course = readCourses_()[id];
-    if (!course) return reply_({ ok: false, code: 'unknown' });
-    var today = today_();
-    var upcoming = course.dates.filter(function (d) { return d >= today; });
-    var sheet = sheet_();
-    var confirmed = countConfirmed_(dataRows_(sheet), columnMap_(sheet), course.id);
-    return reply_({ ok: true, course: {
-      id: course.id, school: course.school, time: course.time, room: course.room, language: course.lang,
-      classes: course.classes, open: course.open && upcoming.length > 0, lessons: upcoming,
-      totalLessons: course.dates.length, minLessons: SETTINGS.MIN_LESSONS,
-      full: course.max !== null && confirmed >= course.max,      // no numbers: privacy
-      publishPrices: course.publish
-    }, pricing: course.publish ? { currency: 'CHF', perLesson: 27, yearDiscount: 10, siblingDiscount: 5 } : null });
+    var all = readCourses_(), today = today_();
+    var sheet = sheet_(), col = columnMap_(sheet), rows = dataRows_(sheet);
+    var info = function (c) {
+      var upcoming = c.dates.filter(function (d) { return d >= today; });
+      return { id: c.id, school: c.school, time: c.time, room: c.room, language: c.lang,
+        open: c.open && upcoming.length > 0, lessons: upcoming, totalLessons: c.dates.length,
+        shortLessons: SETTINGS.SHORT_LESSONS, publishPrices: c.publish,
+        full: c.max !== null && countConfirmed_(rows, col, c.id) >= c.max };     // no numbers: privacy
+    };
+    var pricing = { currency: 'CHF', perLesson: 27, yearDiscount: 10, siblingDiscount: 5 };
+    if (id) {
+      if (!all[id]) return reply_({ ok: false, code: 'unknown' });
+      var one = info(all[id]);
+      return reply_({ ok: true, course: one, pricing: one.publishPrices ? pricing : null });
+    }
+    var list = Object.keys(all).map(function (k) { return info(all[k]); })
+      .filter(function (c) { return c.open; })
+      .sort(function (a, b) { return a.school.localeCompare(b.school); });
+    return reply_({ ok: true, courses: list, pricing: pricing });
   } catch (err) {
     log_('error', 'course info: ' + err, '');
     return reply_({ ok: false, code: 'server' });
@@ -227,7 +235,6 @@ function validate_(x, courses) {
   var course = courses[key_(x.courseId)];
   if (!course) return { ok: false, code: 'closed', field: 'course' };
   if (!course.open || !course.dates.length) return { ok: false, code: 'closed' };
-  if (x.consent !== true) return { ok: false, code: 'invalid', field: 'consent' };
   if (x.terms !== true) return { ok: false, code: 'invalid', field: 'terms' };
 
   var clean = function (v, max) { v = String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); return v.length > max ? null : v; };
@@ -236,48 +243,41 @@ function validate_(x, courses) {
     course: course,
     parentFirst: clean(x.parentFirst, 60), parentLast: clean(x.parentLast, 60),
     email: clean(x.email, 254), phone: clean(x.phone, 30),
-    photo: String(x.photo || ''), notes: String(x.notes == null ? '' : x.notes).trim(),
-    marketing: x.marketing === true, lang: x.lang === 'de' ? 'de' : 'en',
-    plan: x.plan === 'year' ? 'year' : x.plan === 'lessons' ? 'lessons' : '',
+    lang: x.lang === 'de' ? 'de' : 'en',
+    plan: x.plan === 'year' ? 'year' : x.plan === 'next5' ? 'next5' : '',
     expectedTotal: x.expectedTotal === undefined || x.expectedTotal === null || x.expectedTotal === '' ? null : Number(x.expectedTotal)
   };
   if (!named(v.parentFirst)) return { ok: false, code: 'invalid', field: 'parentFirst' };
   if (!named(v.parentLast)) return { ok: false, code: 'invalid', field: 'parentLast' };
   if (!v.email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) return { ok: false, code: 'invalid', field: 'email' };
   if (!v.phone || !/^\+?[0-9 ()\/.\-]{6,25}$/.test(v.phone) || v.phone.replace(/\D/g, '').length < 7) return { ok: false, code: 'invalid', field: 'phone' };
-  if (v.photo !== 'yes' && v.photo !== 'no') return { ok: false, code: 'invalid', field: 'photo' };
-  if (v.notes.length > 1000) return { ok: false, code: 'invalid', field: 'notes' };
   if (v.expectedTotal !== null && !isFinite(v.expectedTotal)) return { ok: false, code: 'invalid', field: 'expectedTotal' };
 
-  // Children: 1–5, each with name, class within the course, experience
+  // Children: 1–5, each with first name, last name and age
   if (!Array.isArray(x.children) || !x.children.length || x.children.length > SETTINGS.MAX_CHILDREN) return { ok: false, code: 'invalid', field: 'children' };
   var seen = {};
   v.children = [];
   for (var i = 0; i < x.children.length; i++) {
     var c = x.children[i] || {};
-    var child = { first: clean(c.first, 60), last: clean(c.last, 60), cls: Number(c.cls), experience: String(c.experience || '') };
+    var child = { first: clean(c.first, 60), last: clean(c.last, 60), age: Number(c.age) };
     if (!named(child.first)) return { ok: false, code: 'invalid', field: 'childFirst' };
     if (!named(child.last)) return { ok: false, code: 'invalid', field: 'childLast' };
-    if (!(child.cls % 1 === 0 && child.cls >= course.classes[0] && child.cls <= course.classes[1])) return { ok: false, code: 'invalid', field: 'class' };
-    if (!EXPERIENCE[child.experience]) return { ok: false, code: 'invalid', field: 'experience' };
+    if (!(child.age % 1 === 0 && child.age >= AGES[0] && child.age <= AGES[1])) return { ok: false, code: 'invalid', field: 'age' };
     var k = key_(child.first) + '|' + key_(child.last);
     if (seen[k]) return { ok: false, code: 'invalid', field: 'children' };
     seen[k] = true;
     v.children.push(child);
   }
 
-  // Lessons: from the chosen first lesson; either all until the end of the
-  // school year (discount) or at least MIN_LESSONS consecutive lessons.
+  // Lessons: always from the next lesson on. Either all lessons until the end
+  // of the school year (discount) or the next SHORT_LESSONS lessons, offered
+  // only while more than that are left.
   var today = today_();
-  var first = String(x.firstLesson || '');
-  var remaining = course.dates.filter(function (d) { return d >= first; });
-  if (course.dates.indexOf(first) < 0 || first < today) return { ok: false, code: 'invalid', field: 'firstLesson' };
+  var remaining = course.dates.filter(function (d) { return d >= today; });
+  if (!remaining.length) return { ok: false, code: 'closed' };
   if (v.plan === 'year') v.lessons = remaining;
-  else if (v.plan === 'lessons') {
-    var n = Number(x.lessons);
-    if (!(n % 1 === 0 && n >= SETTINGS.MIN_LESSONS && n < remaining.length)) return { ok: false, code: 'invalid', field: 'lessons' };
-    v.lessons = remaining.slice(0, n);
-  } else return { ok: false, code: 'invalid', field: 'plan' };
+  else if (v.plan === 'next5' && remaining.length > SETTINGS.SHORT_LESSONS) v.lessons = remaining.slice(0, SETTINGS.SHORT_LESSONS);
+  else return { ok: false, code: 'invalid', field: 'plan' };
   return { ok: true, value: v };
 }
 
@@ -408,14 +408,12 @@ function rowFor_(sheet, col, r, child, i, timestamp) {
   set('School', r.course.school);
   set('Child First Name', safe_(child.first));
   set('Child Last Name', safe_(child.last));
-  set('Class', child.cls);
-  set('Chess Experience', EXPERIENCE[child.experience]);
-  set('Photo Consent', r.photo === 'yes' ? 'Yes' : 'No');
+  set('Age', child.age);
   set('Parent First Name', safe_(r.parentFirst));
   set('Parent Last Name', safe_(r.parentLast));
   set('Parent Email', safe_(r.email));
   set('Parent Phone', "'" + r.phone);                 // keep leading + and 0
-  set('Plan', r.plan === 'year' ? PLAN.year : PLAN.lessons);
+  set('Plan', PLAN[r.plan]);
   set('First Lesson', "'" + r.lessons[0]);
   set('Last Lesson', "'" + r.lessons[r.lessons.length - 1]);
   set('Lessons', r.lessons.length);
@@ -425,10 +423,8 @@ function rowFor_(sheet, col, r, child, i, timestamp) {
   set('Family Total', i === 0 ? r.quote.payable / 100 : '');
   set('Registration Status', r.status);
   set('Payment Status', wait ? '' : PAYMENT[0]);
-  set('Marketing Consent', r.marketing ? 'Yes' : 'No');
   set('Terms Accepted', 'Yes');
   set('Language', r.lang.toUpperCase());
-  set('Parent Message', i === 0 ? safe_(r.notes || '') : '');
   return row;
 }
 
@@ -463,12 +459,12 @@ var MAIL_TEXT = {
       waitlist: 'Thank you for your interest in the Kids Chess course at {school}. The course is currently full, so we have put {children} on the waiting list. We will contact you as soon as a place becomes available.'
     },
     children: 'Children', child: 'Child', course: 'Course', when: 'When', where: 'Where', lessons: 'Lessons',
-    first: 'First lesson', plan: { year: 'Until the end of the school year (10% discount)', lessons: '{n} lessons' },
+    first: 'First lesson', plan: { year: 'Until the end of the school year: {n} lessons (10% discount)', next5: 'The next {n} lessons' },
     dates: 'Dates', total: 'Total', perChild: '{child}: {n} × {per} = {total}', sibling: ' (sibling discount 5%)',
     extraSibling: 'The sibling discount also applies because a brother or sister is already registered for this course.',
-    reference: 'Reference', classN: 'class {n}',
+    reference: 'Reference', ageN: '{n} years', language: 'The lessons are taught in English.',
     invoice: 'You will receive the invoice by email in the next few days. You can pay it by TWINT or bank transfer.',
-    minimum: 'The course takes place with at least {min} children. If it does not take place, there is no cost to you, and any amount already paid is refunded in full.',
+    events: 'We will contact you at this email address about the course and inform you about Kids Chess events for children. If you do not want these event emails, simply reply to this email.',
     waitPayment: 'No payment is needed while {children} {isAre} on the waiting list.',
     change: 'If you have questions or would like to change the registration, simply reply to this email or write to {email}.',
     bye: { confirmed: 'We look forward to the first lesson!', waitlist: 'Thank you for your patience.' },
@@ -487,12 +483,12 @@ var MAIL_TEXT = {
       waitlist: 'Vielen Dank für Ihr Interesse am Kids-Chess-Kurs an der {school}. Der Kurs ist zurzeit ausgebucht. Wir haben {children} deshalb auf die Warteliste gesetzt und melden uns, sobald ein Platz frei wird.'
     },
     children: 'Kinder', child: 'Kind', course: 'Kurs', when: 'Wann', where: 'Wo', lessons: 'Lektionen',
-    first: 'Erste Lektion', plan: { year: 'Bis Ende Schuljahr (10 % Rabatt)', lessons: '{n} Lektionen' },
+    first: 'Erste Lektion', plan: { year: 'Bis Ende Schuljahr: {n} Lektionen (10 % Rabatt)', next5: 'Die nächsten {n} Lektionen' },
     dates: 'Termine', total: 'Total', perChild: '{child}: {n} × {per} = {total}', sibling: ' (Geschwisterrabatt 5 %)',
     extraSibling: 'Der Geschwisterrabatt gilt auch, weil bereits ein Geschwister für diesen Kurs angemeldet ist.',
-    reference: 'Referenz', classN: '{n}. Klasse',
+    reference: 'Referenz', ageN: '{n} Jahre', language: 'Der Unterricht findet auf Englisch statt.',
     invoice: 'Die Rechnung erhalten Sie in den nächsten Tagen per E-Mail. Sie können sie per TWINT oder Banküberweisung bezahlen.',
-    minimum: 'Der Kurs findet ab {min} Kindern statt. Kommt er nicht zustande, entstehen Ihnen keine Kosten; bereits bezahlte Beträge erstatten wir vollständig zurück.',
+    events: 'Wir kontaktieren Sie unter dieser E-Mail-Adresse zum Kurs und informieren Sie über Kids-Chess-Anlässe für Kinder. Möchten Sie keine E-Mails zu Anlässen erhalten, antworten Sie einfach auf diese E-Mail.',
     waitPayment: 'Solange {children} auf der Warteliste {isAre}, ist keine Zahlung nötig.',
     change: 'Haben Sie Fragen oder möchten Sie die Anmeldung ändern? Antworten Sie einfach auf diese E-Mail oder schreiben Sie an {email}.',
     bye: { confirmed: 'Wir freuen uns auf die erste Lektion!', waitlist: 'Vielen Dank für Ihre Geduld.' },
@@ -542,15 +538,16 @@ function sendConfirmation_(r) {
   var vars = { school: c.school, fullName: r.parentFirst + ' ' + r.parentLast, children: names_(firstNames, lang),
     email: SETTINGS.REPLY_TO, min: c.min || 5, n: r.lessons.length, isAre: firstNames.length > 1 ? t.are : t.is };
   var when = weekday_(r.lessons[0], lang) + ', ' + c.time;
-  var planText = fill_(r.plan === 'year' ? t.plan.year : t.plan.lessons, vars);
+  var planText = fill_(t.plan[r.plan], vars);
   var dates = r.lessons.map(function (d) { return dateShort_(d, lang); }).join(', ');
   var lines = r.children.map(function (x, i) {
     var q = r.quote.children[i];
     return fill_(t.perChild, { child: x.first, n: r.lessons.length, per: chf_(q.perLesson), total: chf_(q.total) }) + (q.sibling ? t.sibling : '');
   });
   var showPrice = c.publish;
-  var tail = kind === 'confirmed' ? [t.invoice, fill_(t.minimum, vars)] : [fill_(t.waitPayment, vars)];
-  var childList = r.children.map(function (x) { return x.first + ' ' + x.last + ' (' + fill_(t.classN, { n: x.cls }) + ')'; });
+  var tail = (kind === 'confirmed' ? [t.invoice] : [fill_(t.waitPayment, vars)])
+    .concat(/^(en|english|englisch)$/i.test(c.lang) ? [t.language] : [], [t.events]);
+  var childList = r.children.map(function (x) { return x.first + ' ' + x.last + ' (' + fill_(t.ageN, { n: x.age }) + ')'; });
 
   var text = [fill_(t.hello, vars), '', fill_(t.intro[kind], vars), '',
     (r.children.length > 1 ? t.children : t.child) + ': ' + childList.join('; '),
@@ -592,17 +589,14 @@ function sendAdminNotice_(r, timestamp) {
     (wait ? 'WAITING LIST' : 'New registration') + ' · Kids Chess · ' + c.school + ' (' + c.id + ')', ''
   ].concat(r.children.map(function (x, i) {
     var q = r.quote.children[i];
-    return 'Child ' + (i + 1) + ': ' + x.first + ' ' + x.last + ', class ' + x.cls + ', ' + EXPERIENCE[x.experience] +
+    return 'Child ' + (i + 1) + ': ' + x.first + ' ' + x.last + ', ' + x.age + ' years' +
       ' · ' + chf_(q.total) + (q.sibling ? ' (sibling discount)' : '');
-  })).concat([
-    'Photo consent: ' + (r.photo === 'yes' ? 'Yes' : 'No'), '',
+  })).concat(['',
     'Parent: ' + r.parentFirst + ' ' + r.parentLast, 'Email: ' + r.email, 'Phone: ' + r.phone, '',
-    'Plan: ' + (r.plan === 'year' ? PLAN.year + ' (−10%)' : r.lessons.length + ' lessons'),
+    'Plan: ' + PLAN[r.plan] + (r.plan === 'year' ? ' (−10%)' : ''),
     'Lessons: ' + r.lessons.length + ' · ' + r.lessons[0] + ' to ' + r.lessons[r.lessons.length - 1],
     'Family total (invoice): ' + chf_(r.quote.payable) + (wait ? ' — waiting list, no invoice yet' : ''),
     r.earlier ? 'Siblings registered earlier for this course: ' + r.earlier + ' (discount applied)' : '',
-    'Message from parent: ' + (r.notes || '-'),
-    'Marketing consent: ' + (r.marketing ? 'Yes' : 'No'),
     'Language: ' + r.lang.toUpperCase(),
     'Reference: ' + r.familyId,
     'Registered: ' + Utilities.formatDate(timestamp, 'Europe/Zurich', 'yyyy-MM-dd HH:mm') + ' (Zürich time)', '',
@@ -669,11 +663,25 @@ function sendLessonReminders_() {
 
 /*
  * Data retention (Privacy Policy): RETENTION_MONTHS after the last lesson of
- * a course, its registrations are deleted. Names and emails of parents with
- * marketing consent are first copied to "Marketing Contacts". QGZ Kids gets
+ * a course, its registrations are deleted. Parent contacts for Kids Chess
+ * events stay in "Kids Contacts" until they unsubscribe. QGZ Kids gets
  * an email RETENTION_NOTICE_DAYS before, to export what accounting needs.
  */
-var MARKETING_HEADERS = ['Parent First Name', 'Parent Last Name', 'Parent Email', 'Language', 'Consent Given', 'Source'];
+var MARKETING_HEADERS = ['Parent First Name', 'Parent Last Name', 'Parent Email', 'Language', 'Added', 'Source', 'Unsubscribed'];
+
+// Every registering parent is informed (form and confirmation email) that QGZ
+// Kids will email them about Kids Chess events; they can unsubscribe at any
+// time. One row per email address; write a date in "Unsubscribed" to stop.
+function addContact_(r, timestamp) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var mk = ss.getSheetByName(SETTINGS.MARKETING_SHEET) || ss.insertSheet(SETTINGS.MARKETING_SHEET);
+  if (mk.getLastRow() === 0) mk.appendRow(MARKETING_HEADERS);
+  if (mk.getLastRow() > 1) {
+    var known = mk.getRange(2, 3, mk.getLastRow() - 1, 1).getValues().some(function (x) { return key_(x[0]) === key_(r.email); });
+    if (known) return;
+  }
+  mk.appendRow([safe_(r.parentFirst), safe_(r.parentLast), safe_(r.email), r.lang.toUpperCase(), timestamp, 'Kids Chess ' + r.course.school, '']);
+}
 
 function retentionCheck_() {
   var props = PropertiesService.getScriptProperties(), today = today_();
@@ -686,7 +694,7 @@ function retentionCheck_() {
         subject: 'Kids Chess ' + id.toUpperCase() + ': registrations will be deleted on ' + del,
         body: 'As stated in the Privacy Policy, the registrations for ' + c.school + ' are deleted automatically on ' + del +
           ' (' + SETTINGS.RETENTION_MONTHS + ' months after the last lesson).\n\nExport what accounting needs before then (File > Download).\n' +
-          'Marketing contacts are kept in "' + SETTINGS.MARKETING_SHEET + '".\n\n' + SpreadsheetApp.getActiveSpreadsheet().getUrl() });
+          'Parent contacts for Kids Chess events stay in "' + SETTINGS.MARKETING_SHEET + '".\n\n' + SpreadsheetApp.getActiveSpreadsheet().getUrl() });
       props.setProperty('notice:' + id + ':' + del, today);
     }
     if (today >= del && !props.getProperty('deleted:' + id + ':' + del)) applyRetention_(c, del);
@@ -695,21 +703,10 @@ function retentionCheck_() {
 
 function applyRetention_(course, del) {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sheet = sheet_(), col = columnMap_(sheet), rows = dataRows_(sheet);
-  var mk = ss.getSheetByName(SETTINGS.MARKETING_SHEET) || ss.insertSheet(SETTINGS.MARKETING_SHEET);
-  if (mk.getLastRow() === 0) mk.appendRow(MARKETING_HEADERS);
-  var known = {};
-  if (mk.getLastRow() > 1) mk.getRange(2, 3, mk.getLastRow() - 1, 1).getValues().forEach(function (r) { known[key_(r[0])] = true; });
   var kept = 0, deleted = 0;
   for (var i = rows.length - 1; i >= 0; i--) {
     var row = rows[i];
     if (!row[col['Registration ID'] - 1] || key_(row[col['Course ID'] - 1]) !== course.id) continue;
-    var email = String(row[col['Parent Email'] - 1]).trim();
-    if (row[col['Marketing Consent'] - 1] === 'Yes' && !known[key_(email)]) {
-      known[key_(email)] = true;
-      mk.appendRow([safe_(row[col['Parent First Name'] - 1]), safe_(row[col['Parent Last Name'] - 1]), safe_(email),
-        row[col['Language'] - 1], row[col['Registration Date'] - 1], 'Kids Chess ' + course.school]);
-      kept++;
-    }
     sheet.deleteRow(i + 2);
     deleted++;
   }
@@ -723,11 +720,10 @@ function applyRetention_(course, del) {
     }
   }
   PropertiesService.getScriptProperties().setProperty('deleted:' + course.id + ':' + del, today_());
-  log_('retention', course.id + ': ' + deleted + ' registration(s) deleted; ' + kept + ' marketing contact(s) kept', '');
+  log_('retention', course.id + ': ' + deleted + ' registration(s) deleted', '');
   MailApp.sendEmail({ to: SETTINGS.ADMIN_EMAIL, name: 'QGZ Kids registration',
     subject: 'Kids Chess ' + course.id.toUpperCase() + ': registrations deleted',
-    body: deleted + ' registration(s) for ' + course.school + ' were deleted on ' + today_() + ' as stated in the Privacy Policy. ' +
-      kept + ' marketing contact(s) kept.\n\n' + ss.getUrl() });
+    body: deleted + ' registration(s) for ' + course.school + ' were deleted on ' + today_() + ' as stated in the Privacy Policy.\n\n' + ss.getUrl() });
   return { deleted: deleted, kept: kept };
 }
 
@@ -806,10 +802,10 @@ function attendanceList_(courseId) {
   var rows = [line(['Kids Chess · ' + course.school]),
     line([(course.day || '') + ' ' + course.time + (course.room ? ' · ' + course.room : '') + ' · ' + kids.length + ' children · printed ' + today_()]),
     blank(),
-    line(['#', 'Child', 'Class', 'Parent phone'].concat(dates.map(function (d) { var p = d.split('-'); return "'" + Number(p[2]) + '.' + Number(p[1]) + '.'; })))];
+    line(['#', 'Child', 'Age', 'Parent phone'].concat(dates.map(function (d) { var p = d.split('-'); return "'" + Number(p[2]) + '.' + Number(p[1]) + '.'; })))];
   kids.forEach(function (r, i) {
     var first = iso_(String(r[col['First Lesson'] - 1]).replace(/^'/, '')), last = iso_(String(r[col['Last Lesson'] - 1]).replace(/^'/, ''));
-    rows.push(line([i + 1, r[col['Child Last Name'] - 1] + ' ' + r[col['Child First Name'] - 1], r[col['Class'] - 1],
+    rows.push(line([i + 1, r[col['Child Last Name'] - 1] + ' ' + r[col['Child First Name'] - 1], r[col['Age'] - 1],
       "'" + String(r[col['Parent Phone'] - 1]).replace(/^'/, '')].concat(dates.map(function (d) { return d < first || d > last ? '–' : ''; }))));
   });
   sh.getRange(1, 1, rows.length, width).setValues(rows);
@@ -892,9 +888,9 @@ function testEmails() {
   if (!c) return;
   ['de', 'en'].forEach(function (lang) {
     sendConfirmation_({ familyId: 'SC-TEST', course: c, parentFirst: 'Test', parentLast: 'Parent', email: me, phone: '+41 00 000 00 00',
-      children: [{ first: 'Lina', last: 'Test', cls: 2, experience: 'never' }, { first: 'Noah', last: 'Test', cls: 4, experience: 'basic' }],
-      photo: 'no', notes: '', plan: 'year', lessons: c.dates, status: STATUS.confirmed, earlier: 0,
-      quote: quote_(c.dates.length, 2, true, 0), marketing: false, lang: lang });
+      children: [{ first: 'Lina', last: 'Test', age: 7 }, { first: 'Noah', last: 'Test', age: 10 }],
+      plan: 'year', lessons: c.dates, status: STATUS.confirmed, earlier: 0,
+      quote: quote_(c.dates.length, 2, true, 0), lang: lang });
   });
 }
 
@@ -960,8 +956,12 @@ function setup() {
   // --- Registrations ---
   var sheet = ss.getSheetByName(SETTINGS.SHEET_NAME) || ss.insertSheet(SETTINGS.SHEET_NAME, 1);
   if (sheet.getMaxColumns() < HEADERS.length) sheet.insertColumnsAfter(sheet.getMaxColumns(), HEADERS.length - sheet.getMaxColumns());
-  if (sheet.getLastRow() === 0) sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
-  else {
+  if (sheet.getLastRow() <= 1) {
+    // No registrations yet: the header row is (re)written exactly, so old columns go
+    if (sheet.getFilter()) sheet.getFilter().remove();
+    sheet.getRange(1, 1, 1, sheet.getMaxColumns()).clearContent().clearDataValidations();
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+  } else {
     var head = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
     var missing = HEADERS.filter(function (h) { return head.indexOf(h) < 0; });
     if (missing.length) sheet.getRange(1, head.length + 1, 1, missing.length).setValues([missing]);   // never move existing columns
@@ -978,13 +978,15 @@ function setup() {
   sheet.getRange(2, col['Payment Status'], rows, 1).setDataValidation(
     SpreadsheetApp.newDataValidation().requireValueInList(PAYMENT, true).build());
   sheet.setColumnWidths(1, HEADERS.length, 125);
-  sheet.setColumnWidth(col['Parent Email'], 210); sheet.setColumnWidth(col['Parent Message'], 220); sheet.setColumnWidth(col['Notes'], 240);
+  sheet.setColumnWidth(col['Parent Email'], 210); sheet.setColumnWidth(col['Notes'], 240);
   if (!sheet.getFilter()) sheet.getRange(1, 1, sheet.getMaxRows(), sheet.getLastColumn()).createFilter();
 
   // --- Log, Marketing Contacts ---
   var log = ss.getSheetByName(SETTINGS.LOG_SHEET) || ss.insertSheet(SETTINGS.LOG_SHEET);
   if (log.getLastRow() === 0) log.appendRow(['Time', 'Type', 'Detail', 'Email (masked)']);
   log.setFrozenRows(1);
+  var old = ss.getSheetByName('Marketing Contacts');                     // earlier name, removed while empty
+  if (old && old.getLastRow() <= 1 && ss.getSheets().length > 1) ss.deleteSheet(old);
   var mk = ss.getSheetByName(SETTINGS.MARKETING_SHEET) || ss.insertSheet(SETTINGS.MARKETING_SHEET);
   if (mk.getLastRow() === 0) {
     mk.appendRow(MARKETING_HEADERS);
