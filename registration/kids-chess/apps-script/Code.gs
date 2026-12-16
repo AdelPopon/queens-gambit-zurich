@@ -485,7 +485,7 @@ function esc_(s) {
 }
 
 /* ---------------------------------------------------------------------- */
-/* Data retention (Privacy Policy, section 5)                             */
+/* Data retention (Privacy Policy, section 6)                             */
 /*
  * Three months after the last session, all registrations are deleted.
  * Before that, the name and email address of parents who gave marketing
