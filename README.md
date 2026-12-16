@@ -59,3 +59,4 @@ Before every change to the website:
 | `QGZ_Website_Backup_2026-12-07_1551.zip` | `backup-2026-12-07_1551` | `a441339` | 2026-12-07 15:51 | Before the visual refresh (Deep Navy + Electric Lime interactions) |
 | `QGZ_Website_Backup_2026-12-07_1605.zip` | `backup-2026-12-07_1605` | `6084f33` | 2026-12-07 16:05 | Before the Our Community card layout change |
 | `QGZ_Website_Backup_2026-12-07_1616.zip` | `backup-2026-12-07_1616` | `de71783` | 2026-12-07 16:16 | Before correcting the founder name to Adela Ioana Popon |
+| `QGZ_Website_Backup_2026-12-16_1031.zip` | `backup-2026-12-16_1031` | `949f839` | 2026-12-16 10:31 | Before the QGZ Kids school course registration (RSSZ) |
