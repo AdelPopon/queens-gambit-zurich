@@ -309,6 +309,16 @@ test("course checks: lessons count vs dates, open without dates, ID format", () 
   assert(p.some((x) => /serendipity-horgen: registration is open but there are no lesson dates/.test(x)));
 });
 
+test("Classes turned into a date by Sheets (\"1-6\" → 1 June) is still read as classes 1–6, and setup repairs it", () => {
+  const e = fresh();
+  courseCell(e, "rssz", "Classes", require("vm").runInContext("new Date(Date.UTC(2026, 5, 1))", e.ctx));   // a Date of the script's own realm, like Sheets
+  const g = get(e, { course: "rssz" });
+  assert.strictEqual(JSON.stringify(g.course.classes), "[1,6]");
+  e.ctx.setup();
+  const d = e.ss._sheets.Courses._data, c = d[0].indexOf("Classes");
+  assert.strictEqual(d.find((r) => r[0] === "rssz")[c], "1-6");
+});
+
 test("test emails menu sends DE and EN to the owner only, stores nothing", () => {
   const e = fresh();
   e.ctx.testEmails();

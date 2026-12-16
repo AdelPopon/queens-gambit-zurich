@@ -324,7 +324,10 @@ function readCourses_() {
     var dates = String(row[c('Lesson dates')] instanceof Date ? iso_(row[c('Lesson dates')]) : row[c('Lesson dates')])
       .split(/[,;\s]+/).map(iso_).filter(String);
     dates = dates.filter(function (d, j) { return dates.indexOf(d) === j; }).sort();
-    var cls = String(row[c('Classes')] || '1-6').match(/(\d+)\D+(\d+)/) || [0, 1, 6];
+    var cv = row[c('Classes')];
+    // Sheets may turn "1-6" into a date (1 June): read it back as day-month
+    if (cv instanceof Date && !isNaN(cv)) { var d = iso_(cv); cv = Number(d.slice(8, 10)) + '-' + Number(d.slice(5, 7)); }
+    var cls = String(cv || '1-6').match(/(\d+)\D+(\d+)/) || [0, 1, 6];
     out[id] = {
       id: id, row: i + 2,
       school: String(row[c('School')]).trim(), day: String(row[c('Day')]).trim(), time: String(row[c('Time')]).trim(),
@@ -926,11 +929,25 @@ function setup() {
         if (h === 'Start date') return dates.length ? "'" + dates[0] : '';
         if (h === 'End date') return dates.length ? "'" + dates[dates.length - 1] : '';
         var v = c[h];
+        if (h === 'Classes' && v) return "'" + v;
         return v == null ? '' : v;
       });
     });
     cs.getRange(2, 1, start.length, COURSE_HEADERS.length).setValues(start);
   }
+  // Text columns: stop Sheets from turning "1-6" or "13:30–14:30" into dates or times
+  ['Time', 'Start date', 'End date', 'Lesson dates', 'Classes'].forEach(function (h) {
+    var col = COURSE_HEADERS.indexOf(h) + 1;
+    var rg = cs.getRange(2, col, Math.max(cs.getLastRow() - 1, 1), 1);
+    var vals = rg.getValues().map(function (r) {
+      var v = r[0];
+      if (h === 'Classes' && v instanceof Date && !isNaN(v)) { var d = iso_(v); v = Number(d.slice(8, 10)) + '-' + Number(d.slice(5, 7)); }
+      else if (v instanceof Date && !isNaN(v)) v = iso_(v);
+      return [v === '' ? '' : "'" + String(v).replace(/^'/, '')];
+    });
+    cs.getRange(2, col, cs.getMaxRows() - 1, 1).setNumberFormat('@');
+    rg.setValues(vals);
+  });
   cs.getRange(1, 1, 1, COURSE_HEADERS.length).setFontWeight('bold').setBackground('#E4E9FF').setWrap(true);
   cs.setFrozenRows(1);
   cs.setFrozenColumns(1);
