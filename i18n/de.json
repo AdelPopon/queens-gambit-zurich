@@ -623,7 +623,6 @@
     "{day}, {time}": "{day}, {time}",
     "{n} children": "{n} Kinder",
     "{price} for {kids}": "{price} für {kids}",
-    "Lessons missed due to a child’s absence are not refunded; lessons cancelled by QGZ Kids are made up or refunded.": "Lektionen, die Ihr Kind verpasst, werden nicht zurückerstattet; Lektionen, die QGZ Kids absagt, werden nachgeholt oder zurückerstattet.",
     "{kids} · {w} lessons · the next 5 lessons": "{kids} · {w} Lektionen · die nächsten 5 Lektionen",
     "{kids} · {w} lessons · until the end of the school year": "{kids} · {w} Lektionen · bis Ende Schuljahr",
     "{name} (sibling −5%)": "{name} (Geschwister −5 %)",
