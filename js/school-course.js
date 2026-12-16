@@ -77,8 +77,11 @@
       el.addEventListener("input", renderPrice); el.addEventListener("change", renderPrice);
     });
     var ageIn = $('[data-name="age"]', node);
-    ageIn.addEventListener("input", function () { checkAge(ageIn, false); });
+    // Checked as soon as the parent leaves the field; while typing, a fixed
+    // value clears the red at once.
+    ageIn.addEventListener("change", function () { checkAge(ageIn, false); });
     ageIn.addEventListener("blur", function () { checkAge(ageIn, false); });
+    ageIn.addEventListener("input", function () { if (ageIn.getAttribute("aria-invalid") && ageState(ageIn.value) === "ok") checkAge(ageIn, false); });
     $("[data-scr-remove]", node).addEventListener("click", function () { node.remove(); renumber(); renderPrice(); });
     box.appendChild(node);
     renumber(); renderPrice();
@@ -244,6 +247,7 @@
       children: c1.first + " " + c1.last + " (" + msg("years", { n: c1.age }) + ")",
       parent: f.parentFirst.value.trim() + " " + f.parentLast.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim() });
     stage1.hidden = true; stage2.hidden = false; alertBox.hidden = true;
+    $("[data-scr-conditions]").hidden = false;
     renderCourse();
     var card = $("[data-scr-course]");
     window.scrollTo({ top: card.getBoundingClientRect().top + window.pageYOffset - 90, behavior: "smooth" });
@@ -251,6 +255,7 @@
   }
   function goStep1() {
     stage2.hidden = true; stage1.hidden = false; alertBox.hidden = true;
+    $("[data-scr-conditions]").hidden = true;
     if (!closedBox.classList.contains("is-info")) closedBox.hidden = true;
     schoolSel.focus();
   }
