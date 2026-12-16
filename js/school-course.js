@@ -292,6 +292,7 @@
           $("[data-scr-done-title]").textContent = msg(wait ? "doneTitleWait" : "doneTitle");
           $("[data-scr-done-text]").textContent = msg(wait ? "doneWait" : "done", { children: names(first), isAre: msg(first.length > 1 ? "are" : "is"), email: body.email });
           clearDraft();
+          $("[data-scr-conditions]").hidden = true;          // already accepted: not repeated on the thank-you screen
           form.hidden = true; closedBox.hidden = true; done.hidden = false; done.focus();
           window.scrollTo({ top: root.getBoundingClientRect().top + window.pageYOffset - 80, behavior: "smooth" });
           return;
