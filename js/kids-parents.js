@@ -64,6 +64,8 @@
   }
 
   var API = { calculate: calculate, chf: chf };
+  // Shared with the school course registration page (js/school-course.js)
+  if (root) root.QGZKidsPrice = API;
   if (typeof module !== "undefined" && module.exports) { module.exports = API; return; }
 
   /* ---------- Page ---------- */

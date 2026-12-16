@@ -1,0 +1,320 @@
+/* ==========================================================================
+   QGZ Kids · School course registration (/kids/kurs/, /en/kids/course/)
+   --------------------------------------------------------------------------
+   One page for all schools, two steps:
+     1. school, child (name, age), parent (name, email, phone);
+     2. the school's course (day, time, place, remaining lesson dates), the
+        booking (next 5 lessons, or until the end of the school year −10%),
+        more children, price, conditions → register.
+   The open schools and their lesson dates come from the school course Apps
+   Script (QGZ_CONFIG.schoolCourses.endpoint, Courses tab of the Sheet).
+   Prices: js/kids-parents.js (window.QGZKidsPrice), the same rules as the
+   parent price calculator; the script computes them again and never charges
+   more than shown. ?schule=<id> or ?school=<id> preselects a school.
+   The success message is shown ONLY when the script confirms the rows were
+   stored.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var root = document.querySelector("[data-scr]");
+  if (!root) return;
+
+  var CONFIG = window.QGZ_CONFIG || {};
+  var LANG = document.documentElement.lang === "de" ? "de" : "en";
+  var SC = CONFIG.schoolCourses || {};
+  var ENDPOINT = SC.endpoint;
+  var Price = window.QGZKidsPrice;
+  var MAX_CHILDREN = 5, SHORT = 5;
+
+  var $ = function (sel, el) { return (el || root).querySelector(sel); };
+  var $$ = function (sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); };
+  var form = $("[data-scr-form]"), done = $("[data-scr-success]"), closedBox = $("[data-scr-closed]");
+  var loading = $("[data-scr-loading]"), alertBox = $("[data-scr-alert]"), submit = $("[data-scr-submit]");
+  var stage1 = $('[data-scr-stage="1"]'), stage2 = $('[data-scr-stage="2"]');
+  var schoolSel = $("[data-scr-school]"), firstChildBox = $("[data-scr-first-child]"), moreBox = $("[data-scr-more-children]");
+  var addBtn = $("[data-scr-add]"), childTpl = $("[data-scr-child]"), summary = $("[data-scr-summary]");
+
+  var msgs = {};
+  var tpl = $("[data-scr-messages]");
+  (tpl && tpl.content ? tpl.content : root).querySelectorAll("[data-msg]").forEach(function (m) {
+    msgs[m.getAttribute("data-msg")] = m.textContent.replace(/\s+/g, " ").trim();
+  });
+  function msg(key, vars) {
+    return (msgs[key] || "").replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] != null ? vars[k] : m; });
+  }
+
+  var MONTHS = {
+    en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    de: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."]
+  };
+  var DAYS = {
+    en: ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"],
+    de: ["Sonntags", "Montags", "Dienstags", "Mittwochs", "Donnerstags", "Freitags", "Samstags"]
+  };
+  function parts(iso) { return iso.split("-").map(Number); }
+  function dShort(iso) { var p = parts(iso); return LANG === "de" ? p[2] + ". " + MONTHS.de[p[1] - 1] : p[2] + " " + MONTHS.en[p[1] - 1]; }
+  function weekdays(iso) { var p = parts(iso); return DAYS[LANG][new Date(p[0], p[1] - 1, p[2]).getDay()]; }
+
+  var courses = [], course = null, openedAt = Date.now();
+
+  function showClosed(key) {
+    loading.hidden = true; form.hidden = true;
+    closedBox.textContent = msg(key); closedBox.hidden = false;
+  }
+
+  /* ----- Children ----- */
+  var childSeq = 0;
+  function childBoxes() { return $$("[data-scr-child-box]", firstChildBox).concat($$("[data-scr-child-box]", moreBox)); }
+  function addChild(box) {
+    if (childBoxes().length >= MAX_CHILDREN) return null;
+    var node = childTpl.content.firstElementChild.cloneNode(true);
+    var k = ++childSeq;
+    $$("[data-name]", node).forEach(function (el) {
+      var nm = el.getAttribute("data-name");
+      el.id = "scr-c" + k + "-" + nm;
+      var lab = $('[data-for="' + nm + '"]', node); if (lab) lab.setAttribute("for", el.id);
+      el.addEventListener("input", renderPrice); el.addEventListener("change", renderPrice);
+    });
+    $("[data-scr-remove]", node).addEventListener("click", function () { node.remove(); renumber(); renderPrice(); });
+    box.appendChild(node);
+    renumber(); renderPrice();
+    return node;
+  }
+  function renumber() {
+    var boxes = childBoxes();
+    boxes.forEach(function (b, i) {
+      $("[data-scr-child-title]", b).textContent = boxes.length > 1 ? msg("childN", { n: i + 1 }) : msg("child1");
+      $("[data-scr-remove]", b).hidden = i === 0;           // the first child stays
+    });
+    addBtn.hidden = boxes.length >= MAX_CHILDREN;
+  }
+  function readChildren() {
+    return childBoxes().map(function (b) {
+      return { box: b, first: $('[data-name="first"]', b).value.trim(), last: $('[data-name="last"]', b).value.trim(),
+        age: $('[data-name="age"]', b).value };
+    });
+  }
+
+  /* ----- Course and booking ----- */
+  function plan() { var c = $('input[name="plan"]:checked'); return c ? c.value : ""; }
+  function lessonsFor(p) {
+    if (!course) return [];
+    return p === "next5" ? course.lessons.slice(0, SHORT) : course.lessons.slice();
+  }
+  function canShort() { return course && course.lessons.length > SHORT; }
+
+  function renderCourse() {
+    if (!course) return;
+    var ls = course.lessons;
+    $("[data-scr-course-school]").textContent = course.school;
+    $("[data-scr-fact-when]").textContent = msg("when", { day: weekdays(ls[0]), time: course.time });
+    $("[data-scr-fact-where]").textContent = course.room || "–";
+    $("[data-scr-fact-count]").textContent = String(ls.length);
+    var short = canShort(), next5 = $('input[name="plan"][value="next5"]');
+    $("[data-scr-plan-next5]").hidden = !short;
+    if (!short) { next5.checked = false; $('input[name="plan"][value="year"]').checked = true; }
+    var y = lessonsFor("year"), f = lessonsFor("next5");
+    $("[data-scr-year-hint]").textContent = short ? msg("yearHint", { n: y.length, from: dShort(y[0]), to: dShort(y[y.length - 1]) })
+      : msg("fewLeft", { n: y.length });
+    if (short) $("[data-scr-next5-hint]").textContent = msg("next5Hint", { from: dShort(f[0]), to: dShort(f[f.length - 1]) });
+    if (course.full) { closedBox.textContent = msg("full"); closedBox.hidden = false; closedBox.classList.add("is-info"); }
+    else if (closedBox.classList.contains("is-info")) closedBox.hidden = true;
+    renderDates(); renderPrice();
+  }
+
+  function renderDates() {
+    var list = $("[data-scr-dates]"), booked = plan() ? lessonsFor(plan()) : course.lessons;
+    list.innerHTML = "";
+    course.lessons.forEach(function (d) {
+      var li = document.createElement("li");
+      li.textContent = dShort(d);
+      if (booked.indexOf(d) < 0) li.className = "is-off";
+      list.appendChild(li);
+    });
+  }
+
+  /* ----- Price ----- */
+  var shownTotal = null;
+  function kidsText(n) { return n > 1 ? msg("nChildren", { n: n }) : msg("oneChild"); }
+  function renderPrice() {
+    if (!course) return;
+    var kids = childBoxes().length, lines = $("[data-scr-lines]");
+    var showPrices = course.publishPrices && Price;
+    ["next5", "year"].forEach(function (p) {
+      var el = $("[data-scr-" + p + "-price]");
+      if (!showPrices || (p === "next5" && !canShort())) { el.textContent = ""; return; }
+      el.textContent = msg("planPrice", { price: Price.chf(Price.calculate(lessonsFor(p).length, kids, p === "year").total), kids: kidsText(kids) });
+    });
+    lines.innerHTML = ""; shownTotal = null;
+    if (!plan()) { summary.hidden = true; return; }
+    summary.hidden = false;
+    if (!showPrices) { $("[data-scr-total]").textContent = msg("noPrice"); return; }
+    var n = lessonsFor(plan()).length, r = Price.calculate(n, kids, plan() === "year");
+    shownTotal = r.total;
+    var names = readChildren();
+    r.children.forEach(function (c, i) {
+      var li = document.createElement("li");
+      var nm = names[i] && names[i].first ? names[i].first : (kids > 1 ? msg("childN", { n: i + 1 }) : msg("child1"));
+      li.textContent = msg("line", { child: nm, n: n, per: Price.chf(c.perLesson), price: Price.chf(c.total) }) + (i > 0 ? " " + msg("siblingNote") : "");
+      lines.appendChild(li);
+    });
+    $("[data-scr-total]").textContent = msg("total", { price: Price.chf(r.total) });
+  }
+
+  /* ----- Validation ----- */
+  function setError(el, key, show) { if (el) { el.textContent = show ? msg(key) : ""; el.hidden = !show; } }
+  function checker(scope) {
+    var st = { ok: true, firstBad: null };
+    $$("[aria-invalid]", scope).forEach(function (el) { el.removeAttribute("aria-invalid"); });
+    $$(".reg-field__error", scope).forEach(function (e) { e.hidden = true; });
+    st.bad = function (el, errEl, key) {
+      setError(errEl, key, true); st.ok = false;
+      if (!st.firstBad) st.firstBad = el;
+      if (el && el.setAttribute) el.setAttribute("aria-invalid", "true");
+    };
+    return st;
+  }
+  function checkChildren(st, boxes) {
+    readChildren().forEach(function (c) {
+      if (boxes.indexOf(c.box) < 0) return;
+      var b = c.box;
+      if (!/\p{L}/u.test(c.first)) st.bad($('[data-name="first"]', b), $('[data-error-for="childFirst"]', b), "childFirst");
+      if (!/\p{L}/u.test(c.last)) st.bad($('[data-name="last"]', b), $('[data-error-for="childLast"]', b), "childLast");
+      if (!c.age) st.bad($('[data-name="age"]', b), $('[data-error-for="age"]', b), "age");
+    });
+  }
+  function validateStep1() {
+    var st = checker(stage1), f = form.elements;
+    if (!schoolSel.value) st.bad(schoolSel, $('[data-error-for="school"]'), "school");
+    checkChildren(st, $$("[data-scr-child-box]", firstChildBox));
+    if (!/\p{L}/u.test(f.parentFirst.value)) st.bad(f.parentFirst, $('[data-error-for="parentFirst"]'), "parentFirst");
+    if (!/\p{L}/u.test(f.parentLast.value)) st.bad(f.parentLast, $('[data-error-for="parentLast"]'), "parentLast");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())) st.bad(f.email, $('[data-error-for="email"]'), "email");
+    var ph = f.phone.value.trim();
+    if (!/^\+?[0-9 ()\/.\-]{6,25}$/.test(ph) || ph.replace(/\D/g, "").length < 7) st.bad(f.phone, $('[data-error-for="phone"]'), "phone");
+    if (st.firstBad && st.firstBad.focus) st.firstBad.focus();
+    return st.ok;
+  }
+  function validateStep2() {
+    var st = checker(stage2), f = form.elements;
+    if (!plan()) st.bad($('input[name="plan"]:not([hidden])'), $('[data-error-for="plan"]'), "plan");
+    checkChildren(st, $$("[data-scr-child-box]", moreBox));
+    if (!f.terms.checked) st.bad(f.terms, $('[data-error-for="terms"]'), "terms");
+    if (st.firstBad && st.firstBad.focus) st.firstBad.focus();
+    return st.ok;
+  }
+
+  /* ----- Steps ----- */
+  function names(list) {
+    return list.length < 2 ? list[0] : list.slice(0, -1).join(", ") + " " + msg("and") + " " + list[list.length - 1];
+  }
+  function goStep2() {
+    if (!validateStep1()) return;
+    course = courses.filter(function (c) { return c.id === schoolSel.value; })[0];
+    if (!course) return;
+    var f = form.elements, c1 = readChildren()[0];
+    $("[data-scr-recap]").textContent = msg("recap", {
+      children: c1.first + " " + c1.last + " (" + msg("years", { n: c1.age }) + ")",
+      parent: f.parentFirst.value.trim() + " " + f.parentLast.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim() });
+    stage1.hidden = true; stage2.hidden = false; alertBox.hidden = true;
+    renderCourse();
+    var card = $("[data-scr-course]");
+    window.scrollTo({ top: card.getBoundingClientRect().top + window.pageYOffset - 90, behavior: "smooth" });
+    card.focus({ preventScroll: true });
+  }
+  function goStep1() {
+    stage2.hidden = true; stage1.hidden = false; alertBox.hidden = true;
+    if (!closedBox.classList.contains("is-info")) closedBox.hidden = true;
+    schoolSel.focus();
+  }
+
+  /* ----- Submit ----- */
+  function showAlert(text) { alertBox.textContent = text; alertBox.hidden = false; alertBox.focus(); }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (stage2.hidden) { goStep2(); return; }
+    alertBox.hidden = true;
+    if (!validateStep2()) return;
+    var f = form.elements, kids = readChildren();
+    var body = {
+      courseId: course.id, lang: LANG, plan: plan(),
+      children: kids.map(function (c) { return { first: c.first, last: c.last, age: +c.age }; }),
+      parentFirst: f.parentFirst.value.trim(), parentLast: f.parentLast.value.trim(),
+      email: f.email.value.trim(), phone: f.phone.value.trim(), terms: f.terms.checked,
+      expectedTotal: shownTotal, website: f.website.value, elapsedMs: Date.now() - openedAt   // bots submit instantly
+    };
+    submit.disabled = true;
+    var label = submit.textContent; submit.textContent = msg("sending");
+    // text/plain avoids a CORS preflight; Apps Script answers with JSON.
+    fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), redirect: "follow" })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        submit.disabled = false; submit.textContent = label;
+        if (res && res.ok && res.stored) {
+          var first = kids.map(function (c) { return c.first; });
+          var wait = res.status === "waitlist";
+          $("[data-scr-done-title]").textContent = msg(wait ? "doneTitleWait" : "doneTitle");
+          $("[data-scr-done-text]").textContent = msg(wait ? "doneWait" : "done", { children: names(first), isAre: msg(first.length > 1 ? "are" : "is"), email: body.email });
+          form.hidden = true; closedBox.hidden = true; done.hidden = false; done.focus();
+          window.scrollTo({ top: root.getBoundingClientRect().top + window.pageYOffset - 80, behavior: "smooth" });
+          return;
+        }
+        var code = res && res.code;
+        if (code === "price") { load().then(function () { goStep2(); showAlert(msg("price")); }); return; }
+        if (code === "invalid") {
+          var fld = res.field;
+          if (/^(parentFirst|parentLast|email|phone|school)$/.test(fld)) { goStep1(); validateStep1(); }
+          showAlert(msg(fld && msgs[fld] ? fld : "invalid")); return;
+        }
+        showAlert(msg(code === "duplicate" ? "duplicate" : code === "closed" ? "closed" : code === "rate" ? "rate" : "server"));
+      })
+      .catch(function () { submit.disabled = false; submit.textContent = label; showAlert(msg("network")); });
+  });
+
+  $("[data-scr-another]").addEventListener("click", function () {
+    $$("[data-scr-child-box]", moreBox).forEach(function (b) { b.remove(); });
+    var c1 = childBoxes()[0];
+    $('[data-name="first"]', c1).value = ""; $('[data-name="age"]', c1).value = "";
+    form.elements.terms.checked = false;
+    renumber();
+    done.hidden = true; form.hidden = false; openedAt = Date.now();
+    goStep1();
+    $('[data-name="first"]', c1).focus();
+  });
+
+  /* ----- Load the open courses ----- */
+  function preselect() {
+    var q = new URLSearchParams(location.search);
+    return String(q.get("schule") || q.get("school") || q.get("course") || "").toLowerCase();
+  }
+  function load() {
+    return fetch(ENDPOINT, { cache: "no-store", redirect: "follow" })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok || !Array.isArray(res.courses)) { showClosed("server"); return; }
+        courses = res.courses.filter(function (c) { return c.open && c.lessons && c.lessons.length; });
+        if (!courses.length) { showClosed("none"); return; }
+        var keep = schoolSel.value || preselect();
+        while (schoolSel.options.length > 1) schoolSel.remove(1);
+        courses.forEach(function (c) {
+          var o = document.createElement("option"); o.value = c.id; o.textContent = c.school; schoolSel.appendChild(o);
+        });
+        if (courses.length === 1) schoolSel.value = courses[0].id;
+        if (keep && courses.some(function (c) { return c.id === keep; })) schoolSel.value = keep;
+        if (course) course = courses.filter(function (c) { return c.id === course.id; })[0] || null;
+        loading.hidden = true; form.hidden = false;
+      })
+      .catch(function () { showClosed("network"); });
+  }
+
+  $("[data-scr-next]").addEventListener("click", goStep2);
+  $("[data-scr-back]").addEventListener("click", goStep1);
+  $$('input[name="plan"]').forEach(function (r) { r.addEventListener("change", function () { $('[data-error-for="plan"]').hidden = true; renderDates(); renderPrice(); }); });
+  addBtn.addEventListener("click", function () { var n = addChild(moreBox); if (n) $('[data-name="first"]', n).focus(); });
+  addChild(firstChildBox);
+
+  if (!ENDPOINT || SC.open === false) { showClosed("soon"); return; }
+  load();
+})();

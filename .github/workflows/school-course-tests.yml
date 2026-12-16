@@ -1,0 +1,27 @@
+# Offline tests for the QGZ Kids school course registration
+# (registration/school-courses): the real Apps Script on in-memory sheets,
+# and the same prices as the parent calculator. Nothing is deployed.
+name: School course tests
+
+on:
+  push:
+    branches: ["**"]
+    paths: ["registration/school-courses/**", "js/kids-parents.js", ".github/workflows/school-course-tests.yml"]
+  pull_request:
+    paths: ["registration/school-courses/**", "js/kids-parents.js"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node registration/school-courses/test/run-tests.js
+      - run: node tools/test_parent_pricing.js

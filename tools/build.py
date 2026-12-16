@@ -282,6 +282,7 @@ PRIVACY = {
         <p>For Kids Chess workshops, such as Zollikon Kids Chess, a parent or guardian registers the child. We then process the parent’s or guardian’s first and last name, email address and phone number; the child’s first and last name, date of birth, chess experience and the languages the child speaks; any allergies, intolerances or dietary requirements you tell us about; your choice on photos for the Chess Passport; any additional information you give; the sessions booked, the applicable price, a waiting-list status if applicable and the payment status; the language of the form and the date and time of the registration. We use the allergy and dietary information only to keep the child safe during the workshop, the phone number only to reach you about the workshop, for example on the day itself. If you also tick the optional box for emails about future Kids Chess workshops and activities, we record this consent with the registration and keep your name and email address for that purpose until you withdraw it; this does not subscribe you to our newsletter.</p>
         <p>The form sends your details to a Google Apps Script service in our Google account. Your registration is stored in a private Google Sheets spreadsheet, and the confirmation emails are sent via Google. When you submit the form, your browser connects to Google's servers, which also process your IP address. Google LLC may process this data in the USA and participates in the Swiss-U.S. Data Privacy Framework. To protect the form against spam, we use a hidden check field and a timing check; no cookies or tracking are involved.</p>
         <p>You register by ticking the consent box. You can withdraw your consent and cancel your registration at any time by emailing <span class="legal__email">{EMAIL}</span>; we then delete your registration. Otherwise we delete registrations no later than three months after the event.</p>
+        <p><strong>Kids Chess courses at schools.</strong> For the weekly Kids Chess courses that QGZ Kids holds at schools, a parent or guardian registers the child on this website. We then process the parent’s or guardian’s first and last name, email address and phone number; the child’s first and last name and age; the school, the lessons booked (the next 5 lessons or until the end of the school year), the price, a waiting-list status if applicable, whether the invoice has been sent and the payment status; the language of the form and the date and time of the registration. We use this data to run the course: to confirm the registration, plan the lessons, keep an attendance list, send the invoice and a reminder before the first lesson, and contact you about the course, for example if a lesson is cancelled. We use the phone number only to reach you about the course. We also use your name and email address to let you know about Kids Chess events for children; you are told about this when you register and can unsubscribe at any time by replying to one of these emails or by writing to <span class="legal__email">kids@queensgambitzurich.ch</span>. We do not use the data for other advertising and do not pass it on to anyone else for their own purposes. Only the QGZ Kids team has access. The registration works in the same way as described above (Google Apps Script, a private Google Sheets spreadsheet, emails sent via Google). We delete the registrations of a course automatically three months after its last lesson; your name and email address for Kids Chess events are kept until you unsubscribe. Invoices and payment records are kept as long as the law requires for accounting.</p>
 
         <h2>6. Newsletter</h2>
         <p>You can subscribe to our newsletter on this website. We then process your email address, the topics you choose (Women's Chess Club &amp; Community, Kids Chess, General QGZ news and events), the language of the form, the date and time of your subscription, and the date, time and IP address of your confirmation, which serve as proof of your consent.</p>
@@ -303,7 +304,7 @@ PRIVACY = {
         <h2>10. Changes</h2>
         <p>We will update this privacy policy if the website or the way we process data changes. The current version is always published on this page.</p>
 
-        <p class="legal__updated">Last updated: 2 December 2026</p>
+        <p class="legal__updated">Last updated: 16 December 2026</p>
 """,
     "de": f"""
         <p>Diese Datenschutzerklärung erklärt, wie Personendaten bearbeitet werden, wenn du diese Website besuchst, dich für einen Anlass anmeldest, unseren Newsletter abonnierst oder uns kontaktierst. Sie richtet sich nach dem Schweizer Bundesgesetz über den Datenschutz (DSG).</p>
@@ -332,6 +333,7 @@ PRIVACY = {
         <p>Bei Kids-Chess-Workshops wie Zollikon Kids Chess meldet ein Elternteil oder eine erziehungsberechtigte Person das Kind an. Dabei bearbeiten wir Vor- und Nachname, E-Mail-Adresse und Telefonnummer des Elternteils oder der erziehungsberechtigten Person; Vor- und Nachname, Geburtsdatum, Schacherfahrung und gesprochene Sprachen des Kindes; allfällige Allergien, Unverträglichkeiten oder Ernährungsanforderungen, die du uns mitteilst; deine Wahl zu Fotos für den Chess Passport; allfällige weitere Informationen; die gebuchten Termine, den anwendbaren Preis, gegebenenfalls einen Wartelistenstatus und den Zahlungsstatus; die Sprache des Formulars sowie Datum und Uhrzeit der Anmeldung. Die Angaben zu Allergien und Ernährung verwenden wir nur, um die Sicherheit des Kindes während des Workshops zu gewährleisten, die Telefonnummer nur, um dich wegen des Workshops zu erreichen, zum Beispiel am Workshoptag selbst. Wenn du zusätzlich das freiwillige Feld für E-Mails über künftige Kids-Chess-Workshops und -Aktivitäten ankreuzt, halten wir diese Einwilligung bei der Anmeldung fest und bewahren deinen Namen und deine E-Mail-Adresse für diesen Zweck auf, bis du die Einwilligung widerrufst; damit wirst du nicht für unseren Newsletter angemeldet.</p>
         <p>Das Formular übermittelt deine Angaben an einen Google-Apps-Script-Dienst in unserem Google-Konto. Deine Anmeldung wird in einer privaten Google-Sheets-Tabelle gespeichert, und die Bestätigungs-E-Mails werden über Google versendet. Beim Absenden verbindet sich dein Browser mit den Servern von Google, die dabei auch deine IP-Adresse bearbeiten. Google LLC kann diese Daten in den USA bearbeiten und nimmt am Swiss-U.S. Data Privacy Framework teil. Zum Schutz vor Spam verwenden wir ein verstecktes Prüffeld und eine Zeitprüfung; Cookies oder Tracking kommen dabei nicht zum Einsatz.</p>
         <p>Du meldest dich an, indem du das Einwilligungsfeld ankreuzt. Du kannst deine Einwilligung jederzeit widerrufen und deine Anmeldung stornieren, indem du an <span class="legal__email">{EMAIL}</span> schreibst; wir löschen deine Anmeldung dann. Andernfalls löschen wir Anmeldungen spätestens drei Monate nach dem Anlass.</p>
+        <p><strong>Kids-Chess-Kurse an Schulen.</strong> Für die wöchentlichen Kids-Chess-Kurse, die QGZ Kids an Schulen durchführt, meldet ein Elternteil oder eine erziehungsberechtigte Person das Kind auf dieser Website an. Dabei bearbeiten wir Vor- und Nachname, E-Mail-Adresse und Telefonnummer des Elternteils oder der erziehungsberechtigten Person; Vor- und Nachname und Alter des Kindes; die Schule, die gebuchten Lektionen (die nächsten 5 Lektionen oder bis Ende Schuljahr), den Preis, gegebenenfalls einen Wartelistenstatus, ob die Rechnung versendet wurde, und den Zahlungsstatus; die Sprache des Formulars sowie Datum und Uhrzeit der Anmeldung. Wir verwenden diese Daten, um den Kurs durchzuführen: um die Anmeldung zu bestätigen, die Lektionen zu planen, eine Präsenzliste zu führen, die Rechnung und vor der ersten Lektion eine Erinnerung zu schicken und dich wegen des Kurses zu kontaktieren, zum Beispiel wenn eine Lektion ausfällt. Die Telefonnummer verwenden wir nur, um dich wegen des Kurses zu erreichen. Deinen Namen und deine E-Mail-Adresse verwenden wir auch, um dich über Kids-Chess-Anlässe für Kinder zu informieren; darauf wirst du bei der Anmeldung hingewiesen, und du kannst dich jederzeit abmelden, indem du auf eine dieser E-Mails antwortest oder an <span class="legal__email">kids@queensgambitzurich.ch</span> schreibst. Wir verwenden die Daten nicht für andere Werbung und geben sie nicht an Dritte für deren eigene Zwecke weiter. Zugriff hat nur das Team von QGZ Kids. Die Anmeldung funktioniert gleich wie oben beschrieben (Google Apps Script, eine private Google-Sheets-Tabelle, E-Mails über Google). Die Anmeldungen eines Kurses löschen wir automatisch drei Monate nach dessen letzter Lektion; deinen Namen und deine E-Mail-Adresse für Kids-Chess-Anlässe bewahren wir auf, bis du dich abmeldest. Rechnungen und Zahlungsbelege bewahren wir so lange auf, wie es das Gesetz für die Buchhaltung verlangt.</p>
 
         <h2>6. Newsletter</h2>
         <p>Auf dieser Website kannst du unseren Newsletter abonnieren. Dabei bearbeiten wir deine E-Mail-Adresse, die von dir gewählten Themen (Schachclub &amp; Community für Frauen, Kids Chess, Allgemeine QGZ-News und Anlässe), die Sprache des Formulars, Datum und Uhrzeit deiner Anmeldung sowie Datum, Uhrzeit und IP-Adresse deiner Bestätigung, die als Nachweis deiner Einwilligung dienen.</p>
@@ -353,7 +355,7 @@ PRIVACY = {
         <h2>10. Änderungen</h2>
         <p>Wir passen diese Datenschutzerklärung an, wenn sich die Website oder die Bearbeitung von Daten ändert. Die aktuelle Version ist jeweils auf dieser Seite veröffentlicht.</p>
 
-        <p class="legal__updated">Zuletzt aktualisiert: 2. Dezember 2026</p>
+        <p class="legal__updated">Zuletzt aktualisiert: 16. Dezember 2026</p>
 """,
 }
 
@@ -707,6 +709,79 @@ PARENT_PAGES = {
 }
 
 
+# QGZ Kids school courses: one page for all schools, /kids/kurs/ (DE) and
+# /en/kids/course/ (EN). Shared by link and QR code: noindex, not in the
+# sitemap. The open schools and their lesson dates come from the Courses tab
+# of the Sheet (registration/school-courses), so adding a school needs no
+# build. Source tools/school_course.html, script js/school-course.js (prices
+# with js/kids-parents.js), styles css/school-course.css.
+# SCHOOL_COURSE_LINKS: short links /kids/kurs/<id>/ that open the page with
+# that school chosen (?schule=<id>), e.g. for the QR code of a school's flyer.
+SCHOOL_COURSE_PAGE = {
+    "en": {"slug": "en/kids/course", "title": "Chess courses at school",
+           "description": "Weekly Kids Chess lessons with QGZ Kids at your child's school, taught in English. Register your child for the next 5 lessons or until the end of the school year."},
+    "de": {"slug": "kids/kurs", "title": "Schachkurse an der Schule",
+           "description": "Wöchentliche Kids-Chess-Lektionen mit QGZ Kids an der Schule Ihres Kindes, auf Englisch. Melden Sie Ihr Kind für die nächsten 5 Lektionen oder bis Ende Schuljahr an."},
+}
+SCHOOL_COURSE_LINKS = ("rssz",)
+
+SCHOOL_LINK_PAGE = """<!DOCTYPE html>
+<!-- Generated by tools/build.py: short link to the school course page with {cid} chosen. -->
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{title} | Queen's Gambit Zürich</title>
+<link rel="canonical" href="{site}/{slug}/">
+<meta http-equiv="refresh" content="0; url=/{slug}/?{param}={cid}">
+<script>location.replace("/{slug}/?{param}={cid}" + location.hash);</script>
+</head>
+<body><p><a href="/{slug}/?{param}={cid}">{title}</a></p></body>
+</html>
+"""
+
+
+def school_course_pages(home_html, lang):
+    styles, scripts, header, footer = shell(home_html, lang, ("kids-registration", "school-course"))
+    v = re.search(r"\?v=([0-9-]+)", home_html).group(1)
+    scripts += f'\n<script src="/js/kids-parents.js?v={v}"></script>\n<script src="/js/school-course.js?v={v}"></script>'
+    src = (ROOT / "tools" / "school_course.html").read_text()
+    src = re.sub(r"^<!--.*?-->\n", "", src, count=1, flags=re.S)       # source note
+    if lang == "de":
+        data = json.loads((ROOT / "i18n" / "de.json").read_text())
+        src, missing = translate_html(src, {**data["strings"], **data.get("kids_strings", {})}, set(data["_keep"]))
+        if missing:
+            sys.exit("Missing German translations in i18n/de.json (tools/school_course.html):\n  - " + "\n  - ".join(missing))
+        src = src.replace('href="/en/privacy/"', 'href="/datenschutz/"')
+    template = KIDS_PAGE.replace("(Kids Chess registration page) from tools/kids_registration.html",
+                                 "(QGZ Kids school course registration) from tools/school_course.html"
+                                 ).replace('<meta name="robots" content="index, follow">',
+                                           '<meta name="robots" content="noindex, nofollow">')
+    assert "noindex, nofollow" in template
+    template = template.replace("/assets/brand/qgz-social-1200x630.jpg", "/assets/brand/qgz-kids-social-1200x630.jpg")
+    meta = SCHOOL_COURSE_PAGE[lang]
+    en_slug, de_slug = SCHOOL_COURSE_PAGE["en"]["slug"], SCHOOL_COURSE_PAGE["de"]["slug"]
+    hdr = set_lang_switch(header, lang, f"/{en_slug}/", f"/{de_slug}/")
+    hdr = hdr.replace('<header class="site-header" id="top">', '<header class="site-header is-kids" id="top">', 1)
+    hdr = hdr.replace('<img class="brand__logo" src="/assets/brand/qgz-logo.png" alt=""',
+                      '<img class="brand__logo" src="/assets/brand/qgz-logo.png" alt="" hidden', 1)
+    hdr = hdr.replace('<span class="brand__kids" aria-hidden="true" hidden>', '<span class="brand__kids" aria-hidden="true">', 1)
+    page = template.format(
+        lang=lang, site=SITE, slug=meta["slug"], en_slug=en_slug, de_slug=de_slug,
+        title=meta["title"], description=meta["description"],
+        og_locale="de_CH" if lang == "de" else "en_GB", event_ld="",
+        header=hdr, footer=footer, styles=styles, scripts=scripts, content=src.rstrip())
+    out = ROOT / meta["slug"] / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page)
+    for cid in SCHOOL_COURSE_LINKS:
+        link = ROOT / meta["slug"] / cid / "index.html"
+        link.parent.mkdir(parents=True, exist_ok=True)
+        link.write_text(SCHOOL_LINK_PAGE.format(lang=lang, cid=cid, site=SITE, slug=meta["slug"], title=meta["title"],
+                                                param="schule" if lang == "de" else "school"))
+
+
 # QGZ Chess Puzzles: /aufgaben/ (DE) and /en/puzzles/ (EN). Public and in the
 # sitemap. Source tools/puzzles.html, exercises data/puzzles.json (checked by
 # tools/validate_puzzles.js on every build), editor tools/puzzle-editor.html.
@@ -994,6 +1069,8 @@ if __name__ == "__main__":
     school_pages(de_html, "de")
     parent_pages(en_html, "en")
     parent_pages(de_html, "de")
+    school_course_pages(en_html, "en")
+    school_course_pages(de_html, "de")
     validate_puzzles()
     puzzle_editor()
     puzzle_pages(en_html, "en")
