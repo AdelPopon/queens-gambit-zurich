@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="/css/type.css?v=20261211-1700">
 <link rel="stylesheet" href="/css/interaction.css?v=20261211-1700">
 <link rel="stylesheet" href="/css/kids-registration.css?v=20261211-1700">
+<link rel="stylesheet" href="/css/kids-schools.css?v=20261211-1700">
 <link rel="stylesheet" href="/css/school-course.css?v=20261211-1700">
 </head>
 <body>
@@ -102,31 +103,13 @@
 </header>
 
 <main id="main">
-  <section class="section kreg scr" id="top-of-page" aria-labelledby="kreg-title" data-scr>
+  <section class="section kreg ksp scr" id="top-of-page" aria-labelledby="kreg-title" data-scr>
     <div class="container kreg__inner">
       <header class="kreg__head">
         <p class="eyebrow">Kids Chess · Courses at school</p>
         <h1 class="kreg__title" id="kreg-title">Chess courses at school</h1>
         <p class="kreg__lead">Weekly chess lessons with QGZ Kids at your child's school, taught in English. Register your child in two steps.</p>
       </header>
-
-      <section class="scr-prices" aria-labelledby="scr-prices-title">
-        <h2 class="kreg-inc__title" id="scr-prices-title">Prices</h2>
-        <div class="kreg-inc__grid">
-          <div class="kreg-inc__card">
-            <h3>The next 5 lessons</h3>
-            <p>CHF 27 per lesson.</p>
-          </div>
-          <div class="kreg-inc__card kreg-inc__card--package">
-            <h3>Until the end of the school year</h3>
-            <p>All remaining lessons with a 10% discount.</p>
-          </div>
-          <div class="kreg-inc__card">
-            <h3>5% sibling discount</h3>
-            <p>For the second and each further child of the same family.</p>
-          </div>
-        </div>
-      </section>
 
       <div class="kreg__panel" data-scr-panel>
         <noscript><p class="reg-form__alert">Please enable JavaScript to register, or email kids@queensgambitzurich.ch.</p></noscript>
@@ -208,44 +191,45 @@
               <button type="button" class="scr-recap__edit" data-scr-back>Change details</button>
             </div>
 
-            <fieldset class="kreg-step">
-              <legend class="kreg-step__title"><span class="kreg-step__num" aria-hidden="true">4</span>Booking <span class="reg-req" aria-hidden="true">*</span></legend>
-              <div class="scr-plans" role="radiogroup" aria-label="Booking" aria-describedby="scr-plan-error">
-                <label class="scr-plan" data-scr-plan-next5>
-                  <input type="radio" name="plan" value="next5">
-                  <span class="scr-plan__body">
-                    <span class="scr-plan__title">The next 5 lessons</span>
-                    <span class="scr-plan__hint" data-scr-next5-hint></span>
-                    <span class="scr-plan__price" data-scr-next5-price></span>
-                  </span>
-                </label>
-                <label class="scr-plan" data-scr-plan-year>
-                  <input type="radio" name="plan" value="year">
-                  <span class="scr-plan__body">
-                    <span class="scr-plan__title">Until the end of the school year <span class="scr-badge">−10%</span></span>
-                    <span class="scr-plan__hint" data-scr-year-hint></span>
-                    <span class="scr-plan__price" data-scr-year-price></span>
-                  </span>
-                </label>
+            <div class="ksp-calc scr-calc">
+              <div class="ksp-inputs">
+                <fieldset class="ksp-field kpp-pay scr-pay" aria-describedby="scr-plan-error">
+                  <legend>Booking</legend>
+                  <label class="kpp-pay__opt scr-pay__opt" data-scr-plan-next5>
+                    <input type="radio" name="plan" value="next5">
+                    <span class="scr-pay__body"><span>The next 5 lessons</span><span class="scr-pay__hint" data-scr-next5-hint></span></span>
+                  </label>
+                  <label class="kpp-pay__opt scr-pay__opt" data-scr-plan-year>
+                    <input type="radio" name="plan" value="year" checked>
+                    <span class="scr-pay__body"><span>Until the end of the school year <small>−10%</small></span><span class="scr-pay__hint" data-scr-year-hint></span></span>
+                  </label>
+                  <p class="reg-field__error" id="scr-plan-error" data-error-for="plan" hidden></p>
+                  <p class="ksp-field__hint">A different need? Write to us at <a href="mailto:kids@queensgambitzurich.ch">kids@queensgambitzurich.ch</a>.</p>
+                </fieldset>
+
+                <div class="ksp-field scr-siblings">
+                  <p class="scr-siblings__title"><svg class="ksp-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2M13.8 14.3c.8-.6 1.7-.9 2.7-.9 2.3 0 4 1.5 4.5 4.6"/></svg>Brothers and sisters</p>
+                  <p class="ksp-field__hint">Brothers and sisters get a 5% discount, also when registered later.</p>
+                  <div class="scr-children" data-scr-more-children></div>
+                  <button type="button" class="btn btn--ghost scr-add" data-scr-add>+ Add another child</button>
+                </div>
               </div>
-              <p class="reg-field__error" id="scr-plan-error" data-error-for="plan" hidden></p>
-              <p class="kreg-step__hint">A different need? Write to us at <a href="mailto:kids@queensgambitzurich.ch">kids@queensgambitzurich.ch</a>.</p>
-            </fieldset>
 
-            <fieldset class="kreg-step">
-              <legend class="kreg-step__title"><span class="kreg-step__num" aria-hidden="true">5</span>Brothers and sisters</legend>
-              <div class="scr-children" data-scr-more-children></div>
-              <button type="button" class="btn btn--ghost scr-add" data-scr-add>+ Add another child</button>
-              <p class="kreg-step__hint">Brothers and sisters get a 5% discount, also when registered later.</p>
-            </fieldset>
-
-            <div class="kreg-summary scr-summary" data-scr-summary aria-live="polite" hidden>
-              <p class="kreg-summary__total" data-scr-total></p>
-              <ul class="kreg-summary__inc" data-scr-lines></ul>
+              <div class="ksp-result" data-scr-result aria-live="polite">
+                <p class="ksp-result__label">Total for your family</p>
+                <p class="ksp-result__main" data-scr-total></p>
+                <p class="ksp-result__summary" data-scr-summary-line></p>
+                <dl class="ksp-breakdown kpp-children" data-scr-lines></dl>
+                <div class="kpp-saving" data-scr-saving hidden>
+                  <div><span>Full price without discounts</span><s data-scr-full></s></div>
+                  <div><span>You save</span><strong data-scr-saved></strong></div>
+                </div>
+                <p class="ksp-disclaimer"><svg class="ksp-icon ksp-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg><span>Lessons missed due to a child’s absence are not refunded; lessons cancelled by QGZ Kids are made up or refunded. <a class="text-link" href="#conditions">See the full conditions</a>.</span></p>
+              </div>
             </div>
 
             <fieldset class="kreg-step kreg-step--consent">
-              <legend class="kreg-step__title"><span class="kreg-step__num" aria-hidden="true">6</span>Conditions</legend>
+              <legend class="kreg-step__title"><span class="kreg-step__num" aria-hidden="true">4</span>Conditions</legend>
               <p class="reg-form__privacy">We will contact you by email about the course and let you know about Kids Chess events for children. You can unsubscribe from the event emails at any time.</p>
               <div class="reg-field reg-field--check">
                 <input id="scr-terms" name="terms" type="checkbox" required aria-describedby="scr-terms-error">
@@ -306,6 +290,8 @@
         <template data-scr-messages>
           <span data-msg="child1">Child</span>
           <span data-msg="childN">Child {n}</span>
+          <span data-msg="first1">1st child</span>
+          <span data-msg="firstN">Child {n} (sibling −5%)</span>
           <span data-msg="school">Please choose the school.</span>
           <span data-msg="childFirst">Please enter your child's first name.</span>
           <span data-msg="childLast">Please enter your child's last name.</span>
@@ -322,12 +308,12 @@
           <span data-msg="next5Hint">5 lessons · {from} to {to}</span>
           <span data-msg="yearHint">{n} lessons · {from} to {to}</span>
           <span data-msg="fewLeft">Only {n} lessons are left this school year, so they are booked together.</span>
-          <span data-msg="planPrice">{price} for {kids}</span>
-          <span data-msg="oneChild">one child</span>
-          <span data-msg="nChildren">{n} children</span>
-          <span data-msg="total">Total: {price}</span>
-          <span data-msg="line">{child}: {n} × {per} = {price}</span>
-          <span data-msg="siblingNote">(sibling discount)</span>
+          <span data-msg="kids1">1 child</span>
+          <span data-msg="kidsN">{k} children</span>
+          <span data-msg="summaryNext5">{kids} · {w} lessons · the next 5 lessons</span>
+          <span data-msg="summaryYear">{kids} · {w} lessons · until the end of the school year</span>
+          <span data-msg="perLesson">{price} per lesson × {w}</span>
+          <span data-msg="siblingN">{name} (sibling −5%)</span>
           <span data-msg="noPrice">The price will follow with the invoice.</span>
           <span data-msg="doneTitle">Registration received</span>
           <span data-msg="done">Thank you. {children} {isAre} registered. We have sent a confirmation to {email}. You will receive the invoice by email in the next few days. If the confirmation does not arrive within a few minutes, please check your spam folder.</span>

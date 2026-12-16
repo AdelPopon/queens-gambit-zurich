@@ -743,7 +743,7 @@ SCHOOL_LINK_PAGE = """<!DOCTYPE html>
 
 
 def school_course_pages(home_html, lang):
-    styles, scripts, header, footer = shell(home_html, lang, ("kids-registration", "school-course"))
+    styles, scripts, header, footer = shell(home_html, lang, ("kids-registration", "kids-schools", "school-course"))
     v = re.search(r"\?v=([0-9-]+)", home_html).group(1)
     scripts += f'\n<script src="/js/kids-parents.js?v={v}"></script>\n<script src="/js/school-course.js?v={v}"></script>'
     src = (ROOT / "tools" / "school_course.html").read_text()
