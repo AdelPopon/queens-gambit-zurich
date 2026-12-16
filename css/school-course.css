@@ -4,7 +4,6 @@
    fields). Only what this page adds: lesson plans, dates, children blocks.
    ========================================================================== */
 
-.scr .kreg__inner { max-width: 820px; }
 
 /* Steps */
 .scr-stage { display: grid; gap: inherit; }
@@ -82,3 +81,17 @@
 
 /* Summary */
 .scr-summary { margin-top: -.5rem; }
+
+/* Step 2: booking and price, laid out like the parent price calculator
+   (css/kids-schools.css: .ksp-calc, .ksp-inputs, .ksp-result, .kpp-pay) */
+.scr-pay { border-top: 0; padding-top: 0; }
+.scr-pay__opt { align-items: flex-start; padding: .75rem 1rem; }
+.scr-pay__opt input { margin-top: .2rem; }
+.scr-pay__opt[hidden] { display: none; }
+.scr-pay__body { display: grid; gap: .15rem; min-width: 0; }
+.scr-pay__hint { font-size: var(--fs-label, .85rem); font-weight: 500; color: var(--muted); }
+.scr-siblings { display: grid; gap: .7rem; }
+.scr-siblings__title { display: flex; align-items: center; gap: .55rem; margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--g-ink); }
+.scr-siblings__title .ksp-icon { color: var(--ksp-blue); }
+.scr-siblings .ksp-field__hint, .scr-pay .ksp-field__hint { margin: 0; }
+.scr-calc .ksp-result__main:empty::before { content: "–"; }

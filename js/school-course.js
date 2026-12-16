@@ -33,7 +33,7 @@
   var loading = $("[data-scr-loading]"), alertBox = $("[data-scr-alert]"), submit = $("[data-scr-submit]");
   var stage1 = $('[data-scr-stage="1"]'), stage2 = $('[data-scr-stage="2"]');
   var schoolSel = $("[data-scr-school]"), firstChildBox = $("[data-scr-first-child]"), moreBox = $("[data-scr-more-children]");
-  var addBtn = $("[data-scr-add]"), childTpl = $("[data-scr-child]"), summary = $("[data-scr-summary]");
+  var addBtn = $("[data-scr-add]"), childTpl = $("[data-scr-child]"), result = $("[data-scr-result]");
 
   var msgs = {};
   var tpl = $("[data-scr-messages]");
@@ -113,7 +113,7 @@
     $("[data-scr-fact-count]").textContent = String(ls.length);
     var short = canShort(), next5 = $('input[name="plan"][value="next5"]');
     $("[data-scr-plan-next5]").hidden = !short;
-    if (!short) { next5.checked = false; $('input[name="plan"][value="year"]').checked = true; }
+    if (!short && next5.checked) $('input[name="plan"][value="year"]').checked = true;
     var y = lessonsFor("year"), f = lessonsFor("next5");
     $("[data-scr-year-hint]").textContent = short ? msg("yearHint", { n: y.length, from: dShort(y[0]), to: dShort(y[y.length - 1]) })
       : msg("fewLeft", { n: y.length });
@@ -134,32 +134,39 @@
     });
   }
 
-  /* ----- Price ----- */
+  /* ----- Price (same layout as the parent price calculator) ----- */
   var shownTotal = null;
-  function kidsText(n) { return n > 1 ? msg("nChildren", { n: n }) : msg("oneChild"); }
   function renderPrice() {
     if (!course) return;
-    var kids = childBoxes().length, lines = $("[data-scr-lines]");
-    var showPrices = course.publishPrices && Price;
-    ["next5", "year"].forEach(function (p) {
-      var el = $("[data-scr-" + p + "-price]");
-      if (!showPrices || (p === "next5" && !canShort())) { el.textContent = ""; return; }
-      el.textContent = msg("planPrice", { price: Price.chf(Price.calculate(lessonsFor(p).length, kids, p === "year").total), kids: kidsText(kids) });
-    });
+    var kids = childBoxes().length, p = plan(), lines = $("[data-scr-lines]");
     lines.innerHTML = ""; shownTotal = null;
-    if (!plan()) { summary.hidden = true; return; }
-    summary.hidden = false;
-    if (!showPrices) { $("[data-scr-total]").textContent = msg("noPrice"); return; }
-    var n = lessonsFor(plan()).length, r = Price.calculate(n, kids, plan() === "year");
+    var n = p ? lessonsFor(p).length : 0;
+    $("[data-scr-summary-line]").textContent = p ? msg(p === "next5" ? "summaryNext5" : "summaryYear",
+      { kids: kids > 1 ? msg("kidsN", { k: kids }) : msg("kids1"), w: n }) : "";
+    if (!course.publishPrices || !Price || !p) {
+      $("[data-scr-total]").textContent = p ? "" : "–";
+      $("[data-scr-saving]").hidden = true;
+      if (p) $("[data-scr-summary-line]").textContent += " · " + msg("noPrice");
+      return;
+    }
+    var r = Price.calculate(n, kids, p === "year");
     shownTotal = r.total;
     var names = readChildren();
     r.children.forEach(function (c, i) {
-      var li = document.createElement("li");
-      var nm = names[i] && names[i].first ? names[i].first : (kids > 1 ? msg("childN", { n: i + 1 }) : msg("child1"));
-      li.textContent = msg("line", { child: nm, n: n, per: Price.chf(c.perLesson), price: Price.chf(c.total) }) + (i > 0 ? " " + msg("siblingNote") : "");
-      lines.appendChild(li);
+      var row = document.createElement("div");
+      var dt = document.createElement("dt");
+      var nm = names[i] && names[i].first;
+      dt.textContent = i === 0 ? (nm || msg("first1")) : (nm ? msg("siblingN", { name: nm }) : msg("firstN", { n: i + 1 }));
+      var hint = document.createElement("span"); hint.className = "ksp-breakdown__hint";
+      hint.textContent = msg("perLesson", { price: Price.chf(c.perLesson), w: n });
+      dt.appendChild(hint);
+      var dd = document.createElement("dd"); dd.textContent = Price.chf(c.total);
+      row.appendChild(dt); row.appendChild(dd); lines.appendChild(row);
     });
-    $("[data-scr-total]").textContent = msg("total", { price: Price.chf(r.total) });
+    $("[data-scr-total]").textContent = Price.chf(r.total);
+    $("[data-scr-saving]").hidden = !(r.saved > 0);
+    $("[data-scr-full]").textContent = Price.chf(r.fullPrice);
+    $("[data-scr-saved]").textContent = Price.chf(r.saved);
   }
 
   /* ----- Validation ----- */
