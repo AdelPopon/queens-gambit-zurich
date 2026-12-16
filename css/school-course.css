@@ -99,3 +99,17 @@
 /* Age: a short number field; out of range (5–12) it turns red with a note */
 .scr .reg-field input.scr-age { max-width: 8rem; }
 .scr .reg-field input.scr-age[aria-invalid="true"] { border-color: #B3261E; box-shadow: 0 0 0 3px rgba(179, 38, 30, .12); color: #B3261E; }
+
+/* All lesson dates: collapsed by default in the course card */
+.scr-cal > summary {
+  display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; list-style: none;
+  font-size: .95rem; font-weight: 600; color: #0070B4;
+}
+.scr-cal > summary::-webkit-details-marker { display: none; }
+.scr-cal > summary::before {
+  content: ""; width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg); transition: transform .15s ease;
+}
+.scr-cal[open] > summary::before { transform: rotate(45deg); }
+.scr-cal > summary:focus-visible { outline: 3px solid rgba(0, 112, 180, .45); outline-offset: 3px; border-radius: 6px; }
+.scr-cal .scr-dates__list { margin-top: .7rem; }
