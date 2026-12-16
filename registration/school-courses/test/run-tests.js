@@ -65,8 +65,10 @@ test("setup creates Courses (3 starting rows), Registrations, Dashboard, Log, Ki
   assert.strictEqual(JSON.stringify(c.rssz.dates), JSON.stringify(RSSZ));
   assert.strictEqual(c.rssz.max, null); assert.strictEqual(c.rssz.open, true); assert.strictEqual(c.rssz.publish, true);
   assert.strictEqual(c.rssz.lang, "ENGLISH");
-  assert.strictEqual(c["serendipity-zollikon"].open, false);
-  assert.strictEqual(c["serendipity-zollikon"].dates.length, 0, "unknown data left empty");
+  assert.strictEqual(c["serendipity-zollikon"].open, true); assert.strictEqual(c["serendipity-zollikon"].dates.length, 17);
+  assert.strictEqual(c["serendipity-horgen"].dates.length, 15); assert.strictEqual(c["serendipity-horgen"].room, "", "unknown data left empty");
+  assert(c["serendipity-zollikon"].dates.every((d) => new Date(d).getUTCDay() === 4), "Thursdays");
+  assert(c["serendipity-horgen"].dates.every((d) => new Date(d).getUTCDay() === 1), "Mondays");
   assert.strictEqual(e.ctx.courseProblems_().length, 0, e.ctx.courseProblems_().join("|"));
   assert.strictEqual(e.triggers.filter((t) => t === "dailyCheck").length, 1);
   e.ctx.setup();                                         // safe to run again
@@ -89,16 +91,15 @@ test("GET without a course: the open courses with remaining lessons and prices; 
   post(e, base());
   const r = get(e, {});
   assert.strictEqual(r.ok, true);
-  assert.strictEqual(r.courses.length, 1, "only open courses");
+  assert.strictEqual(r.courses.map((x) => x.id).join(), "rssz,serendipity-horgen,serendipity-zollikon", "open courses, sorted by school");
   const c = r.courses[0];
   assert.strictEqual(c.id, "rssz"); assert.strictEqual(c.school, "Rudolf Steiner Schule Zürich");
   assert.strictEqual(c.time, "13:30–14:30"); assert.strictEqual(c.room, "Raum 4"); assert.strictEqual(c.language, "ENGLISH");
   assert.deepStrictEqual(c.lessons, RSSZ); assert.strictEqual(c.shortLessons, 5); assert.strictEqual(c.full, false);
   assert.deepStrictEqual(r.pricing, { currency: "CHF", perLesson: 27, yearDiscount: 10, siblingDiscount: 5 });
   assert(!/Muster|regtest/.test(JSON.stringify(r)), "no personal data");
-  courseCell(e, "serendipity-zollikon", "Lesson dates", "2027-03-04, 2027-03-11");
-  courseCell(e, "serendipity-zollikon", "Registration open", "Yes");
-  assert.strictEqual(get(e, {}).courses.map((x) => x.id).join(), "rssz,serendipity-zollikon", "sorted by school");
+  courseCell(e, "serendipity-horgen", "Registration open", "No");
+  assert.strictEqual(get(e, {}).courses.map((x) => x.id).join(), "rssz,serendipity-zollikon", "closed course not listed");
   e.ctx._today = "2027-06-01";
   assert.deepStrictEqual(get(e, { course: "RSSZ" }).course.lessons, RSSZ.slice(8), "only lessons from today");
   assert.strictEqual(get(e, { course: "nope" }).code, "unknown");
@@ -195,6 +196,7 @@ test("validation: age 5–12, names, email, phone, terms, plan, closed course", 
   assert.strictEqual(post(e, base({ phone: "12" })).field, "phone");
   assert.strictEqual(post(e, base({ terms: false })).field, "terms");
   assert.strictEqual(post(e, base({ plan: "x" })).field, "plan");
+  courseCell(e, "serendipity-zollikon", "Registration open", "No");
   assert.strictEqual(post(e, base({ courseId: "serendipity-zollikon" })).code, "closed");
   assert.strictEqual(post(e, base({ courseId: "nope" })).code, "closed");
   courseCell(e, "rssz", "Registration open", "No");
@@ -327,7 +329,7 @@ test("data retention: three months after the last lesson; contacts kept; other c
 test("course checks: lessons count vs dates, open without dates, ID format", () => {
   const e = fresh();
   courseCell(e, "rssz", "Lessons", 17);
-  courseCell(e, "serendipity-horgen", "Registration open", "Yes");
+  courseCell(e, "serendipity-horgen", "Lesson dates", "");
   const p = e.ctx.courseProblems_();
   assert(p.some((x) => /rssz: "Lessons" says 17 but 15/.test(x)), p.join("|"));
   assert(p.some((x) => /serendipity-horgen: registration is open but there are no lesson dates/.test(x)));
