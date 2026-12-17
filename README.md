@@ -63,3 +63,4 @@ Before every change to the website:
 | `QGZ_Website_Backup_2026-12-16_1622.zip` | `backup-2026-12-16_1622` | `e575050` | 2026-12-16 16:22 | Before the full Privacy Policy review (EN/DE) |
 | `QGZ_Website_Backup_2026-12-17_0936.zip` | `backup-2026-12-17_0936` | `2d5390d` | 2026-12-17 09:36 | Before removing Zollikon from the Privacy Policy |
 | `QGZ_Website_Backup_2026-12-17_1018.zip` | `backup-2026-12-17_1018` | `016036e` | 2026-12-17 10:18 | Before the Impressum update (operator, address, kids@) |
+| `QGZ_Website_Backup_2026-12-17_1847.zip` | `backup-2026-12-17_1847` | `5c0adda` | 2026-12-17 18:47 | Before marking 27 Dec 2026 as holiday break |
