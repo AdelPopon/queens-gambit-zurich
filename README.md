@@ -64,3 +64,4 @@ Before every change to the website:
 | `QGZ_Website_Backup_2026-12-17_0936.zip` | `backup-2026-12-17_0936` | `2d5390d` | 2026-12-17 09:36 | Before removing Zollikon from the Privacy Policy |
 | `QGZ_Website_Backup_2026-12-17_1018.zip` | `backup-2026-12-17_1018` | `016036e` | 2026-12-17 10:18 | Before the Impressum update (operator, address, kids@) |
 | `QGZ_Website_Backup_2026-12-17_1847.zip` | `backup-2026-12-17_1847` | `5c0adda` | 2026-12-17 18:47 | Before marking 27 Dec 2026 as holiday break |
+| `QGZ_Website_Backup_2026-12-17_1853.zip` | `backup-2026-12-17_1853` | `b9d59a0` | 2026-12-17 18:53 | Before replacing Youth Chess with the youth center project in Chess for life |
