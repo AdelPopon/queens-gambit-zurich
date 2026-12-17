@@ -142,7 +142,8 @@
     "workshop": { cls: "status--pilot" },
     "upcoming-pilot": { cls: "status--pilot" },
     "in-development": { cls: "status--dev" },
-    "planned": { cls: "status--planned" }
+    "planned": { cls: "status--planned" },
+    "break": { cls: "status--break" }
   };
 
   // Parse "YYYY-MM-DD" as a local calendar date (avoids timezone shifts).
@@ -271,7 +272,7 @@
     var first = parseDate(ev.sessions[0].date);
     var shown = multi ? first : item.next;
 
-    var li = el("li", "event" + (ev.programme !== "community" ? " event--featured" : ""));
+    var li = el("li", "event" + (ev.programme !== "community" ? " event--featured" : "") + (ev.status === "break" ? " event--break" : ""));
     li.id = "event-" + ev.id;
 
     // Date column
@@ -296,6 +297,7 @@
     body.appendChild(eventTitle(ev));
 
     var meta = el("p", "event__meta");
+    var isBreak = ev.status === "break";
     if (!multi && ev.sessions[0].time) {   // time is shown only when confirmed
       meta.appendChild(el("b", null, L(ev.sessions[0].time)));   // e.g. "From 19:00"
     }
@@ -310,7 +312,7 @@
     v.appendChild(document.createTextNode(ev.address || ""));
     meta.appendChild(v);
     if (ev.admission) meta.appendChild(el("span", "event__admission", L(ev.admission)));
-    body.appendChild(meta);
+    if (!isBreak) body.appendChild(meta);
 
     if (ev.summary) body.appendChild(el("p", null, L(ev.summary)));
 
@@ -400,7 +402,7 @@
 
     // Hero: next community meet-up
     var nextEl = document.querySelector("[data-next-meetup]");
-    var nextMeetup = items.filter(function (x) { return x.ev.programme === "community"; })[0];
+    var nextMeetup = items.filter(function (x) { return x.ev.programme === "community" && x.ev.status !== "break"; })[0];
     if (nextEl && nextMeetup) {
       nextEl.textContent = "";
       nextEl.appendChild(el("span", null, T("nextClub")));

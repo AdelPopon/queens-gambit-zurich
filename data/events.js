@@ -15,6 +15,8 @@
      id          unique text id
      programme   "community" | "kids" | "impact"
      status      optional: "workshop" | "upcoming-pilot" | "in-development" | "planned"
+                 | "break" (a regular date that does not take place: holiday label,
+                 friendly note, skipped by "Next chess club", cancelled for Google)
      Any text field can be one string (same in both languages) or
      { en: "…", de: "…" } for English and German.
 
@@ -116,9 +118,27 @@
                       de: "Von 13:00 bis 14:00 offerieren wir während der Begrüssung und der Podiumsdiskussion einen kleinen Apéro." }
     }
   };
+  // Regular dates that do not take place (holidays). The card stays visible with
+  // a friendly note until the date has passed.
+  var BREAKS = {
+    "2026-12-27": {
+      title: { en: "Christmas break", de: "Weihnachtspause" },
+      summary: { en: "No meet-up this Sunday: we are taking a short Christmas break. See you again on Friday, 8 January!",
+                 de: "An diesem Sonntag findet kein Treffen statt: Wir machen eine kurze Weihnachtspause. Wir sehen uns wieder am Freitag, 8. Januar!" }
+    }
+  };
   function weekday(iso) { var p = iso.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]).getDay(); }
 
   var communityMeetups = winterDates.map(function (date) {
+    var brk = BREAKS[date];
+    if (brk) return {
+      id: "chess-club-" + date, programme: "community", status: "break", cancelled: true,
+      title: brk.title, coach: null, special: false, partners: null,
+      sessions: [{ date: date, time: null, label: null }],
+      venue: "Robins Caffè", address: "Zähringerstrasse 33, 8001 Zürich", place: ROBINS,
+      summary: brk.summary, admission: null, schedule: null, scheduleNote: null,
+      registration: false, registrationPage: null, free: true
+    };
     var f = SPECIAL[date] || FORMATS[weekday(date)] || {
       title: { en: "Chess Club meet-up", de: "Schachtreff" },
       summary: { en: "Winter Schedule 2026/27. All levels welcome.", de: "Winterprogramm 2026/27. Alle Spielstärken willkommen." }

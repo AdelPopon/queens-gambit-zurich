@@ -75,7 +75,7 @@
         "@type": "Event",
         "name": ev.programme === "community" && !ev.special ? (lang === "de" ? "Queen's Gambit Zürich Schachclub: " : "Queen's Gambit Zürich Chess Club: ") + L(ev.title) : L(ev.title),
         "startDate": t0.length ? isoAt(first.date, t0[0]) : first.date,
-        "eventStatus": "https://schema.org/EventScheduled",
+        "eventStatus": ev.cancelled ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": place,
         "organizer": { "@type": "SportsOrganization", "@id": SITE + "#organization", "name": "Queen's Gambit Zürich", "url": SITE },
