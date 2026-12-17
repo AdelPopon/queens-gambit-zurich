@@ -204,17 +204,20 @@ LEGAL = {
 IMPRESSUM = {
     "en": f"""
         <h2>Website operator</h2>
-        <p>Queen's Gambit Zürich<br>A community project based in Zürich, Switzerland</p>
+        <p>Queen's Gambit Zürich (QGZ) and its educational programme for children, QGZ Kids<br>Zürich, Switzerland</p>
 
         <h2>Responsible person</h2>
-        <p>Adela Ioana Popon</p>
+        <p>Adela Ioana Popon, founder<br>
+        Queen's Gambit Zürich and QGZ Kids are run by Adela Ioana Popon as a sole proprietorship. She is the provider of the paid services of QGZ Kids.</p>
 
         <h2>Contact</h2>
+        <p>Adela Ioana Popon<br>Badenerstrasse 384<br>8004 Zürich<br>Switzerland</p>
         <p>Email: <span class="legal__email">{EMAIL}</span><br>
+        QGZ Kids: <span class="legal__email">kids@queensgambitzurich.ch</span><br>
         Instagram: <a href="https://www.instagram.com/queensgambitzurich/" target="_blank" rel="noopener">@queensgambitzurich</a></p>
 
         <h2>Participation and fees</h2>
-        <p>The regular meetings of our women's chess community are free of charge. QGZ Kids is a separate educational service with its own conditions and fees. Special events may have their own conditions of participation, which are announced with each event.</p>
+        <p>The regular meetings of our women's chess club are free of charge. QGZ Kids is a separate educational service with its own conditions and fees. Special events may have their own conditions of participation, which are announced with each event.</p>
 
         <h2>Liability for content</h2>
         <p>We prepare the information on this website with care. However, we cannot guarantee that it is always complete, accurate or up to date. Event details may change; if in doubt, please contact us.</p>
@@ -225,21 +228,24 @@ IMPRESSUM = {
         <h2>Copyright</h2>
         <p>The texts, photographs, logos and illustrations on this website belong to Queen's Gambit Zürich unless stated otherwise. Please ask us before reusing them. The fonts Archivo Black, Inter and League Spartan are used under the SIL Open Font License, Version 1.1.</p>
 
-        <p class="legal__updated">Last updated: 7 December 2026</p>
+        <p class="legal__updated">Last updated: 17 December 2026</p>
 """,
     "de": f"""
         <h2>Betreiberin der Website</h2>
-        <p>Queen's Gambit Zürich<br>Ein Community-Projekt mit Sitz in Zürich, Schweiz</p>
+        <p>Queen's Gambit Zürich (QGZ) und das Bildungsprogramm für Kinder QGZ Kids<br>Zürich, Schweiz</p>
 
         <h2>Verantwortliche Person</h2>
-        <p>Adela Ioana Popon</p>
+        <p>Adela Ioana Popon, Gründerin<br>
+        Queen's Gambit Zürich und QGZ Kids werden von Adela Ioana Popon als Einzelunternehmen geführt. Sie ist die Anbieterin der kostenpflichtigen Angebote von QGZ Kids.</p>
 
         <h2>Kontakt</h2>
+        <p>Adela Ioana Popon<br>Badenerstrasse 384<br>8004 Zürich<br>Schweiz</p>
         <p>E-Mail: <span class="legal__email">{EMAIL}</span><br>
+        QGZ Kids: <span class="legal__email">kids@queensgambitzurich.ch</span><br>
         Instagram: <a href="https://www.instagram.com/queensgambitzurich/" target="_blank" rel="noopener">@queensgambitzurich</a></p>
 
         <h2>Teilnahme und Kosten</h2>
-        <p>Die regelmässigen Treffen unserer Schach-Community für Frauen sind kostenlos. QGZ Kids ist ein separates Bildungsangebot mit eigenen Bedingungen und Kosten. Für Spezialanlässe können eigene Teilnahmebedingungen gelten; sie werden beim jeweiligen Anlass bekannt gegeben.</p>
+        <p>Die regelmässigen Treffen unseres Schachclubs für Frauen sind kostenlos. QGZ Kids ist ein separates Bildungsangebot mit eigenen Bedingungen und Kosten. Für Spezialanlässe können eigene Teilnahmebedingungen gelten; sie werden beim jeweiligen Anlass bekannt gegeben.</p>
 
         <h2>Haftung für Inhalte</h2>
         <p>Wir erstellen die Informationen auf dieser Website mit Sorgfalt. Wir können jedoch nicht garantieren, dass sie jederzeit vollständig, richtig und aktuell sind. Angaben zu Anlässen können sich ändern; im Zweifelsfall kontaktiere uns bitte.</p>
@@ -250,7 +256,7 @@ IMPRESSUM = {
         <h2>Urheberrecht</h2>
         <p>Die Texte, Fotos, Logos und Illustrationen auf dieser Website gehören Queen's Gambit Zürich, sofern nicht anders angegeben. Bitte frag uns, bevor du sie weiterverwendest. Die Schriften Archivo Black, Inter und League Spartan werden unter der SIL Open Font License, Version 1.1, verwendet.</p>
 
-        <p class="legal__updated">Zuletzt aktualisiert: 7. Dezember 2026</p>
+        <p class="legal__updated">Zuletzt aktualisiert: 17. Dezember 2026</p>
 """,
 }
 
