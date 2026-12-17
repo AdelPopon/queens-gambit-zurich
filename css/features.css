@@ -368,3 +368,8 @@ p.reg-dialog__title {
   .hero .hero__actions .btn.btn:focus-visible { outline: 2px solid var(--qgz-navy, var(--g-indigo)); outline-offset: 3px; }
   .hero__next { display: none; }
 }
+
+/* Regular date that does not take place (status "break" in data/events.js) */
+.status--break { border: 1px solid rgba(16, 29, 64, .2); color: var(--qgz-navy, #101D40); background: rgba(255, 255, 255, .6); }
+.status--break::before { display: none; }
+.event--break .event__date, .event--break .event__body h3 { opacity: .6; }
