@@ -89,6 +89,13 @@
   }
   function saveSettings(st) { try { root.localStorage.setItem(SETTINGS_KEY, JSON.stringify(st)); } catch (e) { /* storage unavailable */ } }
 
+  /* Last exercise reached (kept only in this browser, never sent anywhere) */
+  var POS_KEY = "qgz-puzzles-last";
+  function loadPos() {
+    try { var o = JSON.parse(root.localStorage.getItem(POS_KEY) || "null"); return o && o.id ? o : null; } catch (e) { return null; }
+  }
+  function savePos(o) { try { root.localStorage.setItem(POS_KEY, JSON.stringify(o)); } catch (e) { /* storage unavailable */ } }
+
   // Android/Chrome install prompt can fire before the page script mounts
   var installEvent = null;
   root.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEvent = e; root.dispatchEvent(new Event("qgz-installable")); });
@@ -131,10 +138,19 @@
     this.tracks = col.tracks;
     var q = new URLSearchParams(root.location.search);
     var want = this.opts.only || q.get("p");
+    // No exercise in the link: continue where this browser stopped last time
+    var saved = (!want && !q.get("track") && !this.opts.embedded) ? loadPos() : null;
+    if (saved) want = saved.id;
     var first = want && col.puzzles.filter(function (p) { return p.id === want; })[0];
-    var tr = q.get("track") === "all" ? "all" : (first ? first.track : q.get("track"));
+    var tr = saved && first ? (saved.track === "all" ? "all" : first.track)
+      : q.get("track") === "all" ? "all" : (first ? first.track : q.get("track"));
     if (tr !== "all" && !this.tracks.some(function (t) { return t.id === tr; })) tr = this.tracks[0].id;
     this.filter.track = tr;
+    if (saved && first) {
+      this.filter.topic = saved.topic || "all";
+      this.filter.level = +saved.level || 0;
+      if (!this.inTrackTopic(first) || (this.filter.level && first.level !== this.filter.level)) { this.filter.topic = "all"; this.filter.level = 0; }
+    }
     this.build();
     this.applyFilter(first ? first.id : null);
     if (q.get("class") === "1" && !this.opts.embedded) this.enterClass();
@@ -360,6 +376,7 @@
     if (!this.list.length) return;
     this.index = (i + this.list.length) % this.list.length;
     this.load(this.list[this.index]);
+    if (!this.opts.embedded && !this.opts.only) savePos({ id: this.puzzle.id, track: this.filter.track, topic: this.filter.topic, level: this.filter.level });
     if (!quiet && !this.opts.embedded) this.updateUrl();
   };
   App.prototype.updateUrl = function () {
