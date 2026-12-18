@@ -79,14 +79,11 @@
             <div class="scr-course" data-scr-course tabindex="-1">
               <p class="scr-course__kicker">Your course</p>
               <h2 class="scr-course__school" data-scr-course-school></h2>
-              <dl class="kreg__facts scr-course__facts">
-                <div><dt>When</dt><dd data-scr-fact-when></dd></div>
-                <div><dt>Where</dt><dd data-scr-fact-where></dd></div>
-                <div><dt>Lessons left</dt><dd data-scr-fact-count></dd></div>
-                <div><dt>Language</dt><dd>English</dd></div>
-              </dl>
               <details class="scr-cal">
-                <summary>Show all lesson dates</summary>
+                <summary>Course info</summary>
+                <p class="scr-info" data-scr-info></p>
+                <p class="scr-info">We collect the children at the school's meeting point and bring them back after the lesson. You will receive all practical details by email with the confirmation.</p>
+                <p class="scr-dates__title">Lesson dates</p>
                 <ul class="scr-dates__list" data-scr-dates></ul>
               </details>
             </div>
@@ -197,7 +194,7 @@
           <span data-msg="phone">Please enter a phone number we can reach you on.</span>
           <span data-msg="plan">Please choose a booking.</span>
           <span data-msg="terms">Please accept the course conditions and the Privacy Policy to register.</span>
-          <span data-msg="when">{day}, {time}</span>
+          <span data-msg="courseInfo">{day}, {time}, taught in English. {n} lessons left this school year.</span>
           <span data-msg="years">{n} years</span>
           <span data-msg="recap">{children} · {parent} · {email} · {phone}</span>
           <span data-msg="next5Hint">5 lessons · {from} to {to}</span>

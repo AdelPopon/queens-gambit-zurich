@@ -119,9 +119,7 @@
     if (!course) return;
     var ls = course.lessons;
     $("[data-scr-course-school]").textContent = course.school;
-    $("[data-scr-fact-when]").textContent = msg("when", { day: weekdays(ls[0]), time: course.time });
-    $("[data-scr-fact-where]").textContent = course.room || "–";
-    $("[data-scr-fact-count]").textContent = String(ls.length);
+    $("[data-scr-info]").textContent = msg("courseInfo", { day: weekdays(ls[0]), time: course.time, n: ls.length });
     var short = canShort(), next5 = $('input[name="plan"][value="next5"]');
     $("[data-scr-plan-next5]").hidden = !short;
     if (!short && next5.checked) $('input[name="plan"][value="year"]').checked = true;
