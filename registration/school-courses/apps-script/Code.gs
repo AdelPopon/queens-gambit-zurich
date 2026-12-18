@@ -77,7 +77,7 @@ var START_COURSES = [
                     '2027-05-27, 2027-06-03, 2027-06-10, 2027-06-17, 2027-06-24, 2027-07-01, 2027-07-08',
     'Language': 'English', 'Registration open': 'Yes', 'Publish prices': 'Yes',
     'Notes': 'Serendipity calendar 2026/27: no lessons on 25 Mar (Teacher Education Day III), in the spring break (29 Apr, 6 May, also Ascension) and on 15 Jul (Teacher Education Day IV).' },
-  { 'Course ID': 'serendipity-horgen', 'School': 'Serendipity Montessori School – Horgen', 'Day': 'Monday', 'Time': '16:00–17:00',
+  { 'Course ID': 'serendipity-horgen', 'School': 'Trinity Montessori School – Horgen', 'Day': 'Monday', 'Time': '16:00–17:00',
     'Lessons': 16,
     'Lesson dates': '2027-03-01, 2027-03-08, 2027-03-15, 2027-03-22, 2027-04-05, 2027-04-12, 2027-04-19, 2027-05-10, 2027-05-24, 2027-05-31, ' +
                     '2027-06-07, 2027-06-14, 2027-06-21, 2027-06-28, 2027-07-05, 2027-07-12',

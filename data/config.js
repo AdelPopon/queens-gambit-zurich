@@ -65,8 +65,8 @@ window.QGZ_CONFIG = {
     // names in step with the Courses tab.
     schools: [
       { id: "rssz", school: "Rudolf Steiner Schule Zürich" },
-      { id: "serendipity-horgen", school: "Serendipity Montessori School – Horgen" },
-      { id: "serendipity-zollikon", school: "Serendipity Montessori School – Zollikon" }
+      { id: "serendipity-zollikon", school: "Serendipity Montessori School – Zollikon" },
+      { id: "serendipity-horgen", school: "Trinity Montessori School – Horgen" }
     ]
   },
 

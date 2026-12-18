@@ -91,7 +91,7 @@ test("GET without a course: the open courses with remaining lessons and prices; 
   post(e, base());
   const r = get(e, {});
   assert.strictEqual(r.ok, true);
-  assert.strictEqual(r.courses.map((x) => x.id).join(), "rssz,serendipity-horgen,serendipity-zollikon", "open courses, sorted by school");
+  assert.strictEqual(r.courses.map((x) => x.id).join(), "rssz,serendipity-zollikon,serendipity-horgen", "open courses, sorted by school");
   const c = r.courses[0];
   assert.strictEqual(c.id, "rssz"); assert.strictEqual(c.school, "Rudolf Steiner Schule Zürich");
   assert.strictEqual(c.time, "13:30–14:30"); assert.strictEqual(c.room, "Raum 4"); assert.strictEqual(c.language, "ENGLISH");
