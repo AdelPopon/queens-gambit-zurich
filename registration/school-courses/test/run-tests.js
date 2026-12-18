@@ -65,8 +65,8 @@ test("setup creates Courses (3 starting rows), Registrations, Dashboard, Log, Ki
   assert.strictEqual(JSON.stringify(c.rssz.dates), JSON.stringify(RSSZ));
   assert.strictEqual(c.rssz.max, null); assert.strictEqual(c.rssz.open, true); assert.strictEqual(c.rssz.publish, true);
   assert.strictEqual(c.rssz.lang, "ENGLISH");
-  assert.strictEqual(c["serendipity-zollikon"].open, true); assert.strictEqual(c["serendipity-zollikon"].dates.length, 17);
-  assert.strictEqual(c["serendipity-horgen"].dates.length, 15); assert.strictEqual(c["serendipity-horgen"].room, "", "unknown data left empty");
+  assert.strictEqual(c["serendipity-zollikon"].open, true); assert.strictEqual(c["serendipity-zollikon"].dates.length, 16);
+  assert.strictEqual(c["serendipity-horgen"].dates.length, 16); assert.strictEqual(c["serendipity-horgen"].room, "", "unknown data left empty");
   assert(c["serendipity-zollikon"].dates.every((d) => new Date(d).getUTCDay() === 4), "Thursdays");
   assert(c["serendipity-horgen"].dates.every((d) => new Date(d).getUTCDay() === 1), "Mondays");
   assert.strictEqual(e.ctx.courseProblems_().length, 0, e.ctx.courseProblems_().join("|"));

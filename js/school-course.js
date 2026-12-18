@@ -11,6 +11,9 @@
    Prices: js/kids-parents.js (window.QGZKidsPrice), the same rules as the
    parent price calculator; the script computes them again and never charges
    more than shown. ?schule=<id> or ?school=<id> preselects a school.
+   Fast start: the form is shown at once with the school names from
+   QGZ_CONFIG.schoolCourses.schools (or the list seen on the last visit),
+   while the course data loads; "Continue" waits for it if needed.
    The success message is shown ONLY when the script confirms the rows were
    stored.
    ========================================================================== */
@@ -33,6 +36,7 @@
   var loading = $("[data-scr-loading]"), alertBox = $("[data-scr-alert]"), submit = $("[data-scr-submit]");
   var stage1 = $('[data-scr-stage="1"]'), stage2 = $('[data-scr-stage="2"]');
   var schoolSel = $("[data-scr-school]"), firstChildBox = $("[data-scr-first-child]"), moreBox = $("[data-scr-more-children]");
+  var nextBtn = $("[data-scr-next]"), nextLabel = nextBtn.textContent;
   var addBtn = $("[data-scr-add]"), childTpl = $("[data-scr-child]"), result = $("[data-scr-result]");
 
   var msgs = {};
@@ -57,6 +61,7 @@
   function weekdays(iso) { var p = parts(iso); return DAYS[LANG][new Date(p[0], p[1] - 1, p[2]).getDay()]; }
 
   var courses = [], course = null, openedAt = Date.now();
+  var loaded = false, waiting = false, CACHE = "qgz-school-course-list";
 
   function showClosed(key) {
     loading.hidden = true; form.hidden = true;
@@ -266,6 +271,11 @@
   }
   function goStep2(quiet) {
     if (!validateStep1()) return;
+    if (!loaded) {                       // course data still on its way
+      waiting = quiet !== true;
+      if (waiting) { nextBtn.disabled = true; nextBtn.setAttribute("aria-busy", "true"); nextBtn.textContent = msg("waiting"); }
+      return;
+    }
     course = courses.filter(function (c) { return c.id === schoolSel.value; })[0];
     if (!course) return;
     var f = form.elements, c1 = readChildren()[0];
@@ -371,7 +381,7 @@
     if (!d) return;
     restoring = true;
     var f = form.elements;
-    if (d.school && courses.some(function (c) { return c.id === d.school; })) schoolSel.value = d.school;
+    if (d.school && Array.prototype.some.call(schoolSel.options, function (o) { return o.value === d.school; })) schoolSel.value = d.school;
     ["parentFirst", "parentLast", "email", "phone"].forEach(function (k) { if (d[k]) f[k].value = d[k]; });
     (d.children || []).forEach(function (c, i) {
       var box = i === 0 ? childBoxes()[0] : addChild(moreBox);
@@ -384,7 +394,7 @@
     if (r) r.checked = true;
     f.terms.checked = !!d.terms;
     restoring = false;
-    if (d.stage === 2 && validateStep1()) goStep2(true);
+    if (d.stage === 2 && loaded && validateStep1()) goStep2(true);
     else renderPrice();
   }
   form.addEventListener("input", saveDraft);
@@ -395,23 +405,40 @@
     var q = new URLSearchParams(location.search);
     return String(q.get("schule") || q.get("school") || q.get("course") || "").toLowerCase();
   }
+  function fillSchools(list) {
+    var keep = schoolSel.value || preselect();
+    while (schoolSel.options.length > 1) schoolSel.remove(1);
+    list.forEach(function (c) {
+      var o = document.createElement("option"); o.value = c.id; o.textContent = c.school; schoolSel.appendChild(o);
+    });
+    if (list.length === 1) schoolSel.value = list[0].id;
+    if (keep && list.some(function (c) { return c.id === keep; })) schoolSel.value = keep;
+  }
+  function quickList() {               // names only, to show the form at once
+    var list = null;
+    try { list = JSON.parse(localStorage.getItem(CACHE) || "null"); } catch (e) {}
+    if (!Array.isArray(list) || !list.length) list = Array.isArray(SC.schools) ? SC.schools : [];
+    return list.filter(function (c) { return c && c.id && c.school; });
+  }
   function load() {
     return fetch(ENDPOINT, { cache: "no-store", redirect: "follow" })
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (!res || !res.ok || !Array.isArray(res.courses)) { showClosed("server"); return; }
         courses = res.courses.filter(function (c) { return c.open && c.lessons && c.lessons.length; });
+        try { localStorage.setItem(CACHE, JSON.stringify(courses.map(function (c) { return { id: c.id, school: c.school }; }))); } catch (e) {}
         if (!courses.length) { showClosed("none"); return; }
-        var keep = schoolSel.value || preselect();
-        while (schoolSel.options.length > 1) schoolSel.remove(1);
-        courses.forEach(function (c) {
-          var o = document.createElement("option"); o.value = c.id; o.textContent = c.school; schoolSel.appendChild(o);
-        });
-        if (courses.length === 1) schoolSel.value = courses[0].id;
-        if (keep && courses.some(function (c) { return c.id === keep; })) schoolSel.value = keep;
+        var wasShown = !form.hidden;
+        fillSchools(courses);
+        loaded = true;
         if (course) course = courses.filter(function (c) { return c.id === course.id; })[0] || null;
         loading.hidden = true; form.hidden = false;
-        if (!course) restoreDraft();
+        if (!wasShown && !course) restoreDraft();
+        if (waiting || (pendingStage2 && stage2.hidden)) {
+          nextBtn.disabled = false; nextBtn.removeAttribute("aria-busy"); nextBtn.textContent = nextLabel;
+          var quiet = !waiting; waiting = false; pendingStage2 = false;
+          goStep2(quiet);
+        }
       })
       .catch(function () { showClosed("network"); });
   }
@@ -423,5 +450,14 @@
   addChild(firstChildBox);
 
   if (!ENDPOINT || SC.open === false) { showClosed("soon"); return; }
+  var pendingStage2 = false;
   load();
+  var quick = quickList();
+  if (quick.length) {                  // show the form now; load() fills in the rest
+    fillSchools(quick);
+    courses = [];
+    loading.hidden = true; form.hidden = false;
+    try { var d0 = JSON.parse(sessionStorage.getItem(DRAFT) || "null"); pendingStage2 = !!(d0 && d0.stage === 2); } catch (e) {}
+    restoreDraft();
+  }
 })();

@@ -59,7 +59,15 @@ window.QGZ_CONFIG = {
   // Setup: registration/school-courses/README.md
   schoolCourses: {
     endpoint: "https://script.google.com/macros/s/AKfycbyEIKNQQss5XgGF4-H3ZX51FR13mqSJpldF_nvcPvDsUuEegsH5yLCnh74kitM4iBXOow/exec",
-    open: true
+    open: true,
+    // School names shown at once while the course data loads (the open
+    // schools and their dates still come from the Sheet). Keep the ids and
+    // names in step with the Courses tab.
+    schools: [
+      { id: "rssz", school: "Rudolf Steiner Schule Zürich" },
+      { id: "serendipity-horgen", school: "Serendipity Montessori School – Horgen" },
+      { id: "serendipity-zollikon", school: "Serendipity Montessori School – Zollikon" }
+    ]
   },
 
   // Kids Chess workshop registration (Zollikon Kids Chess, /kids/zollikon/).
