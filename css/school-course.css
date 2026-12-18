@@ -123,7 +123,6 @@
   background: rgba(255, 255, 255, .65); border: 1px solid rgba(57, 73, 171, .12);
   font-size: var(--fs-small); line-height: 1.5;
 }
-.scr-more__icon { flex: none; margin-top: .1rem; color: var(--g-ink, #2541C4); opacity: .8; }
 .scr-more__title { margin: 0 0 .15rem; font-weight: 600; color: var(--g-ink); }
 .scr-more__text { margin: 0; color: var(--muted); }
 .scr-more__text a { overflow-wrap: anywhere; }
