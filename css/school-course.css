@@ -113,3 +113,5 @@
 .scr-cal[open] > summary::before { transform: rotate(45deg); }
 .scr-cal > summary:focus-visible { outline: 3px solid rgba(0, 112, 180, .45); outline-offset: 3px; border-radius: 6px; }
 .scr-cal .scr-dates__list { margin-top: .7rem; }
+.scr-info { margin: .6rem 0 0; line-height: 1.55; }
+.scr-cal .scr-dates__title { margin-top: .9rem; }

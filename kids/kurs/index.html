@@ -26,18 +26,18 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<link rel="preload" href="/assets/fonts/archivo-black-latin-400-normal.woff2?v=20261218-1600" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/fonts.css?v=20261218-1600">
-<link rel="stylesheet" href="/css/site.css?v=20261218-1600">
-<link rel="stylesheet" href="/css/glass.css?v=20261218-1600">
-<link rel="stylesheet" href="/css/atmosphere.css?v=20261218-1600">
-<link rel="stylesheet" href="/css/features.css?v=20261218-1600">
-<link rel="stylesheet" href="/css/board.css?v=20261218-1600">
-<link rel="stylesheet" href="/css/type.css?v=20261218-1600">
-<link rel="stylesheet" href="/css/interaction.css?v=20261218-1600">
-<link rel="stylesheet" href="/css/kids-registration.css?v=20261218-1600">
-<link rel="stylesheet" href="/css/kids-schools.css?v=20261218-1600">
-<link rel="stylesheet" href="/css/school-course.css?v=20261218-1600">
+<link rel="preload" href="/assets/fonts/archivo-black-latin-400-normal.woff2?v=20261218-1700" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css?v=20261218-1700">
+<link rel="stylesheet" href="/css/site.css?v=20261218-1700">
+<link rel="stylesheet" href="/css/glass.css?v=20261218-1700">
+<link rel="stylesheet" href="/css/atmosphere.css?v=20261218-1700">
+<link rel="stylesheet" href="/css/features.css?v=20261218-1700">
+<link rel="stylesheet" href="/css/board.css?v=20261218-1700">
+<link rel="stylesheet" href="/css/type.css?v=20261218-1700">
+<link rel="stylesheet" href="/css/interaction.css?v=20261218-1700">
+<link rel="stylesheet" href="/css/kids-registration.css?v=20261218-1700">
+<link rel="stylesheet" href="/css/kids-schools.css?v=20261218-1700">
+<link rel="stylesheet" href="/css/school-course.css?v=20261218-1700">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 </head>
@@ -178,14 +178,11 @@
             <div class="scr-course" data-scr-course tabindex="-1">
               <p class="scr-course__kicker">Ihr Kurs</p>
               <h2 class="scr-course__school" data-scr-course-school></h2>
-              <dl class="kreg__facts scr-course__facts">
-                <div><dt>Wann</dt><dd data-scr-fact-when></dd></div>
-                <div><dt>Wo</dt><dd data-scr-fact-where></dd></div>
-                <div><dt>Verbleibende Lektionen</dt><dd data-scr-fact-count></dd></div>
-                <div><dt>Sprache</dt><dd>Englisch</dd></div>
-              </dl>
               <details class="scr-cal">
-                <summary>Alle Lektionsdaten anzeigen</summary>
+                <summary>Kursinfos</summary>
+                <p class="scr-info" data-scr-info></p>
+                <p class="scr-info">Wir holen die Kinder am Sammelpunkt der Schule ab und bringen sie nach der Lektion zurück. Alle praktischen Informationen erhalten Sie per E-Mail mit der Bestätigung.</p>
+                <p class="scr-dates__title">Lektionsdaten</p>
                 <ul class="scr-dates__list" data-scr-dates></ul>
               </details>
             </div>
@@ -296,7 +293,7 @@
           <span data-msg="phone">Bitte geben Sie eine Telefonnummer an, unter der wir Sie erreichen.</span>
           <span data-msg="plan">Bitte wählen Sie eine Buchung.</span>
           <span data-msg="terms">Bitte akzeptieren Sie die Kursbedingungen und die Datenschutzerklärung, um sich anzumelden.</span>
-          <span data-msg="when">{day}, {time}</span>
+          <span data-msg="courseInfo">{day}, {time}, auf Englisch. Noch {n} Lektionen in diesem Schuljahr.</span>
           <span data-msg="years">{n} Jahre</span>
           <span data-msg="recap">{children} · {parent} · {email} · {phone}</span>
           <span data-msg="next5Hint">5 Lektionen · {from} bis {to}</span>
@@ -396,16 +393,16 @@
 
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
 
-<script src="/data/config.js?v=20261218-1600"></script>
-<script src="/js/i18n.js?v=20261218-1600"></script>
-<script src="/data/events.js?v=20261218-1600"></script>
-<script src="/js/event-schema.js?v=20261218-1600"></script>
-<script src="/js/site.js?v=20261218-1600"></script>
-<script src="/js/puzzles/pieces.js?v=20261218-1600"></script>
-<script src="/js/puzzles/board.js?v=20261218-1600"></script>
-<script src="/js/hero-board.js?v=20261218-1600"></script>
-<script src="/js/newsletter.js?v=20261218-1600"></script>
-<script src="/js/kids-parents.js?v=20261218-1600"></script>
-<script src="/js/school-course.js?v=20261218-1600"></script>
+<script src="/data/config.js?v=20261218-1700"></script>
+<script src="/js/i18n.js?v=20261218-1700"></script>
+<script src="/data/events.js?v=20261218-1700"></script>
+<script src="/js/event-schema.js?v=20261218-1700"></script>
+<script src="/js/site.js?v=20261218-1700"></script>
+<script src="/js/puzzles/pieces.js?v=20261218-1700"></script>
+<script src="/js/puzzles/board.js?v=20261218-1700"></script>
+<script src="/js/hero-board.js?v=20261218-1700"></script>
+<script src="/js/newsletter.js?v=20261218-1700"></script>
+<script src="/js/kids-parents.js?v=20261218-1700"></script>
+<script src="/js/school-course.js?v=20261218-1700"></script>
 </body>
 </html>
