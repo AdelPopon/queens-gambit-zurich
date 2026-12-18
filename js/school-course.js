@@ -35,6 +35,7 @@
   var form = $("[data-scr-form]"), done = $("[data-scr-success]"), closedBox = $("[data-scr-closed]");
   var loading = $("[data-scr-loading]"), alertBox = $("[data-scr-alert]"), submit = $("[data-scr-submit]");
   var stage1 = $('[data-scr-stage="1"]'), stage2 = $('[data-scr-stage="2"]');
+  var lead = document.querySelector(".kreg__lead");   // subtitle: only in step 1
   var schoolSel = $("[data-scr-school]"), firstChildBox = $("[data-scr-first-child]"), moreBox = $("[data-scr-more-children]");
   var nextBtn = $("[data-scr-next]"), nextLabel = nextBtn.textContent;
   var addBtn = $("[data-scr-add]"), childTpl = $("[data-scr-child]"), result = $("[data-scr-result]");
@@ -281,6 +282,7 @@
       children: c1.first + " " + c1.last + " (" + msg("years", { n: c1.age }) + ")",
       parent: f.parentFirst.value.trim() + " " + f.parentLast.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim() });
     stage1.hidden = true; stage2.hidden = false; alertBox.hidden = true;
+    if (lead) lead.hidden = true;
     $("[data-scr-conditions]").hidden = false;
     renderCourse();
     saveDraft();
@@ -291,6 +293,7 @@
   }
   function goStep1() {
     stage2.hidden = true; stage1.hidden = false; alertBox.hidden = true;
+    if (lead) lead.hidden = false;
     $("[data-scr-conditions]").hidden = true;
     saveDraft();
     if (!closedBox.classList.contains("is-info")) closedBox.hidden = true;
