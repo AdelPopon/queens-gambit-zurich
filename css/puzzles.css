@@ -118,6 +118,9 @@
 .pz-pop__row--range { display: grid; gap: .3rem; }
 .pz-pop input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--pz-navy); }
 .pz-pop input[type="range"] { width: 100%; accent-color: var(--pz-navy); }
+.pz-count__n { width: 3.2em; padding: .05em .3em; margin: 0 .1em; font: inherit; font-size: max(16px, 1em); font-weight: 600; color: var(--charcoal); text-align: center; background: transparent; border: 0; border-bottom: 1.5px dashed currentColor; border-radius: 0; -moz-appearance: textfield; appearance: textfield; cursor: pointer; }
+.pz-count__n::-webkit-outer-spin-button, .pz-count__n::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.pz-count__n:focus { outline: 2px solid var(--blue); outline-offset: 2px; border-bottom-color: transparent; cursor: text; }
 .pz-boardbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .5rem; font-size: var(--fs-small); color: var(--muted); }
 .pz-count__ok { color: var(--pz-ok); font-weight: 700; }
 

@@ -37,7 +37,7 @@
       onlyRight: "Right! This time there was only one good move.", allFound: "Well done: you found all the good moves!",
       moreLeft: "Not quite: there is another good move. Look again.", onlyWas: "The move you found was the only good one.",
       alsoRight: "Also right", stuck: "Stuck? Ask for a question or a hint.", opening: "Opening",
-      exercise: "Exercise", pick: "Choose an exercise", count: "{n} exercises", boardInput: "Moves on the board",
+      exercise: "Exercise", goTo: "Go to exercise number", pick: "Choose an exercise", count: "{n} exercises", boardInput: "Moves on the board",
       on: "on", off: "off"
     },
     de: {
@@ -62,7 +62,7 @@
       onlyRight: "Richtig! Diesmal gab es nur einen guten Zug.", allFound: "Gut gemacht: Du hast alle guten Züge gefunden!",
       moreLeft: "Nicht ganz: Es gibt noch einen guten Zug. Schau noch einmal.", onlyWas: "Dein gefundener Zug war der einzige gute.",
       alsoRight: "Auch richtig", stuck: "Kommst du nicht weiter? Frag nach einer Frage oder einem Tipp.", opening: "Eröffnung",
-      exercise: "Aufgabe", pick: "Aufgabe wählen", count: "{n} Aufgaben", boardInput: "Züge auf dem Brett",
+      exercise: "Aufgabe", goTo: "Zu Aufgabe Nummer", pick: "Aufgabe wählen", count: "{n} Aufgaben", boardInput: "Züge auf dem Brett",
       on: "an", off: "aus"
     }
   };
@@ -580,11 +580,22 @@
 
   App.prototype.renderBoardBar = function () {
     var n = this.index + 1, tot = this.list.length, solved = this.solvedIds[this.puzzle.id];
-    var html = '<span class="pz-count">' + esc(this.t.exercise) + " " + n + " " + esc(this.t.of) + " " + tot + (solved ? ' <span class="pz-count__ok" aria-hidden="true">✓</span>' : "") + "</span>";
+    var html = '<span class="pz-count">' + esc(this.t.exercise) + ' <input type="number" class="pz-count__n" data-pz-jump inputmode="numeric" min="1" max="' + tot + '" value="' + n + '" aria-label="' + esc(this.t.goTo) + '" title="' + esc(this.t.goTo) + '"> ' + esc(this.t.of) + " " + tot + (solved ? ' <span class="pz-count__ok" aria-hidden="true">✓</span>' : "") + "</span>";
     if (!this.classMode && this.puzzle.line && this.puzzle.line.length) html += '<button type="button" class="pz-iconbtn" data-replay aria-label="' + esc(this.t.replay) + '" title="' + esc(this.t.replay) + '">' + icon("replay") + "</button>";
     this.boardBar.innerHTML = html;
     var self = this, rb = this.boardBar.querySelector("[data-replay]");
     if (rb) rb.addEventListener("click", function () { self.replayLine(); });
+    // Tap the number, type another one, Enter: jump straight to that exercise
+    var jn = this.boardBar.querySelector("[data-pz-jump]");
+    if (jn) {
+      jn.addEventListener("focus", function () { jn.select(); });
+      jn.addEventListener("keydown", function (e) { e.stopPropagation(); if (e.key === "Enter") jn.blur(); if (e.key === "Escape") { jn.value = n; jn.blur(); } });
+      jn.addEventListener("change", function () {
+        var v = parseInt(jn.value, 10);
+        if (!(v >= 1 && v <= tot) || v === n) { jn.value = n; return; }
+        self.go(v - 1);
+      });
+    }
     var cn = this.classBar.querySelector("[data-pz-n]");
     if (cn) cn.textContent = n + " / " + tot;
   };
