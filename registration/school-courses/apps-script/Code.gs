@@ -72,17 +72,17 @@ var START_COURSES = [
     'Registration open': 'Yes', 'Publish prices': 'Yes', 'School contact (internal)': 'Rhea Dietschi',
     'Notes': 'Lessons per RSSZ calendar 2026/27: no lessons in the spring holidays (21 and 28 Apr, 5 May) nor on 7 Apr (Musik-Projektwoche) and 12 May (Projektwoche Eurythmie). To be confirmed with the school.' },
   { 'Course ID': 'serendipity-zollikon', 'School': 'Serendipity Montessori School – Zollikon', 'Day': 'Thursday', 'Time': '15:45–16:45',
-    'Lessons': 17,
-    'Lesson dates': '2027-03-04, 2027-03-11, 2027-03-18, 2027-03-25, 2027-04-01, 2027-04-08, 2027-04-15, 2027-05-13, 2027-05-20, ' +
-                    '2027-05-27, 2027-06-03, 2027-06-10, 2027-06-17, 2027-06-24, 2027-07-01, 2027-07-08, 2027-07-15',
+    'Lessons': 16,
+    'Lesson dates': '2027-03-04, 2027-03-11, 2027-03-18, 2027-04-01, 2027-04-08, 2027-04-15, 2027-04-22, 2027-05-13, 2027-05-20, ' +
+                    '2027-05-27, 2027-06-03, 2027-06-10, 2027-06-17, 2027-06-24, 2027-07-01, 2027-07-08',
     'Language': 'English', 'Registration open': 'Yes', 'Publish prices': 'Yes',
-    'Notes': 'Dates follow the RSSZ calendar 2026/27 until the school calendar is known: no lessons in the spring holidays (22 and 29 Apr, 6 May).' },
+    'Notes': 'Serendipity calendar 2026/27: no lessons on 25 Mar (Teacher Education Day III), in the spring break (29 Apr, 6 May, also Ascension) and on 15 Jul (Teacher Education Day IV).' },
   { 'Course ID': 'serendipity-horgen', 'School': 'Serendipity Montessori School – Horgen', 'Day': 'Monday', 'Time': '16:00–17:00',
-    'Lessons': 15,
-    'Lesson dates': '2027-03-01, 2027-03-08, 2027-03-15, 2027-03-22, 2027-04-05, 2027-04-12, 2027-05-10, 2027-05-24, 2027-05-31, ' +
+    'Lessons': 16,
+    'Lesson dates': '2027-03-01, 2027-03-08, 2027-03-15, 2027-03-22, 2027-04-05, 2027-04-12, 2027-04-19, 2027-05-10, 2027-05-24, 2027-05-31, ' +
                     '2027-06-07, 2027-06-14, 2027-06-21, 2027-06-28, 2027-07-05, 2027-07-12',
     'Language': 'English', 'Registration open': 'Yes', 'Publish prices': 'Yes',
-    'Notes': 'Dates follow the RSSZ calendar 2026/27 until the school calendar is known: no lessons on Easter Monday (29 Mar), Sechseläuten (19 Apr), in the spring holidays (26 Apr, 3 May) and on Whit Monday (17 May).' }
+    'Notes': 'Trinity Montessori calendar 2026/27: no lessons on Easter Monday (29 Mar), in the spring break (26 Apr, 3 May) and on Whit Monday (17 May). Sechseläuten is not a holiday there.' }
 ];
 
 var AGES = [5, 12];
