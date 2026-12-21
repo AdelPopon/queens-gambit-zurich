@@ -4896,10 +4896,44 @@ window.QGZ_PIECES = {
   }
   var SAN_DE = { N: "S", B: "L", R: "T", Q: "D", K: "K" };
 
+  /* Sound (Learning Path, Settings → Interaction): short tones made in the browser */
+  var actx = null;
+  function tone(kind) {
+    try {
+      actx = actx || new (root.AudioContext || root.webkitAudioContext)();
+      var f = { move: [520, .05], ok: [880, .12], bad: [200, .16] }[kind] || [500, .05];
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = kind === "bad" ? "sawtooth" : "sine";
+      o.frequency.value = f[0];
+      g.gain.setValueAtTime(.0001, actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(.12, actx.currentTime + .01);
+      g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + f[1]);
+      o.connect(g); g.connect(actx.destination);
+      o.start(); o.stop(actx.currentTime + f[1] + .02);
+    } catch (e) { /* no audio */ }
+  }
+
+  /* Report a problem (Learning Path): same reports table as the Puzzles mode */
+  var REPORT_UI = {
+    en: { link: "Report a problem", title: "Report a problem", what: "What is wrong?", comment: "Comment (optional)", send: "Send report", cancel: "Cancel",
+          intro: "The exercise, its position and your moves are sent with your report.",
+          kinds: { position: "Chess position", question: "Question", answer: "Answers", explanation: "Explanation", translation: "Translation", other: "Something else" },
+          thanks: "Thank you! Your report has been sent.", fail: "The report could not be sent. Please try again later.", limit: "You have already reported this exercise, or sent many reports. Thank you!" },
+    de: { link: "Problem melden", title: "Problem melden", what: "Was stimmt nicht?", comment: "Kommentar (freiwillig)", send: "Meldung senden", cancel: "Abbrechen",
+          intro: "Die Aufgabe, ihre Stellung und deine Züge werden mit der Meldung gesendet.",
+          kinds: { position: "Schachstellung", question: "Frage", answer: "Antworten", explanation: "Erklärung", translation: "Übersetzung", other: "Etwas anderes" },
+          thanks: "Danke! Deine Meldung wurde gesendet.", fail: "Die Meldung konnte nicht gesendet werden. Bitte versuche es später noch einmal.", limit: "Du hast diese Aufgabe schon gemeldet oder viele Meldungen gesendet. Danke!" }
+  };
+  var REPORTS = "qgz-pz-reports";
+
   var SETTINGS_KEY = "qgz-puzzles-settings";
   var DEFAULTS = { arrows: true, width: 0.1, opacity: 0.5 };
   function loadSettings() {
-    if (root.QGZPz) { var c = root.QGZPz.Settings.all(); return { arrows: c.arrows !== false, width: +c.width || DEFAULTS.width, opacity: +c.opacity || DEFAULTS.opacity }; }
+    if (root.QGZPz) {
+      var c = root.QGZPz.Settings.all();
+      return { arrows: c.arrows !== false, width: +c.width || DEFAULTS.width, opacity: +c.opacity || DEFAULTS.opacity,
+               legal: c.legal !== false, lastMove: c.lastMove !== false, coords: c.coords !== false, method: c.method || "both", sound: !!c.sound };
+    }
     var o = {};
     try { o = JSON.parse(root.localStorage.getItem(SETTINGS_KEY) || "{}") || {}; } catch (e) { o = {}; }
     return { arrows: o.arrows !== false, width: +o.width || DEFAULTS.width, opacity: +o.opacity || DEFAULTS.opacity };
@@ -5003,6 +5037,7 @@ window.QGZ_PIECES = {
       : { id: this.puzzle.id, index: this.index });
   };
   App.prototype.destroy = function () {
+    this.destroyed = true;
     this.clearTimers();
     if (this.keyHandler) document.removeEventListener("keydown", this.keyHandler);
     if (this.classMode) {
@@ -5100,7 +5135,8 @@ window.QGZ_PIECES = {
     var under = el("div", "pz-under");
     this.boardBar = el("div", "pz-boardbar");
     under.appendChild(this.boardBar);
-    under.appendChild(this.buildSettings());
+    // Learning Path: these settings are in the Settings menu of the top bar
+    if (this.opts.platform !== "path") under.appendChild(this.buildSettings());
     wrap.appendChild(under);
     main.appendChild(wrap);
 
@@ -5116,11 +5152,15 @@ window.QGZ_PIECES = {
       lang: this.lang, label: this.lang === "de" ? "Schachbrett" : "Chessboard",
       onSquare: function (sq) { self.onSquare(sq); },
       onDrop: function (a, b) { self.onDrop(a, b); },
-      canDrag: function (sq) { return self.canMoveFrom(sq); },
+      canDrag: function (sq) { return (self.settings.method || "both") !== "click" && self.canMoveFrom(sq); },
       onDragStart: function (sq) { self.selectSq(sq); }
     });
 
     this.applySettings();
+    if (this.opts.platform === "path" && root.QGZPz) {
+      root.QGZPz.Settings.on(function () { if (self.destroyed) return; self.settings = loadSettings(); self.applySettings(); });
+      this.buildReport(main);
+    }
     if (!this.opts.embedded && !this.opts.platform) { this.setupIntro(); this.setupInstall(); }
 
     if (!this.opts.embedded) {
@@ -5260,7 +5300,7 @@ window.QGZ_PIECES = {
     this.puzzle = p;
     this.s = P.start(p);
     this.qShown = 0; this.hShown = 0; this.answersShown = {};
-    this.whyDone = false; this.whyPicked = []; this.explainForced = false; this.reported = false; this.pendingFeedback = null; this.pendingComplete = null;
+    if (this.closeReport) this.closeReport(); this.whyDone = false; this.whyPicked = []; this.explainForced = false; this.reported = false; this.pendingFeedback = null; this.pendingComplete = null;
     this.scrollKey = null;
     this.feedback = null; this.revealed = false; this.revealedMove = false; this.selected = null;
     this.board.setOrientation(this.s.player);
@@ -5602,6 +5642,7 @@ window.QGZ_PIECES = {
 
   App.prototype.onSquare = function (sq) {
     var a = this.puzzle && this.puzzle.answer;
+    if ((this.settings.method || "both") === "drag" && a && a.type === "move" && !this.exploring) return;
     if (this.exploring) return this.exploreSquare(sq);
     if (!a || this.s.done) return;
     if (this.classMode && !this.boardInput) return;
@@ -5632,6 +5673,7 @@ window.QGZ_PIECES = {
     }
     if (!r.ok) {
       this.board.flash(uci.slice(2, 4), "is-bad", 650);
+      if (this.settings.sound) tone("bad");
       var note = r.note ? this.tx(r.note) : (r.reason === "illegal" ? t.illegal : t.wrong);
       if (r.reason === "wrong" && !r.note && this.s.mistakes >= 2 && this.helpStage()) note += " " + t.stuck;
       this.feedback = { kind: "bad", text: note };
@@ -5644,6 +5686,7 @@ window.QGZ_PIECES = {
     this.board.clearMarks("is-hint is-last is-check");
     this.board.mark(uci.slice(0, 2), "is-last"); this.board.mark(uci.slice(2, 4), "is-last");
     this.board.setArrows([]);
+    if (this.settings.sound) tone(r.done ? "ok" : "move");
     if (r.done) this.finish(byTeacher);
     else this.feedback = { kind: "ok", text: t.yourTurn };
     this.render();
@@ -5651,6 +5694,7 @@ window.QGZ_PIECES = {
       this.later(function () {
         self.board.setFen(P.fen(self.s));
         self.markLast(r.reply.uci);
+        if (self.settings.sound) tone("move");
         if (!self.s.done) {
           var mine = self.s.log.filter(function (m) { return m.by === "player"; }).length;
           var prompt = p.prompts && p.prompts[mine - 1];
@@ -5926,6 +5970,81 @@ window.QGZ_PIECES = {
     tip.querySelector("[data-close]").addEventListener("click", function () { tip.hidden = true; });
   };
 
+  /* ---------------- Report a problem (Learning Path) ---------------- */
+  App.prototype.buildReport = function (main) {
+    var self = this, R = REPORT_UI[this.lang] || REPORT_UI.en;
+    var row = el("div", "pz-reportrow");
+    row.innerHTML = '<button type="button" class="pz-reportlink" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>' + esc(R.link) + "</span></button>" +
+      '<div class="pz-reportform" role="dialog" aria-label="' + esc(R.title) + '" hidden></div>';
+    main.insertBefore(row, this.actions.nextSibling);   // right under the actions
+    var link = row.querySelector(".pz-reportlink"), box = row.querySelector(".pz-reportform");
+    function close() { box.hidden = true; box.innerHTML = ""; link.setAttribute("aria-expanded", "false"); }
+    link.addEventListener("click", function () {
+      if (!box.hidden) return close();
+      var opened = Date.now();
+      box.innerHTML = '<p class="pz-reportform__intro">' + esc(R.intro) + "</p>" +
+        '<label class="pz-reportform__lbl"><span>' + esc(R.what) + '</span><select data-rk>' +
+        Object.keys(R.kinds).map(function (k) { return '<option value="' + k + '">' + esc(R.kinds[k]) + "</option>"; }).join("") + "</select></label>" +
+        '<label class="pz-reportform__lbl"><span>' + esc(R.comment) + '</span><textarea maxlength="500" rows="3" data-rc></textarea></label>' +
+        '<input type="text" class="pzt-report__hp" tabindex="-1" autocomplete="off" aria-hidden="true" data-hp>' +
+        '<div class="pz-reportform__row"><button type="button" class="pzl-start pz-reportform__send" data-rs>' + esc(R.send) + '</button><button type="button" class="pzx-linkbtn" data-rx>' + esc(R.cancel) + "</button></div>" +
+        '<p class="pz-reportform__msg" role="status" aria-live="polite" data-rm></p>';
+      box.hidden = false; link.setAttribute("aria-expanded", "true");
+      box.querySelector("[data-rx]").addEventListener("click", close);
+      box.querySelector("[data-rs]").addEventListener("click", function () { self.sendReport(box, opened, R); });
+    });
+    this.closeReport = close;
+  };
+  App.prototype.reportData = function (problem, comment) {
+    var p = this.puzzle, fen = p.fen;
+    if (!fen) {
+      try { var c = new root.Chess(); (p.line || []).forEach(function (u) { c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); }); fen = c.fen(); } catch (e) { fen = P.fen(this.s); }
+    }
+    var a = p.answer || {}, sol = a.type === "move" ? (a.lines || []).map(function (l) { return l.join(" "); }).join(" | ")
+      : a.type === "choice" ? (a.options || []).filter(function (o) { return o.ok; }).map(function (o) { return o.id; }).join(", ")
+      : (a.squares || []).join(" ");
+    var moves = (this.s.log || []).filter(function (m) { return m.by === "player"; }).map(function (m) { return m.uci; }).join(" ");
+    var picked = (this.s.picked || []).concat(this.whyPicked || []).join(" ");
+    return {
+      source: "path", problem: problem, puzzle_id: String(p.id).slice(0, 40), kind: String(p.activity || a.type || "exercise").slice(0, 40),
+      level: "l" + (p.level || "?"), fen: fen, solution: ((p.line && p.line.length ? "line " + p.line.join(" ") + " · " : "") + a.type + ": " + sol).slice(0, 400),
+      user_moves: (moves + (picked ? " | picked: " + picked : "")).trim().slice(0, 400),
+      comment: comment.slice(0, 500), lang: this.lang === "de" ? "de" : "en", client_date: new Date().toISOString()
+    };
+  };
+  App.prototype.sendReport = function (box, opened, R) {
+    var msg = box.querySelector("[data-rm]"), btn = box.querySelector("[data-rs]");
+    function done(text, kind) { msg.textContent = text; msg.className = "pz-reportform__msg is-" + kind; }
+    var sent = {};
+    try { sent = JSON.parse(root.localStorage.getItem(REPORTS) || "{}") || {}; } catch (e) { sent = {}; }
+    var day = new Date().toISOString().slice(0, 10), today = Object.keys(sent).filter(function (k) { return sent[k] === day; }).length;
+    var key = "lp:" + this.puzzle.id;
+    // bots fill the hidden field or send at once; nobody needs more than 10 reports a day
+    if (box.querySelector("[data-hp]").value || Date.now() - opened < 1500) return done(R.thanks, "ok");
+    if (sent[key] || today >= 10) return done(R.limit, "ok");
+    var data = this.reportData(box.querySelector("[data-rk]").value, box.querySelector("[data-rc]").value.trim());
+    function mark() { sent[key] = day; try { root.localStorage.setItem(REPORTS, JSON.stringify(sent)); } catch (e) { /* private mode */ } }
+    var cfg = (root.QGZ_CONFIG && root.QGZ_CONFIG.supabase) || {};
+    if (!cfg.url || !cfg.anonKey) {
+      var to = "info@queensgambitzurich.ch";
+      root.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(R.title) + "&body=" + encodeURIComponent(Object.keys(data).map(function (k) { return k + ": " + data[k]; }).join("\n"));
+      mark(); return done(R.thanks, "ok");
+    }
+    btn.disabled = true;
+    fetch(cfg.url.replace(/\/$/, "") + "/rest/v1/puzzle_reports", {
+      method: "POST",
+      headers: { apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(data)
+    }).then(function (r) {
+      if (r.ok) { mark(); btn.hidden = true; box.querySelector("[data-rc]").disabled = true; box.querySelector("[data-rk]").disabled = true; return done(R.thanks, "ok"); }
+      return r.text().then(function (body) {
+        btn.disabled = false;
+        if (/too many|already reported|daily limit/.test(body)) { mark(); return done(R.limit, "ok"); }
+        done(R.fail, "bad");
+      });
+    }).catch(function () { btn.disabled = false; done(R.fail, "bad"); });
+  };
+
   /* ---------------- Settings (arrows) ---------------- */
   App.prototype.buildSettings = function () {
     var self = this, t = this.t, st = this.settings;
@@ -5954,6 +6073,9 @@ window.QGZ_PIECES = {
   App.prototype.applySettings = function () {
     var st = this.settings;
     this.root.classList.toggle("pz--noarrows", !st.arrows);
+    this.root.classList.toggle("pz--nolegal", st.legal === false);
+    this.root.classList.toggle("pz--nolast", st.lastMove === false);
+    this.boardEl.classList.toggle("qb--nocoords", st.coords === false);
     this.root.style.setProperty("--pz-arrow-o", st.opacity);
     this.board.arrowWidth = st.width;
     this.board.drawArrows();

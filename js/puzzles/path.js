@@ -653,10 +653,49 @@
 
   Path.prototype.shown = function () { if (!this.cur) this.drawPath(); };
 
+  /* Settings menu of the top bar (Learning Path): Board settings and Interaction.
+     Same shared settings as the Puzzles mode, saved and synced the same way. */
+  var SET_UI = {
+    en: { board: "Board settings", interaction: "Interaction", legal: "Show legal moves", lastMove: "Highlight last move", coords: "Coordinates", arrows: "Arrows",
+          width: "Arrow thickness", opacity: "Arrow opacity", method: "Move method", sound: "Sound", drag: "Drag", click: "Click", both: "Both" },
+    de: { board: "Brett", interaction: "Bedienung", legal: "Mögliche Züge zeigen", lastMove: "Letzten Zug markieren", coords: "Koordinaten", arrows: "Pfeile",
+          width: "Pfeildicke", opacity: "Pfeil-Deckkraft", method: "Ziehen mit", sound: "Ton", drag: "Ziehen", click: "Klicken", both: "Beides" }
+  };
+  function buildPathSettings(ctx) {
+    var Z = root.QGZPz, t = SET_UI[ctx.lang] || SET_UI.en, E = Z.esc, s = Z.Settings.all();
+    var sec = document.createElement("div");
+    sec.className = "pzt-setrows pzl-setrows";
+    function sw(k) { return '<label class="pzt-row"><span>' + E(t[k]) + '</span><input type="checkbox" class="pzx-switch" data-set="' + k + '"' + (s[k] ? " checked" : "") + "></label>"; }
+    function range(k, min, max, step) { return '<label class="pzt-row pzt-row--range"><span>' + E(t[k]) + '</span><input type="range" min="' + min + '" max="' + max + '" step="' + step + '" data-set="' + k + '" value="' + s[k] + '"></label>'; }
+    sec.innerHTML = '<p class="pzx-setpop__h">' + E(t.board) + "</p>" + sw("legal") + sw("lastMove") + sw("coords") + sw("arrows") + range("width", 0.05, 0.22, 0.01) + range("opacity", 0.2, 1, 0.05) +
+      '<p class="pzx-setpop__h">' + E(t.interaction) + "</p>" +
+      '<div class="pzt-row pzt-row--seg"><span>' + E(t.method) + '</span><div class="pzt-mini" role="radiogroup" aria-label="' + E(t.method) + '">' +
+      ["drag", "click", "both"].map(function (o) { return '<button type="button" role="radio" data-seg="method" data-val="' + o + '" aria-checked="' + (s.method === o) + '">' + E(t[o]) + "</button>"; }).join("") + "</div></div>" +
+      sw("sound");
+    sec.addEventListener("input", function (e) {
+      var k = e.target.dataset.set;
+      if (k) Z.Settings.set(k, e.target.type === "checkbox" ? e.target.checked : +e.target.value);
+    });
+    [].forEach.call(sec.querySelectorAll("[data-seg]"), function (b) {
+      b.addEventListener("click", function () {
+        [].forEach.call(sec.querySelectorAll('[data-seg="method"]'), function (x) { x.setAttribute("aria-checked", x === b ? "true" : "false"); });
+        Z.Settings.set("method", b.dataset.val);
+      });
+    });
+    // the same settings can change in the Puzzles mode: keep the controls in step
+    Z.Settings.on(function () {
+      var c = Z.Settings.all();
+      [].forEach.call(sec.querySelectorAll("[data-set]"), function (i) { if (i.type === "checkbox") i.checked = !!c[i.dataset.set]; else if (document.activeElement !== i) i.value = c[i.dataset.set]; });
+      [].forEach.call(sec.querySelectorAll('[data-seg="method"]'), function (x) { x.setAttribute("aria-checked", x.dataset.val === c.method ? "true" : "false"); });
+    });
+    if (ctx.platform && ctx.platform.addSettings) ctx.platform.addSettings("path", sec);
+  }
+
   root.QGZPath = {
     UI: UI, level: pathLevel, skillOf: skillOf, resultValue: resultValue,
     mount: function (box, ctx) {
       var p = new Path(box, ctx);
+      buildPathSettings(ctx);
       p.start();
       var redraw = function () { if (!box.hidden) p.drawPath(); };
       root.addEventListener("resize", function () { clearTimeout(p._rt); p._rt = setTimeout(redraw, 120); });
