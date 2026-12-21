@@ -4,11 +4,9 @@
 name: School course tests
 
 on:
-  push:
-    branches: ["**"]
-    paths: ["registration/school-courses/**", "js/kids-parents.js", ".github/workflows/school-course-tests.yml"]
+  # Once per pull request, only when the registration or its prices change.
   pull_request:
-    paths: ["registration/school-courses/**", "js/kids-parents.js"]
+    paths: ["registration/school-courses/**", "js/kids-parents.js", ".github/workflows/school-course-tests.yml"]
   workflow_dispatch:
 
 permissions:
