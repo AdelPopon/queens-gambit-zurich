@@ -10,7 +10,7 @@ const assert = require("assert");
 const { makeEnv } = require("./mock-apps-script");
 const Parents = require("../../../js/kids-parents.js");
 
-const RSSZ = ["2027-03-03", "2027-03-10", "2027-03-17", "2027-03-24", "2027-03-31", "2027-04-14", "2027-05-19", "2027-05-26",
+const RSSZ = ["2027-03-03", "2027-03-10", "2027-03-17", "2027-03-24", "2027-03-31", "2027-04-07", "2027-04-14", "2027-05-12", "2027-05-19", "2027-05-26",
   "2027-06-02", "2027-06-09", "2027-06-16", "2027-06-23", "2027-06-30", "2027-07-07", "2027-07-14"];
 
 function post(env, body) { return env.ctx.doPost({ postData: { contents: JSON.stringify(body) } }).body; }
@@ -101,7 +101,7 @@ test("GET without a course: the open courses with remaining lessons and prices; 
   courseCell(e, "serendipity-horgen", "Registration open", "No");
   assert.strictEqual(get(e, {}).courses.map((x) => x.id).join(), "rssz,serendipity-zollikon", "closed course not listed");
   e.ctx._today = "2027-06-01";
-  assert.deepStrictEqual(get(e, { course: "RSSZ" }).course.lessons, RSSZ.slice(8), "only lessons from today");
+  assert.deepStrictEqual(get(e, { course: "RSSZ" }).course.lessons, RSSZ.slice(10), "only lessons from today");
   assert.strictEqual(get(e, { course: "nope" }).code, "unknown");
   e.ctx._today = "2027-08-01";
   assert.strictEqual(get(e, {}).courses.length, 0, "no lessons left: not listed");
@@ -109,14 +109,14 @@ test("GET without a course: the open courses with remaining lessons and prices; 
 
 test("until the end of the school year: all remaining lessons, 10% discount, siblings −5%", () => {
   const e = fresh();
-  const r = post(e, base({ children: [kid("Lina", 7), kid("Noah", 10)], expectedTotal: Parents.calculate(15, 2, true).total }));
+  const r = post(e, base({ children: [kid("Lina", 7), kid("Noah", 10)], expectedTotal: Parents.calculate(17, 2, true).total }));
   assert.strictEqual(r.ok, true, JSON.stringify(r)); assert.strictEqual(r.status, "confirmed");
-  assert.strictEqual(r.lessons, 15); assert.strictEqual(r.total, 71080);        // 364.50 + 346.275 = 710.775 → 710.80
+  assert.strictEqual(r.lessons, 17); assert.strictEqual(r.total, 80555);        // 413.10 + 392.445 = 805.545 → 805.55
   const rs = rows(e);
   assert.strictEqual(rs.length, 2);
   assert.strictEqual(rs[0]["Age"], 7); assert.strictEqual(rs[1]["Age"], 10);
-  assert.strictEqual(rs[0]["Price"], 364.5); assert.strictEqual(rs[1]["Price"], 346.28);
-  assert.strictEqual(rs[0]["Family Total"], 710.8); assert.strictEqual(rs[1]["Family Total"], "");
+  assert.strictEqual(rs[0]["Price"], 413.1); assert.strictEqual(rs[1]["Price"], 392.45);
+  assert.strictEqual(rs[0]["Family Total"], 805.55); assert.strictEqual(rs[1]["Family Total"], "");
   assert.strictEqual(rs[1]["Sibling Discount"], "Yes"); assert.strictEqual(rs[0]["Family ID"], rs[1]["Family ID"]);
   assert.strictEqual(rs[0]["Plan"], "Until the end of the school year");
   assert.strictEqual(rs[0]["First Lesson"], "2027-03-03"); assert.strictEqual(rs[0]["Last Lesson"], "2027-07-14");
@@ -134,7 +134,7 @@ test("next 5 lessons: always the next five dates, full price", () => {
   assert.strictEqual(row["Lessons"], 5); assert.strictEqual(row["Plan"], "Next 5 lessons");
   e.ctx._today = "2027-03-11";
   post(e, base({ plan: "next5" }));
-  assert.strictEqual(rows(e)[1]["First Lesson"], "2027-03-17"); assert.strictEqual(rows(e)[1]["Last Lesson"], "2027-05-19");
+  assert.strictEqual(rows(e)[1]["First Lesson"], "2027-03-17"); assert.strictEqual(rows(e)[1]["Last Lesson"], "2027-04-14");
   assert.strictEqual(post(e, base({ plan: "lessons", lessons: 6 })).field, "plan", "free numbers are not offered");
 });
 
@@ -154,9 +154,9 @@ test("a sibling registered later still gets the 5% discount; never more than the
   const e = fresh();
   const email = "family+regtest@example.com";
   assert(post(e, base({ email })).ok);
-  const r = post(e, base({ email, children: [kid("Noah", 9)], expectedTotal: Parents.calculate(15, 1, true).total }));
+  const r = post(e, base({ email, children: [kid("Noah", 9)], expectedTotal: Parents.calculate(17, 1, true).total }));
   assert.strictEqual(r.ok, true); assert.strictEqual(r.siblingsEarlier, 1);
-  assert.strictEqual(r.total, 34630);                       // 23.085 × 15 = 346.275 → 346.30
+  assert.strictEqual(r.total, 39245);                       // 23.085 × 17 = 392.445 → 392.45
   assert.strictEqual(rows(e)[1]["Sibling Discount"], "Yes");
   const e2 = fresh();
   assert.strictEqual(post(e2, base({ expectedTotal: 30000 })).code, "price");
@@ -231,14 +231,14 @@ test("emails: German (Sie) and English confirmation, lessons in English, events 
   assert(de, "parent email");
   assert.strictEqual(de.subject, "Anmeldung erhalten: Kids Chess an der Rudolf Steiner Schule Zürich");
   ["Guten Tag Anna Muster", "Lina und Noah", "Lina Muster (7 Jahre)", "Mittwoch, 13:30–14:30", "Raum 4",
-    "Bis Ende Schuljahr: 15 Lektionen (10 % Rabatt)", "Mittwoch, 3. März 2027", "CHF 710.80", "Geschwisterrabatt 5 %",
+    "Bis Ende Schuljahr: 17 Lektionen (10 % Rabatt)", "Mittwoch, 3. März 2027", "CHF 805.55", "Geschwisterrabatt 5 %",
     "TWINT oder Banküberweisung", "Der Unterricht findet auf Englisch statt.", "Kids-Chess-Anlässen. Keine Werbung.", "Ihr QGZ Kids Team"]
     .forEach((s) => assert(de.body.includes(s), "DE body: " + s));
   assert(!/\bdu\b|\bdein/i.test(de.body), "formal Sie");
   assert(!/Klasse|Kindern statt/.test(de.body), "no class, no minimum");
   assert.strictEqual(de.replyTo, "kids@queensgambitzurich.ch"); assert.strictEqual(de.name, "QGZ Kids");
   const admin = e.mails.find((m) => m.to === "kids@queensgambitzurich.ch");
-  assert(admin && /RSSZ registration: Lina Muster, Noah Muster · CHF 710.80/.test(admin.subject), admin && admin.subject);
+  assert(admin && /RSSZ registration: Lina Muster, Noah Muster · CHF 805.55/.test(admin.subject), admin && admin.subject);
   assert(/Lina Muster, 7 years/.test(admin.body) && /To do: send the invoice/.test(admin.body));
   post(e, base({ lang: "en", email: "en+regtest@example.com", plan: "next5" }));
   const en = e.mails.find((m) => m.to === "en+regtest@example.com");
@@ -289,7 +289,7 @@ test("dashboard: confirmed children, amounts paid and open, second group hint", 
   const d = e.ss._sheets.Dashboard._data, hdr = d[3], row = d.find((r) => r[0] === "rssz");
   const v = (h) => row[hdr.indexOf(h)];
   assert.strictEqual(v("Children (confirmed)"), 2); assert.strictEqual(v("Max places"), "no limit");
-  assert.strictEqual(v("Expected CHF"), 729); assert.strictEqual(v("Paid CHF"), 364.5); assert.strictEqual(v("Open CHF"), 364.5);
+  assert.strictEqual(v("Expected CHF"), 826.2); assert.strictEqual(v("Paid CHF"), 413.1); assert.strictEqual(v("Open CHF"), 413.1);
   for (let i = 0; i < 9; i++) post(e, base());
   e.ctx.refreshDashboard();
   const row2 = e.ss._sheets.Dashboard._data.find((r) => r[0] === "rssz");
@@ -303,7 +303,7 @@ test("attendance list: confirmed children, sorted, age, a column per lesson, –
   const r = e.ctx.attendanceList_("rssz");
   assert.strictEqual(r.children, 2);
   const d = e.ss._sheets["Attendance RSSZ"]._data;
-  assert.strictEqual(d[3][2], "Age"); assert.strictEqual(d[3][4], "3.3."); assert.strictEqual(d[3].length, 4 + 15);
+  assert.strictEqual(d[3][2], "Age"); assert.strictEqual(d[3][4], "3.3."); assert.strictEqual(d[3].length, 4 + 17);
   assert.strictEqual(d[4][1], "Amann Ali"); assert.strictEqual(d[4][2], 6); assert.strictEqual(d[5][1], "Weber Zoe");
   assert.strictEqual(d[4][4], ""); assert.strictEqual(d[4][4 + 5], "–", "Ali booked 5 lessons only");
 });
@@ -328,10 +328,10 @@ test("data retention: three months after the last lesson; contacts kept; other c
 
 test("course checks: lessons count vs dates, open without dates, ID format", () => {
   const e = fresh();
-  courseCell(e, "rssz", "Lessons", 17);
+  courseCell(e, "rssz", "Lessons", 18);
   courseCell(e, "serendipity-horgen", "Lesson dates", "");
   const p = e.ctx.courseProblems_();
-  assert(p.some((x) => /rssz: "Lessons" says 17 but 15/.test(x)), p.join("|"));
+  assert(p.some((x) => /rssz: "Lessons" says 18 but 17/.test(x)), p.join("|"));
   assert(p.some((x) => /serendipity-horgen: registration is open but there are no lesson dates/.test(x)));
 });
 
