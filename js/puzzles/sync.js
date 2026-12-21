@@ -18,7 +18,14 @@
   "use strict";
   var cfg = (root.QGZ_CONFIG && root.QGZ_CONFIG.supabase) || {};
   var KEYS = ["qgz-pz-path", "qgz-pz-training", "qgz-pz-class", "qgz-pz-settings", "qgz-pz-theme"];
-  var SESSION = "qgz-pz-session", SYNCED = "qgz-pz-synced";
+  var SESSION = "qgz-pz-session", SYNCED = "qgz-pz-synced", PAIR = "qgz-pz-pair";
+  var PAIR_MS = 10 * 60 * 1000;
+  function newPair() {
+    var a = new Uint8Array(24);
+    (root.crypto || root.msCrypto).getRandomValues(a);
+    return Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+  }
+  function pending() { var p = ls(PAIR); return p && p.id && now() - (p.at || 0) < PAIR_MS ? p : null; }
   var enabled = !!(cfg.url && cfg.anonKey);
 
   function ls(k, v) {
@@ -115,20 +122,68 @@
     on: function (fn) { this.listeners.push(fn); },
     emit: function (state) { this.state = state; this.listeners.forEach(function (fn) { fn(state); }); },
 
-    /* sign-in link by email (the link brings the person back to this page) */
+    /* sign-in link by email, for new and existing accounts (the link brings the
+       person back to this page). The link carries a one-time pairing id: if it is
+       opened in another browser (Safari instead of the installed app, the Gmail
+       app, another device), that page hands the session over to this one. */
     sendLink: function (email) {
-      var back = root.location.origin + root.location.pathname + "?mode=path";
-      return api("/auth/v1/otp?redirect_to=" + encodeURIComponent(back), { method: "POST", anon: true, body: { email: email, create_user: true } });
+      var pair = newPair();
+      var back = root.location.origin + root.location.pathname + "?mode=path&qgzpair=" + pair;
+      return api("/auth/v1/otp?redirect_to=" + encodeURIComponent(back), { method: "POST", anon: true, body: { email: email, create_user: true } })
+        .then(function (r) { ls(PAIR, { id: pair, at: now() }); Sync.waitHandoff(); return r; });
     },
-    /* after the link: tokens arrive in the address (#access_token=...) */
+    /* after the link: tokens arrive in the address (#access_token=...).
+       Resolves true (signed in here), "handed" (session given to the device that
+       asked for the link) or false. */
     fromUrl: function () {
-      var h = root.location.hash;
+      var h = root.location.hash, qs = new URLSearchParams(root.location.search), pair = qs.get("qgzpair");
+      if (pair) {
+        qs.delete("qgzpair");
+        var rest = qs.toString();
+        try { root.history.replaceState(null, "", root.location.pathname + (rest ? "?" + rest : "") + (h.indexOf("access_token=") < 0 ? h : "")); } catch (e) { /* ignore */ }
+      }
       if (h.indexOf("access_token=") < 0) return Promise.resolve(false);
       var q = new URLSearchParams(h.slice(1));
-      var s = keep({ access_token: q.get("access_token"), refresh_token: q.get("refresh_token"), expires_in: +q.get("expires_in") || 3600 });
+      var tok = { access_token: q.get("access_token"), refresh_token: q.get("refresh_token"), expires_in: +q.get("expires_in") || 3600 };
       try { root.history.replaceState(null, "", root.location.pathname + root.location.search); } catch (e) { /* ignore */ }
+      if (!tok.access_token) return Promise.resolve(false);
+      var mine = pending();
+      if (pair && !(mine && mine.id === pair)) {
+        // opened in another browser than the one that asked: hand the session over
+        return api("/rest/v1/rpc/put_sign_in_handoff", { method: "POST", retried: true, headers: { Authorization: "Bearer " + tok.access_token },
+          body: { pair: pair, refresh: tok.refresh_token } })
+          .then(function () { return "handed"; }, function () { return Sync.keepHere(tok); });
+      }
+      if (mine) ls(PAIR, null);
+      return this.keepHere(tok);
+    },
+    keepHere: function (tok) {
+      var s = keep(tok);
       if (!s) return Promise.resolve(false);
       return api("/auth/v1/user").then(function (u) { s.email = u.email; s.user = u.id; ls(SESSION, s); return true; }, function () { return true; });
+    },
+    /* the device that asked for the link waits for the hand-over (up to 10 minutes) */
+    waiting: function () { return !ls(SESSION) && !!pending(); },
+    waitHandoff: function () {
+      var self = this;
+      clearTimeout(this.ht);
+      if (!enabled || ls(SESSION)) { ls(PAIR, null); return; }
+      var p = pending();
+      if (!p) { ls(PAIR, null); return; }
+      if (this.claiming) return;
+      this.claiming = true;
+      api("/rest/v1/rpc/claim_sign_in_handoff", { method: "POST", anon: true, body: { pair: p.id } }).then(function (t) {
+        self.claiming = false;
+        if (!t) { self.ht = setTimeout(function () { self.waitHandoff(); }, 3000); return; }
+        ls(PAIR, null);
+        ls(SESSION, { refresh_token: t, expires_at: 0 });
+        return refresh().then(function (s) {
+          return api("/auth/v1/user").then(function (u) { s.email = u.email; s.user = u.id; ls(SESSION, s); });
+        }).then(function () { self.emit("in"); return self.sync(); }, function () { ls(SESSION, null); self.emit("out"); });
+      }, function () {
+        self.claiming = false;
+        self.ht = setTimeout(function () { self.waitHandoff(); }, 5000);
+      });
     },
     signOut: function () {
       var s = ls(SESSION);
@@ -188,7 +243,14 @@
   };
 
   if (enabled) {
-    root.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") Sync.sync(); });
+    root.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") Sync.sync();
+      else if (Sync.waiting()) Sync.waitHandoff();          // back in the app after opening the email
+    });
+    // signed in in another tab of this browser (the link opened a new tab)
+    root.addEventListener("storage", function (e) {
+      if (e.key === SESSION && e.newValue) { clearTimeout(Sync.ht); ls(PAIR, null); Sync.emit("in"); Sync.sync(); }
+    });
   }
   root.QGZSync = Sync;
 })(window);

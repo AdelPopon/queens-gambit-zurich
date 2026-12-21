@@ -89,7 +89,9 @@
       credit: "Chess pieces: Colin M.L. Burnett (BSD licence). Move rules: chess.js (BSD licence).",
       acc: {
         title: "Account (optional)", btn: "Account", intro: "Without an account your progress stays in this browser. With an account it is saved and available on all your devices.",
-        email: "Email", send: "Send sign-in link", sent: "Check your inbox: open the link in this browser to sign in.", bad: "Please enter a valid email address.",
+        email: "Email", send: "Send sign-in link", sent: "Check your inbox and open the link, on this device or any other. This page signs in by itself.",
+        have: "Already have an account? Enter the same email: you sign in and get your saved progress.", waiting: "Waiting for the link from the email…",
+        handed: "Done: you are signed in where you asked for the link (for example the installed app). You can close this page.", bad: "Please enter a valid email address.",
         stores: "Stored: your progress, results for review, skills and settings. No name, no tracking.", minors: "Under 16? Please ask a parent before creating an account.",
         privacy: "Privacy policy", signedIn: "Signed in as {e}", synced: "Synced {t}", syncing: "Syncing…", offline: "Offline: saved in this browser, synced later.",
         syncNow: "Sync now", signOut: "Sign out", del: "Delete account and data", delConfirm: "Delete your account and all saved data? The copy in this browser stays.", deleted: "Account and data deleted.",
@@ -106,7 +108,9 @@
       credit: "Schachfiguren: Colin M.L. Burnett (BSD-Lizenz). Zugregeln: chess.js (BSD-Lizenz).",
       acc: {
         title: "Konto (freiwillig)", btn: "Konto", intro: "Ohne Konto bleibt dein Fortschritt in diesem Browser. Mit Konto wird er gespeichert und ist auf all deinen Geräten verfügbar.",
-        email: "E-Mail", send: "Anmeldelink senden", sent: "Schau in dein Postfach: Öffne den Link in diesem Browser, um dich anzumelden.", bad: "Bitte gib eine gültige E-Mail-Adresse ein.",
+        email: "E-Mail", send: "Anmeldelink senden", sent: "Schau in dein Postfach und öffne den Link, auf diesem oder einem anderen Gerät. Diese Seite meldet dich von selbst an.",
+        have: "Du hast schon ein Konto? Gib dieselbe E-Mail ein: Du wirst angemeldet und erhältst deinen gespeicherten Fortschritt.", waiting: "Warte auf den Link aus der E-Mail…",
+        handed: "Fertig: Du bist dort angemeldet, wo du den Link angefordert hast (zum Beispiel in der installierten App). Du kannst diese Seite schliessen.", bad: "Bitte gib eine gültige E-Mail-Adresse ein.",
         stores: "Gespeichert werden: dein Fortschritt, Ergebnisse für die Wiederholung, Fähigkeiten und Einstellungen. Kein Name, kein Tracking.", minors: "Unter 16? Frag bitte zuerst deine Eltern, bevor du ein Konto erstellst.",
         privacy: "Datenschutzerklärung", signedIn: "Angemeldet als {e}", synced: "Synchronisiert {t}", syncing: "Wird synchronisiert…", offline: "Offline: in diesem Browser gespeichert, wird später synchronisiert.",
         syncNow: "Jetzt synchronisieren", signOut: "Abmelden", del: "Konto und Daten löschen", delConfirm: "Dein Konto und alle gespeicherten Daten löschen? Die Kopie in diesem Browser bleibt.", deleted: "Konto und Daten gelöscht.",
@@ -235,16 +239,29 @@
     pop.addEventListener("focusin", function () { setTimeout(fit, 300); });
     document.addEventListener("click", function (e) { if (!pop.hidden && !wrap.contains(e.target)) { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
     this.accPop = pop; this.accDot = wrap.querySelector(".pzx-acc__dot");
-    S.on(function (state) { self.accDot.hidden = !S.session(); if (!pop.hidden) self.renderAccount(); if (state === "synced" && self.afterSync) self.afterSync(); });
+    var justIn = false;
+    S.on(function (state) {
+      self.accDot.hidden = !S.session();
+      if (state === "in") justIn = true;
+      if (!pop.hidden) self.renderAccount();
+      if (state === "synced" && justIn) { justIn = false; self.refreshViews(); }
+      if (state === "synced" && self.afterSync) self.afterSync();
+    });
     this.accDot.hidden = !S.session();
     // back from the sign-in link, or a saved session: sync once at the start
-    S.fromUrl().then(function () { return S.sync(); }).then(function (ok) { if (ok) self.refreshViews(); });
+    S.fromUrl().then(function (r) {
+      if (r === "handed") { self.handed = true; pop.hidden = false; btn.setAttribute("aria-expanded", "true"); self.renderAccount(); fit(); return false; }
+      return S.sync();
+    }).then(function (ok) { if (ok) self.refreshViews(); });
+    // a sign-in link was asked here and not opened yet: keep waiting for it
+    if (S.waiting()) S.waitHandoff();
   };
   Platform.prototype.renderAccount = function () {
     var self = this, S = root.QGZSync, a = this.t.acc, pop = this.accPop, s = S.session();
     var priv = this.lang === "de" ? "/datenschutz/" : "/en/privacy/";
+    if (!s && this.handed) { pop.innerHTML = '<strong class="pzx-acc__h">' + esc(a.title) + '</strong><p class="pzx-acc__msg" role="status">' + esc(a.handed) + "</p>"; return; }
     if (!s) {
-      pop.innerHTML = '<strong class="pzx-acc__h">' + esc(a.title) + '</strong><p>' + esc(a.intro) + '</p>' +
+      pop.innerHTML = '<strong class="pzx-acc__h">' + esc(a.title) + '</strong><p>' + esc(a.intro) + '</p><p>' + esc(a.have) + '</p>' +
         '<form class="pzx-acc__form" novalidate><label><span class="pzx-vh">' + esc(a.email) + '</span><input type="email" required autocomplete="email" placeholder="' + esc(a.email) + '"></label>' +
         '<button type="submit" class="pzl-start">' + esc(a.send) + '</button></form><p class="pzx-acc__msg" role="status"></p>' +
         '<p class="pzx-acc__small">' + esc(a.stores) + " " + esc(a.minors) + ' <a href="' + priv + '">' + esc(a.privacy) + "</a></p>";
@@ -256,6 +273,7 @@
         msg.textContent = "…";
         S.sendLink(v).then(function () { msg.textContent = a.sent; }, function () { msg.textContent = a.error; });
       });
+      if (S.waiting()) msg.textContent = a.sent + " " + a.waiting;
       return;
     }
     var when = S.lastSync() ? new Date(S.lastSync()).toLocaleString(this.lang === "de" ? "de-CH" : "en-GB", { dateStyle: "short", timeStyle: "short" }) : "";

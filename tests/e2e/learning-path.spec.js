@@ -130,6 +130,7 @@ async function withSupabase(page, db) {
     const auth = r.headers().authorization || "";
     if (u.pathname === "/auth/v1/otp") return route.fulfill({ status: 200, body: "{}", contentType: "application/json" });
     if (u.pathname === "/auth/v1/user") return route.fulfill({ status: 200, body: JSON.stringify({ id: "u1", email: "ada@example.org" }), contentType: "application/json" });
+    if (u.pathname === "/rest/v1/rpc/claim_sign_in_handoff") return route.fulfill({ status: 200, body: "null", contentType: "application/json" });
     if (u.pathname === "/rest/v1/rpc/delete_my_account") { db.deleted = true; db.row = null; return route.fulfill({ status: 204, body: "" }); }
     if (u.pathname === "/rest/v1/progress") {
       expect(auth).toBe("Bearer tok-1");                                   // only with the user's token
