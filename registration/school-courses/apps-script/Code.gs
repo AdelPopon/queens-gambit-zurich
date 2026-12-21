@@ -65,12 +65,12 @@ var COURSE_HEADERS = ['Course ID', 'School', 'Day', 'Time', 'Room / place', 'Sta
 // Empty cells are not known yet: QGZ Kids fills them in.
 var START_COURSES = [
   { 'Course ID': 'rssz', 'School': 'Rudolf Steiner Schule Zürich', 'Day': 'Wednesday', 'Time': '13:30–14:30',
-    'Room / place': 'Raum 4', 'Lessons': 15,
-    'Lesson dates': '2027-03-03, 2027-03-10, 2027-03-17, 2027-03-24, 2027-03-31, 2027-04-14, 2027-05-19, 2027-05-26, ' +
+    'Room / place': 'Raum 4', 'Lessons': 17,
+    'Lesson dates': '2027-03-03, 2027-03-10, 2027-03-17, 2027-03-24, 2027-03-31, 2027-04-07, 2027-04-14, 2027-05-12, 2027-05-19, 2027-05-26, ' +
                     '2027-06-02, 2027-06-09, 2027-06-16, 2027-06-23, 2027-06-30, 2027-07-07, 2027-07-14',
     'Max places': '', 'Minimum to start': '', 'Classes': '', 'Language': 'English',
     'Registration open': 'Yes', 'Publish prices': 'Yes', 'School contact (internal)': 'Rhea Dietschi',
-    'Notes': 'Lessons per RSSZ calendar 2026/27: no lessons in the spring holidays (21 and 28 Apr, 5 May) nor on 7 Apr (Musik-Projektwoche) and 12 May (Projektwoche Eurythmie). To be confirmed with the school.' },
+    'Notes': 'Lessons per RSSZ calendar 2026/27: no lessons in the spring holidays (21 and 28 Apr, 5 May). 7 Apr (Musik-Projektwoche) and 12 May (Projektwoche Eurythmie): lessons take place as usual, confirmed by Rhea Dietschi on 21 Dec 2026.' },
   { 'Course ID': 'serendipity-zollikon', 'School': 'Serendipity Montessori School – Zollikon', 'Day': 'Thursday', 'Time': '15:45–16:45',
     'Lessons': 16,
     'Lesson dates': '2027-03-04, 2027-03-11, 2027-03-18, 2027-04-01, 2027-04-08, 2027-04-15, 2027-04-22, 2027-05-13, 2027-05-20, ' +
