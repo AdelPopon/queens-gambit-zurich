@@ -84,7 +84,7 @@
       modes: { puzzles: "Puzzles", path: "Learning Path", "class": "Class Mode" },
       tag: { puzzles: "Free training", path: "Step by step", "class": "Teach a group" },
       resume: "Continue", home: "All modes", back: "Back",
-      theme: "Theme", light: "Light", dark: "Dark", system: "System",
+      theme: "Theme", light: "Light", dark: "Dark", system: "System", settings: "Settings", appearance: "Appearance", close: "Close",
       loading: "Loading…", error: "The puzzles could not be loaded. Please reload the page.",
       credit: "Chess pieces: Colin M.L. Burnett (BSD licence). Move rules: chess.js (BSD licence).",
       acc: {
@@ -107,7 +107,7 @@
       modes: { puzzles: "Puzzles", path: "Lernpfad", "class": "Klassenmodus" },
       tag: { puzzles: "Freies Training", path: "Schritt für Schritt", "class": "In der Gruppe unterrichten" },
       resume: "Weitermachen", home: "Alle Modi", back: "Zurück",
-      theme: "Design", light: "Hell", dark: "Dunkel", system: "System",
+      theme: "Design", light: "Hell", dark: "Dunkel", system: "System", settings: "Einstellungen", appearance: "Erscheinungsbild", close: "Schliessen",
       loading: "Wird geladen…", error: "Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.",
       credit: "Schachfiguren: Colin M.L. Burnett (BSD-Lizenz). Zugregeln: chess.js (BSD-Lizenz).",
       acc: {
@@ -134,6 +134,7 @@
     back: '<path d="M15 5l-7 7 7 7"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    gear: '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3 1a7.4 7.4 0 0 0-2.6-1.5L14.2 2.6h-4l-.4 2.5a7.4 7.4 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a7.4 7.4 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 2.6-1.5l2.3 1 2-3.4Z"/>',
     moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z"/>',
     auto: '<rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M8 20h8M12 16v4"/><path d="M12 7v6" opacity=".0"/><path d="M12 6.5a3.5 3.5 0 0 0 0 7Z" fill="currentColor"/>'
   };
@@ -167,12 +168,29 @@
       '<button type="button" class="pzx-back" data-home>' + svg("back") + '<span>' + esc(t.home) + "</span></button>" +
       '<span class="pzx-bar__mode" data-mode-name></span>' +
       '<span class="pzx-bar__gap"></span>' +
-      '<div class="pzx-theme" role="radiogroup" aria-label="' + esc(t.theme) + '">' +
+      // Settings (top right): Appearance for every mode, plus the settings of the open mode
+      '<div class="pzx-set">' +
+      '<button type="button" class="pzx-iconbtn pzt-gear pzx-setbtn" data-setbtn aria-expanded="false" aria-label="' + esc(t.settings) + '" title="' + esc(t.settings) + '">' + svg("gear") + "</button>" +
+      '<div class="pzt-pop pzx-setpop" data-setpop role="dialog" aria-label="' + esc(t.settings) + '" hidden>' +
+      '<div class="pzt-pop__head"><strong>' + esc(t.settings) + '</strong><button type="button" class="pzx-iconbtn" data-setclose aria-label="' + esc(t.close) + '">✕</button></div>' +
+      '<div class="pzt-row pzt-row--seg pzx-setpop__theme"><span>' + esc(t.appearance) + '</span>' +
+      '<div class="pzx-theme" role="radiogroup" aria-label="' + esc(t.appearance) + '">' +
       ["light", "dark", "system"].map(function (k) {
         return '<button type="button" role="radio" class="pzx-theme__opt" data-theme="' + k + '" title="' + esc(t[k]) + '" aria-label="' + esc(t[k]) + '">' +
           svg(k === "light" ? "sun" : k === "dark" ? "moon" : "auto") + "</button>";
-      }).join("") + "</div>";
+      }).join("") + "</div></div>" +
+      '<div data-modeset></div>' +
+      "</div></div>";
     this.rootEl.appendChild(this.bar);
+    (function () {
+      var sb = self.bar.querySelector("[data-setbtn]"), sp = self.bar.querySelector("[data-setpop]"), wrap = self.bar.querySelector(".pzx-set");
+      function close() { sp.hidden = true; sb.setAttribute("aria-expanded", "false"); self.emitSettings("close"); }
+      sb.addEventListener("click", function (e) { e.stopPropagation(); if (!sp.hidden) return close(); sp.hidden = false; sb.setAttribute("aria-expanded", "true"); });
+      sp.querySelector("[data-setclose]").addEventListener("click", close);
+      document.addEventListener("click", function (e) { if (!sp.hidden && e.target.isConnected && !wrap.contains(e.target)) close(); });
+      sp.addEventListener("keydown", function (e) { if (e.key === "Escape") { close(); sb.focus(); } });
+      self.closeSettings = close;
+    })();
     this.buildAccount();
     this.bar.querySelector("[data-home]").addEventListener("click", function () { self.show(null); });
     [].forEach.call(this.bar.querySelectorAll("[data-theme]"), function (b) {
@@ -222,7 +240,7 @@
     var wrap = el("div", "pzx-acc");
     wrap.innerHTML = '<button type="button" class="pzx-iconbtn pzx-acc__btn" aria-expanded="false" aria-label="' + esc(a.btn) + '" title="' + esc(a.btn) + '">' + svg("user") + '<span class="pzx-acc__dot" hidden></span></button>' +
       '<div class="pzx-acc__pop" role="dialog" aria-label="' + esc(a.title) + '" hidden></div>';
-    this.bar.insertBefore(wrap, this.bar.querySelector(".pzx-theme"));
+    this.bar.insertBefore(wrap, this.bar.querySelector(".pzx-set"));
     var btn = wrap.querySelector("button"), pop = wrap.querySelector(".pzx-acc__pop");
     btn.addEventListener("click", function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; btn.setAttribute("aria-expanded", pop.hidden ? "false" : "true"); if (!pop.hidden) { self.renderAccount(); fit(); } });
     // Phones: the panel spans the screen width under the top bar and stays inside
@@ -369,10 +387,19 @@
     this.home.hidden = !!mode;
     this.stage.hidden = !mode;
     this.bar.querySelector("[data-mode-name]").textContent = mode ? this.t.modes[mode] : "";
+    [].forEach.call(this.bar.querySelectorAll("[data-modeset] > [data-for]"), function (x) { x.hidden = x.getAttribute("data-for") !== mode; });
+    if (this.closeSettings) this.closeSettings();
     Object.keys(this.views).forEach(function (k) { if (self.views[k].el) self.views[k].el.hidden = k !== mode; });
     if (!mode) this.renderResume();
     if (mode && !this.views[mode]) this.views[mode] = this.mount(mode, o.exercise);
     else if (mode && this.views[mode].shown) this.views[mode].shown();
+    this.alignCredit();
+    if (!this.creditWatch) {
+      this.creditWatch = true;
+      var again = function () { self.alignCredit(); };
+      if (root.ResizeObserver) new root.ResizeObserver(again).observe(this.stage);
+      root.addEventListener("resize", again);
+    }
     if (!o.pop) this.setUrl(mode, o.fromUrl);
     this.updateLangLinks();
     if (!o.fromUrl) {
@@ -381,6 +408,24 @@
     }
   };
 
+  /* A mode adds its own settings to the Settings menu (shown only in that mode) */
+  Platform.prototype.addSettings = function (mode, node) {
+    node.setAttribute("data-for", mode);
+    node.hidden = this.mode !== mode;
+    this.bar.querySelector("[data-modeset]").appendChild(node);
+  };
+  Platform.prototype.emitSettings = function () { /* hook for modes */ };
+  /* Desktop: the licence line starts at the left edge of the chessboard */
+  Platform.prototype.alignCredit = function () {
+    var c = this.section && this.section.querySelector(".pzp__credit");
+    if (!c) return;
+    c.style.marginLeft = "";
+    if (!this.mode || !root.matchMedia || !root.matchMedia("(min-width: 900px)").matches) return;
+    var v = this.views[this.mode], b = v && v.el && v.el.querySelector(".qb");
+    if (!b) return;
+    var d = b.getBoundingClientRect().left - c.getBoundingClientRect().left;
+    if (d > 0) c.style.marginLeft = Math.round(d) + "px";
+  };
   Platform.prototype.mount = function (mode, exercise) {
     var self = this, box = el("div", "pzx-view pzx-view--" + mode);
     this.stage.appendChild(box);
