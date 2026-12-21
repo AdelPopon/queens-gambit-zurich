@@ -91,3 +91,12 @@ the public anon key. In the dashboard, Authentication → URL Configuration:
 Site URL `https://queensgambitzurich.ch`, Redirect URLs
 `https://queensgambitzurich.ch/aufgaben/**` and
 `https://queensgambitzurich.ch/en/puzzles/**`.
+
+## Sign-in on phones and in the installed app (`handoff.sql`, applied 21.12.2026)
+
+The sign-in link remembers which browser asked for it (`qgzpair` in the link).
+If the email is opened in another browser (on iPhone the installed app never
+receives links, they open in Safari; the Gmail app uses its own browser), that
+page hands the session to the waiting device through `put_sign_in_handoff` /
+`claim_sign_in_handoff` (one use, 10 minutes, stored in `private`). In the same
+browser (desktop) nothing changes.
