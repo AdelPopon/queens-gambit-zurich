@@ -8,7 +8,7 @@ Teaching content stays in this repository; Supabase holds only each person's dat
 ## What you do once (about 10 minutes)
 
 1. supabase.com → sign in → **New project** (Free plan), name `qgz-puzzles`,
-   region **Central EU (Frankfurt)**, choose a database password and keep it safe.
+   region in the EU (the project `qgz-learning-platform` runs in **West EU, Ireland**), choose a database password and keep it safe.
 2. **SQL Editor** → New query → paste `schema.sql` from this folder → **Run**.
 3. **Authentication → Sign In / Providers → Email**: enabled. Leave "Confirm email" on.
 4. **Authentication → URL Configuration**:
@@ -72,3 +72,22 @@ drive; never put it in this repository (it is public). Delete backups older than
    before the people sign in, or let the browser copies sync up again (they merge,
    nothing is lost on a device that still has its data).
 4. Settings (URL configuration, email texts) are not in the dump: repeat steps 3-4 above.
+
+## Puzzle reports ("Report puzzle")
+
+Reports from the Puzzles mode go to the table `puzzle_reports` (see
+`schema.sql`). Anyone can send one; nobody can read them through the website.
+Read them in the dashboard: Table Editor → `puzzle_reports`. Limits against
+misuse: 5 reports per sender in 10 minutes, the same puzzle once a day per
+sender, 300 a day in total (trigger `puzzle_reports_guard`). Delete reports
+once the puzzle is checked, at the latest after 12 months (privacy policy).
+
+## Current project
+
+`qgz-learning-platform` (ref `ihuflifdsrgkaezhmvip`, West EU / Ireland). The
+schema in `schema.sql` is applied (migrations `qgz_progress_and_puzzle_reports`
+and `puzzle_reports_salted_sender`). `data/config.js` holds only the URL and
+the public anon key. In the dashboard, Authentication → URL Configuration:
+Site URL `https://queensgambitzurich.ch`, Redirect URLs
+`https://queensgambitzurich.ch/aufgaben/**` and
+`https://queensgambitzurich.ch/en/puzzles/**`.

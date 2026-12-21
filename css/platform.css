@@ -720,3 +720,101 @@ html[data-pz-theme="dark"] .pzl-check.is-available .pzl-cnode { border: 0; backg
 @media (min-width: 900px) { .pzl-headbtns { flex: 0 1 400px; min-width: 340px; } .pzl-headbtns .pzl-continue { min-width: 0; } }
 .pzl-skills__empty { grid-column: 1 / -1; margin: 0; font-size: .8rem; color: var(--x-faint); }
 @media (max-width: 899px) { .pzl-skills__h { margin: 0; } .pzl-skills { padding-top: .5rem; gap: .3rem; } }
+
+/* ======================= Stage 3: optimisations ======================= */
+:root { --x-lime: #C6F500; --x-lime-glow: rgba(198, 245, 0, .45); }
+
+/* Start screen on phones: title, then the tools row, then the three modes */
+@media (max-width: 719px) {
+  .pzx[data-view="home"] { gap: 1.1rem; padding-top: .35rem; }
+  .pzx[data-view="home"] .pzx-bar { position: static; justify-content: flex-end; flex-wrap: wrap; gap: .5rem; }
+  .pzx[data-view="home"] .pzx-bar__gap { display: none; }
+  .pzp[data-pzx-view="home"] .pzp__head { gap: .5rem; margin-bottom: .4rem; }
+  .pzp[data-pzx-view="home"] .pzp__title { padding-right: 0; }
+  .pzx-modes { gap: 1rem; }
+  .pzx-mode { padding: 1.05rem 1.1rem; }
+  .pzp[data-pzx-view="home"] .pzp__credit { margin-top: 2rem; }
+}
+/* Add to Home Screen, in the tools row of the start screen only */
+.pzx-install .pz-install { position: relative; top: auto; right: auto; }
+.pzx:not([data-view="home"]) .pzx-install { display: none; }
+.pzx-install .pz-install__btn { min-height: 40px; padding: .3rem .8rem; border-color: var(--x-border-2); background: var(--x-surface-2); color: var(--x-text); box-shadow: var(--x-shadow); }
+.pzx-install .pz-install__btn span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+.pzx-install .pz-install__tip { right: auto; left: 0; }
+@media (max-width: 719px) { .pzx-install .pz-install__tip { left: auto; right: 0; } }
+html[data-pz-theme="dark"] .pzx-install .pz-install__tip { background: #1E2238; border: 1px solid rgba(140, 170, 255, .2); }
+
+/* Puzzles: the settings button stands out on phones (neon lime, soft glow) */
+@media (max-width: 899px) {
+  .pzt-gear { border: 2px solid var(--x-lime); box-shadow: 0 0 12px var(--x-lime-glow); }
+  .pzt-gear:hover { border-color: var(--x-lime); }
+}
+
+/* Puzzles: after solving, Retry · Explore · Next */
+.pzt.is-done [data-act="hint"], .pzt.is-done [data-act="solution"] { display: none; }
+.pzt-btn--explore { grid-column: span 2; }
+@media (max-width: 899px) { .pzt.is-done .pzt-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pzt-btn--explore { grid-column: auto; } }
+
+/* Explore panel */
+.pzt-ex { display: grid; gap: .6rem; }
+.pzt-ex__mode { justify-self: start; flex-wrap: wrap; }
+.pzt-ex__mode button { min-height: 34px; padding: .25rem .8rem; }
+.pzt-ex__bar { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.pzt-ex__bar .pzx-iconbtn .pzx-ico { width: 19px; height: 19px; }
+.pzt-ex__bar .pzx-iconbtn:disabled { opacity: .4; cursor: default; }
+.pzt-ex__evalsw { display: inline-flex; align-items: center; gap: .45rem; margin-left: auto; font: 600 .86rem/1 var(--font-body); cursor: pointer; }
+.pzt-ex__eval { margin: 0; justify-self: start; padding: .25rem .75rem; border-radius: 999px; font: 800 .95rem/1.3 var(--font-body); font-variant-numeric: tabular-nums; background: var(--x-surface-2); border: 1px solid var(--x-border-2); }
+.pzt-ex__back { width: 100%; }
+.pzt.is-exploring .pzt-board .qb { box-shadow: 0 0 0 3px rgba(20, 121, 255, .55), 0 0 22px rgba(20, 121, 255, .25); }
+
+/* Report puzzle (in Settings) */
+.pzt-report-btn { display: inline-flex; align-items: center; gap: .45rem; margin-top: .45rem; padding: .55rem 0 .1rem; border: 0; border-top: 1px solid var(--x-border); background: none; color: var(--x-muted); font: 600 .88rem/1.2 var(--font-body); cursor: pointer; text-align: left; }
+.pzt-report-btn .pzx-ico { width: 18px; height: 18px; }
+.pzt-report-btn:hover { color: var(--x-text); }
+.pzt-report { display: grid; gap: .5rem; margin-top: .45rem; padding-top: .55rem; border-top: 1px solid var(--x-border); font-size: .86rem; }
+.pzt-report__intro { margin: 0; color: var(--x-muted); }
+.pzt-report__lbl { display: grid; gap: .25rem; font-weight: 600; }
+.pzt-report textarea { width: 100%; resize: vertical; padding: .45rem .6rem; border-radius: 10px; border: 1px solid var(--x-border-2); background: var(--x-surface-2); color: var(--x-text); font: 400 .9rem/1.35 var(--font-body); }
+.pzt-report__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.pzt-report__row { display: flex; align-items: center; gap: .75rem; }
+.pzt-report__row .pzt-btn { min-height: 40px; padding: .35rem .9rem; flex-direction: row; font-size: .88rem; }
+.pzt-report__row .pzt-btn.is-primary { background: var(--x-primary); color: var(--x-primary-text); border-color: transparent; }
+.pzx-linkbtn { border: 0; background: none; padding: .2rem; color: var(--x-muted); font: 600 .86rem/1 var(--font-body); text-decoration: underline; cursor: pointer; }
+.pzt-report__msg { margin: 0; font-weight: 600; }
+.pzt-report__msg:empty { display: none; }
+.pzt-report__msg.is-ok { color: var(--x-ok); }
+.pzt-report__msg.is-bad { color: var(--x-bad); }
+
+/* Learning Path: the follow-up question after a correct move */
+.pz--path .pz-why__h { margin: 0; font: 800 .74rem/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--x-electric, #1479FF); }
+.pz--path .pz-why.is-active {
+  border: 2px solid var(--x-electric, #1479FF); border-left-width: 2px; background: rgba(20, 121, 255, .07);
+  box-shadow: 0 0 0 3px rgba(20, 121, 255, .08), 0 0 18px rgba(20, 121, 255, .22);
+}
+.pz--path .pz-why.is-new { animation: pz-why-in .55s ease-out both; }
+html[data-pz-theme="dark"] .pz--path .pz-why.is-active { background: rgba(20, 121, 255, .14); border-color: #3D93FF; box-shadow: 0 0 0 3px rgba(20, 121, 255, .12), 0 0 22px rgba(61, 147, 255, .35); }
+html[data-pz-theme="dark"] .pz--path .pz-why__h { color: #8FB3FF; }
+.pz--path .pz-why.is-active .pz-option:not([aria-disabled="true"]):hover,
+.pz--path .pz-why.is-active .pz-option:not([aria-disabled="true"]):focus-visible,
+.pz--path .pz-why.is-active .pz-option:not([aria-disabled="true"]):active { border-color: var(--x-lime); box-shadow: 0 0 0 1px var(--x-lime), 0 0 12px var(--x-lime-glow); }
+.pz--path .pz-why.is-done { border: 1px solid var(--x-border-2, rgba(16, 29, 64, .15)); border-left-width: 1px; background: transparent; box-shadow: none; }
+html[data-pz-theme="dark"] .pz--path .pz-why.is-done { background: transparent; border-color: rgba(140, 170, 255, .18); }
+@keyframes pz-why-in {
+  0% { opacity: 0; transform: translateY(6px); box-shadow: 0 0 0 0 rgba(20, 121, 255, 0); }
+  55% { opacity: 1; box-shadow: 0 0 0 6px rgba(20, 121, 255, .18), 0 0 30px rgba(20, 121, 255, .45); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pz--path .pz-why.is-new { animation: none; } }
+.pz--class .pz-why__h { display: none; }
+@media (max-width: 719px) { .pzp[data-pzx-view="home"] { padding-top: 1.6rem; } }
+.pzx-install .pz-install__btn { white-space: nowrap; border-radius: 999px; }
+.pzt-ex .pzt-ex__back { flex-direction: row; min-height: 46px; font-size: .9rem; }
+@media (max-width: 899px) { .pzt-gear[aria-expanded="true"] { border-color: var(--x-lime); box-shadow: 0 0 14px var(--x-lime-glow); } }
+/* Narrow phones: the top bar (back, mode, account, theme) stays inside the screen */
+.pzx > * { min-width: 0; }
+.pzx-bar__mode { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 400px) {
+  .pzx-bar { gap: .35rem; }
+  .pzx-theme__opt { width: 30px; height: 30px; }
+  .pzx-acc__btn, .pzx-bar .pzx-iconbtn { width: 36px; height: 36px; }
+}

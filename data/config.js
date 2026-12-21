@@ -15,7 +15,11 @@ window.QGZ_CONFIG = {
   // key (safe in the browser; Row Level Security protects the data). While url
   // is null the puzzles work without accounts, as before.
   // Setup: tools/supabase/README.md
-  supabase: { url: null, anonKey: null },
+  supabase: {
+    url: "https://ihuflifdsrgkaezhmvip.supabase.co",   // project qgz-learning-platform
+    // public key, meant for the browser; access is limited by Row Level Security
+    anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlodWZsaWZkc3Jna2FlemhtdmlwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NzAxMzMsImV4cCI6MjExMzQ0NjEzM30.UuXSy7tod3rz4CLz3uQyvUW_mpZDbwEhFiW2fX2F5fo"
+  },
 
   links: {
     // Main "Join the community" destination (WhatsApp community invite URL)

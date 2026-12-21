@@ -46,9 +46,11 @@ test("Puzzles: solve, wrong move, hint, solution, retry, next, state kept", asyn
   await page.locator(".pzt .qb").waitFor();
   const st0 = await store(page, "qgz-pz-training");
   expect(byId[st0.current.id]).toBeTruthy();
-  // side to move is shown, the mission is off by default
+  // side to move and the puzzle's own mission are shown by default
   await expect(page.locator("[data-turn]")).toHaveText(/White to move|Black to move/);
-  await expect(page.locator("[data-mission]")).toBeHidden();
+  const goal0 = byId[st0.current.id].goal;
+  await expect(page.locator("[data-mission]")).toHaveText({ mate: "Checkmate", material: "Win material", best: "Best move", defence: "Defence" }[goal0]);
+  await expect(page.locator(".pzt-feedback")).toHaveText({ mate: "Find the checkmate.", material: "Find the move that wins material.", best: "Find the best move.", defence: "Find the best defence." }[goal0]);
   // a wrong legal move is refused with feedback
   const p0 = byId[st0.current.id];
   const wrong = await page.evaluate(([fen, right]) => {
@@ -113,6 +115,9 @@ test("Puzzles: settings are applied and saved", async ({ page }) => {
   await page.locator(".pzt .qb").waitFor();
   await page.locator("[data-gear]").click();
   await expect(page.locator(".pzt-pop")).toBeVisible();
+  await page.locator('.pzt-pop [data-set="mission"]').uncheck();
+  await expect(page.locator("[data-mission]")).toBeHidden();
+  await expect(page.locator(".pzt-feedback")).toHaveText("Finde den besten Zug.");
   await page.locator('.pzt-pop [data-set="mission"]').check();
   await expect(page.locator("[data-mission]")).toBeVisible();
   await expect(page.locator("[data-mission]")).toHaveText(/Schachmatt|Material gewinnen|Bester Zug|Verteidigung/);
@@ -255,3 +260,86 @@ for (const theme of ["light", "dark"]) for (const [w, h] of SIZES) for (const mo
     }
   });
 }
+
+/* ---------------- Stage 3: Explore, Report puzzle, mission preference ---------------- */
+test("Puzzles: the mission stays off when it was switched off", async ({ page }) => {
+  await page.goto(BASE + PAGES.en + "?mode=puzzles");
+  await page.locator(".pzt .qb").waitFor();
+  await page.locator("[data-gear]").click();
+  await page.locator('.pzt-pop [data-set="mission"]').uncheck();
+  await page.reload();
+  await page.locator(".pzt .qb").waitFor();
+  await expect(page.locator("[data-mission]")).toBeHidden();
+  await expect(page.locator(".pzt-feedback")).toHaveText("Find the best move.");
+});
+
+test("Puzzles: Explore after solving (free analysis, undo/redo, start position, back)", async ({ page }) => {
+  await page.goto(BASE + PAGES.en + "?mode=puzzles");
+  await page.locator(".pzt .qb").waitFor();
+  await expect(page.locator('[data-act="explore"]')).toBeHidden();
+  await page.locator('[data-act="solution"]').click();
+  await expect(page.locator(".pzt")).toHaveClass(/is-done/, { timeout: 20000 });
+  await page.locator('[data-act="explore"]').click();
+  await expect(page.locator(".pzt")).toHaveClass(/is-exploring/);
+  await expect(page.locator('[data-exmode="free"]')).toHaveAttribute("aria-checked", "true");
+  // free analysis: a move for the side to move, then one for the other side
+  const id = (await store(page, "qgz-pz-training")).current.id;
+  const two = await page.evaluate(p => {
+    const c = new Chess(p.fen);
+    p.moves.forEach(u => c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }));
+    const out = [];
+    for (let k = 0; k < 2 && !c.isGameOver(); k++) { const m = c.moves({ verbose: true })[0]; c.move(m); out.push(m.from + m.to); }
+    return out;
+  }, byId[id]);
+  for (const u of two) {
+    await page.locator(`.pzt .qb__sq[data-sq="${u.slice(0, 2)}"]`).click();
+    await page.locator(`.pzt .qb__sq[data-sq="${u.slice(2, 4)}"]`).click();
+    await expect(page.locator(`.pzt .qb__sq[data-sq="${u.slice(2, 4)}"]`)).toHaveClass(/is-last/);
+  }
+  await expect(page.locator('[data-ex-act="redo"]')).toBeDisabled();
+  await page.locator('[data-ex-act="undo"]').click();
+  await expect(page.locator('[data-ex-act="redo"]')).toBeEnabled();
+  await page.locator('[data-ex-act="redo"]').click();
+  await expect(page.locator('[data-ex-act="redo"]')).toBeDisabled();
+  // the puzzle itself is not changed by exploring
+  expect((await store(page, "qgz-pz-training")).current.played).toEqual(byId[id].moves);
+  await page.locator('[data-ex-act="start"]').click();
+  await expect(page.locator(".pzt-feedback")).toHaveText("Move the pieces of both sides freely.");
+  await page.locator('[data-ex-act="back"]').click();
+  await expect(page.locator(".pzt")).not.toHaveClass(/is-exploring/);
+  await expect(page.locator(".pzt")).toHaveClass(/is-done/);
+});
+
+test("Puzzles: report a puzzle (sent to Supabase, no puzzle ID on screen)", async ({ page }) => {
+  const sent = [];
+  await page.route("https://ihuflifdsrgkaezhmvip.supabase.co/**", async route => {
+    const r = route.request();
+    sent.push({ url: r.url(), method: r.method(), body: r.postDataJSON(), auth: r.headers().authorization });
+    await route.fulfill({ status: 201, body: "" });
+  });
+  await page.goto(BASE + PAGES.en + "?mode=puzzles");
+  await page.locator(".pzt .qb").waitFor();
+  const id = (await store(page, "qgz-pz-training")).current.id;
+  await page.locator("[data-gear]").click();
+  await page.locator(".pzt-pop [data-report]").click();
+  await expect(page.locator(".pzt-report")).toBeVisible();
+  await expect(page.locator(".pzt-report")).not.toContainText(id);
+  await page.locator(".pzt-report textarea").fill("The solution looks wrong.");
+  await page.waitForTimeout(1600);
+  await page.locator(".pzt-report [data-rs]").click();
+  await expect(page.locator(".pzt-report__msg")).toHaveText("Thank you! Your report has been sent.");
+  expect(sent).toHaveLength(1);
+  expect(sent[0].url).toContain("/rest/v1/puzzle_reports");
+  expect(sent[0].body).toMatchObject({ puzzle_id: id, comment: "The solution looks wrong.", lang: "en" });
+  expect(sent[0].body.fen).toBe(byId[id].fen);
+  expect(sent[0].body.solution).toBe(byId[id].moves.join(" "));
+  expect(sent[0].body.kind).toBe(byId[id].goal);
+  // a second report of the same puzzle is not sent again
+  await page.locator(".pzt-pop [data-close]").click();
+  await page.locator("[data-gear]").click();
+  await page.locator(".pzt-pop [data-report]").click();
+  await page.waitForTimeout(1600);
+  await page.locator(".pzt-report [data-rs]").click();
+  await expect(page.locator(".pzt-report__msg")).toContainText("already reported");
+  expect(sent).toHaveLength(1);
+});

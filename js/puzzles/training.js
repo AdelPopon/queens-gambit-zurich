@@ -18,7 +18,17 @@
       white: "White to move", black: "Black to move",
       goals: { mate: "Checkmate", material: "Win material", best: "Best move", defence: "Defence" },
       hint: "Hint", solution: "Solution", retry: "Retry", next: "Next puzzle",
-      find: "Find the best move.", right: "Correct! Keep going.", solved: "Solved!", solvedFirst: "Solved at the first try!",
+      find: "Find the best move.",
+      tasks: { mate: "Find the checkmate.", material: "Find the move that wins material.", best: "Find the best move.", defence: "Find the best defence." },
+      explore: "Explore", exFree: "Free analysis", exSf: "Play against Stockfish", exStart: "Start position", exReached: "Reached position",
+      exUndo: "Undo", exRedo: "Redo", exEval: "Evaluation", exBack: "Back to puzzle", exLoading: "Stockfish is loading…",
+      exThinking: "Stockfish is thinking…", exYour: "Your move.", exFreeTip: "Move the pieces of both sides freely.", exNoEngine: "Stockfish could not be started in this browser.",
+      exMate: "Mate in ", exOver: "Game over.",
+      report: "Report puzzle", reportIntro: "Something wrong with this puzzle? The position, the solution and your moves are sent with your report.",
+      reportComment: "Comment (optional)", reportSend: "Send report", reportThanks: "Thank you! Your report has been sent.",
+      reportFail: "The report could not be sent. Please try again later.", reportLimit: "You have already reported this puzzle, or sent many reports. Thank you!",
+      reportEmail: "Send by email", cancel: "Cancel",
+      right: "Correct! Keep going.", solved: "Solved!", solvedFirst: "Solved at the first try!",
       wrong: "Not the right move. Try again.", shown: "Here is the solution.", hintTxt: "Look at the highlighted piece.",
       hint2: "The arrow shows the move.", settings: "Settings", close: "Close", loading: "Loading puzzles…",
       error: "The puzzles could not be loaded. Please reload the page.", board: "Chessboard",
@@ -34,7 +44,17 @@
       white: "Weiss am Zug", black: "Schwarz am Zug",
       goals: { mate: "Schachmatt", material: "Material gewinnen", best: "Bester Zug", defence: "Verteidigung" },
       hint: "Tipp", solution: "Lösung", retry: "Nochmal", next: "Nächstes Puzzle",
-      find: "Finde den besten Zug.", right: "Richtig! Weiter so.", solved: "Gelöst!", solvedFirst: "Beim ersten Versuch gelöst!",
+      find: "Finde den besten Zug.",
+      tasks: { mate: "Finde das Schachmatt.", material: "Finde den Zug, der Material gewinnt.", best: "Finde den besten Zug.", defence: "Finde die beste Verteidigung." },
+      explore: "Erkunden", exFree: "Freie Analyse", exSf: "Gegen Stockfish spielen", exStart: "Startstellung", exReached: "Erreichte Stellung",
+      exUndo: "Zurück", exRedo: "Vor", exEval: "Bewertung", exBack: "Zurück zum Puzzle", exLoading: "Stockfish wird geladen…",
+      exThinking: "Stockfish denkt nach…", exYour: "Du bist am Zug.", exFreeTip: "Ziehe die Figuren beider Seiten frei.", exNoEngine: "Stockfish konnte in diesem Browser nicht gestartet werden.",
+      exMate: "Matt in ", exOver: "Partie beendet.",
+      report: "Puzzle melden", reportIntro: "Stimmt etwas mit diesem Puzzle nicht? Stellung, Lösung und deine Züge werden mit der Meldung gesendet.",
+      reportComment: "Kommentar (freiwillig)", reportSend: "Meldung senden", reportThanks: "Danke! Deine Meldung wurde gesendet.",
+      reportFail: "Die Meldung konnte nicht gesendet werden. Bitte versuche es später noch einmal.", reportLimit: "Du hast dieses Puzzle schon gemeldet oder viele Meldungen gesendet. Danke!",
+      reportEmail: "Per E-Mail senden", cancel: "Abbrechen",
+      right: "Richtig! Weiter so.", solved: "Gelöst!", solvedFirst: "Beim ersten Versuch gelöst!",
       wrong: "Nicht der richtige Zug. Versuch es noch einmal.", shown: "Hier ist die Lösung.", hintTxt: "Schau dir die markierte Figur an.",
       hint2: "Der Pfeil zeigt den Zug.", settings: "Einstellungen", close: "Schliessen", loading: "Puzzles werden geladen…",
       error: "Die Puzzles konnten nicht geladen werden. Bitte lade die Seite neu.", board: "Schachbrett",
@@ -53,6 +73,11 @@
     solution: '<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
     retry: '<path d="M4 4v6h6"/><path d="M5.6 15a7 7 0 1 0 1.3-7.6L4 10"/>',
     next: '<path d="M5 12h13M13 6l6 6-6 6"/>',
+    explore: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/><path d="M8.5 11h5M11 8.5v5"/>',
+    undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+    redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>',
+    start: '<path d="M6 5v14"/><path d="m18 6-8 6 8 6Z"/>',
+    flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
     gear: '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3 1a7.4 7.4 0 0 0-2.6-1.5L14.2 2.6h-4l-.4 2.5a7.4 7.4 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a7.4 7.4 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 2.6-1.5l2.3 1 2-3.4Z"/>'
   };
   function ico(n) { return '<svg class="pzx-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ICON[n] + "</svg>"; }
@@ -153,8 +178,24 @@
       '<button type="button" class="pzt-btn" data-act="hint">' + ico("hint") + "<span>" + E(t.hint) + "</span></button>" +
       '<button type="button" class="pzt-btn" data-act="solution">' + ico("solution") + "<span>" + E(t.solution) + "</span></button>" +
       '<button type="button" class="pzt-btn" data-act="retry">' + ico("retry") + "<span>" + E(t.retry) + "</span></button>" +
+      '<button type="button" class="pzt-btn pzt-btn--explore" data-act="explore" hidden>' + ico("explore") + "<span>" + E(t.explore) + "</span></button>" +
       '<button type="button" class="pzt-btn pzt-btn--next" data-act="next"><span>' + E(t.next) + "</span>" + ico("next") + "</button>" +
-      "</div></div>" +
+      "</div>" +
+      '<div class="pzt-ex" data-ex hidden>' +
+      '<div class="pzt-mini pzt-ex__mode" role="radiogroup" aria-label="' + E(t.explore) + '">' +
+      '<button type="button" role="radio" data-exmode="free" aria-checked="true">' + E(t.exFree) + "</button>" +
+      '<button type="button" role="radio" data-exmode="sf" aria-checked="false">' + E(t.exSf) + "</button></div>" +
+      '<p class="pzt-ex__eval" data-exeval hidden></p>' +
+      '<div class="pzt-ex__bar">' +
+      '<button type="button" class="pzx-iconbtn" data-ex-act="start" title="' + E(t.exStart) + '" aria-label="' + E(t.exStart) + '">' + ico("start") + "</button>" +
+      '<button type="button" class="pzx-iconbtn" data-ex-act="reached" title="' + E(t.exReached) + '" aria-label="' + E(t.exReached) + '">' + ico("retry") + "</button>" +
+      '<button type="button" class="pzx-iconbtn" data-ex-act="undo" title="' + E(t.exUndo) + '" aria-label="' + E(t.exUndo) + '">' + ico("undo") + "</button>" +
+      '<button type="button" class="pzx-iconbtn" data-ex-act="redo" title="' + E(t.exRedo) + '" aria-label="' + E(t.exRedo) + '">' + ico("redo") + "</button>" +
+      '<label class="pzt-ex__evalsw"><input type="checkbox" class="pzx-switch" data-ex-evalsw><span>' + E(t.exEval) + "</span></label>" +
+      "</div>" +
+      '<button type="button" class="pzt-btn pzt-ex__back" data-ex-act="back">' + ico("next") + "<span>" + E(t.exBack) + "</span></button>" +
+      "</div>" +
+      "</div>" +
       '<div class="pzt-pop" data-pop role="dialog" aria-label="' + E(t.settings) + '" hidden></div>' +
       "</div>";
     this.root = this.box.querySelector(".pzt");
@@ -174,6 +215,13 @@
     [].forEach.call(this.box.querySelectorAll("[data-act]"), function (b) {
       b.addEventListener("click", function () { self.act(b.dataset.act); });
     });
+    [].forEach.call(this.box.querySelectorAll("[data-ex-act]"), function (b) {
+      b.addEventListener("click", function () { self.exAct(b.dataset.exAct); });
+    });
+    [].forEach.call(this.box.querySelectorAll("[data-exmode]"), function (b) {
+      b.addEventListener("click", function () { self.exMode(b.dataset.exmode); });
+    });
+    this.box.querySelector("[data-ex-evalsw]").addEventListener("change", function (e) { self.ex.eval = e.target.checked; self.exAnalyse(); });
     this.buildSettings();
     this.Z.Settings.on(function () { self.applySettings(); });
     this.applySettings();
@@ -206,11 +254,14 @@
     function range(k, min, max, step) { return '<label class="pzt-row pzt-row--range"><span>' + E(t[k]) + '</span><input type="range" min="' + min + '" max="' + max + '" step="' + step + '" data-set="' + k + '" value="' + s[k] + '"></label>'; }
     pop.innerHTML = '<div class="pzt-pop__head"><strong>' + E(this.t.settings) + '</strong><button type="button" class="pzx-iconbtn" data-close aria-label="' + E(this.t.close) + '">✕</button></div>' +
       sw("mission") + sw("legal") + sw("lastMove") + sw("coords") + seg("anim", ["off", "fast", "normal"]) + seg("method", ["drag", "click", "both"]) +
-      sw("whiteBottom") + sw("sound") + range("opacity", 0.2, 1, 0.05) + range("width", 0.06, 0.22, 0.01);
-    function close() { pop.hidden = true; gear.setAttribute("aria-expanded", "false"); }
-    gear.addEventListener("click", function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; gear.setAttribute("aria-expanded", pop.hidden ? "false" : "true"); });
+      sw("whiteBottom") + sw("sound") + range("opacity", 0.2, 1, 0.05) + range("width", 0.06, 0.22, 0.01) +
+      '<button type="button" class="pzt-report-btn" data-report>' + ico("flag") + "<span>" + E(this.t.report) + "</span></button>" +
+      '<div class="pzt-report" data-reportbox hidden></div>';
+    pop.querySelector("[data-report]").addEventListener("click", function () { self.openReport(); });
+    function close() { pop.hidden = true; gear.setAttribute("aria-expanded", "false"); self.closeReport(); }
+    gear.addEventListener("click", function (e) { e.stopPropagation(); if (!pop.hidden) return close(); pop.hidden = false; gear.setAttribute("aria-expanded", "true"); });
     pop.querySelector("[data-close]").addEventListener("click", close);
-    document.addEventListener("click", function (e) { if (!pop.hidden && !pop.contains(e.target) && e.target !== gear) close(); });
+    document.addEventListener("click", function (e) { if (!pop.hidden && e.target.isConnected && !pop.contains(e.target) && e.target !== gear) close(); });
     pop.addEventListener("keydown", function (e) { if (e.key === "Escape") { close(); gear.focus(); } });
     pop.addEventListener("input", function (e) {
       var k = e.target.dataset.set;
@@ -274,8 +325,9 @@
   /* ps: play state {id, played: [uci...], done, shown, mistakes, hints} */
   Training.prototype.load = function (p, saved) {
     this.clearTimers();
+    if (this.ex) this.exStop(true);
     this.p = p;
-    this.ps = { id: p.id, played: [], done: false, shown: false, mistakes: 0, hints: 0 };
+    this.ps = { id: p.id, played: [], done: false, shown: false, mistakes: 0, hints: 0, tries: [] };
     this.chess = new root.Chess(p.fen);
     this.player = this.chess.turn();
     this.selected = null;
@@ -287,14 +339,19 @@
       this.ps.played = saved.played.slice();
       this.ps.done = !!saved.done; this.ps.shown = !!saved.shown;
       this.ps.mistakes = saved.mistakes || 0;
+      this.ps.tries = (saved.tries || []).slice(0, 30);
     }
     this.redraw();
     this.markLast();
-    this.feedback(this.ps.done ? (this.ps.shown ? this.t.shown : this.t.solved) : this.t.find, this.ps.done ? "ok" : "");
+    this.feedback(this.ps.done ? (this.ps.shown ? this.t.shown : this.t.solved) : this.task(), this.ps.done ? "ok" : "");
     this.renderStatus();
     this.store();
   };
 
+  /* What to look for: the puzzle's own mission when "Show puzzle mission" is on */
+  Training.prototype.task = function () {
+    return (this.s.mission && this.t.tasks[this.p.goal]) || this.t.find;
+  };
   Training.prototype.store = function () { this.st.current = this.ps; this.save(); };
   Training.prototype.step = function () { return this.ps.played.length; };
   Training.prototype.expected = function () { return this.p.moves[this.step()]; };
@@ -333,6 +390,8 @@
     nb.classList.toggle("is-primary", this.ps.done);
     this.box.querySelector('[data-act="hint"]').disabled = this.ps.done;
     this.box.querySelector('[data-act="solution"]').disabled = this.ps.done;
+    this.box.querySelector('[data-act="explore"]').hidden = !this.ps.done;
+    if (!this.ps.done && !this.busy && !this.ps.hints && this.fb.className === "pzt-feedback") this.feedback(this.task(), "");
   };
 
   Training.prototype.feedback = function (text, kind) {
@@ -343,6 +402,7 @@
   Training.prototype.act = function (a) {
     if (!this.p) return;
     if (a === "next") return this.next();
+    if (a === "explore") return this.exStart();
     if (a === "retry") return this.load(this.p, null);
     if (a === "hint") return this.hint();
     if (a === "solution") return this.solution();
@@ -417,6 +477,7 @@
     if (e && e.length === 5 && uci.slice(0, 4) === e.slice(0, 4)) uci = e;  // promotion piece of the solution
     if (!this.isRight(uci)) {
       this.ps.mistakes++;
+      if (this.ps.tries.length < 30) this.ps.tries.push(this.step() + ":" + uci);
       this.unselect();
       this.board.flash(uci.slice(2, 4), "is-bad", 650);
       if (this.s.sound) tone("bad");
@@ -447,6 +508,273 @@
     this.store();
   };
 
+  /* ---------------- Explore (after solving): free analysis or a game against Stockfish ---------------- */
+  // ex: {chess, line: [uci], pos, startFen, reachedFen, mode, eval}
+  Training.prototype.exStart = function () {
+    if (!this.ps.done || this.ex) return;
+    this.clearTimers();
+    this.unselect();
+    var reached = this.chess.fen();
+    this.ex = { startFen: this.p.fen, reachedFen: reached, base: reached, line: [], pos: 0, mode: "free", eval: false, chess: new root.Chess(reached) };
+    this.box.querySelector("[data-ex-evalsw]").checked = false;
+    this.root.classList.add("is-exploring");
+    this.box.querySelector(".pzt-actions").hidden = true;
+    this.box.querySelector("[data-ex]").hidden = false;
+    this.exModeUi();
+    this.exShow();
+  };
+  Training.prototype.exStop = function (quiet) {
+    engine.cancel();
+    this.ex = null;
+    this.unselect();
+    this.root.classList.remove("is-exploring");
+    this.box.querySelector(".pzt-actions").hidden = false;
+    this.box.querySelector("[data-ex]").hidden = true;
+    this.box.querySelector("[data-exeval]").hidden = true;
+    if (quiet) return;
+    this.board.setArrows([]);
+    this.redraw();
+    this.markLast();
+    this.feedback(this.ps.shown ? this.t.shown : this.t.solved, "ok");
+    this.renderStatus();
+  };
+  Training.prototype.exMode = function (m) {
+    if (!this.ex || this.ex.mode === m) return;
+    this.ex.mode = m;
+    this.exModeUi();
+    this.exShow();
+  };
+  Training.prototype.exModeUi = function () {
+    var m = this.ex.mode;
+    [].forEach.call(this.box.querySelectorAll("[data-exmode]"), function (b) { b.setAttribute("aria-checked", b.dataset.exmode === m ? "true" : "false"); });
+  };
+  /* rebuild the position from base + line[0..pos] */
+  Training.prototype.exReplay = function () {
+    var e = this.ex;
+    e.chess = new root.Chess(e.base);
+    for (var i = 0; i < e.pos; i++) e.chess.move({ from: e.line[i].slice(0, 2), to: e.line[i].slice(2, 4), promotion: e.line[i][4] || "q" });
+  };
+  Training.prototype.exShow = function () {
+    var e = this.ex, t = this.t;
+    if (!e) return;
+    this.board.setArrows([]);
+    this.board.setFen(e.chess.fen());
+    this.board.clearMarks("is-last is-check is-hint");
+    var h = e.chess.history({ verbose: true }), last = h.length ? h[h.length - 1].from + h[h.length - 1].to : (e.pos ? e.line[e.pos - 1] : null);
+    if (last && this.s.lastMove) { this.board.mark(last.slice(0, 2), "is-last"); this.board.mark(last.slice(2, 4), "is-last"); }
+    var self = this;
+    if (e.chess.inCheck()) e.chess.board().forEach(function (row) { row.forEach(function (c) { if (c && c.type === "k" && c.color === e.chess.turn()) self.board.mark(c.square, "is-check"); }); });
+    this.box.querySelector('[data-ex-act="undo"]').disabled = e.pos === 0;
+    this.box.querySelector('[data-ex-act="redo"]').disabled = e.pos >= e.line.length;
+    if (e.chess.isGameOver()) this.feedback(t.exOver, "");
+    else if (e.mode === "sf") this.feedback(e.chess.turn() === this.player ? t.exYour : t.exThinking, "");
+    else this.feedback(t.exFreeTip, "");
+    this.exAnalyse();
+    if (e.mode === "sf" && e.chess.turn() !== this.player && !e.chess.isGameOver()) this.exEngineMove();
+  };
+  Training.prototype.exMine = function (sq) {
+    var e = this.ex, pc = e && e.chess.get(sq);
+    if (!pc || pc.color !== e.chess.turn()) return false;
+    return e.mode === "free" || (pc.color === this.player && !this.exBusy);
+  };
+  Training.prototype.exMove = function (uci, fromEngine) {
+    var e = this.ex;
+    if (!e) return;
+    var before = e.chess.fen(), m = null;
+    try { m = e.chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || "q" }); } catch (err) { m = null; }
+    if (!m) return;
+    if (this.s.sound) tone(m.captured ? "capture" : "move");
+    var u = m.from + m.to + (m.promotion || "");
+    if (e.line[e.pos] === u) e.pos++;                       // same as the next move: just step forward
+    else { e.line = e.line.slice(0, e.pos); e.line.push(u); e.pos++; }   // a new variation
+    var self = this;
+    this.board.animate(m.from + m.to, e.chess.fen(), ANIM_MS[this.s.anim] || 0, function () { if (self.ex === e) self.exShow(); }, before);
+  };
+  Training.prototype.exAct = function (a) {
+    var e = this.ex;
+    if (!e) return;
+    if (a === "back") return this.exStop();
+    engine.cancel();
+    this.exBusy = false;
+    if (a === "start" || a === "reached") { e.base = a === "start" ? e.startFen : e.reachedFen; e.line = []; e.pos = 0; }
+    else if (a === "undo" && e.pos > 0) {
+      e.pos--;
+      if (e.mode === "sf") { this.exReplay(); if (e.pos > 0 && e.chess.turn() !== this.player) e.pos--; }   // back to your own move
+    }
+    else if (a === "redo" && e.pos < e.line.length) e.pos++;
+    this.exReplay();
+    this.unselect();
+    this.exShow();
+  };
+  Training.prototype.exEngineMove = function () {
+    var self = this, e = this.ex, fen = e.chess.fen();
+    this.exBusy = true;
+    engine.run(fen, "go movetime 700", function (res) {
+      if (self.ex !== e || e.chess.fen() !== fen) return;
+      self.exBusy = false;
+      if (res.error) return self.feedback(self.t.exNoEngine, "bad");
+      if (res.best) self.exMove(res.best, true);
+    }, function () { if (self.ex === e) self.feedback(self.t.exLoading, ""); });
+  };
+  Training.prototype.exAnalyse = function () {
+    var self = this, e = this.ex, out = this.box.querySelector("[data-exeval]");
+    if (!e || !e.eval) { out.hidden = true; return; }
+    out.hidden = false;
+    var fen = e.chess.fen(), white = e.chess.turn() === "w";
+    if (e.chess.isCheckmate()) { out.textContent = white ? "0-1" : "1-0"; return; }
+    if (e.chess.isGameOver()) { out.textContent = "½-½"; return; }
+    if (e.mode === "sf" && e.chess.turn() !== this.player) return;   // the engine's own search shows the score
+    out.textContent = "…";
+    engine.run(fen, "go depth 14", function (res) {
+      if (self.ex !== e || e.chess.fen() !== fen) return;
+      if (res.error) { out.textContent = self.t.exNoEngine; return; }
+      out.textContent = self.exScore(res, white);
+    }, function () { out.textContent = self.t.exLoading; }, function (res) {
+      if (self.ex === e && e.chess.fen() === fen) out.textContent = self.exScore(res, white);
+    });
+  };
+  Training.prototype.exScore = function (res, white) {
+    if (res.mate != null) { var m = white ? res.mate : -res.mate; return (m > 0 ? "+" : "−") + this.t.exMate + Math.abs(m); }
+    if (res.cp == null) return "…";
+    var v = (white ? res.cp : -res.cp) / 100;
+    return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
+  };
+
+  /* Stockfish (stockfish.js 18 lite, single thread, GPL-3.0) runs in a Web Worker,
+     loaded only when Explore needs it. One search at a time. */
+  var engine = {
+    w: null, ready: false, failed: false, job: null, queued: null, searching: false,
+    url: function () {
+      var host = document.querySelector("[data-pz-app]");
+      return (host && host.getAttribute("data-pz-engine")) || "/js/vendor/stockfish/stockfish-18-lite-single.js";
+    },
+    boot: function () {
+      if (this.w || this.failed) return;
+      var self = this;
+      try { this.w = new Worker(this.url()); } catch (err) { this.fail(); return; }
+      this.w.onmessage = function (ev) { self.line(String(ev.data || "")); };
+      this.w.onerror = function () { self.fail(); };
+      this.w.postMessage("uci");
+      this.w.postMessage("isready");
+    },
+    fail: function () {
+      this.failed = true;
+      if (this.w) try { this.w.terminate(); } catch (e) { /* gone */ }
+      this.w = null;
+      var j = this.job || this.queued;
+      this.job = this.queued = null;
+      if (j) j.done({ error: true });
+    },
+    line: function (l) {
+      if (l === "readyok" && !this.ready) { this.ready = true; this.next(); return; }
+      var j = this.job;
+      if (!j) { if (l.indexOf("bestmove") === 0) { this.searching = false; this.next(); } return; }
+      if (l.indexOf("info") === 0 && l.indexOf(" pv ") > 0) {
+        var mm = / score mate (-?\d+)/.exec(l), cc = / score cp (-?\d+)/.exec(l);
+        if (mm) { j.res.mate = +mm[1]; j.res.cp = null; } else if (cc) { j.res.cp = +cc[1]; j.res.mate = null; }
+        if (j.info) j.info(j.res);
+      } else if (l.indexOf("bestmove") === 0) {
+        this.searching = false;
+        this.job = null;
+        var b = l.split(/\s+/)[1];
+        j.res.best = b && b !== "(none)" ? b : null;
+        j.done(j.res);
+        this.next();
+      }
+    },
+    run: function (fen, go, done, waiting, info) {
+      this.queued = { fen: fen, go: go, done: done, info: info, res: {} };
+      if (this.failed) { var q = this.queued; this.queued = null; return q.done({ error: true }); }
+      if (!this.w) { this.boot(); if (waiting) waiting(); }
+      if (this.job) { this.job = null; this.w.postMessage("stop"); return; }   // the next search starts after "bestmove"
+      this.next();
+    },
+    next: function () {
+      if (!this.ready || this.searching || !this.queued) return;
+      var j = this.job = this.queued;
+      this.queued = null;
+      this.searching = true;
+      this.w.postMessage("position fen " + j.fen);
+      this.w.postMessage(j.go);
+    },
+    cancel: function () {
+      this.queued = null;
+      if (this.job && this.w) { this.job = null; this.w.postMessage("stop"); }
+    }
+  };
+
+  /* ---------------- Report puzzle (Settings menu) ---------------- */
+  var REPORTS = "qgz-pz-reports";
+  Training.prototype.openReport = function () {
+    var self = this, t = this.t, E = this.Z.esc, box = this.box.querySelector("[data-reportbox]");
+    if (!this.p) return;
+    box.hidden = false;
+    this.box.querySelector("[data-report]").hidden = true;
+    box.innerHTML = '<p class="pzt-report__intro">' + E(t.reportIntro) + "</p>" +
+      '<label class="pzt-report__lbl"><span>' + E(t.reportComment) + '</span><textarea maxlength="500" rows="3" data-rc></textarea></label>' +
+      '<input type="text" class="pzt-report__hp" tabindex="-1" autocomplete="off" aria-hidden="true" data-hp>' +
+      '<div class="pzt-report__row"><button type="button" class="pzt-btn is-primary" data-rs>' + E(t.reportSend) + '</button>' +
+      '<button type="button" class="pzx-linkbtn" data-rx>' + E(t.cancel) + "</button></div>" +
+      '<p class="pzt-report__msg" role="status" aria-live="polite" data-rm></p>';
+    var opened = Date.now();
+    box.querySelector("[data-rx]").addEventListener("click", function () { self.closeReport(); });
+    box.querySelector("[data-rs]").addEventListener("click", function () { self.sendReport(opened); });
+    box.querySelector("[data-rc]").focus();
+  };
+  Training.prototype.closeReport = function () {
+    var box = this.box.querySelector("[data-reportbox]");
+    if (!box) return;
+    box.hidden = true; box.innerHTML = "";
+    this.box.querySelector("[data-report]").hidden = false;
+  };
+  Training.prototype.reportData = function (comment) {
+    var p = this.p, ps = this.ps;
+    return {
+      puzzle_id: p.id, kind: p.goal, level: p.level, fen: p.fen, solution: p.moves.join(" ").slice(0, 200),
+      user_moves: (ps.played.join(" ") + (ps.tries.length ? " | wrong: " + ps.tries.join(" ") : "")).trim().slice(0, 400),
+      comment: comment.slice(0, 500), lang: this.lang === "de" ? "de" : "en", client_date: new Date().toISOString()
+    };
+  };
+  Training.prototype.sendReport = function (opened) {
+    var self = this, t = this.t, box = this.box.querySelector("[data-reportbox]");
+    var msg = box.querySelector("[data-rm]"), btn = box.querySelector("[data-rs]");
+    var comment = box.querySelector("[data-rc]").value.trim();
+    var sent = {};
+    try { sent = JSON.parse(localStorage.getItem(REPORTS) || "{}") || {}; } catch (e) { sent = {}; }
+    var day = new Date().toISOString().slice(0, 10), today = Object.keys(sent).filter(function (k) { return sent[k] === day; }).length;
+    function done(text, kind) { msg.textContent = text; msg.className = "pzt-report__msg is-" + kind; }
+    // bots fill the hidden field or send at once; nobody needs more than 10 reports a day
+    if (box.querySelector("[data-hp]").value || Date.now() - opened < 1500) return done(t.reportThanks, "ok");
+    if (sent[this.p.id] || today >= 10) return done(t.reportLimit, "ok");
+    var data = this.reportData(comment);
+    var cfg = (root.QGZ_CONFIG && root.QGZ_CONFIG.supabase) || {};
+    function mark() {
+      sent[data.puzzle_id] = day;
+      try { localStorage.setItem(REPORTS, JSON.stringify(sent)); } catch (e) { /* private mode */ }
+    }
+    if (!cfg.url || !cfg.anonKey) return this.reportByMail(data, done, mark);
+    btn.disabled = true;
+    fetch(cfg.url.replace(/\/$/, "") + "/rest/v1/puzzle_reports", {
+      method: "POST",
+      headers: { apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(data)
+    }).then(function (r) {
+      if (r.ok) { mark(); box.querySelector("[data-rc]").disabled = true; btn.hidden = true; return done(t.reportThanks, "ok"); }
+      return r.text().then(function (body) {
+        btn.disabled = false;
+        if (/too many|already reported|daily limit/.test(body)) { mark(); return done(t.reportLimit, "ok"); }
+        done(t.reportFail, "bad");
+      });
+    }).catch(function () { btn.disabled = false; done(t.reportFail, "bad"); });
+  };
+  Training.prototype.reportByMail = function (data, done, mark) {
+    var to = (root.QGZ_CONFIG && root.QGZ_CONFIG.email) || "info@queensgambitzurich.ch";
+    var body = Object.keys(data).map(function (k) { return k + ": " + data[k]; }).join("\n");
+    root.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(this.t.report) + "&body=" + encodeURIComponent(body);
+    mark();
+    done(this.t.reportThanks, "ok");
+  };
+
   /* ---------------- Input ---------------- */
   Training.prototype.legalFrom = function (sq) {
     return this.chess.moves({ square: sq, verbose: true }).map(function (m) { return m.to; });
@@ -456,6 +784,7 @@
     return pc && pc.color === this.player && this.chess.turn() === this.player;
   };
   Training.prototype.canDrag = function (sq) {
+    if (this.ex) return this.s.method !== "click" && this.exMine(sq);
     return !this.ps.done && !this.busy && this.s.method !== "click" && this.mine(sq);
   };
   Training.prototype.select = function (sq) {
@@ -464,13 +793,19 @@
     this.selected = sq;
     this.board.mark(sq, "is-sel");
     if (this.s.legal) {
-      this.chess.moves({ square: sq, verbose: true }).forEach(function (m) {
+      (this.ex ? this.ex.chess : this.chess).moves({ square: sq, verbose: true }).forEach(function (m) {
         self.board.mark(m.to, m.captured ? "is-cap" : "is-dot");
       });
     }
   };
   Training.prototype.unselect = function () { this.selected = null; this.board.clearMarks("is-sel is-dot is-cap"); };
   Training.prototype.onSquare = function (sq) {
+    if (this.ex) {
+      if (this.s.method === "drag") return;
+      if (this.selected && this.selected !== sq && !this.exMine(sq)) { var f = this.selected; this.unselect(); return this.exMove(f + sq); }
+      if (this.exMine(sq)) { if (this.selected === sq) return this.unselect(); return this.select(sq); }
+      return this.unselect();
+    }
     if (this.ps.done || this.busy) return;
     if (this.s.method === "drag") return;
     if (this.selected && this.selected !== sq && !this.mine(sq)) return this.tryMove(this.selected + sq);
@@ -479,6 +814,7 @@
   };
   Training.prototype.onDrop = function (from, to) {
     if (this.s.method === "click") return;
+    if (this.ex) { this.unselect(); return this.exMove(from + to); }
     this.tryMove(from + to);
   };
 
