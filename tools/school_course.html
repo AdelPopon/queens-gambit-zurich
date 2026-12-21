@@ -100,9 +100,17 @@
                     <input type="radio" name="plan" value="next5">
                     <span class="scr-pay__body"><span>The next 5 lessons</span><span class="scr-pay__hint" data-scr-next5-hint></span></span>
                   </label>
+                  <label class="kpp-pay__opt scr-pay__opt" data-scr-plan-block hidden>
+                    <input type="radio" name="plan" value="block1">
+                    <span class="scr-pay__body"><span>Block 1</span><span class="scr-pay__hint" data-scr-block1-hint></span></span>
+                  </label>
+                  <label class="kpp-pay__opt scr-pay__opt" data-scr-plan-block hidden>
+                    <input type="radio" name="plan" value="block2">
+                    <span class="scr-pay__body"><span>Block 2</span><span class="scr-pay__hint" data-scr-block2-hint></span></span>
+                  </label>
                   <label class="kpp-pay__opt scr-pay__opt" data-scr-plan-year>
                     <input type="radio" name="plan" value="year" checked>
-                    <span class="scr-pay__body"><span>Until the end of the school year <small>−10%</small></span><span class="scr-pay__hint" data-scr-year-hint></span></span>
+                    <span class="scr-pay__body"><span>The whole semester <small>−10%</small></span><span class="scr-pay__hint" data-scr-year-hint></span></span>
                   </label>
                   <p class="reg-field__error" id="scr-plan-error" data-error-for="plan" hidden></p>
                 </fieldset>
@@ -203,11 +211,12 @@
           <span data-msg="recap">{children} · {parent} · {email} · {phone}</span>
           <span data-msg="next5Hint">5 lessons · {from} to {to}</span>
           <span data-msg="yearHint">{n} lessons · {from} to {to}</span>
-          <span data-msg="fewLeft">Only {n} lessons are left this school year, so they are booked together.</span>
+          <span data-msg="fewLeft">Only {n} lessons are left this semester, so they are booked together.</span>
           <span data-msg="kids1">1 child</span>
           <span data-msg="kidsN">{k} children</span>
           <span data-msg="summaryNext5">{kids} · {w} lessons · the next 5 lessons</span>
-          <span data-msg="summaryYear">{kids} · {w} lessons · until the end of the school year</span>
+          <span data-msg="summaryYear">{kids} · {w} lessons · the whole semester</span>
+          <span data-msg="summaryBlock">{kids} · {w} lessons · block {b}</span>
           <span data-msg="perLesson">{price} per lesson × {w}</span>
           <span data-msg="siblingN">{name} (sibling −5%)</span>
           <span data-msg="noPrice">The price will follow with the invoice.</span>

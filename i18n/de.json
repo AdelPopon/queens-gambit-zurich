@@ -632,6 +632,12 @@
     "{day}, {time}, taught in English. {n} lessons left this school year.": "{day}, {time}, auf Englisch. Noch {n} Lektionen in diesem Schuljahr.",
     "Total": "Total",
     "More classes depending on demand": "Weitere Kurse je nach Nachfrage",
-    "If enough families are interested, we open another class on a different day. Let us know:": "Bei genügend Interesse eröffnen wir einen weiteren Kurs an einem anderen Tag. Schreiben Sie uns:"
+    "If enough families are interested, we open another class on a different day. Let us know:": "Bei genügend Interesse eröffnen wir einen weiteren Kurs an einem anderen Tag. Schreiben Sie uns:",
+    "Block 1": "Block 1",
+    "Block 2": "Block 2",
+    "The whole semester": "Ganzes Semester",
+    "{kids} · {w} lessons · the whole semester": "{kids} · {w} Lektionen · ganzes Semester",
+    "{kids} · {w} lessons · block {b}": "{kids} · {w} Lektionen · Block {b}",
+    "Only {n} lessons are left this semester, so they are booked together.": "In diesem Semester bleiben nur noch {n} Lektionen, sie werden zusammen gebucht."
   }
 }

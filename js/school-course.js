@@ -112,9 +112,13 @@
   function plan() { var c = $('input[name="plan"]:checked'); return c ? c.value : ""; }
   function lessonsFor(p) {
     if (!course) return [];
+    if ((p === "block1" || p === "block2") && hasBlocks()) return course.blocks[p === "block1" ? 0 : 1].slice();
     return p === "next5" ? course.lessons.slice(0, SHORT) : course.lessons.slice();
   }
-  function canShort() { return course && course.lessons.length > SHORT; }
+  // Two blocks (split at the spring holidays) while both have lessons left;
+  // an older script without blocks gets the "next 5 lessons" booking instead.
+  function hasBlocks() { return !!(course && course.blocks && course.blocks.length === 2); }
+  function canShort() { return course && !course.blocks && course.lessons.length > SHORT; }
 
   function renderCourse() {
     if (!course) return;
@@ -128,6 +132,16 @@
     $("[data-scr-year-hint]").textContent = short ? msg("yearHint", { n: y.length, from: dShort(y[0]), to: dShort(y[y.length - 1]) })
       : msg("fewLeft", { n: y.length });
     if (short) $("[data-scr-next5-hint]").textContent = msg("next5Hint", { from: dShort(f[0]), to: dShort(f[f.length - 1]) });
+    var blocks = hasBlocks();
+    $$("[data-scr-plan-block]").forEach(function (l) { l.hidden = !blocks; });
+    if (!blocks && /^block/.test(plan())) $('input[name="plan"][value="year"]').checked = true;
+    if (blocks) {
+      ["block1", "block2"].forEach(function (b) {
+        var l = lessonsFor(b);
+        $("[data-scr-" + b + "-hint]").textContent = msg("yearHint", { n: l.length, from: dShort(l[0]), to: dShort(l[l.length - 1]) });
+      });
+      $("[data-scr-year-hint]").textContent = msg("yearHint", { n: y.length, from: dShort(y[0]), to: dShort(y[y.length - 1]) });
+    }
     if (course.full) { closedBox.textContent = msg("full"); closedBox.hidden = false; closedBox.classList.add("is-info"); }
     else if (closedBox.classList.contains("is-info")) closedBox.hidden = true;
     renderDates(); renderPrice();
@@ -176,8 +190,8 @@
     var kids = childBoxes().length, p = plan(), lines = $("[data-scr-lines]");
     lines.innerHTML = ""; shownTotal = null;
     var n = p ? lessonsFor(p).length : 0;
-    $("[data-scr-summary-line]").textContent = p ? msg(p === "next5" ? "summaryNext5" : "summaryYear",
-      { kids: kids > 1 ? msg("kidsN", { k: kids }) : msg("kids1"), w: n }) : "";
+    $("[data-scr-summary-line]").textContent = p ? msg(p === "next5" ? "summaryNext5" : /^block/.test(p) ? "summaryBlock" : "summaryYear",
+      { kids: kids > 1 ? msg("kidsN", { k: kids }) : msg("kids1"), w: n, b: p.slice(-1) }) : "";
     if (!course.publishPrices || !Price || !p) {
       $("[data-scr-total]").textContent = p ? "" : "–";
       $("[data-scr-saving]").hidden = true;

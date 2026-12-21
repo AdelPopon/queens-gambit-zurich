@@ -118,7 +118,7 @@ test("until the end of the school year: all remaining lessons, 10% discount, sib
   assert.strictEqual(rs[0]["Price"], 413.1); assert.strictEqual(rs[1]["Price"], 392.45);
   assert.strictEqual(rs[0]["Family Total"], 805.55); assert.strictEqual(rs[1]["Family Total"], "");
   assert.strictEqual(rs[1]["Sibling Discount"], "Yes"); assert.strictEqual(rs[0]["Family ID"], rs[1]["Family ID"]);
-  assert.strictEqual(rs[0]["Plan"], "Until the end of the school year");
+  assert.strictEqual(rs[0]["Plan"], "Whole semester");
   assert.strictEqual(rs[0]["First Lesson"], "2027-03-03"); assert.strictEqual(rs[0]["Last Lesson"], "2027-07-14");
   assert.strictEqual(rs[0]["Registration Status"], "Confirmed"); assert.strictEqual(rs[0]["Payment Status"], "Open");
   assert.strictEqual(rs[0]["Parent Phone"], "+41 79 123 45 67");
@@ -136,6 +136,27 @@ test("next 5 lessons: always the next five dates, full price", () => {
   post(e, base({ plan: "next5" }));
   assert.strictEqual(rows(e)[1]["First Lesson"], "2027-03-17"); assert.strictEqual(rows(e)[1]["Last Lesson"], "2027-04-14");
   assert.strictEqual(post(e, base({ plan: "lessons", lessons: 6 })).field, "plan", "free numbers are not offered");
+});
+
+test("blocks: split at the spring holidays, full price, only while both blocks have lessons left", () => {
+  const e = fresh();
+  const g = get(e, { course: "rssz" }).course;
+  assert.deepStrictEqual(g.blocks, [RSSZ.slice(0, 7), RSSZ.slice(7)], "7 + 10 lessons");
+  const r1 = post(e, base({ plan: "block1", expectedTotal: 18900 }));
+  assert.strictEqual(r1.ok, true, JSON.stringify(r1)); assert.strictEqual(r1.lessons, 7); assert.strictEqual(r1.total, 18900);
+  assert.strictEqual(rows(e)[0]["Plan"], "Block 1"); assert.strictEqual(rows(e)[0]["Last Lesson"], "2027-04-14");
+  const r2 = post(e, base({ plan: "block2", email: "b2+regtest@example.com" }));
+  assert.strictEqual(r2.lessons, 10); assert.strictEqual(rows(e)[1]["First Lesson"], "2027-05-12");
+  e.ctx._today = "2027-04-01";                                  // block 1 already running: its remaining lessons
+  assert.strictEqual(post(e, base({ plan: "block1", email: "late+regtest@example.com" })).lessons, 2);
+  e.ctx._today = "2027-04-20";                                  // only block 2 left: no block bookings
+  assert.deepStrictEqual(get(e, { course: "rssz" }).course.blocks, []);
+  assert.strictEqual(post(e, base({ plan: "block2", email: "x+regtest@example.com" })).field, "plan");
+  for (const id of ["serendipity-zollikon", "serendipity-horgen"]) {
+    e.ctx._today = "2027-01-01";
+    const b = get(e, { course: id }).course.blocks;
+    assert.deepStrictEqual([b[0].length, b[1].length], [7, 9], id);
+  }
 });
 
 test("joining later: the year option covers the remaining lessons; with 5 or fewer left only that option", () => {
@@ -231,7 +252,7 @@ test("emails: German (Sie) and English confirmation, lessons in English, events 
   assert(de, "parent email");
   assert.strictEqual(de.subject, "Anmeldung erhalten: Kids Chess an der Rudolf Steiner Schule Zürich");
   ["Guten Tag Anna Muster", "Lina und Noah", "Lina Muster (7 Jahre)", "Mittwoch, 13:30–14:30", "Raum 4",
-    "Bis Ende Schuljahr: 17 Lektionen (10 % Rabatt)", "Mittwoch, 3. März 2027", "CHF 805.55", "Geschwisterrabatt 5 %",
+    "Ganzes Semester: 17 Lektionen (10 % Rabatt)", "Mittwoch, 3. März 2027", "CHF 805.55", "Geschwisterrabatt 5 %",
     "TWINT oder Banküberweisung", "Der Unterricht findet auf Englisch statt.", "Kids-Chess-Anlässen. Keine Werbung.", "Ihr QGZ Kids Team"]
     .forEach((s) => assert(de.body.includes(s), "DE body: " + s));
   assert(!/\bdu\b|\bdein/i.test(de.body), "formal Sie");
