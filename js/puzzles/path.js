@@ -24,7 +24,7 @@
   var UI = {
     en: {
       title: "Learning Path", lead: "A structured and progressive way to improve your chess understanding.",
-      chooseLevel: "Choose level", levels: { all: "All (complete path)", l1: "Easy/Medium", l2: "Medium", l3: "Hard", l4: "Extra Hard" },
+      chooseLevel: "Choose level", levels: { all: "All (complete path)", l1: "Easy", l2: "Medium", l3: "Hard", l4: "Extra Hard" },
       paths: "Paths", complete: "complete", unit: "Unit", exercises: "Exercises", questions: "Guiding questions", hints: "Hints", explanation: "Explanation",
       start: "Start unit", cont: "Continue unit", review: "Review", locked: "Locked", lockedTxt: "Complete the unit before to open this one.",
       contLearning: "Continue learning", startLearning: "Start learning", map: "Map", of: "of",
@@ -42,7 +42,7 @@
     },
     de: {
       title: "Lernpfad", lead: "Strukturiert und Schritt für Schritt zu einem besseren Schachverständnis.",
-      chooseLevel: "Stufe wählen", levels: { all: "Alle (ganzer Pfad)", l1: "Leicht/Mittel", l2: "Mittel", l3: "Schwer", l4: "Extra schwer" },
+      chooseLevel: "Stufe wählen", levels: { all: "Alle (ganzer Pfad)", l1: "Leicht", l2: "Mittel", l3: "Schwer", l4: "Extra schwer" },
       paths: "Pfade", complete: "abgeschlossen", unit: "Einheit", exercises: "Aufgaben", questions: "Leitfragen", hints: "Tipps", explanation: "Erklärung",
       start: "Einheit starten", cont: "Einheit fortsetzen", review: "Wiederholen", locked: "Gesperrt", lockedTxt: "Schliesse zuerst die Einheit davor ab.",
       contLearning: "Weiterlernen", startLearning: "Loslegen", map: "Karte", of: "von",

@@ -47,6 +47,7 @@
       on: "on", off: "off",
       act: { assessment: "Position assessment", candidates: "Candidate moves", plan: "Find the plan", mistake: "Find the mistake",
              opponent: "Opponent's perspective", prophylaxis: "Prophylactic thinking", play: "Play the position", compare: "Compare positions", game: "Game analysis" },
+      followUp: "Follow-up question", correctNowWhy: "Correct move! Now answer the follow-up question.",
       contTitle: "The game continued", contPlay: "Play the continuation", compareWith: "Compare with"
     },
     de: {
@@ -75,6 +76,7 @@
       on: "an", off: "aus",
       act: { assessment: "Stellung bewerten", candidates: "Kandidatenzüge", plan: "Finde den Plan", mistake: "Finde den Fehler",
              opponent: "Aus Sicht des Gegners", prophylaxis: "Prophylaktisch denken", play: "Spiel die Stellung", compare: "Stellungen vergleichen", game: "Partieanalyse" },
+      followUp: "Folgefrage", correctNowWhy: "Richtiger Zug! Beantworte jetzt die Folgefrage.",
       contTitle: "So ging die Partie weiter", contPlay: "Fortsetzung nachspielen", compareWith: "Vergleiche mit"
     }
   };
@@ -456,7 +458,7 @@
     this.puzzle = p;
     this.s = P.start(p);
     this.qShown = 0; this.hShown = 0; this.answersShown = {};
-    this.whyDone = false; this.whyPicked = []; this.explainForced = false; this.reported = false;
+    this.whyDone = false; this.whyPicked = []; this.explainForced = false; this.reported = false; this.pendingFeedback = null;
     this.scrollKey = null;
     this.feedback = null; this.revealed = false; this.revealedMove = false; this.selected = null;
     this.board.setOrientation(this.s.player);
@@ -536,9 +538,9 @@
     }
 
     var wb = p.answer.whyBest, needWhy = this.needWhy();
-    if (needWhy) {
+    if (needWhy || (wb && this.whyDone && s.done)) {
       var lastW = this.whyPicked[this.whyPicked.length - 1];
-      html += '<div class="pz-why"><p class="pz-why__q">' + esc(this.tx(wb.q)) + '</p><div class="pz-options">';
+      html += '<div class="pz-why' + (needWhy ? " is-active" + (this.whyPicked.length ? "" : " is-new") : " is-done") + '"><p class="pz-why__h">' + esc(t.followUp) + '</p><p class="pz-why__q">' + esc(this.tx(wb.q)) + '</p><div class="pz-options">';
       wb.options.forEach(function (o) {
         var picked = self.whyPicked.indexOf(o.id) > -1;
         html += '<button type="button" class="pz-option pz-option--sm' + (picked ? (o.ok ? " is-right" : " is-wrong") : "") + '" data-why="' + esc(o.id) + '"' + (picked ? ' aria-disabled="true"' : "") + ">" +
@@ -874,6 +876,11 @@
     if (!shown) this.solvedIds[this.puzzle.id] = true;
     if (!shown && this.opts.onSolved) { var id = this.puzzle.id, cb = this.opts.onSolved; setTimeout(function () { cb(id); }, 0); }
     this.feedback = { kind: "ok", text: shown ? this.t.shown : (this.s.mistakes === 0 && !this.hShown && !this.s.goodTried ? this.t.solvedFirst : this.t.solved) };
+    // with a follow-up question, the final message waits until it is answered
+    if (!shown && this.opts.platform === "path" && this.puzzle.answer.whyBest && !this.whyDone && !this.explainForced) {
+      this.pendingFeedback = this.feedback;
+      this.feedback = { kind: "ok", text: this.t.correctNowWhy };
+    }
     if (this.revealedMove) this.revealed = true;
   };
 
@@ -1032,9 +1039,12 @@
   };
   App.prototype.pickWhy = function (id) {
     var wb = this.puzzle.answer.whyBest, o = wb.options.filter(function (x) { return x.id === id; })[0];
-    if (!o || this.whyPicked.indexOf(id) > -1) return;
+    if (!o || this.whyDone || this.whyPicked.indexOf(id) > -1) return;
     this.whyPicked.push(id);
-    if (o.ok) this.whyDone = true;
+    if (o.ok) {
+      this.whyDone = true;
+      if (this.pendingFeedback) { this.feedback = this.pendingFeedback; this.pendingFeedback = null; }
+    }
     this.render();
   };
 
@@ -1077,8 +1087,8 @@
     if (title && title.nextSibling) head.insertBefore(bar, title.nextSibling); else head.appendChild(bar);
   };
 
-  App.prototype.setupInstall = function () {
-    var head = document.querySelector(".pzp__head"), t = this.t;
+  App.prototype.setupInstall = function (where) {
+    var head = where || document.querySelector(".pzp__head"), t = this.t;
     if (!head) return;
     var standalone = (root.matchMedia && root.matchMedia("(display-mode: standalone)").matches) || root.navigator.standalone;
     if (standalone) return;
@@ -1088,7 +1098,7 @@
     var android = /android/i.test(ua);
     var wrap = el("div", "pz-install");
     wrap.innerHTML = '<button type="button" class="pz-install__btn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0-4-4m4 4 4-4M5 17v3h14v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + esc(t.install) + "</span></button>" +
-      '<div class="pz-install__tip" role="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p>' + esc(t.installIos) + '</p><button type="button" class="pz-linkbtn" data-close>' + esc(t.close) + "</button></div>";
+      '<div class="pz-install__tip" role="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p>' + esc(android && !iosSafari ? t.installAndroid : t.installIos) + '</p><button type="button" class="pz-linkbtn" data-close>' + esc(t.close) + "</button></div>";
     head.appendChild(wrap);
     var btn = wrap.querySelector(".pz-install__btn"), tip = wrap.querySelector(".pz-install__tip");
     function show() { btn.hidden = false; }
@@ -1199,6 +1209,11 @@
 
   /* ---------------- Public ---------------- */
   root.QGZPuzzles = {
+    /* "Install app" / Add to Home Screen, with the manual steps on iPhone and Android */
+    installButton: function (head, lang) {
+      var fake = { t: UI[lang] || UI.en };
+      App.prototype.setupInstall.call(fake, head);
+    },
     mount: function (host, opts) { var a = new App(host, opts); a.start(); return a; },
     UI: UI
   };

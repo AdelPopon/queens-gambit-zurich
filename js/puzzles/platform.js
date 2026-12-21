@@ -31,7 +31,7 @@
   /* Board and training settings, shared by all three modes */
   var SETTINGS_KEY = "qgz-pz-settings";
   var DEFAULTS = {
-    mission: false, legal: true, lastMove: true, coords: true, anim: "fast",
+    mission: true, legal: true, lastMove: true, coords: true, anim: "fast",
     method: "both", whiteBottom: false, sound: false, arrows: true, opacity: 0.5, width: 0.1
   };
   var Settings = {
@@ -45,7 +45,9 @@
         if (+old.width) s.width = +old.width;
         if (+old.opacity) s.opacity = +old.opacity;
       }
-      var out = {};
+      // version 2: the mission is shown by default; an older saved "off" was only the old default
+      if (!s.sv) { delete s.mission; s.sv = 2; }
+      var out = { sv: 2 };
       Object.keys(DEFAULTS).forEach(function (k) { out[k] = s[k] === undefined ? DEFAULTS[k] : s[k]; });
       return out;
     },
@@ -182,6 +184,12 @@
     });
     this.home.appendChild(grid);
     this.rootEl.appendChild(this.home);
+    // Add to Home Screen (installable app), as before on the start screen
+    if (root.QGZPuzzles && root.QGZPuzzles.installButton) {
+      var slot = el("span", "pzx-install");
+      this.bar.insertBefore(slot, this.bar.querySelector(".pzx-bar__gap").nextSibling);
+      root.QGZPuzzles.installButton(slot, this.lang);
+    }
 
     this.stage = el("div", "pzx-stage");
     this.rootEl.appendChild(this.stage);

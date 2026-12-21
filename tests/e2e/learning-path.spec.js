@@ -120,7 +120,7 @@ test("skills: shown from 5 exercises, 'not enough data' before (German)", async 
 const SB = "https://qgz-test.supabase.co";
 async function withSupabase(page, db) {
   await page.route("**/data/config.js*", async route => {
-    const body = require("fs").readFileSync(require("path").join(__dirname, "../../data/config.js"), "utf8").replace("supabase: { url: null, anonKey: null }", `supabase: { url: "${SB}", anonKey: "anon-test" }`);
+    const body = require("fs").readFileSync(require("path").join(__dirname, "../../data/config.js"), "utf8").replace(/supabase: \{[\s\S]*?\n  \},/, `supabase: { url: "${SB}", anonKey: "anon-test" },`);
     await route.fulfill({ status: 200, body, contentType: "text/javascript" });
   });
   await page.route(SB + "/**", async route => {
@@ -191,6 +191,10 @@ test("account: Supabase unavailable, the page keeps working from the browser", a
 });
 
 test("no account button while Supabase is not configured", async ({ page }) => {
+  await page.route("**/data/config.js*", async route => {
+    const body = require("fs").readFileSync(require("path").join(__dirname, "../../data/config.js"), "utf8").replace(/supabase: \{[\s\S]*?\n  \},/, "supabase: { url: null, anonKey: null },");
+    await route.fulfill({ status: 200, body, contentType: "text/javascript" });
+  });
   await page.goto(BASE + PAGES.en);
   await expect(page.locator(".pzx-mode")).toHaveCount(3);
   await expect(page.locator(".pzx-acc__btn")).toHaveCount(0);
