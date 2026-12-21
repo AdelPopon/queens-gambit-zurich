@@ -189,6 +189,11 @@
       var slot = el("span", "pzx-install");
       this.bar.insertBefore(slot, this.bar.querySelector(".pzx-bar__gap").nextSibling);
       root.QGZPuzzles.installButton(slot, this.lang);
+      // phones: the install steps open under the button, inside the screen
+      var ib = slot.querySelector(".pz-install__btn"), tip = slot.querySelector(".pz-install__tip");
+      if (ib && tip) ib.addEventListener("click", function () {
+        tip.style.top = root.matchMedia && root.matchMedia("(max-width: 719px)").matches ? Math.round(ib.getBoundingClientRect().bottom + 8) + "px" : "";
+      });
     }
 
     this.stage = el("div", "pzx-stage");

@@ -834,3 +834,21 @@ html[data-pz-theme="dark"] .pz--path .pz-why.is-done { background: transparent; 
   html:not([data-pz-theme="dark"]) .pzt-gear:hover,
   html:not([data-pz-theme="dark"]) .pzt-gear[aria-expanded="true"] { background: var(--x-electric); color: #fff; border-color: var(--x-lime); box-shadow: 0 0 12px var(--x-lime-glow); }
 }
+/* Install app: a round icon button like the others in the tools row; the steps open inside the screen */
+.pzx-install .pz-install__btn {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%;
+  border: 1px solid var(--x-border-2); background: var(--x-surface-2); color: var(--x-text); box-shadow: var(--x-shadow);
+}
+.pzx-install .pz-install__btn[hidden] { display: none; }
+.pzx-install .pz-install__btn svg { width: 20px; height: 20px; }
+.pzx-install .pz-install__btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pzx-install .pz-install__btn:hover { border-color: var(--x-accent); }
+@media (max-width: 400px) { .pzx-install .pz-install__btn { width: 36px; height: 36px; } }
+@media (max-width: 719px) {
+  .pzx-install { position: static; }
+  .pzx-install .pz-install { position: static; }
+  .pzx-install .pz-install__tip {
+    position: fixed; left: .75rem; right: .75rem; top: auto; width: auto; max-width: none; z-index: 80;
+    margin-top: .5rem;
+  }
+}
