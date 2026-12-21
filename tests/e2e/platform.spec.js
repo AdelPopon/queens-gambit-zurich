@@ -1,0 +1,257 @@
+// Chess Puzzles platform: start screen, navigation, saved state, theme,
+// Puzzles mode, Learning Path, Class Mode, EN/DE, layouts.
+const { test, expect, BASE, PAGES } = require("./fixtures");
+const TRAIN = require("../../data/training-puzzles.json");
+const DATA = require("../../data/puzzles.json");
+
+const NAMES = { en: ["Puzzles", "Learning Path", "Class Mode"], de: ["Puzzles", "Lernpfad", "Klassenmodus"] };
+const byId = Object.fromEntries(TRAIN.puzzles.map(p => [p.id, p]));
+const store = (page, k) => page.evaluate(key => JSON.parse(localStorage.getItem(key)), k);
+
+/* Plays the learner's moves of the current training puzzle (clicks), waits for each reply. */
+async function solveCurrent(page) {
+  const st = await store(page, "qgz-pz-training");
+  const p = byId[st.current.id];
+  for (let i = 0; i < p.moves.length; i += 2) {
+    await page.locator(`.pzt .qb__sq[data-sq="${p.moves[i].slice(0, 2)}"]`).click();
+    await page.locator(`.pzt .qb__sq[data-sq="${p.moves[i].slice(2, 4)}"]`).click();
+    if (i + 1 < p.moves.length) await expect.poll(async () => (await store(page, "qgz-pz-training")).current.played.length).toBe(i + 2);
+  }
+  return p;
+}
+
+for (const lang of ["en", "de"]) {
+  test(`start screen: three equal modes, none opened (${lang})`, async ({ page }) => {
+    await page.goto(BASE + PAGES[lang]);
+    await expect(page.locator(".pzx-mode__name")).toHaveText(NAMES[lang]);
+    await expect(page.locator(".pzx")).toHaveAttribute("data-view", "home");
+    await expect(page.locator(".pzt, .pzl, .pz--class")).toHaveCount(0);
+    // each mode opens and leads back
+    for (const [i, mode] of ["puzzles", "path", "class"].entries()) {
+      await page.locator(".pzx-mode").nth(i).click();
+      await expect(page).toHaveURL(new RegExp("mode=" + mode));
+      if (mode === "class") {
+        await expect(page.locator(".pz--class")).toHaveCount(1);
+        await page.locator(".pz--class [data-pz-exit]").click();
+      } else {
+        await page.locator(".pzx-back").click();
+      }
+      await expect(page.locator(".pzx")).toHaveAttribute("data-view", "home");
+    }
+  });
+}
+
+test("Puzzles: solve, wrong move, hint, solution, retry, next, state kept", async ({ page }) => {
+  await page.goto(BASE + PAGES.en + "?mode=puzzles");
+  await page.locator(".pzt .qb").waitFor();
+  const st0 = await store(page, "qgz-pz-training");
+  expect(byId[st0.current.id]).toBeTruthy();
+  // side to move is shown, the mission is off by default
+  await expect(page.locator("[data-turn]")).toHaveText(/White to move|Black to move/);
+  await expect(page.locator("[data-mission]")).toBeHidden();
+  // a wrong legal move is refused with feedback
+  const p0 = byId[st0.current.id];
+  const wrong = await page.evaluate(([fen, right]) => {
+    const c = new Chess(fen);
+    const m = c.moves({ verbose: true }).map(m => m.from + m.to).find(u => u !== right.slice(0, 4) && !(() => { const d = new Chess(fen); d.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: "q" }); return d.isCheckmate(); })());
+    return m;
+  }, [p0.fen, p0.moves[0]]);
+  await page.locator(`.pzt .qb__sq[data-sq="${wrong.slice(0, 2)}"]`).click();
+  await page.locator(`.pzt .qb__sq[data-sq="${wrong.slice(2, 4)}"]`).click();
+  await expect(page.locator(".pzt-feedback")).toHaveClass(/is-bad/);
+  expect((await store(page, "qgz-pz-training")).current.played).toEqual([]);
+  // hint marks the piece, then shows the arrow
+  await page.locator('[data-act="hint"]').click();
+  await expect(page.locator(".pzt .qb__sq.is-hint")).toHaveCount(1);
+  await page.locator('[data-act="hint"]').click();
+  await expect(page.locator(".pzt .qb__arrow")).toHaveCount(1);
+  // solve it
+  await page.locator('[data-act="retry"]').click();
+  await solveCurrent(page);
+  await expect(page.locator(".pzt-feedback")).toHaveClass(/is-ok/);
+  await expect(page.locator(".pzt")).toHaveClass(/is-done/);
+  // state survives a reload
+  await page.reload();
+  await expect(page.locator(".pzt")).toHaveClass(/is-done/);
+  // next puzzle: a different one; solution plays the whole line
+  await page.locator('[data-act="next"]').click();
+  const st1 = await store(page, "qgz-pz-training");
+  expect(st1.current.id).not.toBe(st0.current.id);
+  await page.locator('[data-act="solution"]').click();
+  await expect.poll(async () => (await store(page, "qgz-pz-training")).current.done, { timeout: 15000 }).toBe(true);
+  expect((await store(page, "qgz-pz-training")).current.played).toEqual(byId[st1.current.id].moves);
+  await page.locator('[data-act="retry"]').click();
+  expect((await store(page, "qgz-pz-training")).current.played).toEqual([]);
+});
+
+test("Puzzles: difficulty filter, no repeat within a cycle, new cycle afterwards", async ({ page }) => {
+  await page.goto(BASE + PAGES.en + "?mode=puzzles");
+  await page.locator(".pzt .qb").waitFor();
+  await page.locator('[data-level="hard"]').click();
+  const seen = new Set();
+  for (let i = 0; i < 25; i++) {
+    const st = await store(page, "qgz-pz-training");
+    expect(byId[st.current.id].level).toBe("hard");
+    expect(seen.has(st.current.id), "no repeat").toBe(false);
+    seen.add(st.current.id);
+    await page.locator('[data-act="next"]').click();
+  }
+  // jump to the end of the cycle: the next puzzle starts a new shuffled cycle
+  const st = await store(page, "qgz-pz-training");
+  const q = st.queues.hard;
+  expect(q.order.length).toBe(TRAIN.puzzles.filter(p => p.level === "hard").length);
+  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("qgz-pz-training")); s.queues.hard.pos = s.queues.hard.order.length; localStorage.setItem("qgz-pz-training", JSON.stringify(s)); });
+  await page.reload();
+  await page.locator('[data-act="next"]').click();
+  const st2 = await store(page, "qgz-pz-training");
+  expect(st2.queues.hard.cycle).toBe((q.cycle || 1) + 1);
+  expect(st2.queues.hard.pos).toBe(1);
+});
+
+test("Puzzles: settings are applied and saved", async ({ page }) => {
+  await page.goto(BASE + PAGES.de + "?mode=puzzles");
+  await page.locator(".pzt .qb").waitFor();
+  await page.locator("[data-gear]").click();
+  await expect(page.locator(".pzt-pop")).toBeVisible();
+  await page.locator('.pzt-pop [data-set="mission"]').check();
+  await expect(page.locator("[data-mission]")).toBeVisible();
+  await expect(page.locator("[data-mission]")).toHaveText(/Schachmatt|Material gewinnen|Bester Zug|Verteidigung/);
+  await page.locator('.pzt-pop [data-set="coords"]').uncheck();
+  await expect(page.locator(".pzt .qb")).toHaveClass(/qb--nocoords/);
+  await page.locator('.pzt-pop [data-seg="anim"][data-val="off"]').click();
+  await page.locator('.pzt-pop [data-set="whiteBottom"]').check();
+  const s = await store(page, "qgz-pz-settings");
+  expect(s).toMatchObject({ mission: true, coords: false, anim: "off", whiteBottom: true });
+  await page.reload();
+  await expect(page.locator("[data-mission]")).toBeVisible();
+  // white always at the bottom: a1 bottom left
+  const a1 = await page.locator('.pzt .qb__sq[data-sq="a1"]').boundingBox(), h8 = await page.locator('.pzt .qb__sq[data-sq="h8"]').boundingBox();
+  expect(a1.y).toBeGreaterThan(h8.y);
+});
+
+test("Learning Path: locked units, start, solve, progress and unit complete", async ({ page }) => {
+  await page.goto(BASE + PAGES.en + "?mode=path");
+  const units = page.locator(".pzl-unit");
+  await expect(units.first()).toHaveClass(/is-current/);
+  await expect(units.nth(1)).toHaveClass(/is-locked/);
+  // every exercise of unit 1 but the last one is done (as if solved earlier)
+  const unit1 = DATA.puzzles.filter(p => p.track === "principles" && p.topic === "centre").sort((a, b) => a.level - b.level);
+  const last = unit1.find(p => p.answer.type === "move") || unit1[unit1.length - 1];
+  await page.evaluate(([ids]) => {
+    const s = JSON.parse(localStorage.getItem("qgz-pz-path") || "{}");
+    s.done = Object.fromEntries(ids.map(i => [i, 1]));
+    localStorage.setItem("qgz-pz-path", JSON.stringify(s));
+  }, [unit1.filter(p => p.id !== last.id).map(p => p.id)]);
+  await page.reload();
+  await expect(units.first()).toHaveClass(/is-progress/);
+  await expect(page.locator(".pzl-track").first().locator(".pzl-track__pct")).not.toHaveText("0%");
+  await page.locator(".pzl-unitpanel [data-start]").click();
+  await expect(page.locator(".pzl-runbar")).toBeVisible();
+  await expect(page.locator(".pz-panel .pz-title")).toHaveText(last.title.en);
+  // solve it with the original player (first line of the answer)
+  const line = last.answer.lines[0];
+  for (let i = 0; i < line.length; i += 2) {
+    await page.locator(`.pz .qb__sq[data-sq="${line[i].slice(0, 2)}"]`).click();
+    await page.locator(`.pz .qb__sq[data-sq="${line[i].slice(2, 4)}"]`).click();
+    await page.waitForTimeout(800);
+  }
+  await expect(page.locator(".pzl-modal__in")).toBeVisible();
+  await page.locator(".pzl-modal [data-map]").click();
+  await expect(units.first()).toHaveClass(/is-completed/);
+  await expect(units.nth(1)).not.toHaveClass(/is-locked/);
+  // Continue learning goes back to the last exercise
+  await page.locator("[data-continue]").click();
+  await expect(page.locator(".pz-panel .pz-title")).toHaveText(last.title.en);
+  // progress is shared with the German page
+  await page.goto(BASE + PAGES.de + "?mode=path");
+  await expect(page.locator(".pzl-unit").first()).toHaveClass(/is-completed/);
+});
+
+test("Learning Path: every level has units in at least one path, Extra Hard included", async ({ page }) => {
+  await page.goto(BASE + PAGES.en + "?mode=path");
+  for (const lv of ["all", "l1", "l2", "l3", "l4"]) {
+    await page.locator("[data-level]").selectOption(lv);
+    let found = 0;
+    for (let t = 0; t < 4; t++) {
+      const tr = page.locator(".pzl-track").nth(t);
+      if (await tr.isDisabled()) continue;
+      await tr.click();
+      found += await page.locator(".pzl-unit").count();
+    }
+    expect(found, lv).toBeGreaterThan(0);
+  }
+  // the level choice is kept
+  await page.reload();
+  await expect(page.locator("[data-level]")).toHaveValue("l4");
+});
+
+test("Class Mode: state restored, Exit returns to the start screen", async ({ page }) => {
+  await page.goto(BASE + PAGES.en + "?mode=class");
+  await expect(page.locator(".pz--class")).toHaveCount(1);
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  const title = await page.locator(".pz--class .pz-title").textContent();
+  await page.keyboard.press("f");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".pzx")).toHaveAttribute("data-view", "home");
+  await page.locator(".pzx-mode").nth(2).click();
+  await expect(page.locator(".pz--class .pz-title")).toHaveText(title);
+  const s = await store(page, "qgz-pz-class");
+  expect(s.flipped).toBe(true);
+});
+
+test("theme: Light / Dark / System, saved, same in every mode, no reset", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto(BASE + PAGES.en);
+  await expect(page.locator("html")).toHaveAttribute("data-pz-theme", "dark");   // System default
+  await page.locator('[data-theme="light"]').click();
+  await expect(page.locator("html")).toHaveAttribute("data-pz-theme", "light");
+  await page.locator(".pzx-mode").first().click();
+  await page.locator(".pzt .qb").waitFor();
+  const before = (await store(page, "qgz-pz-training")).current.id;
+  await page.locator('[data-theme="dark"]').click();
+  await expect(page.locator("html")).toHaveAttribute("data-pz-theme", "dark");
+  expect((await store(page, "qgz-pz-training")).current.id).toBe(before);
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-pz-theme", "dark");
+  await page.locator(".pzx-back").click();
+  await page.locator(".pzx-mode").nth(1).click();
+  await expect(page.locator("html")).toHaveAttribute("data-pz-theme", "dark");
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.locator('[data-theme="system"]').click();
+  await expect(page.locator("html")).toHaveAttribute("data-pz-theme", "light");
+});
+
+test("language switch keeps the open mode and the progress", async ({ page }) => {
+  await page.goto(BASE + PAGES.en + "?mode=puzzles");
+  await page.locator(".pzt .qb").waitFor();
+  const id = (await store(page, "qgz-pz-training")).current.id;
+  await page.locator('.site-header .lang-switch:not(.lang-switch--menu) [data-lang-link="de"]').click();
+  await expect(page).toHaveURL(/\/aufgaben\/\?mode=puzzles/);
+  await expect(page.locator(".pzx-bar__mode")).toHaveText("Puzzles");
+  await expect(page.locator('[data-act="next"]')).toContainText("Nächstes Puzzle");
+  expect((await store(page, "qgz-pz-training")).current.id).toBe(id);
+});
+
+const SIZES = [[1440, 900], [768, 1024], [375, 812]];
+for (const theme of ["light", "dark"]) for (const [w, h] of SIZES) for (const mode of ["", "puzzles", "path", "class"]) {
+  test(`layout ${w}x${h} ${theme} ${mode || "start"}: no horizontal scroll, controls on screen`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.addInitScript(t => { try { localStorage.setItem("qgz-pz-theme", JSON.stringify(t)); } catch (e) {} }, theme);
+    await page.goto(BASE + PAGES.en + (mode ? "?mode=" + mode : ""));
+    await expect(page.locator("html")).toHaveAttribute("data-pz-theme", theme);
+    const sel = { "": ".pzx-mode", puzzles: ".pzt .qb", path: ".pzl-unit", "class": ".pz--class .qb" }[mode];
+    await page.locator(sel).first().waitFor();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    const b = await page.locator(sel).first().boundingBox();
+    expect(b.x).toBeGreaterThanOrEqual(0);
+    expect(b.x + b.width).toBeLessThanOrEqual(w + 1);
+    if (mode === "puzzles") {
+      for (const a of ["hint", "solution", "retry", "next"]) {
+        const r = await page.locator(`[data-act="${a}"]`).boundingBox();
+        expect(r.x + r.width).toBeLessThanOrEqual(w);
+        expect(r.height).toBeGreaterThanOrEqual(40);
+      }
+    }
+  });
+}

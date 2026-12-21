@@ -1,5 +1,4 @@
-// Layout restyle: "About the puzzles" and "Class mode" share one row;
-// direct actions are icon buttons with localized aria-label and title.
+// Direct actions are icon buttons with localized aria-label and title.
 const { test, expect, openPuzzle, playMove } = require("./fixtures");
 
 const LABELS = {
@@ -30,28 +29,6 @@ async function checkIcons(page, allowed) {
 
 for (const lang of ["en", "de"]) {
   for (const [size, vp] of Object.entries(SIZES)) {
-    test(`About and Class mode on one row, ${lang} ${size}`, async ({ page }) => {
-      await page.setViewportSize(vp);
-      await openPuzzle(page, lang, "centre-squares");
-      const about = page.locator(".pzp__bar .pzp__more");
-      const cls = page.locator(".pzp__bar .pz-classbtn");
-      await expect(about).toHaveText(new RegExp(LABELS[lang].about));
-      await expect(cls).toContainText(LABELS[lang].cls);
-      const row = async () => {
-        const a = await about.boundingBox(), c = await cls.boundingBox();
-        expect(Math.abs((a.y + a.height / 2) - (c.y + c.height / 2)), "same row").toBeLessThan(6);
-        expect(c.x, "Class mode to the right").toBeGreaterThan(a.x + a.width);
-        expect(c.x + c.width, "Class mode inside viewport").toBeLessThanOrEqual(vp.width);
-      };
-      await row();
-      await about.click();
-      await expect(about).toHaveAttribute("aria-expanded", "true");
-      await expect(page.locator(".pzp__lead")).toBeVisible();
-      await row();
-      await cls.click();
-      await expect(page.locator(".pz--class")).toHaveCount(1);
-    });
-
     test(`icon buttons have localized aria-label and title, ${lang} ${size}`, async ({ page }) => {
       await page.setViewportSize(vp);
       await openPuzzle(page, lang, "centre-squares");

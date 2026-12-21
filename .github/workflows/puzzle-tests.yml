@@ -9,6 +9,8 @@ on:
   pull_request:
     paths:
       - "data/puzzles.json"
+      - "data/training-puzzles.json"
+      - "css/platform.css"
       - "js/puzzles/**"
       - "css/puzzles.css"
       - "aufgaben/**"

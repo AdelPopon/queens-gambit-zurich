@@ -1,0 +1,291 @@
+/* QGZ Chess Puzzles platform (/en/puzzles/, /aufgaben/).
+   Start screen with three equal modes, navigation between them, theme
+   (Light / Dark / System) and the central browser storage.
+
+     Puzzles        free training (js/puzzles/training.js, data/training-puzzles.json)
+     Learning Path  the QGZ teaching exercises as a map of units (js/puzzles/path.js)
+     Class Mode     the group-lesson view of the teaching exercises (js/puzzles/app.js)
+
+   Everything is kept in this browser only (localStorage), never sent anywhere.
+   Keys: qgz-pz-theme, qgz-pz-settings, qgz-pz-training, qgz-pz-path, qgz-pz-class.
+   Links: ?mode=puzzles|path|class opens a mode; ?p=<exercise id> opens a
+   teaching exercise in the Learning Path (with &class=1: in Class Mode). */
+(function (root) {
+  "use strict";
+
+  /* ---------------- Storage (central) ---------------- */
+  var Store = {
+    get: function (key, fallback) {
+      try {
+        var v = root.localStorage.getItem(key);
+        return v == null ? fallback : JSON.parse(v);
+      } catch (e) { return fallback; }
+    },
+    set: function (key, value) {
+      try { root.localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage unavailable */ }
+    }
+  };
+
+  /* Board and training settings, shared by all three modes */
+  var SETTINGS_KEY = "qgz-pz-settings";
+  var DEFAULTS = {
+    mission: false, legal: true, lastMove: true, coords: true, anim: "fast",
+    method: "both", whiteBottom: false, sound: false, arrows: true, opacity: 0.5, width: 0.1
+  };
+  var Settings = {
+    all: function () {
+      var s = Store.get(SETTINGS_KEY, null);
+      if (!s) {
+        // first visit after the update: keep the old arrow settings
+        var old = Store.get("qgz-puzzles-settings", {}) || {};
+        s = {};
+        if (old.arrows === false) s.arrows = false;
+        if (+old.width) s.width = +old.width;
+        if (+old.opacity) s.opacity = +old.opacity;
+      }
+      var out = {};
+      Object.keys(DEFAULTS).forEach(function (k) { out[k] = s[k] === undefined ? DEFAULTS[k] : s[k]; });
+      return out;
+    },
+    set: function (k, v) {
+      var s = Settings.all();
+      s[k] = v;
+      Store.set(SETTINGS_KEY, s);
+      listeners.forEach(function (fn) { fn(s, k); });
+    },
+    on: function (fn) { listeners.push(fn); }
+  };
+  var listeners = [];
+
+  /* ---------------- Theme ---------------- */
+  var THEME_KEY = "qgz-pz-theme";
+  var mq = root.matchMedia ? root.matchMedia("(prefers-color-scheme: dark)") : null;
+  function themePref() { var t = Store.get(THEME_KEY, "system"); return t === "light" || t === "dark" ? t : "system"; }
+  function applyTheme() {
+    var pref = themePref();
+    var eff = pref === "system" ? (mq && mq.matches ? "dark" : "light") : pref;
+    var html = document.documentElement;
+    html.setAttribute("data-pz-theme", eff);
+    html.setAttribute("data-pz-theme-pref", pref);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", eff === "dark" ? "#141726" : "#EAF3FF");
+  }
+  if (mq && mq.addEventListener) mq.addEventListener("change", applyTheme);
+  applyTheme();
+
+  /* ---------------- Interface texts (EN / DE) ---------------- */
+  var UI = {
+    en: {
+      eyebrow: "Queen's Gambit Zürich · Puzzles", title: "Chess Puzzles",
+      modes: { puzzles: "Puzzles", path: "Learning Path", "class": "Class Mode" },
+      tag: { puzzles: "Free training", path: "Step by step", "class": "Teach a group" },
+      resume: "Continue", home: "All modes", back: "Back",
+      theme: "Theme", light: "Light", dark: "Dark", system: "System",
+      loading: "Loading…", error: "The puzzles could not be loaded. Please reload the page.",
+      credit: "Chess pieces: Colin M.L. Burnett (BSD licence). Move rules: chess.js (BSD licence)."
+    },
+    de: {
+      eyebrow: "Queen's Gambit Zürich · Aufgaben", title: "Schachaufgaben",
+      modes: { puzzles: "Puzzles", path: "Lernpfad", "class": "Klassenmodus" },
+      tag: { puzzles: "Freies Training", path: "Schritt für Schritt", "class": "In der Gruppe unterrichten" },
+      resume: "Weitermachen", home: "Alle Modi", back: "Zurück",
+      theme: "Design", light: "Hell", dark: "Dunkel", system: "System",
+      loading: "Wird geladen…", error: "Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.",
+      credit: "Schachfiguren: Colin M.L. Burnett (BSD-Lizenz). Zugregeln: chess.js (BSD-Lizenz)."
+    }
+  };
+
+  var ICON = {
+    puzzles: '<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/>',
+    path: '<circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.8"/>',
+    "class": '<rect x="3" y="3.5" width="18" height="12.5" rx="1.6"/><path d="M8 20.5h8M12 16v4.5"/><path d="M8.5 12.5V9M12 12.5V7M15.5 12.5v-2"/>',
+    back: '<path d="M15 5l-7 7 7 7"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z"/>',
+    auto: '<rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M8 20h8M12 16v4"/><path d="M12 7v6" opacity=".0"/><path d="M12 6.5a3.5 3.5 0 0 0 0 7Z" fill="currentColor"/>'
+  };
+  function svg(name, cls) {
+    return '<svg class="' + (cls || "pzx-ico") + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ICON[name] + "</svg>";
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  /* ---------------- Platform ---------------- */
+  var MODES = ["puzzles", "path", "class"];
+
+  function Platform(host) {
+    this.host = host;
+    this.lang = (document.documentElement.lang || "en").slice(0, 2) === "de" ? "de" : "en";
+    this.t = UI[this.lang];
+    this.views = {};
+    this.mode = null;
+    this.section = host.closest(".pzp") || host.parentNode;
+  }
+
+  Platform.prototype.start = function () {
+    var self = this, t = this.t;
+    this.host.innerHTML = "";
+    this.rootEl = el("div", "pzx");
+    this.host.appendChild(this.rootEl);
+
+    // top bar: back to the start screen, mode name, theme
+    this.bar = el("div", "pzx-bar");
+    this.bar.innerHTML =
+      '<button type="button" class="pzx-back" data-home>' + svg("back") + '<span>' + esc(t.home) + "</span></button>" +
+      '<span class="pzx-bar__mode" data-mode-name></span>' +
+      '<span class="pzx-bar__gap"></span>' +
+      '<div class="pzx-theme" role="radiogroup" aria-label="' + esc(t.theme) + '">' +
+      ["light", "dark", "system"].map(function (k) {
+        return '<button type="button" role="radio" class="pzx-theme__opt" data-theme="' + k + '" title="' + esc(t[k]) + '" aria-label="' + esc(t[k]) + '">' +
+          svg(k === "light" ? "sun" : k === "dark" ? "moon" : "auto") + "</button>";
+      }).join("") + "</div>";
+    this.rootEl.appendChild(this.bar);
+    this.bar.querySelector("[data-home]").addEventListener("click", function () { self.show(null); });
+    [].forEach.call(this.bar.querySelectorAll("[data-theme]"), function (b) {
+      b.addEventListener("click", function () { Store.set(THEME_KEY, b.dataset.theme); applyTheme(); self.renderTheme(); });
+    });
+    this.renderTheme();
+
+    // start screen: three equal choices
+    this.home = el("div", "pzx-home");
+    var grid = el("div", "pzx-modes");
+    MODES.forEach(function (m) {
+      var b = el("button", "pzx-mode pzx-mode--" + m);
+      b.type = "button";
+      b.dataset.mode = m;
+      b.innerHTML = '<span class="pzx-mode__icon">' + svg(m) + "</span>" +
+        '<span class="pzx-mode__name">' + esc(t.modes[m]) + "</span>" +
+        '<span class="pzx-mode__tag">' + esc(t.tag[m]) + "</span>" +
+        '<span class="pzx-mode__resume" data-resume hidden>' + esc(t.resume) + "</span>";
+      b.addEventListener("click", function () { self.show(m); });
+      grid.appendChild(b);
+    });
+    this.home.appendChild(grid);
+    this.rootEl.appendChild(this.home);
+
+    this.stage = el("div", "pzx-stage");
+    this.rootEl.appendChild(this.stage);
+
+    root.addEventListener("popstate", function () { self.fromUrl(true); });
+    this.fromUrl(false);
+  };
+
+  Platform.prototype.renderTheme = function () {
+    var pref = themePref();
+    [].forEach.call(this.bar.querySelectorAll("[data-theme]"), function (b) {
+      b.setAttribute("aria-checked", b.dataset.theme === pref ? "true" : "false");
+    });
+  };
+
+  Platform.prototype.renderResume = function () {
+    var has = {
+      puzzles: !!(Store.get("qgz-pz-training", null) || {}).current,
+      path: !!(Store.get("qgz-pz-path", null) || {}).last,
+      "class": !!(Store.get("qgz-pz-class", null) || {}).id
+    };
+    [].forEach.call(this.home.querySelectorAll("[data-mode]"), function (b) {
+      b.querySelector("[data-resume]").hidden = !has[b.dataset.mode];
+    });
+  };
+
+  Platform.prototype.fromUrl = function (pop) {
+    var q = new URLSearchParams(root.location.search);
+    var m = q.get("mode");
+    var legacy = q.get("p");
+    if (!m && legacy) m = q.get("class") === "1" ? "class" : "path";
+    if (!m && q.get("class") === "1") m = "class";
+    if (MODES.indexOf(m) < 0) m = null;
+    this.show(m, { fromUrl: true, pop: pop, exercise: legacy });
+  };
+
+  Platform.prototype.show = function (mode, o) {
+    o = o || {};
+    var self = this;
+    if (this.mode === "class" && mode !== "class" && this.views["class"]) {
+      this.views["class"].destroy();
+      delete this.views["class"];
+    }
+    this.mode = mode;
+    this.rootEl.setAttribute("data-view", mode || "home");
+    if (this.section) this.section.setAttribute("data-pzx-view", mode || "home");
+    this.home.hidden = !!mode;
+    this.stage.hidden = !mode;
+    this.bar.querySelector("[data-mode-name]").textContent = mode ? this.t.modes[mode] : "";
+    Object.keys(this.views).forEach(function (k) { if (self.views[k].el) self.views[k].el.hidden = k !== mode; });
+    if (!mode) this.renderResume();
+    if (mode && !this.views[mode]) this.views[mode] = this.mount(mode, o.exercise);
+    else if (mode && this.views[mode].shown) this.views[mode].shown();
+    if (!o.pop) this.setUrl(mode, o.fromUrl);
+    this.updateLangLinks();
+    if (!o.fromUrl) {
+      var top = this.section ? this.section.getBoundingClientRect().top + root.pageYOffset - 80 : 0;
+      if (root.pageYOffset > top) root.scrollTo({ top: Math.max(0, top) });
+    }
+  };
+
+  Platform.prototype.mount = function (mode, exercise) {
+    var self = this, box = el("div", "pzx-view pzx-view--" + mode);
+    this.stage.appendChild(box);
+    var ctx = { lang: this.lang, store: Store, settings: Settings, ui: this.t, platform: this, exercise: exercise };
+    var api = { el: box };
+    if (mode === "puzzles" && root.QGZTraining) api = root.QGZTraining.mount(box, ctx) || api;
+    if (mode === "path" && root.QGZPath) api = root.QGZPath.mount(box, ctx) || api;
+    if (mode === "class" && root.QGZPuzzles) api = mountClass(box, ctx, function () { self.show(null); }) || api;
+    api.el = api.el || box;
+    return api;
+  };
+
+  /* URL: ?mode=... (keeps old links working, drops their parameters once read) */
+  Platform.prototype.setUrl = function (mode, replace) {
+    try {
+      var u = new URL(root.location.href);
+      ["p", "class", "track"].forEach(function (k) { u.searchParams.delete(k); });
+      if (mode) u.searchParams.set("mode", mode); else u.searchParams.delete("mode");
+      var url = u.pathname + u.search + u.hash;
+      if (url === root.location.pathname + root.location.search + root.location.hash) return;
+      if (replace) root.history.replaceState({ pzx: mode }, "", url);
+      else root.history.pushState({ pzx: mode }, "", url);
+    } catch (e) { /* ignore */ }
+  };
+  /* EN/DE switch keeps the open mode (progress itself is shared by both languages) */
+  Platform.prototype.updateLangLinks = function () {
+    var mode = this.mode;
+    [].forEach.call(document.querySelectorAll("a[data-lang-link]"), function (a) {
+      var base = a.getAttribute("href").split("?")[0];
+      a.setAttribute("href", base + (mode ? "?mode=" + mode : ""));
+    });
+  };
+
+  /* ---------------- Class Mode: the existing group-lesson view ---------------- */
+  var CLASS_KEY = "qgz-pz-class";
+  function mountClass(box, ctx, onExit) {
+    var t = ctx.ui;
+    box.innerHTML = '<p class="pzx-loading">' + esc(t.loading) + "</p>";
+    var saved = Store.get(CLASS_KEY, {}) || {};
+    var app = root.QGZPuzzles.mount(box, {
+      url: dataUrl(), lang: ctx.lang, platform: "class",
+      startId: ctx.exercise || saved.id,
+      boardInput: saved.boardInput, textOff: saved.textOff, flipped: saved.flipped,
+      onChange: function (st) { Store.set(CLASS_KEY, st); },
+      onExit: onExit
+    });
+    return { el: box, destroy: function () { app.destroy(); box.remove(); } };
+  }
+  function dataUrl() {
+    var host = document.querySelector("[data-pz-app]");
+    return (host && host.getAttribute("data-pz-data")) || "/data/puzzles.json";
+  }
+
+  root.QGZPz = { Store: Store, Settings: Settings, UI: UI, esc: esc, el: el, applyTheme: applyTheme, dataUrl: dataUrl };
+
+  function auto() {
+    var host = document.querySelector("[data-pz-app]");
+    if (!host || host.dataset.pzManual) return;
+    new Platform(host).start();
+    // Offline support for the installed app (scope: this page's folder)
+    if ("serviceWorker" in root.navigator && root.location.protocol === "https:" && /\/$/.test(root.location.pathname)) {
+      root.navigator.serviceWorker.register("sw.js").catch(function () { /* offline support unavailable */ });
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", auto); else auto();
+})(window);

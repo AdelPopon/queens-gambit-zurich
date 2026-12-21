@@ -808,18 +808,29 @@ def school_course_pages(home_html, lang):
 # tools/validate_puzzles.js on every build), editor tools/puzzle-editor.html.
 PUZZLE_PAGES = {
     "puzzles": {
-        "en": {"slug": "en/puzzles", "title": "Chess puzzles: principles, openings, tactics",
-               "description": "Free chess puzzles by Queen's Gambit Zürich: strategic principles and plans, key openings from both sides, tactics step by step and endgames solved with logic, with guiding questions and hints. Class mode for group lessons. No account needed."},
-        "de": {"slug": "aufgaben", "title": "Schachaufgaben: Prinzipien, Eröffnungen, Taktik",
-               "description": "Kostenlose Schachaufgaben von Queen's Gambit Zürich: strategische Prinzipien und Pläne, wichtige Eröffnungen von beiden Seiten, Taktik Schritt für Schritt und Endspiele mit Logik, mit Fragen und Tipps. Klassenmodus für Gruppenunterricht. Ohne Konto."},
+        "en": {"slug": "en/puzzles", "title": "Chess puzzles: training, learning path and class mode",
+               "description": "Free chess puzzles by Queen's Gambit Zürich: 500 engine-checked puzzles for free training, a learning path through principles, openings, tactics and endgames with guiding questions and hints, and a class mode for group lessons. No account needed."},
+        "de": {"slug": "aufgaben", "title": "Schachaufgaben: Training, Lernpfad und Klassenmodus",
+               "description": "Kostenlose Schachaufgaben von Queen's Gambit Zürich: 500 mit Engine geprüfte Puzzles zum freien Training, ein Lernpfad durch Prinzipien, Eröffnungen, Taktik und Endspiele mit Leitfragen und Tipps, und ein Klassenmodus für den Gruppenunterricht. Ohne Konto."},
     },
 }
 # pieces.js and board.js come with the shared scripts of the home page
-PUZZLE_SCRIPTS = ("vendor/chess.js", "puzzles/core.js", "puzzles/app.js")
+PUZZLE_SCRIPTS = ("vendor/chess.js", "puzzles/core.js", "puzzles/app.js", "puzzles/training.js",
+                  "puzzles/path.js", "puzzles/platform.js")
+# Theme before the first paint (Light / Dark / System, saved by js/puzzles/platform.js)
+PUZZLE_THEME_HEAD = """<script>
+(function () {{
+  var t = "system";
+  try {{ t = JSON.parse(localStorage.getItem("qgz-pz-theme")) || "system"; }} catch (e) {{}}
+  var dark = t === "dark" || (t !== "light" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.setAttribute("data-pz-theme", dark ? "dark" : "light");
+}})();
+</script>
+"""
 
 
 def puzzle_pages(home_html, lang):
-    styles, scripts, header, footer = shell(home_html, lang, ("puzzles",))
+    styles, scripts, header, footer = shell(home_html, lang, ("puzzles", "platform"))
     v = re.search(r"\?v=([0-9-]+)", home_html).group(1)
     scripts += "".join(f'\n<script src="/js/{name}?v={v}"></script>' for name in PUZZLE_SCRIPTS)
     src = (ROOT / "tools" / "puzzles.html").read_text()
@@ -829,15 +840,8 @@ def puzzle_pages(home_html, lang):
         src, missing = translate_html(src, data["strings"], set(data["_keep"]))
         if missing:
             sys.exit("Missing German translations in i18n/de.json (tools/puzzles.html):\n  - " + "\n  - ".join(missing))
-    # Phones only (css/puzzles.css): focus view without the site header, with one Exit control.
-    home, label, aria = ("/", "Beenden", "Aufgaben verlassen, zurück zur Startseite") if lang == "de" else \
-        ("/en/", "Exit", "Leave the puzzles, back to the home page")
-    focus = ('\n    <div class="pzp__focusbar">\n      <a class="pzp__exit" href="%s" aria-label="%s">'
-             '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>'
-             '<span>%s</span></a>\n    </div>' % (home, aria, label))
-    sec = '<section class="section pzp" id="top-of-page" aria-labelledby="pzp-title">'
-    assert sec in src
-    src = src.replace(sec, sec + focus, 1)
+    # Phones (css/platform.css): inside a mode the site header gives way to the board;
+    # the platform's own bar leads back to the start screen, where the header returns.
     template = KIDS_PAGE.replace("(Kids Chess registration page) from tools/kids_registration.html",
                                  "(Chess puzzles) from tools/puzzles.html")
     assert '<meta name="robots" content="index, follow">' in template
@@ -853,7 +857,7 @@ def puzzle_pages(home_html, lang):
             title=meta["title"], description=meta["description"],
             og_locale="de_CH" if lang == "de" else "en_GB", event_ld="",
             header=hdr, footer=footer, styles=styles, scripts=scripts, content=src.rstrip())
-        page = page.replace("</head>", PUZZLE_PWA_HEAD.format(slug=meta["slug"]) + "</head>", 1)
+        page = page.replace("</head>", PUZZLE_PWA_HEAD.format(slug=meta["slug"]) + PUZZLE_THEME_HEAD.format() + "</head>", 1)
         page = page.replace('<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n', "", 1)
         page = page.replace('<meta name="theme-color" content="#EAF3FF">', '<meta name="theme-color" content="#101D40">', 1)
         out = ROOT / meta["slug"] / "index.html"
@@ -922,7 +926,7 @@ def puzzle_pwa(meta, lang, page, v):
         ],
     }
     (ROOT / slug / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
-    assets = [f"/{slug}/", "/data/puzzles.json"]
+    assets = [f"/{slug}/", "/data/puzzles.json", "/data/training-puzzles.json"]
     for m in re.finditer(r'(?:href|src)="(/(?:css|js)/[^"]+)"', page):
         if m.group(1) not in assets:
             assets.append(m.group(1))
