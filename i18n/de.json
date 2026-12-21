@@ -629,7 +629,6 @@
     "The 5% sibling discount applies to the second and each subsequent child of the same family registered for the course and can be combined with the 10% discount for booking until the end of the school year.": "Der Geschwisterrabatt von 5 % gilt für das zweite und jedes weitere Kind derselben Familie, das für den Kurs angemeldet ist, und kann mit dem Rabatt von 10 % für die Buchung bis Ende Schuljahr kombiniert werden.",
     "Lessons that your child misses are not refunded. A refund for the remaining lessons is possible for reasons beyond your control, such as prolonged illness, an accident or relocation, upon presentation of supporting documentation.": "Verpasste Lektionen werden nicht zurückerstattet. Eine Rückerstattung der verbleibenden Lektionen ist aus Gründen möglich, die Sie nicht beeinflussen können, etwa bei längerer Krankheit, einem Unfall oder einem Umzug, gegen Vorlage entsprechender Nachweise.",
     "Course info": "Kursinfos",
-    "{day}, {time}, taught in English. {n} lessons left this school year.": "{day}, {time}, auf Englisch. Noch {n} Lektionen in diesem Schuljahr.",
     "Total": "Total",
     "More classes depending on demand": "Weitere Kurse je nach Nachfrage",
     "If enough families are interested, we open another class on a different day. Let us know:": "Bei genügend Interesse eröffnen wir einen weiteren Kurs an einem anderen Tag. Schreiben Sie uns:",
@@ -638,6 +637,7 @@
     "The whole semester": "Ganzes Semester",
     "{kids} · {w} lessons · the whole semester": "{kids} · {w} Lektionen · ganzes Semester",
     "{kids} · {w} lessons · block {b}": "{kids} · {w} Lektionen · Block {b}",
-    "Only {n} lessons are left this semester, so they are booked together.": "In diesem Semester bleiben nur noch {n} Lektionen, sie werden zusammen gebucht."
+    "Only {n} lessons are left this semester, so they are booked together.": "In diesem Semester bleiben nur noch {n} Lektionen, sie werden zusammen gebucht.",
+    "{day}, {time}, taught in English, for beginners and advanced players. {n} lessons left this school year.": "{day}, {time}, auf Englisch, für Anfänger und Fortgeschrittene. Noch {n} Lektionen in diesem Schuljahr."
   }
 }
