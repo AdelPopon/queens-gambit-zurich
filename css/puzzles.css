@@ -392,3 +392,15 @@ html.pz-classmode, html.pz-classmode body { overflow: hidden; }
     min-height: 44px; white-space: normal; text-align: left; line-height: 1.15; font-size: .88rem;
   }
 }
+
+/* Learning Path additions: activity tag, game, comparison board, game continuation */
+.pz-activity { padding: .05rem .55rem; border-radius: 999px; background: rgba(25, 211, 197, .14); color: #0B7E76; font-weight: 600; }
+html[data-pz-theme="dark"] .pz-activity { color: #5FF6E5; background: rgba(25, 211, 197, .14); }
+.pz-game { font: 600 .88rem/1.35 var(--font-body); color: var(--muted); }
+.pz-compare { display: grid; grid-template-columns: minmax(130px, 200px) 1fr; gap: .75rem; align-items: center; margin: 0; padding: .6rem; border-radius: var(--g-radius-sm, 12px); background: rgba(16, 29, 64, .05); }
+.pz-compare .qb { border-radius: 6px; box-shadow: none; pointer-events: none; }
+.pz-compare .qb__coord { display: none; }
+.pz-compare figcaption { font-size: .92rem; line-height: 1.4; }
+.pz-cont { display: grid; gap: .3rem; font-size: .95rem; }
+.pz-cont p { margin: 0; }
+.pz-stars__off:empty { display: none; }

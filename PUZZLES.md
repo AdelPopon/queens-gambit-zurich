@@ -23,16 +23,38 @@ exercise in the Learning Path, `?p=<id>&class=1` in Class Mode.
 Browser storage (never sent anywhere): `qgz-pz-theme`, `qgz-pz-settings` (board
 settings, shared), `qgz-pz-training` (difficulty, cycles, current puzzle and moves),
 `qgz-pz-path` (solved exercises by id, level, path, unit, last exercise),
-`qgz-pz-class` (exercise, board input, board only, flipped). Progress is stored by
+`qgz-pz-class` (exercise, board input, board only, flipped), and with an account
+`qgz-pz-session`, `qgz-pz-synced`. Progress is stored by
 exercise id, so EN/DE and every level share it.
 
 Learning Path levels: All; Easy/Medium = level 1; Medium = level 2; Hard = level 3;
-Extra Hard = level-3 exercises that ask for the most (a forced line of at least
-three own moves, a best move to be explained against a good alternative in a
-line of two or more moves, or "find every good move"). Defined in `pathLevel()` in
-`js/puzzles/path.js`; the exercises themselves are not changed. A unit opens when
-the unit before it is complete; an exercise counts as done when it is solved
-(not when the solution was shown), exactly as before.
+Extra Hard = level 4 (since 21.12.2026: 499 exercises, 79 / 150 / 170 / 100). A unit
+opens when the unit before it is complete; an exercise counts as done when it is
+solved (not when the solution was shown), exactly as before.
+
+**Activities** (field `activity`, shown as a tag): position assessment, candidate
+moves, find the plan, find the mistake, opponent's perspective, prophylactic thinking,
+play the position, compare positions (`compare`: a second, small board) and game
+analysis (`game`, `continuation`: real games, the game continues after solving).
+Source and checks: `tools/learning-path/README.md`.
+
+**Checkpoints**: two exercises per topic are marked `checkpoint` (new positions);
+they appear as a small node after each unit, open when the unit is complete, can be
+retried, and record their result.
+
+**Review & Practice**: each exercise result is kept (alone at the first try = 1;
+with mistakes, questions or hints less; solution shown = 0). Exercises that needed
+help come back sooner (boxes 0-5: again after 0, 1, 3, 7, 14, 30 days), each followed by a
+not yet seen exercise of the same topic, so the idea is practised in a new position.
+
+**Skills**: six indicators (Positional Understanding, Tactical Awareness, Strategic
+Planning, Defensive Thinking, Opening Understanding, Endgame Technique): average result
+of the exercises tried in that area, weighted by level (1 / 1.2 / 1.5 / 2), shown only
+from 5 exercises. Separate from the completion percentages.
+
+**Optional account** (Supabase, `js/puzzles/sync.js`, setup and backup in
+`tools/supabase/README.md`): the same data synced between devices; off while
+`supabase.url` in `data/config.js` is null.
 
 ## Teaching exercises (Learning Path and Class Mode)
 

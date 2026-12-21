@@ -7,3 +7,8 @@ __pycache__/
 node_modules/
 test-results/
 playwright-report/
+
+# Supabase backups never go into this public repository
+QGZ-Backups/
+supabase-backup*/
+*.dump

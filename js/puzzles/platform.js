@@ -22,7 +22,9 @@
       } catch (e) { return fallback; }
     },
     set: function (key, value) {
+      if (value && typeof value === "object" && !Array.isArray(value)) value._t = Date.now();   // newest copy wins when syncing
       try { root.localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage unavailable */ }
+      if (root.QGZSync && key.indexOf("qgz-pz-") === 0) root.QGZSync.schedule();
     }
   };
 
@@ -82,7 +84,15 @@
       resume: "Continue", home: "All modes", back: "Back",
       theme: "Theme", light: "Light", dark: "Dark", system: "System",
       loading: "Loading…", error: "The puzzles could not be loaded. Please reload the page.",
-      credit: "Chess pieces: Colin M.L. Burnett (BSD licence). Move rules: chess.js (BSD licence)."
+      credit: "Chess pieces: Colin M.L. Burnett (BSD licence). Move rules: chess.js (BSD licence).",
+      acc: {
+        title: "Account (optional)", btn: "Account", intro: "Without an account your progress stays in this browser. With an account it is saved and available on all your devices.",
+        email: "Email", send: "Send sign-in link", sent: "Check your inbox: open the link in this browser to sign in.", bad: "Please enter a valid email address.",
+        stores: "Stored: your progress, results for review, skills and settings. No name, no tracking.", minors: "Under 16? Please ask a parent before creating an account.",
+        privacy: "Privacy policy", signedIn: "Signed in as {e}", synced: "Synced {t}", syncing: "Syncing…", offline: "Offline: saved in this browser, synced later.",
+        syncNow: "Sync now", signOut: "Sign out", del: "Delete account and data", delConfirm: "Delete your account and all saved data? The copy in this browser stays.", deleted: "Account and data deleted.",
+        error: "That did not work. Please try again later."
+      }
     },
     de: {
       eyebrow: "Queen's Gambit Zürich · Aufgaben", title: "Schachaufgaben",
@@ -91,7 +101,15 @@
       resume: "Weitermachen", home: "Alle Modi", back: "Zurück",
       theme: "Design", light: "Hell", dark: "Dunkel", system: "System",
       loading: "Wird geladen…", error: "Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.",
-      credit: "Schachfiguren: Colin M.L. Burnett (BSD-Lizenz). Zugregeln: chess.js (BSD-Lizenz)."
+      credit: "Schachfiguren: Colin M.L. Burnett (BSD-Lizenz). Zugregeln: chess.js (BSD-Lizenz).",
+      acc: {
+        title: "Konto (freiwillig)", btn: "Konto", intro: "Ohne Konto bleibt dein Fortschritt in diesem Browser. Mit Konto wird er gespeichert und ist auf all deinen Geräten verfügbar.",
+        email: "E-Mail", send: "Anmeldelink senden", sent: "Schau in dein Postfach: Öffne den Link in diesem Browser, um dich anzumelden.", bad: "Bitte gib eine gültige E-Mail-Adresse ein.",
+        stores: "Gespeichert werden: dein Fortschritt, Ergebnisse für die Wiederholung, Fähigkeiten und Einstellungen. Kein Name, kein Tracking.", minors: "Unter 16? Frag bitte zuerst deine Eltern, bevor du ein Konto erstellst.",
+        privacy: "Datenschutzerklärung", signedIn: "Angemeldet als {e}", synced: "Synchronisiert {t}", syncing: "Wird synchronisiert…", offline: "Offline: in diesem Browser gespeichert, wird später synchronisiert.",
+        syncNow: "Jetzt synchronisieren", signOut: "Abmelden", del: "Konto und Daten löschen", delConfirm: "Dein Konto und alle gespeicherten Daten löschen? Die Kopie in diesem Browser bleibt.", deleted: "Konto und Daten gelöscht.",
+        error: "Das hat nicht geklappt. Bitte versuch es später noch einmal."
+      }
     }
   };
 
@@ -101,6 +119,7 @@
     "class": '<rect x="3" y="3.5" width="18" height="12.5" rx="1.6"/><path d="M8 20.5h8M12 16v4.5"/><path d="M8.5 12.5V9M12 12.5V7M15.5 12.5v-2"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z"/>',
     auto: '<rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M8 20h8M12 16v4"/><path d="M12 7v6" opacity=".0"/><path d="M12 6.5a3.5 3.5 0 0 0 0 7Z" fill="currentColor"/>'
   };
@@ -140,6 +159,7 @@
           svg(k === "light" ? "sun" : k === "dark" ? "moon" : "auto") + "</button>";
       }).join("") + "</div>";
     this.rootEl.appendChild(this.bar);
+    this.buildAccount();
     this.bar.querySelector("[data-home]").addEventListener("click", function () { self.show(null); });
     [].forEach.call(this.bar.querySelectorAll("[data-theme]"), function (b) {
       b.addEventListener("click", function () { Store.set(THEME_KEY, b.dataset.theme); applyTheme(); self.renderTheme(); });
@@ -168,6 +188,67 @@
 
     root.addEventListener("popstate", function () { self.fromUrl(true); });
     this.fromUrl(false);
+  };
+
+  /* ---------------- Optional account (js/puzzles/sync.js) ---------------- */
+  Platform.prototype.buildAccount = function () {
+    var self = this, S = root.QGZSync, a = this.t.acc;
+    if (!S || !S.enabled) return;
+    var wrap = el("div", "pzx-acc");
+    wrap.innerHTML = '<button type="button" class="pzx-iconbtn pzx-acc__btn" aria-expanded="false" aria-label="' + esc(a.btn) + '" title="' + esc(a.btn) + '">' + svg("user") + '<span class="pzx-acc__dot" hidden></span></button>' +
+      '<div class="pzx-acc__pop" role="dialog" aria-label="' + esc(a.title) + '" hidden></div>';
+    this.bar.insertBefore(wrap, this.bar.querySelector(".pzx-theme"));
+    var btn = wrap.querySelector("button"), pop = wrap.querySelector(".pzx-acc__pop");
+    btn.addEventListener("click", function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; btn.setAttribute("aria-expanded", pop.hidden ? "false" : "true"); if (!pop.hidden) self.renderAccount(); });
+    document.addEventListener("click", function (e) { if (!pop.hidden && !wrap.contains(e.target)) { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+    this.accPop = pop; this.accDot = wrap.querySelector(".pzx-acc__dot");
+    S.on(function (state) { self.accDot.hidden = !S.session(); if (!pop.hidden) self.renderAccount(); if (state === "synced" && self.afterSync) self.afterSync(); });
+    this.accDot.hidden = !S.session();
+    // back from the sign-in link, or a saved session: sync once at the start
+    S.fromUrl().then(function () { return S.sync(); }).then(function (ok) { if (ok) self.refreshViews(); });
+  };
+  Platform.prototype.renderAccount = function () {
+    var self = this, S = root.QGZSync, a = this.t.acc, pop = this.accPop, s = S.session();
+    var priv = this.lang === "de" ? "/datenschutz/" : "/en/privacy/";
+    if (!s) {
+      pop.innerHTML = '<strong class="pzx-acc__h">' + esc(a.title) + '</strong><p>' + esc(a.intro) + '</p>' +
+        '<form class="pzx-acc__form" novalidate><label><span class="pzx-vh">' + esc(a.email) + '</span><input type="email" required autocomplete="email" placeholder="' + esc(a.email) + '"></label>' +
+        '<button type="submit" class="pzl-start">' + esc(a.send) + '</button></form><p class="pzx-acc__msg" role="status"></p>' +
+        '<p class="pzx-acc__small">' + esc(a.stores) + " " + esc(a.minors) + ' <a href="' + priv + '">' + esc(a.privacy) + "</a></p>";
+      var f = pop.querySelector("form"), msg = pop.querySelector(".pzx-acc__msg");
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = f.querySelector("input").value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { msg.textContent = a.bad; return; }
+        msg.textContent = "…";
+        S.sendLink(v).then(function () { msg.textContent = a.sent; }, function () { msg.textContent = a.error; });
+      });
+      return;
+    }
+    var when = S.lastSync() ? new Date(S.lastSync()).toLocaleString(this.lang === "de" ? "de-CH" : "en-GB", { dateStyle: "short", timeStyle: "short" }) : "";
+    var st = S.state === "syncing" ? a.syncing : S.state === "offline" ? a.offline : when ? a.synced.replace("{t}", when) : "";
+    pop.innerHTML = '<strong class="pzx-acc__h">' + esc(a.title) + '</strong><p>' + esc(a.signedIn.replace("{e}", s.email || "")) + '</p><p class="pzx-acc__msg" role="status">' + esc(st) + "</p>" +
+      '<div class="pzx-acc__row"><button type="button" class="pzl-ghost" data-sync>' + esc(a.syncNow) + '</button><button type="button" class="pzl-ghost" data-out>' + esc(a.signOut) + "</button></div>" +
+      '<button type="button" class="pzx-acc__del" data-del>' + esc(a.del) + '</button><p class="pzx-acc__small"><a href="' + priv + '">' + esc(a.privacy) + "</a></p>";
+    pop.querySelector("[data-sync]").addEventListener("click", function () { S.sync().then(function (ok) { if (ok) self.refreshViews(); }); });
+    pop.querySelector("[data-out]").addEventListener("click", function () { S.signOut(); });
+    pop.querySelector("[data-del]").addEventListener("click", function () {
+      if (!root.confirm(a.delConfirm)) return;
+      S.deleteAccount().then(function () { pop.querySelector(".pzx-acc__msg") && (pop.innerHTML = "<p>" + esc(a.deleted) + "</p>"); }, function () { var m = pop.querySelector(".pzx-acc__msg"); if (m) m.textContent = a.error; });
+    });
+  };
+  /* After a sync the saved data may have changed: rebuild the modes that are not in use */
+  Platform.prototype.refreshViews = function () {
+    var self = this;
+    Object.keys(this.views).forEach(function (k) {
+      if (k === "class" || (k === self.mode && self.views[k].busy && self.views[k].busy())) return;
+      var v = self.views[k];
+      if (v.el) v.el.remove();
+      delete self.views[k];
+    });
+    if (this.mode && !this.views[this.mode]) this.views[this.mode] = this.mount(this.mode);
+    if (!this.mode) this.renderResume();
+    applyTheme(); this.renderTheme();
   };
 
   Platform.prototype.renderTheme = function () {
@@ -229,6 +310,7 @@
     var ctx = { lang: this.lang, store: Store, settings: Settings, ui: this.t, platform: this, exercise: exercise };
     var api = { el: box };
     if (mode === "puzzles" && root.QGZTraining) api = root.QGZTraining.mount(box, ctx) || api;
+    if (mode === "puzzles") api.busy = function () { return true; };   // never rebuilt under the player's hands
     if (mode === "path" && root.QGZPath) api = root.QGZPath.mount(box, ctx) || api;
     if (mode === "class" && root.QGZPuzzles) api = mountClass(box, ctx, function () { self.show(null); }) || api;
     api.el = api.el || box;

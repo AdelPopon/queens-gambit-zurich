@@ -1,0 +1,74 @@
+# Supabase: optional accounts for the Chess Puzzles
+
+Hosting stays on GitHub Pages. Without an account everything works as before
+(progress in the browser, localStorage). With an account (sign-in link by email,
+no password) the learning data is also saved in Supabase and synced between devices.
+Teaching content stays in this repository; Supabase holds only each person's data.
+
+## What you do once (about 10 minutes)
+
+1. supabase.com → sign in → **New project** (Free plan), name `qgz-puzzles`,
+   region **Central EU (Frankfurt)**, choose a database password and keep it safe.
+2. **SQL Editor** → New query → paste `schema.sql` from this folder → **Run**.
+3. **Authentication → Sign In / Providers → Email**: enabled. Leave "Confirm email" on.
+4. **Authentication → URL Configuration**:
+   Site URL `https://queensgambitzurich.ch`, Redirect URLs
+   `https://queensgambitzurich.ch/aufgaben/**` and `https://queensgambitzurich.ch/en/puzzles/**`.
+5. **Project Settings → API**: copy the **Project URL** and the **anon public** key
+   (never the `service_role` key) and send them to Claude, or put them into
+   `data/config.js` → `supabase: { url: "...", anonKey: "..." }`. The account
+   button appears on the puzzle page as soon as they are set.
+
+Optional: Authentication → Emails → edit the "Magic Link" text (EN/DE).
+The free plan sends a few sign-in emails per hour with Supabase's own mail
+service; for more, connect your own SMTP (e.g. the GoDaddy mailbox) under
+Authentication → Emails → SMTP Settings.
+
+## Security
+
+- Row Level Security: each signed-in person reads and writes only their own row;
+  people without an account cannot read the table at all.
+- Only the public anon key is in the website. The service_role key and the
+  database password never go into the repository.
+- Stored per person: email (for the sign-in link) and the learning data
+  (progress, results for Review & Practice, skills, settings). No name, no tracking.
+- "Delete account and data" on the puzzle page removes the login and the data row.
+- Privacy policy: section "Chess puzzles" in /datenschutz/ and /en/privacy/.
+  Children under 16 are asked to create an account only with a parent's consent.
+
+## Free plan limits
+
+500 MB database (one row per person, a few KB each), 50,000 monthly active users,
+a limited number of auth emails per hour. **A free project is paused after one
+week without activity**: open the dashboard and press "Restore" if that happens.
+While paused, the puzzle page keeps working from the browser copy and syncs again later.
+The free plan has no downloadable automatic backups: use the weekly backup below.
+
+## Weekly backup (manual)
+
+On your Mac, once a week:
+
+```sh
+sh tools/supabase/backup.sh
+```
+
+It asks for the connection string (dashboard → **Connect** → Session pooler; it
+contains the database password) and writes to `~/QGZ-Backups/supabase-YYYY-MM-DD/`:
+`schema.sql` (tables, policies, function), `data.sql` (all progress rows) and
+`users.csv` (account ids and emails). Keep the folder on your computer or a private
+drive; never put it in this repository (it is public). Delete backups older than
+3 months (the privacy policy says so).
+
+### Restore
+
+1. In a new or empty project run `schema.sql` from this folder (or the backup's `schema.sql`).
+2. Accounts cannot be copied with their logins: Supabase does not allow inserting
+   into `auth.users` from a dump in a supported way. People sign in again with the
+   same email (a new sign-in link creates the account again).
+3. Restore the data: `psql "<new connection string>" -f data.sql` works directly
+   when the project is the same (same user ids). For a new project, each person's
+   row has a new id: map old to new ids by email with `users.csv`, e.g.
+   `update public.progress set user_id = '<new id>' where user_id = '<old id>';`
+   before the people sign in, or let the browser copies sync up again (they merge,
+   nothing is lost on a device that still has its data).
+4. Settings (URL configuration, email texts) are not in the dump: repeat steps 3-4 above.

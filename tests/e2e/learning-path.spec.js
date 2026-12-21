@@ -1,0 +1,197 @@
+// Learning Path, second stage: new activities, Extra Hard, checkpoints,
+// Review & Practice, skills, and the optional Supabase sync (mocked).
+const { test, expect, BASE, PAGES, openPuzzle } = require("./fixtures");
+const DATA = require("../../data/puzzles.json");
+const byId = Object.fromEntries(DATA.puzzles.map(p => [p.id, p]));
+const store = (page, k) => page.evaluate(key => JSON.parse(localStorage.getItem(key)), k);
+const setPath = (page, v) => page.evaluate(val => localStorage.setItem("qgz-pz-path", JSON.stringify(val)), v);
+
+test("collection: 499 exercises, the agreed levels, checkpoints in every topic", async () => {
+  const lv = [0, 0, 0, 0, 0];
+  DATA.puzzles.forEach(p => lv[p.level]++);
+  expect(DATA.puzzles.length).toBe(499);
+  expect(lv.slice(1)).toEqual([79, 150, 170, 100]);
+  for (const t of DATA.tracks) for (const tp of t.topics) {
+    const n = DATA.puzzles.filter(p => p.track === t.id && p.topic === tp.id && p.checkpoint).length;
+    expect(n, `${t.id}/${tp.id} checkpoint`).toBeGreaterThanOrEqual(1);
+  }
+});
+
+for (const lang of ["en", "de"]) {
+  test(`compare positions: second board, activity tag, solved (${lang})`, async ({ page }) => {
+    await openPuzzle(page, lang, "lp-cmp-square");
+    await expect(page.locator(".pz-compare .qb")).toBeVisible();
+    await expect(page.locator(".pz-activity")).toHaveText(lang === "en" ? "Compare positions" : "Stellungen vergleichen");
+    const ok = byId["lp-cmp-square"].answer.options.find(o => o.ok);
+    await page.locator(`[data-opt="${ok.id}"]`).click();
+    await expect(page.locator(".pz-explain")).toBeVisible();
+  });
+
+  test(`game analysis: solve, then the game continuation (${lang})`, async ({ page }) => {
+    const p = byId["lp-game-reti-finish"];
+    await openPuzzle(page, lang, p.id);
+    await expect(page.locator(".pz-game")).toContainText("Réti");
+    const line = p.answer.lines[0];
+    for (let i = 0; i < line.length; i += 2) {
+      await page.locator(`.pz .qb__sq[data-sq="${line[i].slice(0, 2)}"]`).click();
+      await page.locator(`.pz .qb__sq[data-sq="${line[i].slice(2, 4)}"]`).click();
+      await page.waitForTimeout(800);
+    }
+    await expect(page.locator(".pz-cont")).toBeVisible();
+    await page.locator("[data-cont]").click();
+    await page.waitForTimeout(1500);
+    await expect(page.locator(".pz .qb__sq.is-last")).toHaveCount(2);
+  });
+}
+
+test("Extra Hard: level 4 exercises show four stars and their own level", async ({ page }) => {
+  await page.goto(BASE + PAGES.en + "?mode=path");
+  await page.locator("[data-level]").selectOption("l4");
+  await expect(page.locator(".pzl-unit").first()).toBeVisible();
+  await page.locator(".pzl-unitpanel [data-start]").click();
+  const t = await page.locator(".pz-panel .pz-title").textContent();
+  const p = DATA.puzzles.find(x => x.title.en === t && x.level === 4);
+  expect(p, "an Extra Hard exercise").toBeTruthy();
+  await expect(page.locator(".pz-meta .pz-stars")).toHaveText(/★★★★/);
+});
+
+test("checkpoint: opens after the unit, records the result, retry possible", async ({ page }) => {
+  const unit = DATA.puzzles.filter(p => p.track === "principles" && p.topic === "centre");
+  const done = Object.fromEntries(unit.filter(p => !p.checkpoint).map(p => [p.id, 1]));
+  await page.goto(BASE + PAGES.en);
+  await setPath(page, { done });
+  await page.goto(BASE + PAGES.en + "?mode=path");
+  const cp = page.locator('[data-check="centre"]');
+  await expect(cp).toHaveClass(/is-available/);
+  await cp.locator("button").click();
+  await expect(page.locator(".pzl-runbar")).toContainText("Checkpoint");
+  const checks = unit.filter(p => p.checkpoint);
+  for (let i = 0; i < checks.length; i++) {
+    await page.locator(".pz-act--help").click();
+    while (await page.locator(".pz-act--help").count()) await page.locator(".pz-act--help").click();
+    await page.waitForTimeout(400);
+    if (i < checks.length - 1) await page.locator(".pz-act--next").click();
+  }
+  await expect(page.locator(".pzl-modal__in")).toBeVisible({ timeout: 15000 });
+  await expect(page.locator(".pzl-modal__in")).toContainText("Checkpoint finished");
+  const st = await store(page, "qgz-pz-path");
+  expect(st.checks["principles/centre"].t).toBe(checks.length);
+  // the shown solutions are waiting in Review & Practice
+  await page.locator(".pzl-modal [data-b='0']").click();
+  await expect(page.locator(".pzl-runbar")).toContainText("Checkpoint");
+});
+
+test("Review & Practice: weak exercises and new positions on the same topic", async ({ page }) => {
+  const weak = DATA.puzzles.find(p => p.track === "tactics" && p.topic === "fork" && !p.checkpoint);
+  const now = Date.now();
+  await page.goto(BASE + PAGES.en);
+  await setPath(page, { done: {}, stats: { [weak.id]: { tries: 1, alone: 0, help: 0, shown: 1, box: 0, sum: 0, v: 0, last: now, due: now } } });
+  await page.goto(BASE + PAGES.en + "?mode=path");
+  const btn = page.locator("[data-review]");
+  await expect(btn).toBeEnabled();
+  await expect(btn).toContainText("recommended");
+  await expect(btn).toContainText("Forks");
+  await btn.click();
+  await expect(page.locator(".pzl-runbar")).toContainText("Review & Practice");
+  await expect(page.locator(".pz-panel .pz-title")).toHaveText(weak.title.en);
+  await page.locator(".pz-act--next").click();
+  const second = await page.locator(".pz-panel .pz-title").textContent();
+  const p2 = DATA.puzzles.find(p => p.title.en === second && p.topic === "fork");
+  expect(p2, "a new fork position follows").toBeTruthy();
+  expect(p2.id).not.toBe(weak.id);
+});
+
+test("skills: shown from 5 exercises, 'not enough data' before (German)", async ({ page }) => {
+  const tac = DATA.puzzles.filter(p => p.track === "tactics" && p.topic === "fork").slice(0, 5);
+  const stats = Object.fromEntries(tac.map((p, i) => [p.id, { tries: 1, alone: i < 3 ? 1 : 0, help: i < 3 ? 0 : 1, shown: 0, box: 1, sum: i < 3 ? 1 : 0.6, v: 1, last: 1, due: 1 }]));
+  await page.goto(BASE + PAGES.de);
+  await setPath(page, { done: {}, stats });
+  await page.goto(BASE + PAGES.de + "?mode=path");
+  const rows = page.locator(".pzl-skill");
+  await expect(rows).toHaveCount(6);
+  await expect(rows.nth(1)).toContainText("Taktisches Gespür");
+  await expect(rows.nth(1).locator(".pzl-skill__v")).toHaveText(/^\d+$/);
+  await expect(rows.nth(0).locator(".pzl-skill__none")).toHaveText("noch zu wenige Daten");
+  // completion is separate from skills
+  await expect(page.locator(".pzl-track").nth(2).locator(".pzl-track__pct")).toHaveText("0%");
+});
+
+/* ---------------- Supabase sync, with a mocked Supabase ---------------- */
+const SB = "https://qgz-test.supabase.co";
+async function withSupabase(page, db) {
+  await page.route("**/data/config.js*", async route => {
+    const body = require("fs").readFileSync(require("path").join(__dirname, "../../data/config.js"), "utf8").replace("supabase: { url: null, anonKey: null }", `supabase: { url: "${SB}", anonKey: "anon-test" }`);
+    await route.fulfill({ status: 200, body, contentType: "text/javascript" });
+  });
+  await page.route(SB + "/**", async route => {
+    const r = route.request(), u = new URL(r.url());
+    db.calls.push(r.method() + " " + u.pathname);
+    if (db.down) return route.fulfill({ status: 503, body: "" });
+    const auth = r.headers().authorization || "";
+    if (u.pathname === "/auth/v1/otp") return route.fulfill({ status: 200, body: "{}", contentType: "application/json" });
+    if (u.pathname === "/auth/v1/user") return route.fulfill({ status: 200, body: JSON.stringify({ id: "u1", email: "ada@example.org" }), contentType: "application/json" });
+    if (u.pathname === "/rest/v1/rpc/delete_my_account") { db.deleted = true; db.row = null; return route.fulfill({ status: 204, body: "" }); }
+    if (u.pathname === "/rest/v1/progress") {
+      expect(auth).toBe("Bearer tok-1");                                   // only with the user's token
+      if (r.method() === "GET") return route.fulfill({ status: 200, body: JSON.stringify(db.row ? [db.row] : []), contentType: "application/json" });
+      db.row = { data: JSON.parse(r.postData()).data, updated_at: new Date().toISOString() };
+      db.upserts++;
+      return route.fulfill({ status: 201, body: "" });
+    }
+    return route.fulfill({ status: 404, body: "" });
+  });
+}
+
+test("account: sign-in link, merge local and remote progress, delete account", async ({ page }) => {
+  const db = { calls: [], upserts: 0, row: { data: { "qgz-pz-path": { done: { "centre-squares": 1 }, stats: {}, _t: 5 } } } };
+  await withSupabase(page, db);
+  await page.goto(BASE + PAGES.en);
+  await setPath(page, { done: { "dev-knights-first": 1 }, stats: {}, _t: 10 });
+  await page.reload();
+  await page.locator(".pzx-acc__btn").click();
+  await expect(page.locator(".pzx-acc__pop")).toContainText("Account (optional)");
+  await page.locator(".pzx-acc__form input").fill("ada@example.org");
+  await page.locator(".pzx-acc__form button").click();
+  await expect(page.locator(".pzx-acc__msg")).toContainText("Check your inbox");
+  expect(db.calls).toContain("POST /auth/v1/otp");
+  // the link brings the person back with a session in the address
+  await page.goto(BASE + PAGES.en + "?mode=path#access_token=tok-1&refresh_token=r-1&expires_in=3600&token_type=bearer");
+  await expect.poll(() => db.upserts).toBeGreaterThan(0);
+  const local = await store(page, "qgz-pz-path");
+  expect(Object.keys(local.done).sort()).toEqual(["centre-squares", "dev-knights-first"]);   // merged, nothing lost
+  expect(Object.keys(db.row.data["qgz-pz-path"].done).sort()).toEqual(["centre-squares", "dev-knights-first"]);
+  expect(page.url()).not.toContain("access_token");
+  // delete account and data
+  page.once("dialog", d => d.accept());
+  await page.locator(".pzx-acc__btn").click();
+  await page.locator("[data-del]").click();
+  await expect.poll(() => db.deleted).toBe(true);
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("qgz-pz-session"))).toBeNull();
+  expect((await store(page, "qgz-pz-path")).done["dev-knights-first"]).toBe(1);   // the browser copy stays
+});
+
+test("account: Supabase unavailable, the page keeps working from the browser", async ({ browser }) => {
+  // own page: the failed requests to Supabase are expected (the browser logs them)
+  const ctx = await browser.newContext();
+  await require("../helpers").serveRepo(ctx);
+  const page = await ctx.newPage();
+  const pageErrors = [];
+  page.on("pageerror", e => pageErrors.push(e.message));
+  const db = { calls: [], upserts: 0, down: true };
+  await withSupabase(page, db);
+  await page.goto(BASE + PAGES.en);
+  await page.evaluate(() => localStorage.setItem("qgz-pz-session", JSON.stringify({ access_token: "tok-1", refresh_token: "r", expires_at: Date.now() / 1000 + 3600, email: "a@b.c", user: "u1" })));
+  await page.goto(BASE + PAGES.en + "?mode=path");
+  await expect(page.locator(".pzl-unit").first()).toBeVisible();
+  await page.locator(".pzl-unitpanel [data-start]").click();
+  await expect(page.locator(".pz-panel .pz-title")).toBeVisible();
+  expect(db.calls.length).toBeGreaterThan(0);
+  expect(pageErrors).toEqual([]);
+  await ctx.close();
+});
+
+test("no account button while Supabase is not configured", async ({ page }) => {
+  await page.goto(BASE + PAGES.en);
+  await expect(page.locator(".pzx-mode")).toHaveCount(3);
+  await expect(page.locator(".pzx-acc__btn")).toHaveCount(0);
+});
