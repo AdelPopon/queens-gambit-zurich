@@ -25,9 +25,13 @@
  *         dates) and the price rules. ?course=<id> → that course only.
  *         Never personal data.
  *
- * Two bookings, always from the next lesson on:
- *   next5  the next 5 lessons, CHF 27 per lesson;
- *   year   all lessons until the end of the school year, −10%.
+ * Bookings, always from the next lesson on:
+ *   block1 / block2  the remaining lessons of one block, CHF 27 per lesson.
+ *          The semester is split into two blocks at the longest break between
+ *          lessons of at least BLOCK_GAP_DAYS days (the spring holidays).
+ *          Offered while lessons of both blocks are left;
+ *   year   all remaining lessons of the semester, −10%;
+ *   next5  the next 5 lessons (older booking, still accepted).
  * −5% for the second and each further child of the same family. The same
  * rules as the parent price calculator (js/kids-parents.js).
  * The functions in "Pricing" below are a copy of js/kids-parents.js; the
@@ -47,7 +51,8 @@ var SETTINGS = {
   REPLY_TO: 'kids@queensgambitzurich.ch',
   ADMIN_EMAIL: 'kids@queensgambitzurich.ch',
   SENDER_NAME: 'QGZ Kids',
-  SHORT_LESSONS: 5,           // "next 5 lessons" booking (offered while more than 5 lessons are left)
+  SHORT_LESSONS: 5,           // "next 5 lessons" booking (older booking, still accepted)
+  BLOCK_GAP_DAYS: 14,         // a break of at least this many days between lessons splits the two blocks
   MAX_CHILDREN: 5,            // children in one registration
   LESSON_REMINDER_DAYS: 2,    // reminder to parents before their first lesson
   RETENTION_MONTHS: 3,        // registrations of a course are deleted this long after its last lesson
@@ -88,7 +93,22 @@ var START_COURSES = [
 var AGES = [5, 12];
 var STATUS = { confirmed: 'Confirmed', waitlist: 'Waiting list', cancelled: 'Cancelled' };
 var PAYMENT = ['Open', 'Paid', 'Refunded'];
-var PLAN = { year: 'Until the end of the school year', next5: 'Next 5 lessons' };
+var PLAN = { year: 'Whole semester', block1: 'Block 1', block2: 'Block 2', next5: 'Next 5 lessons' };
+
+// The course dates split into two blocks at the longest break (≥ BLOCK_GAP_DAYS),
+// then only the lessons from `today` on. [] when there are not two blocks left.
+function blocks_(dates, today) {
+  var day = function (d) { return Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 864e5; };
+  var cut = -1, best = 0;
+  for (var i = 1; i < dates.length; i++) {
+    var gap = day(dates[i]) - day(dates[i - 1]);
+    if (gap >= SETTINGS.BLOCK_GAP_DAYS && gap > best) { best = gap; cut = i; }
+  }
+  if (cut < 0) return [];
+  var up = function (d) { return d >= today; };
+  var a = dates.slice(0, cut).filter(up), b = dates.slice(cut).filter(up);
+  return a.length && b.length ? [a, b] : [];
+}
 
 var HEADERS = ['Registration ID', 'Family ID', 'Registration Date', 'Course ID', 'School',
   'Child First Name', 'Child Last Name', 'Age',
@@ -214,7 +234,7 @@ function doGet(e) {
       var upcoming = c.dates.filter(function (d) { return d >= today; });
       return { id: c.id, school: c.school, time: c.time, room: c.room, language: c.lang,
         open: c.open && upcoming.length > 0, lessons: upcoming, totalLessons: c.dates.length,
-        shortLessons: SETTINGS.SHORT_LESSONS, publishPrices: c.publish,
+        shortLessons: SETTINGS.SHORT_LESSONS, blocks: blocks_(c.dates, today), publishPrices: c.publish,
         full: c.max !== null && countConfirmed_(rows, col, c.id) >= c.max };     // no numbers: privacy
     };
     var pricing = { currency: 'CHF', perLesson: 27, yearDiscount: 10, siblingDiscount: 5 };
@@ -252,7 +272,7 @@ function validate_(x, courses) {
     parentFirst: clean(x.parentFirst, 60), parentLast: clean(x.parentLast, 60),
     email: clean(x.email, 254), phone: clean(x.phone, 30),
     lang: x.lang === 'de' ? 'de' : 'en',
-    plan: x.plan === 'year' ? 'year' : x.plan === 'next5' ? 'next5' : '',
+    plan: ['year', 'block1', 'block2', 'next5'].indexOf(x.plan) >= 0 ? x.plan : '',
     expectedTotal: x.expectedTotal === undefined || x.expectedTotal === null || x.expectedTotal === '' ? null : Number(x.expectedTotal)
   };
   if (!named(v.parentFirst)) return { ok: false, code: 'invalid', field: 'parentFirst' };
@@ -277,13 +297,15 @@ function validate_(x, courses) {
     v.children.push(child);
   }
 
-  // Lessons: always from the next lesson on. Either all lessons until the end
-  // of the school year (discount) or the next SHORT_LESSONS lessons, offered
-  // only while more than that are left.
+  // Lessons: always from the next lesson on. All remaining lessons of the
+  // semester (discount), the remaining lessons of block 1 or block 2 (while
+  // both blocks have lessons left) or, older booking, the next SHORT_LESSONS.
   var today = today_();
   var remaining = course.dates.filter(function (d) { return d >= today; });
   if (!remaining.length) return { ok: false, code: 'closed' };
+  var bl = blocks_(course.dates, today);
   if (v.plan === 'year') v.lessons = remaining;
+  else if ((v.plan === 'block1' || v.plan === 'block2') && bl.length) v.lessons = bl[v.plan === 'block1' ? 0 : 1];
   else if (v.plan === 'next5' && remaining.length > SETTINGS.SHORT_LESSONS) v.lessons = remaining.slice(0, SETTINGS.SHORT_LESSONS);
   else return { ok: false, code: 'invalid', field: 'plan' };
   return { ok: true, value: v };
@@ -478,7 +500,7 @@ var MAIL_TEXT = {
       waitlist: 'Thank you for your interest in the Kids Chess course at {school}. The course is currently full, so we have put {children} on the waiting list. We will contact you as soon as a place becomes available.'
     },
     children: 'Children', child: 'Child', course: 'Course', when: 'When', where: 'Where', lessons: 'Lessons',
-    first: 'First lesson', plan: { year: 'Until the end of the school year: {n} lessons (10% discount)', next5: 'The next {n} lessons' },
+    first: 'First lesson', plan: { year: 'Whole semester: {n} lessons (10% discount)', block1: 'Block 1: {n} lessons', block2: 'Block 2: {n} lessons', next5: 'The next {n} lessons' },
     dates: 'Dates', total: 'Total', perChild: '{child}: {n} × {per} = {total}', sibling: ' (sibling discount 5%)',
     extraSibling: 'The sibling discount also applies because a brother or sister is already registered for this course.',
     reference: 'Reference', ageN: '{n} years', language: 'The lessons are taught in English.',
@@ -502,7 +524,7 @@ var MAIL_TEXT = {
       waitlist: 'Vielen Dank für Ihr Interesse am Kids-Chess-Kurs an der {school}. Der Kurs ist zurzeit ausgebucht. Wir haben {children} deshalb auf die Warteliste gesetzt und melden uns, sobald ein Platz frei wird.'
     },
     children: 'Kinder', child: 'Kind', course: 'Kurs', when: 'Wann', where: 'Wo', lessons: 'Lektionen',
-    first: 'Erste Lektion', plan: { year: 'Bis Ende Schuljahr: {n} Lektionen (10 % Rabatt)', next5: 'Die nächsten {n} Lektionen' },
+    first: 'Erste Lektion', plan: { year: 'Ganzes Semester: {n} Lektionen (10 % Rabatt)', block1: 'Block 1: {n} Lektionen', block2: 'Block 2: {n} Lektionen', next5: 'Die nächsten {n} Lektionen' },
     dates: 'Termine', total: 'Total', perChild: '{child}: {n} × {per} = {total}', sibling: ' (Geschwisterrabatt 5 %)',
     extraSibling: 'Der Geschwisterrabatt gilt auch, weil bereits ein Geschwister für diesen Kurs angemeldet ist.',
     reference: 'Referenz', ageN: '{n} Jahre', language: 'Der Unterricht findet auf Englisch statt.',
