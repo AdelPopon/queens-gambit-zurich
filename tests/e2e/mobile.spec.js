@@ -93,7 +93,7 @@ for (const lang of ["en", "de"]) {
 
 // Phones: puzzle controls without boxes (no border, no filled background),
 // touch areas of at least 44px, and no extra height; desktop keeps the boxes.
-const CONTROLS = [".pz-gear", ".pz-act--prev", ".pz-act--next", ".pz-act--help"];
+const CONTROLS = [".pz-act--prev", ".pz-act--next", ".pz-act--help"];   // the Learning Path settings are in the top bar now
 const look = (page, sel) => page.locator(sel).first().evaluate(e => {
   const cs = getComputedStyle(e), r = e.getBoundingClientRect();
   const bw = ["Top", "Right", "Bottom", "Left"].map(s => parseFloat(cs["border" + s + "Width"]) * (cs["border" + s + "Style"] === "none" ? 0 : 1));
