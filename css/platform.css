@@ -852,3 +852,16 @@ html[data-pz-theme="dark"] .pz--path .pz-why.is-done { background: transparent; 
     margin-top: .5rem;
   }
 }
+/* Account: Log in / Sign up */
+.pzx-acc__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border-radius: 999px; border: 1px solid var(--x-border-2); background: var(--x-surface-2); }
+.pzx-acc__tabs button { min-height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--x-muted); font: 700 .9rem/1 var(--font-body); cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.pzx-acc__tabs button:hover { color: var(--x-text); }
+.pzx-acc__tabs button[aria-checked="true"] { background: var(--x-sel-bg); color: var(--x-sel-text); }
+html[data-pz-theme="dark"] .pzx-acc__tabs button[aria-checked="true"] { box-shadow: 0 0 14px rgba(20, 121, 255, .45); }
+.pzx-acc__lead { font-weight: 600; }
+.pzx-acc__msg:empty { display: none; }
+.pzx-acc__msg strong.pzx-acc__ok { display: block; margin-bottom: .2rem; color: var(--x-text); font-size: .95rem; }
+.pzx-acc__msg:has(.pzx-acc__ok) { padding: .7rem .8rem; border-radius: 12px; border: 1px solid var(--x-lime); background: rgba(198, 245, 0, .12); color: var(--x-text); font-weight: 500; }
+html[data-pz-theme="dark"] .pzx-acc__msg:has(.pzx-acc__ok) { background: rgba(198, 245, 0, .08); }
+/* open panels (account, install steps) stay above the footer on phones */
+.pzp:has(.pzx-acc__pop:not([hidden])), .pzp:has(.pz-install__tip:not([hidden])) { position: relative; z-index: 90; }
