@@ -458,7 +458,7 @@
     this.puzzle = p;
     this.s = P.start(p);
     this.qShown = 0; this.hShown = 0; this.answersShown = {};
-    this.whyDone = false; this.whyPicked = []; this.explainForced = false; this.reported = false; this.pendingFeedback = null;
+    this.whyDone = false; this.whyPicked = []; this.explainForced = false; this.reported = false; this.pendingFeedback = null; this.pendingComplete = null;
     this.scrollKey = null;
     this.feedback = null; this.revealed = false; this.revealedMove = false; this.selected = null;
     this.board.setOrientation(this.s.player);
@@ -698,7 +698,7 @@
       if (mv) { this.revealedMove = true; this.playMove(mv, true); }
       return;
     }
-    if (a === "s") { this.revealed = true; this.explainForced = true; this.render(); this.showSolutionMarks(); }
+    if (a === "s") { this.revealed = true; this.explainForced = true; if (this.pendingComplete) { var pc = this.pendingComplete; this.pendingComplete = null; this.pendingFeedback = null; pc(); } this.render(); this.showSolutionMarks(); }
   };
 
   App.prototype.showHintMarks = function () {
@@ -871,10 +871,15 @@
       hints: this.hShown || 0, questions: this.qShown || 0 });
   };
   App.prototype.finish = function (byTeacher) {
-    var shown = byTeacher || this.revealed || this.revealedMove;
-    this.report(!shown);
-    if (!shown) this.solvedIds[this.puzzle.id] = true;
-    if (!shown && this.opts.onSolved) { var id = this.puzzle.id, cb = this.opts.onSolved; setTimeout(function () { cb(id); }, 0); }
+    var shown = byTeacher || this.revealed || this.revealedMove, self = this;
+    var complete = function () {
+      self.report(!shown);
+      if (!shown) self.solvedIds[self.puzzle.id] = true;
+      if (!shown && self.opts.onSolved) { var id = self.puzzle.id, cb = self.opts.onSolved; setTimeout(function () { cb(id); }, 0); }
+    };
+    // Learning Path: the exercise counts as completed once the follow-up question is answered
+    if (!shown && this.opts.platform === "path" && this.puzzle.answer.whyBest && !this.whyDone && !this.explainForced) this.pendingComplete = complete;
+    else complete();
     this.feedback = { kind: "ok", text: shown ? this.t.shown : (this.s.mistakes === 0 && !this.hShown && !this.s.goodTried ? this.t.solvedFirst : this.t.solved) };
     // with a follow-up question, the final message waits until it is answered
     if (!shown && this.opts.platform === "path" && this.puzzle.answer.whyBest && !this.whyDone && !this.explainForced) {
@@ -1044,6 +1049,7 @@
     if (o.ok) {
       this.whyDone = true;
       if (this.pendingFeedback) { this.feedback = this.pendingFeedback; this.pendingFeedback = null; }
+      if (this.pendingComplete) { var done = this.pendingComplete; this.pendingComplete = null; done(); }
     }
     this.render();
   };
