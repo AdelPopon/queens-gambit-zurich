@@ -154,7 +154,14 @@
         return api("/rest/v1/progress?select=data,updated_at&user_id=eq." + encodeURIComponent(s.user));
       }).then(function (rows) {
         var remote = (rows && rows[0] && rows[0].data) || {};
-        var merged = merge(snapshot(), remote);
+        var local = snapshot();
+        // first sync on this device (e.g. a phone, after signing in with the same email):
+        // the saved account data wins over the fresh copy of this browser; solved
+        // exercises and results of both are still joined
+        if (!ls(SYNCED) && rows && rows[0]) Object.keys(local).forEach(function (k) {
+          if (local[k] && typeof local[k] === "object") { local[k] = JSON.parse(JSON.stringify(local[k])); local[k]._t = 0; }
+        });
+        var merged = merge(local, remote);
         apply(merged);
         return api("/rest/v1/progress?on_conflict=user_id", {
           method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" },

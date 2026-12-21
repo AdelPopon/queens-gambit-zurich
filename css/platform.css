@@ -818,3 +818,19 @@ html[data-pz-theme="dark"] .pz--path .pz-why.is-done { background: transparent; 
   .pzx-theme__opt { width: 30px; height: 30px; }
   .pzx-acc__btn, .pzx-bar .pzx-iconbtn { width: 36px; height: 36px; }
 }
+/* Account panel on phones: full width under the top bar, scrolls inside, never cut off */
+@media (max-width: 719px) {
+  .pzx-acc { position: static; }
+  .pzx-acc__pop {
+    position: fixed; left: .75rem; right: .75rem; top: calc(env(safe-area-inset-top, 0px) + 4.5rem); width: auto; max-width: none;
+    max-height: calc(100dvh - 6rem); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; z-index: 80;
+  }
+  .pzx-acc__form input { font-size: 16px; }   /* no automatic zoom on iPhone */
+}
+.pzx-back { white-space: nowrap; flex: 0 0 auto; }
+/* Settings button on phones, light theme: electric blue with a white icon (dark theme unchanged) */
+@media (max-width: 899px) {
+  html:not([data-pz-theme="dark"]) .pzt-gear,
+  html:not([data-pz-theme="dark"]) .pzt-gear:hover,
+  html:not([data-pz-theme="dark"]) .pzt-gear[aria-expanded="true"] { background: var(--x-electric); color: #fff; border-color: var(--x-lime); box-shadow: 0 0 12px var(--x-lime-glow); }
+}
