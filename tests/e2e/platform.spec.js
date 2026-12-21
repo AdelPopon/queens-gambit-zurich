@@ -113,18 +113,18 @@ test("Puzzles: difficulty filter, no repeat within a cycle, new cycle afterwards
 test("Puzzles: settings are applied and saved", async ({ page }) => {
   await page.goto(BASE + PAGES.de + "?mode=puzzles");
   await page.locator(".pzt .qb").waitFor();
-  await page.locator("[data-gear]").click();
-  await expect(page.locator(".pzt-pop")).toBeVisible();
-  await page.locator('.pzt-pop [data-set="mission"]').uncheck();
+  await page.locator("[data-setbtn]").click();
+  await expect(page.locator(".pzx-setpop")).toBeVisible();
+  await page.locator('.pzx-setpop [data-set="mission"]').uncheck();
   await expect(page.locator("[data-mission]")).toBeHidden();
   await expect(page.locator(".pzt-feedback")).toHaveText("Finde den besten Zug.");
-  await page.locator('.pzt-pop [data-set="mission"]').check();
+  await page.locator('.pzx-setpop [data-set="mission"]').check();
   await expect(page.locator("[data-mission]")).toBeVisible();
   await expect(page.locator("[data-mission]")).toHaveText(/Schachmatt|Material gewinnen|Bester Zug|Verteidigung/);
-  await page.locator('.pzt-pop [data-set="coords"]').uncheck();
+  await page.locator('.pzx-setpop [data-set="coords"]').uncheck();
   await expect(page.locator(".pzt .qb")).toHaveClass(/qb--nocoords/);
-  await page.locator('.pzt-pop [data-seg="anim"][data-val="off"]').click();
-  await page.locator('.pzt-pop [data-set="whiteBottom"]').check();
+  await page.locator('.pzx-setpop [data-seg="anim"][data-val="off"]').click();
+  await page.locator('.pzx-setpop [data-set="whiteBottom"]').check();
   const s = await store(page, "qgz-pz-settings");
   expect(s).toMatchObject({ mission: true, coords: false, anim: "off", whiteBottom: true });
   await page.reload();
@@ -209,12 +209,16 @@ test("theme: Light / Dark / System, saved, same in every mode, no reset", async 
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto(BASE + PAGES.en);
   await expect(page.locator("html")).toHaveAttribute("data-pz-theme", "dark");   // System default
+  await page.locator("[data-setbtn]").click();
   await page.locator('[data-theme="light"]').click();
+  await page.locator("[data-setclose]").click();
   await expect(page.locator("html")).toHaveAttribute("data-pz-theme", "light");
   await page.locator(".pzx-mode").first().click();
   await page.locator(".pzt .qb").waitFor();
   const before = (await store(page, "qgz-pz-training")).current.id;
+  await page.locator("[data-setbtn]").click();
   await page.locator('[data-theme="dark"]').click();
+  await page.locator("[data-setclose]").click();
   await expect(page.locator("html")).toHaveAttribute("data-pz-theme", "dark");
   expect((await store(page, "qgz-pz-training")).current.id).toBe(before);
   await page.reload();
@@ -223,7 +227,9 @@ test("theme: Light / Dark / System, saved, same in every mode, no reset", async 
   await page.locator(".pzx-mode").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("data-pz-theme", "dark");
   await page.emulateMedia({ colorScheme: "light" });
+  await page.locator("[data-setbtn]").click();
   await page.locator('[data-theme="system"]').click();
+  await page.locator("[data-setclose]").click();
   await expect(page.locator("html")).toHaveAttribute("data-pz-theme", "light");
 });
 
@@ -265,8 +271,8 @@ for (const theme of ["light", "dark"]) for (const [w, h] of SIZES) for (const mo
 test("Puzzles: the mission stays off when it was switched off", async ({ page }) => {
   await page.goto(BASE + PAGES.en + "?mode=puzzles");
   await page.locator(".pzt .qb").waitFor();
-  await page.locator("[data-gear]").click();
-  await page.locator('.pzt-pop [data-set="mission"]').uncheck();
+  await page.locator("[data-setbtn]").click();
+  await page.locator('.pzx-setpop [data-set="mission"]').uncheck();
   await page.reload();
   await page.locator(".pzt .qb").waitFor();
   await expect(page.locator("[data-mission]")).toBeHidden();
@@ -320,8 +326,7 @@ test("Puzzles: report a puzzle (sent to Supabase, no puzzle ID on screen)", asyn
   await page.goto(BASE + PAGES.en + "?mode=puzzles");
   await page.locator(".pzt .qb").waitFor();
   const id = (await store(page, "qgz-pz-training")).current.id;
-  await page.locator("[data-gear]").click();
-  await page.locator(".pzt-pop [data-report]").click();
+  await page.locator("[data-flag]").click();
   await expect(page.locator(".pzt-report")).toBeVisible();
   await expect(page.locator(".pzt-report")).not.toContainText(id);
   await page.locator(".pzt-report textarea").fill("The solution looks wrong.");
@@ -335,9 +340,8 @@ test("Puzzles: report a puzzle (sent to Supabase, no puzzle ID on screen)", asyn
   expect(sent[0].body.solution).toBe(byId[id].moves.join(" "));
   expect(sent[0].body.kind).toBe(byId[id].goal);
   // a second report of the same puzzle is not sent again
-  await page.locator(".pzt-pop [data-close]").click();
-  await page.locator("[data-gear]").click();
-  await page.locator(".pzt-pop [data-report]").click();
+  await page.locator("[data-rclose]").click();
+  await page.locator("[data-flag]").click();
   await page.waitForTimeout(1600);
   await page.locator(".pzt-report [data-rs]").click();
   await expect(page.locator(".pzt-report__msg")).toContainText("already reported");

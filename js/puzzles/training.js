@@ -168,7 +168,7 @@
       '<div class="pzt-seg" role="group" aria-label="' + E(t.difficulty) + '">' + lv + "</div>" +
       '<label class="pzt-levelsel"><span class="pzx-vh">' + E(t.difficulty) + '</span><select data-levelsel>' +
       LEVELS.map(function (k) { return '<option value="' + k + '">' + E(t.levels[k]) + "</option>"; }).join("") + "</select></label>" +
-      '<button type="button" class="pzx-iconbtn pzt-gear" data-gear aria-expanded="false" aria-label="' + E(t.settings) + '" title="' + E(t.settings) + '">' + ico("gear") + "</button>" +
+      '<button type="button" class="pzx-iconbtn pzt-flag" data-flag aria-expanded="false" aria-label="' + E(t.report) + '" title="' + E(t.report) + '">' + ico("flag") + "</button>" +
       "</div>" +
       '<div class="pzt-boardcol"><div class="pzt-board" data-board></div></div>' +
       '<div class="pzt-side">' +
@@ -196,7 +196,9 @@
       '<button type="button" class="pzt-btn pzt-ex__back" data-ex-act="back">' + ico("next") + "<span>" + E(t.exBack) + "</span></button>" +
       "</div>" +
       "</div>" +
-      '<div class="pzt-pop" data-pop role="dialog" aria-label="' + E(t.settings) + '" hidden></div>' +
+      '<div class="pzt-pop pzt-reportpop" data-reportpop role="dialog" aria-label="' + E(t.report) + '" hidden>' +
+      '<div class="pzt-pop__head"><strong>' + E(t.report) + '</strong><button type="button" class="pzx-iconbtn" data-rclose aria-label="' + E(t.close) + '">✕</button></div>' +
+      '<div class="pzt-report" data-reportbox></div></div>' +
       "</div>";
     this.root = this.box.querySelector(".pzt");
     this.boardEl = this.box.querySelector("[data-board]");
@@ -245,35 +247,36 @@
   /* ---------------- Settings ---------------- */
   Training.prototype.buildSettings = function () {
     var self = this, t = this.t.s, E = this.Z.esc, s = this.Z.Settings.all();
-    var pop = this.box.querySelector("[data-pop]"), gear = this.box.querySelector("[data-gear]");
+    var sec = document.createElement("div");
+    sec.className = "pzt-setrows";
     function sw(k) { return '<label class="pzt-row"><span>' + E(t[k]) + '</span><input type="checkbox" class="pzx-switch" data-set="' + k + '"' + (s[k] ? " checked" : "") + "></label>"; }
     function seg(k, opts) {
       return '<div class="pzt-row pzt-row--seg"><span>' + E(t[k]) + '</span><div class="pzt-mini" role="radiogroup" aria-label="' + E(t[k]) + '">' +
         opts.map(function (o) { return '<button type="button" role="radio" data-seg="' + k + '" data-val="' + o + '" aria-checked="' + (s[k] === o) + '">' + E(t[o]) + "</button>"; }).join("") + "</div></div>";
     }
     function range(k, min, max, step) { return '<label class="pzt-row pzt-row--range"><span>' + E(t[k]) + '</span><input type="range" min="' + min + '" max="' + max + '" step="' + step + '" data-set="' + k + '" value="' + s[k] + '"></label>'; }
-    pop.innerHTML = '<div class="pzt-pop__head"><strong>' + E(this.t.settings) + '</strong><button type="button" class="pzx-iconbtn" data-close aria-label="' + E(this.t.close) + '">✕</button></div>' +
-      sw("mission") + sw("legal") + sw("lastMove") + sw("coords") + seg("anim", ["off", "fast", "normal"]) + seg("method", ["drag", "click", "both"]) +
-      sw("whiteBottom") + sw("sound") + range("opacity", 0.2, 1, 0.05) + range("width", 0.06, 0.22, 0.01) +
-      '<button type="button" class="pzt-report-btn" data-report>' + ico("flag") + "<span>" + E(this.t.report) + "</span></button>" +
-      '<div class="pzt-report" data-reportbox hidden></div>';
-    pop.querySelector("[data-report]").addEventListener("click", function () { self.openReport(); });
-    function close() { pop.hidden = true; gear.setAttribute("aria-expanded", "false"); self.closeReport(); }
-    gear.addEventListener("click", function (e) { e.stopPropagation(); if (!pop.hidden) return close(); pop.hidden = false; gear.setAttribute("aria-expanded", "true"); });
-    pop.querySelector("[data-close]").addEventListener("click", close);
-    document.addEventListener("click", function (e) { if (!pop.hidden && e.target.isConnected && !pop.contains(e.target) && e.target !== gear) close(); });
-    pop.addEventListener("keydown", function (e) { if (e.key === "Escape") { close(); gear.focus(); } });
-    pop.addEventListener("input", function (e) {
+    sec.innerHTML = sw("mission") + sw("legal") + sw("lastMove") + sw("coords") + seg("anim", ["off", "fast", "normal"]) + seg("method", ["drag", "click", "both"]) +
+      sw("whiteBottom") + sw("sound") + range("opacity", 0.2, 1, 0.05) + range("width", 0.06, 0.22, 0.01);
+    sec.addEventListener("input", function (e) {
       var k = e.target.dataset.set;
       if (!k) return;
       self.Z.Settings.set(k, e.target.type === "checkbox" ? e.target.checked : +e.target.value);
     });
-    [].forEach.call(pop.querySelectorAll("[data-seg]"), function (b) {
+    [].forEach.call(sec.querySelectorAll("[data-seg]"), function (b) {
       b.addEventListener("click", function () {
-        [].forEach.call(pop.querySelectorAll('[data-seg="' + b.dataset.seg + '"]'), function (x) { x.setAttribute("aria-checked", x === b ? "true" : "false"); });
+        [].forEach.call(sec.querySelectorAll('[data-seg="' + b.dataset.seg + '"]'), function (x) { x.setAttribute("aria-checked", x === b ? "true" : "false"); });
         self.Z.Settings.set(b.dataset.seg, b.dataset.val);
       });
     });
+    if (this.ctx.platform && this.ctx.platform.addSettings) this.ctx.platform.addSettings("puzzles", sec);
+    // Report puzzle: flag button next to the difficulty
+    var pop = this.box.querySelector("[data-reportpop]"), flag = this.box.querySelector("[data-flag]");
+    function close() { pop.hidden = true; flag.setAttribute("aria-expanded", "false"); self.closeReport(); }
+    this.closeReportPop = close;
+    flag.addEventListener("click", function (e) { e.stopPropagation(); if (!pop.hidden) return close(); pop.hidden = false; flag.setAttribute("aria-expanded", "true"); self.openReport(); });
+    pop.querySelector("[data-rclose]").addEventListener("click", close);
+    document.addEventListener("click", function (e) { if (!pop.hidden && e.target.isConnected && !pop.contains(e.target) && !flag.contains(e.target)) close(); });
+    pop.addEventListener("keydown", function (e) { if (e.key === "Escape") { close(); flag.focus(); } });
   };
 
   Training.prototype.applySettings = function () {
@@ -708,8 +711,6 @@
   Training.prototype.openReport = function () {
     var self = this, t = this.t, E = this.Z.esc, box = this.box.querySelector("[data-reportbox]");
     if (!this.p) return;
-    box.hidden = false;
-    this.box.querySelector("[data-report]").hidden = true;
     box.innerHTML = '<p class="pzt-report__intro">' + E(t.reportIntro) + "</p>" +
       '<label class="pzt-report__lbl"><span>' + E(t.reportComment) + '</span><textarea maxlength="500" rows="3" data-rc></textarea></label>' +
       '<input type="text" class="pzt-report__hp" tabindex="-1" autocomplete="off" aria-hidden="true" data-hp>' +
@@ -717,15 +718,13 @@
       '<button type="button" class="pzx-linkbtn" data-rx>' + E(t.cancel) + "</button></div>" +
       '<p class="pzt-report__msg" role="status" aria-live="polite" data-rm></p>';
     var opened = Date.now();
-    box.querySelector("[data-rx]").addEventListener("click", function () { self.closeReport(); });
+    box.querySelector("[data-rx]").addEventListener("click", function () { if (self.closeReportPop) self.closeReportPop(); });
     box.querySelector("[data-rs]").addEventListener("click", function () { self.sendReport(opened); });
     box.querySelector("[data-rc]").focus();
   };
   Training.prototype.closeReport = function () {
     var box = this.box.querySelector("[data-reportbox]");
-    if (!box) return;
-    box.hidden = true; box.innerHTML = "";
-    this.box.querySelector("[data-report]").hidden = false;
+    if (box) box.innerHTML = "";
   };
   Training.prototype.reportData = function (comment) {
     var p = this.p, ps = this.ps;
