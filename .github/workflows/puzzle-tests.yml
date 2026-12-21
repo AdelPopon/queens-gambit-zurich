@@ -1,13 +1,27 @@
 # Automatic tests for the puzzle section: data and chess checks, every
 # exercise played in a headless browser (EN and DE), settings, web app files,
-# class mode, and layouts (desktop, tablet, phone). Runs on every push and
-# pull request; nothing is deployed from here.
+# class mode, and layouts (desktop, tablet, phone). Runs once per pull
+# request, and only when puzzle files change; by hand from the Actions tab
+# (Run workflow) at any time. Nothing is deployed from here.
 name: Puzzle tests
 
 on:
-  push:
-    branches: ["**"]
   pull_request:
+    paths:
+      - "data/puzzles.json"
+      - "js/puzzles/**"
+      - "css/puzzles.css"
+      - "aufgaben/**"
+      - "en/puzzles/**"
+      - "tools/puzzles.html"
+      - "tools/puzzle*"
+      - "tools/validate_puzzles.js"
+      - "tools/build.py"
+      - "tests/**"
+      - "package.json"
+      - "package-lock.json"
+      - "playwright.config.js"
+      - ".github/workflows/puzzle-tests.yml"
   workflow_dispatch:
 
 permissions:
