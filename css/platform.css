@@ -936,3 +936,22 @@ html[data-pz-theme="dark"] body:has(.pzx) {
   .pz--path .pz-reportrow { grid-area: report; align-self: start; margin-top: -.25rem; }
 }
 @media (max-width: 899px) { .pz--path .pz-reportrow { order: 1; max-width: 640px; width: 100%; margin-inline: auto; margin-top: -.3rem; } }
+/* Puzzles: Share (square button next to Next puzzle) */
+.pzt-actions { position: relative; }
+.pzt-nextrow { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 52px; gap: .5rem; }
+.pzt-btn--share { min-height: 52px; padding: 0; }
+.pzt-btn--share .pzx-ico { width: 21px; height: 21px; }
+.pzt-toast {
+  position: absolute; right: 0; bottom: calc(100% + .5rem); z-index: 5; max-width: 100%; padding: .45rem .8rem; border-radius: 999px;
+  background: var(--x-navy); color: #fff; font: 600 .84rem/1.3 var(--font-body); box-shadow: var(--x-shadow-lg); overflow-wrap: anywhere;
+}
+.pzt-toast[hidden] { display: none; }
+html[data-pz-theme="dark"] .pzt-toast { background: #2A3150; border: 1px solid var(--x-border-2); }
+@media (max-width: 899px) {
+  .pzt-nextrow { display: contents; }
+  .pzt-actions { grid-template-columns: repeat(4, minmax(0, 1fr)) 54px; }
+  .pzt.is-done .pzt-actions { grid-template-columns: repeat(3, minmax(0, 1fr)) 54px; }
+  .pzt-btn--share { min-height: 54px; }
+  .pzt-toast { border-radius: 12px; }
+}
+@media (min-width: 900px) { .pzt-nextrow .pzt-btn--next { grid-column: auto; } }

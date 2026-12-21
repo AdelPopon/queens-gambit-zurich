@@ -28,6 +28,7 @@
       reportComment: "Comment (optional)", reportSend: "Send report", reportThanks: "Thank you! Your report has been sent.",
       reportFail: "The report could not be sent. Please try again later.", reportLimit: "You have already reported this puzzle, or sent many reports. Thank you!",
       reportEmail: "Send by email", cancel: "Cancel",
+      share: "Share this puzzle", shareText: "Can you solve this chess puzzle?", copied: "Link copied", copyFail: "Copy this link:",
       right: "Correct! Keep going.", solved: "Solved!", solvedFirst: "Solved at the first try!",
       wrong: "Not the right move. Try again.", shown: "Here is the solution.", hintTxt: "Look at the highlighted piece.",
       hint2: "The arrow shows the move.", settings: "Settings", close: "Close", loading: "Loading puzzles…",
@@ -54,6 +55,7 @@
       reportComment: "Kommentar (freiwillig)", reportSend: "Meldung senden", reportThanks: "Danke! Deine Meldung wurde gesendet.",
       reportFail: "Die Meldung konnte nicht gesendet werden. Bitte versuche es später noch einmal.", reportLimit: "Du hast dieses Puzzle schon gemeldet oder viele Meldungen gesendet. Danke!",
       reportEmail: "Per E-Mail senden", cancel: "Abbrechen",
+      share: "Dieses Puzzle teilen", shareText: "Kannst du dieses Schachpuzzle lösen?", copied: "Link kopiert", copyFail: "Kopiere diesen Link:",
       right: "Richtig! Weiter so.", solved: "Gelöst!", solvedFirst: "Beim ersten Versuch gelöst!",
       wrong: "Nicht der richtige Zug. Versuch es noch einmal.", shown: "Hier ist die Lösung.", hintTxt: "Schau dir die markierte Figur an.",
       hint2: "Der Pfeil zeigt den Zug.", settings: "Einstellungen", close: "Schliessen", loading: "Puzzles werden geladen…",
@@ -78,6 +80,7 @@
     redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>',
     start: '<path d="M6 5v14"/><path d="m18 6-8 6 8 6Z"/>',
     flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+    share: '<path d="M12 15V3m0 0-4 4m4-4 4 4"/><path d="M8 10H6v11h12V10h-2"/>',
     gear: '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3 1a7.4 7.4 0 0 0-2.6-1.5L14.2 2.6h-4l-.4 2.5a7.4 7.4 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a7.4 7.4 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 2.6-1.5l2.3 1 2-3.4Z"/>'
   };
   function ico(n) { return '<svg class="pzx-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ICON[n] + "</svg>"; }
@@ -149,6 +152,8 @@
     this.byId = {};
     this.all.forEach(function (p) { self.byId[p.id] = p; });
     this.build();
+    var shared = this.sharedFromUrl();
+    if (shared) { this.shared = true; return this.load(shared, null); }
     var cur = this.st.current && this.byId[this.st.current.id];
     if (cur && this.matches(cur)) this.load(cur, this.st.current);
     else this.next();
@@ -179,7 +184,11 @@
       '<button type="button" class="pzt-btn" data-act="solution">' + ico("solution") + "<span>" + E(t.solution) + "</span></button>" +
       '<button type="button" class="pzt-btn" data-act="retry">' + ico("retry") + "<span>" + E(t.retry) + "</span></button>" +
       '<button type="button" class="pzt-btn pzt-btn--explore" data-act="explore" hidden>' + ico("explore") + "<span>" + E(t.explore) + "</span></button>" +
+      '<span class="pzt-nextrow">' +
       '<button type="button" class="pzt-btn pzt-btn--next" data-act="next"><span>' + E(t.next) + "</span>" + ico("next") + "</button>" +
+      '<button type="button" class="pzt-btn pzt-btn--share" data-act="share" aria-label="' + E(t.share) + '" title="' + E(t.share) + '">' + ico("share") + "</button>" +
+      "</span>" +
+      '<span class="pzt-toast" data-toast role="status" aria-live="polite" hidden></span>' +
       "</div>" +
       '<div class="pzt-ex" data-ex hidden>' +
       '<div class="pzt-mini pzt-ex__mode" role="radiogroup" aria-label="' + E(t.explore) + '">' +
@@ -319,6 +328,7 @@
   };
 
   Training.prototype.next = function () {
+    this.shared = false;
     var q = this.queue();
     if (!q.order.length) return;
     var p = this.byId[q.order[q.pos++]];
@@ -355,7 +365,46 @@
   Training.prototype.task = function () {
     return (this.s.mission && this.t.tasks[this.p.goal]) || this.t.find;
   };
-  Training.prototype.store = function () { this.st.current = this.ps; this.save(); };
+  /* Shared link: ?mode=puzzles&puzzle=<id> opens exactly that puzzle */
+  Training.prototype.sharedFromUrl = function () {
+    try {
+      var u = new URL(root.location.href), id = u.searchParams.get("puzzle");
+      if (!id) return null;
+      u.searchParams.delete("puzzle");
+      root.history.replaceState(root.history.state, "", u.pathname + u.search + u.hash);
+      return this.byId[id] || null;
+    } catch (e) { return null; }
+  };
+  Training.prototype.share = function () {
+    if (!this.p) return;
+    var self = this, t = this.t;
+    var url = root.location.origin + root.location.pathname + "?mode=puzzles&puzzle=" + encodeURIComponent(this.p.id);
+    function toast(text) {
+      var el = self.box.querySelector("[data-toast]");
+      el.textContent = text; el.hidden = false;
+      clearTimeout(self.toastT);
+      self.toastT = setTimeout(function () { el.hidden = true; }, text.length > 40 ? 6000 : 2200);
+    }
+    function copy() {
+      var done = function () { toast(t.copied); }, fail = function () { toast(t.copyFail + " " + url); };
+      if (root.navigator.clipboard && root.navigator.clipboard.writeText) return root.navigator.clipboard.writeText(url).then(done, function () { legacy() ? done() : fail(); });
+      if (legacy()) done(); else fail();
+    }
+    function legacy() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = url; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand("copy"); ta.remove(); return ok;
+      } catch (e) { return false; }
+    }
+    if (root.navigator.share) {
+      root.navigator.share({ title: "QGZ Chess Puzzles", text: t.shareText, url: url }).catch(function (e) { if (!e || e.name !== "AbortError") copy(); });
+    } else copy();
+  };
+
+  Training.prototype.store = function () {
+    if (this.shared) return; /* a puzzle opened from a shared link is not saved as progress */ this.st.current = this.ps; this.save(); };
   Training.prototype.step = function () { return this.ps.played.length; };
   Training.prototype.expected = function () { return this.p.moves[this.step()]; };
 
@@ -404,6 +453,7 @@
 
   Training.prototype.act = function (a) {
     if (!this.p) return;
+    if (a === "share") return this.share();
     if (a === "next") return this.next();
     if (a === "explore") return this.exStart();
     if (a === "retry") return this.load(this.p, null);
