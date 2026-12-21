@@ -957,7 +957,7 @@ html[data-pz-theme="dark"] .pzt-toast { background: #2A3150; border: 1px solid v
 @media (min-width: 900px) { .pzt-nextrow .pzt-btn--next { grid-column: auto; } }
 /* Puzzles Settings on desktop: Appearance, Board settings, Interaction (like the Learning Path); no overlapping rows */
 .pzt-seth { display: none; }
-@media (min-width: 900px) {
+@media (min-width: 900px), (hover: hover) and (pointer: fine) {
   .pzx-setpop:has(.pzt-setrows--puzzles:not([hidden])) { display: block; }
   .pzx-setpop:has(.pzt-setrows--puzzles:not([hidden])) > * + * { margin-top: .15rem; }
   .pzt-setrows--puzzles { display: flex; flex-direction: column; gap: .15rem; }
@@ -979,7 +979,7 @@ html[data-pz-theme="dark"] .pzt-toast { background: #2A3150; border: 1px solid v
   .pzt-setrows--puzzles .pzt-row { flex: 0 0 auto; }
 }
 /* Puzzles Settings (desktop): smaller Piece animations / Move method selectors, label and choices on one line */
-@media (min-width: 900px) {
+@media (min-width: 900px), (hover: hover) and (pointer: fine) {
   .pzt-setrows--puzzles .pzt-row--seg { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: .6rem; min-height: 40px; padding: .2rem 0; }
   .pzt-setrows--puzzles .pzt-row--seg .pzt-mini { margin-left: 0; }
   .pzt-setrows--puzzles .pzt-mini button { min-height: 26px; padding: .15rem .5rem; font-size: .76rem; white-space: nowrap; }
