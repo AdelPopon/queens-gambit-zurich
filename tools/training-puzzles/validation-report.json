@@ -1,0 +1,4571 @@
+{
+ "date": "2026-12-21",
+ "engine": "Stockfish 17.1",
+ "nodes_per_search": 1000000,
+ "checks": [
+  "legal position",
+  "side to move",
+  "legal moves",
+  "solution = engine choice (or immediate mate)",
+  "only good move (gap to second best)",
+  "opponent replies = best defence",
+  "goal matches line (mate ends in mate, material gain kept, defence holds, best move gives clear advantage)",
+  "no duplicate positions"
+ ],
+ "published": 500,
+ "passed": 500,
+ "rejected_and_replaced": [
+  {
+   "id": "qp-3791ef6e",
+   "errors": [
+    "material gain -1"
+   ]
+  },
+  {
+   "id": "qp-7f1c00a4",
+   "errors": [
+    "move 1 b7b6: alternative g8f7 almost as good (171 / 0)"
+   ]
+  },
+  {
+   "id": "qp-863b06a0",
+   "errors": [
+    "move 1 f1f6: alternative f1c4 almost as good (1222 / 1196)"
+   ]
+  },
+  {
+   "id": "qp-de0a1f74",
+   "errors": [
+    "move 1 h6f4: alternative e3d4 almost as good (1005 / 853)"
+   ]
+  },
+  {
+   "id": "qp-f68a3881",
+   "errors": [
+    "material gain -2"
+   ]
+  },
+  {
+   "id": "qp-70964856",
+   "errors": [
+    "move 1 b7c6: alternative b7a8 almost as good (-235 / -358)"
+   ]
+  }
+ ],
+ "distribution": {
+  "best/easy": 20,
+  "best/hard": 35,
+  "best/medium": 45,
+  "defence/easy": 12,
+  "defence/hard": 21,
+  "defence/medium": 27,
+  "mate/easy": 34,
+  "mate/hard": 59,
+  "mate/medium": 77,
+  "material/easy": 34,
+  "material/hard": 60,
+  "material/medium": 76
+ },
+ "results": [
+  {
+   "id": "qp-008b8315",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 747
+  },
+  {
+   "id": "qp-0182cfc8",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 311,
+   "s2": -4
+  },
+  {
+   "id": "qp-01f1487b",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 698,
+   "s2": 0
+  },
+  {
+   "id": "qp-01f8f372",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9993
+  },
+  {
+   "id": "qp-022013c8",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 605,
+   "s2": 179
+  },
+  {
+   "id": "qp-0270017e",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 564,
+   "s2": 38
+  },
+  {
+   "id": "qp-035faeb3",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 455,
+   "s2": 21
+  },
+  {
+   "id": "qp-0399d316",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 282,
+   "s2": -43
+  },
+  {
+   "id": "qp-03f4aa7e",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 463,
+   "s2": 89
+  },
+  {
+   "id": "qp-04363164",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 483,
+   "s2": 90
+  },
+  {
+   "id": "qp-04b22f36",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 590,
+   "s2": -424
+  },
+  {
+   "id": "qp-04b80742",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 392,
+   "s2": -113
+  },
+  {
+   "id": "qp-058af565",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 382,
+   "s2": -16
+  },
+  {
+   "id": "qp-05d16ccb",
+   "goal": "defence",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 48,
+   "s2": -412
+  },
+  {
+   "id": "qp-06b6bb87",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 315,
+   "s2": -164
+  },
+  {
+   "id": "qp-06d16163",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 652
+  },
+  {
+   "id": "qp-077c20ae",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 1160,
+   "s2": 12
+  },
+  {
+   "id": "qp-07a0add4",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 318,
+   "s2": 11
+  },
+  {
+   "id": "qp-0921693c",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 483,
+   "s2": 97
+  },
+  {
+   "id": "qp-097e7c22",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": -36,
+   "s2": -389
+  },
+  {
+   "id": "qp-0b9f3f82",
+   "goal": "defence",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 98,
+   "s2": -304
+  },
+  {
+   "id": "qp-0d0d964b",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 83,
+   "s2": -441
+  },
+  {
+   "id": "qp-0d145eee",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 456,
+   "s2": -165
+  },
+  {
+   "id": "qp-0d691283",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 572,
+   "s2": -47
+  },
+  {
+   "id": "qp-0e75d438",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 387,
+   "s2": 80
+  },
+  {
+   "id": "qp-0eb02641",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9995
+  },
+  {
+   "id": "qp-109747d2",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 356,
+   "s2": 49
+  },
+  {
+   "id": "qp-11441378",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 300,
+   "s2": -124
+  },
+  {
+   "id": "qp-119230e0",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9996,
+   "s2": 9992
+  },
+  {
+   "id": "qp-12e2dd1e",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 205,
+   "s2": -388
+  },
+  {
+   "id": "qp-133ffd82",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 453,
+   "s2": 106
+  },
+  {
+   "id": "qp-13c83da2",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 1062
+  },
+  {
+   "id": "qp-13cdfcb0",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 562,
+   "s2": -496
+  },
+  {
+   "id": "qp-13e7ecb4",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 143
+  },
+  {
+   "id": "qp-14580a56",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 400,
+   "s2": 0
+  },
+  {
+   "id": "qp-147e1753",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 378,
+   "s2": 29
+  },
+  {
+   "id": "qp-1542b02c",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": -420
+  },
+  {
+   "id": "qp-155a9ed4",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 266,
+   "s2": -50
+  },
+  {
+   "id": "qp-16664564",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 379,
+   "s2": 66
+  },
+  {
+   "id": "qp-16ad7faa",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 1371
+  },
+  {
+   "id": "qp-16b1ce20",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 565
+  },
+  {
+   "id": "qp-17098e91",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 1027
+  },
+  {
+   "id": "qp-1808a275",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 763,
+   "s2": 49
+  },
+  {
+   "id": "qp-188293a8",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9995
+  },
+  {
+   "id": "qp-1a5d9ae8",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 417,
+   "s2": 25
+  },
+  {
+   "id": "qp-1a9cd93a",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 253,
+   "s2": -12
+  },
+  {
+   "id": "qp-1bea2726",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 696,
+   "s2": 118
+  },
+  {
+   "id": "qp-1c648c53",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 333,
+   "s2": 53
+  },
+  {
+   "id": "qp-1c846cc6",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 275,
+   "s2": -198
+  },
+  {
+   "id": "qp-1d25461e",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 1012
+  },
+  {
+   "id": "qp-1d67fef5",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 335,
+   "s2": 13
+  },
+  {
+   "id": "qp-1ed9e26f",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 461,
+   "s2": -216
+  },
+  {
+   "id": "qp-1f51c9d9",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9994
+  },
+  {
+   "id": "qp-2031bfe3",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 640,
+   "s2": 0
+  },
+  {
+   "id": "qp-21013f55",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": -43
+  },
+  {
+   "id": "qp-2155150b",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 517,
+   "s2": -123
+  },
+  {
+   "id": "qp-22708d8b",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 738
+  },
+  {
+   "id": "qp-24797f06",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 350,
+   "s2": 78
+  },
+  {
+   "id": "qp-249c2407",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 548,
+   "s2": -424
+  },
+  {
+   "id": "qp-24c76afa",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 504,
+   "s2": -194
+  },
+  {
+   "id": "qp-24fdcfe6",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 781
+  },
+  {
+   "id": "qp-2517114e",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 425,
+   "s2": 37
+  },
+  {
+   "id": "qp-25305059",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 571
+  },
+  {
+   "id": "qp-25801981",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9996,
+   "s2": 9990
+  },
+  {
+   "id": "qp-25ccee81",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9993
+  },
+  {
+   "id": "qp-27850ff2",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 574,
+   "s2": 34
+  },
+  {
+   "id": "qp-27a135fc",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 252,
+   "s2": -404
+  },
+  {
+   "id": "qp-2937b1c6",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 484,
+   "s2": -191
+  },
+  {
+   "id": "qp-294e2434",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 671,
+   "s2": 0
+  },
+  {
+   "id": "qp-2a488e73",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 480
+  },
+  {
+   "id": "qp-2aeb3056",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 248
+  },
+  {
+   "id": "qp-2b175dee",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 301,
+   "s2": -178
+  },
+  {
+   "id": "qp-2b44092b",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 978
+  },
+  {
+   "id": "qp-2b4b53d3",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 423,
+   "s2": 50
+  },
+  {
+   "id": "qp-2b778f36",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9993
+  },
+  {
+   "id": "qp-2c4d831e",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 709
+  },
+  {
+   "id": "qp-2c6a423b",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 417,
+   "s2": 41
+  },
+  {
+   "id": "qp-2c6f3d00",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9993
+  },
+  {
+   "id": "qp-2d5dc989",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 22,
+   "s2": -367
+  },
+  {
+   "id": "qp-2db68dd7",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9996,
+   "s2": 9991
+  },
+  {
+   "id": "qp-2ec877b3",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9982,
+   "s2": 0
+  },
+  {
+   "id": "qp-2f0af931",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 504,
+   "s2": 85
+  },
+  {
+   "id": "qp-31190d6d",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 9993
+  },
+  {
+   "id": "qp-3363447f",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 505,
+   "s2": 47
+  },
+  {
+   "id": "qp-33e8acb0",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 378,
+   "s2": 128
+  },
+  {
+   "id": "qp-3440b946",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 355,
+   "s2": 0
+  },
+  {
+   "id": "qp-34c2a70d",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 160,
+   "s2": -132
+  },
+  {
+   "id": "qp-34c91a02",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 633,
+   "s2": -312
+  },
+  {
+   "id": "qp-35a55391",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 617,
+   "s2": -67
+  },
+  {
+   "id": "qp-361d8c14",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 366,
+   "s2": -24
+  },
+  {
+   "id": "qp-36a7d404",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 401,
+   "s2": 39
+  },
+  {
+   "id": "qp-36ae7b79",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9992
+  },
+  {
+   "id": "qp-37a25b65",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9994
+  },
+  {
+   "id": "qp-38562a90",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": -90,
+   "s2": -370
+  },
+  {
+   "id": "qp-38562f1b",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 489
+  },
+  {
+   "id": "qp-39222857",
+   "goal": "defence",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 43,
+   "s2": -422
+  },
+  {
+   "id": "qp-39ad99f2",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 307,
+   "s2": -108
+  },
+  {
+   "id": "qp-3a02bdaa",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 373,
+   "s2": 58
+  },
+  {
+   "id": "qp-3a30f3e5",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9992
+  },
+  {
+   "id": "qp-3a6f5ae0",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 387,
+   "s2": -50
+  },
+  {
+   "id": "qp-3ae8d9d0",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9994
+  },
+  {
+   "id": "qp-3c00f534",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9992
+  },
+  {
+   "id": "qp-3c0a4716",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 506,
+   "s2": -180
+  },
+  {
+   "id": "qp-3da56d50",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 358,
+   "s2": -173
+  },
+  {
+   "id": "qp-3dcaa357",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9996,
+   "s2": 9993
+  },
+  {
+   "id": "qp-3de34fa4",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 593,
+   "s2": 0
+  },
+  {
+   "id": "qp-3df175cd",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 480,
+   "s2": 0
+  },
+  {
+   "id": "qp-3e348f6a",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 277,
+   "s2": -249
+  },
+  {
+   "id": "qp-401c82b0",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 577,
+   "s2": 177
+  },
+  {
+   "id": "qp-4024db84",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 423,
+   "s2": 35
+  },
+  {
+   "id": "qp-40978883",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": -112,
+   "s2": -495
+  },
+  {
+   "id": "qp-40a31d89",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 546,
+   "s2": 25
+  },
+  {
+   "id": "qp-422708a7",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 360,
+   "s2": -594
+  },
+  {
+   "id": "qp-4238610d",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 9984
+  },
+  {
+   "id": "qp-425fb543",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 809
+  },
+  {
+   "id": "qp-45ca7fe9",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 580
+  },
+  {
+   "id": "qp-46931c82",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 636
+  },
+  {
+   "id": "qp-469a39e0",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 834
+  },
+  {
+   "id": "qp-474e54af",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 620
+  },
+  {
+   "id": "qp-47bb0459",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 355,
+   "s2": 20
+  },
+  {
+   "id": "qp-48537649",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 460,
+   "s2": 92
+  },
+  {
+   "id": "qp-486c3cda",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 514,
+   "s2": -39
+  },
+  {
+   "id": "qp-48b35faf",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 364,
+   "s2": 7
+  },
+  {
+   "id": "qp-48c2a051",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 603
+  },
+  {
+   "id": "qp-496f22ce",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 140,
+   "s2": -382
+  },
+  {
+   "id": "qp-49fe12b7",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": -370
+  },
+  {
+   "id": "qp-4aaa8df8",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 286,
+   "s2": 3
+  },
+  {
+   "id": "qp-4bcccf96",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 307,
+   "s2": -148
+  },
+  {
+   "id": "qp-4c69b773",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9992
+  },
+  {
+   "id": "qp-4e29c600",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 385,
+   "s2": 0
+  },
+  {
+   "id": "qp-4e370d57",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 326,
+   "s2": -9
+  },
+  {
+   "id": "qp-4eeca90d",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 74,
+   "s2": -386
+  },
+  {
+   "id": "qp-4f481b42",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 416,
+   "s2": 57
+  },
+  {
+   "id": "qp-504cff29",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 47,
+   "s2": -312
+  },
+  {
+   "id": "qp-5163e059",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 443,
+   "s2": -379
+  },
+  {
+   "id": "qp-51e9e7c7",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 414,
+   "s2": 45
+  },
+  {
+   "id": "qp-52773d43",
+   "goal": "defence",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": -39,
+   "s2": -368
+  },
+  {
+   "id": "qp-52ee4aa7",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 473,
+   "s2": -243
+  },
+  {
+   "id": "qp-53b41866",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 416,
+   "s2": 61
+  },
+  {
+   "id": "qp-53bc246a",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 2,
+   "s2": -334
+  },
+  {
+   "id": "qp-552a446b",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 524,
+   "s2": 0
+  },
+  {
+   "id": "qp-553824f7",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 422,
+   "s2": -271
+  },
+  {
+   "id": "qp-553f97b2",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9994
+  },
+  {
+   "id": "qp-57049e48",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 447,
+   "s2": 92
+  },
+  {
+   "id": "qp-57561f21",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 225,
+   "s2": -246
+  },
+  {
+   "id": "qp-57c1df33",
+   "goal": "defence",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": -48,
+   "s2": -376
+  },
+  {
+   "id": "qp-57ee64ea",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 339,
+   "s2": -232
+  },
+  {
+   "id": "qp-58b59a7d",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9993
+  },
+  {
+   "id": "qp-58dcde47",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9996,
+   "s2": 325
+  },
+  {
+   "id": "qp-59822e38",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 362,
+   "s2": -226
+  },
+  {
+   "id": "qp-59d673bb",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 526,
+   "s2": 56
+  },
+  {
+   "id": "qp-5aba8cc1",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9993
+  },
+  {
+   "id": "qp-5b048bcd",
+   "goal": "defence",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 221,
+   "s2": -484
+  },
+  {
+   "id": "qp-5d2c24a6",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 469,
+   "s2": 140
+  },
+  {
+   "id": "qp-5dfa682b",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 376,
+   "s2": -144
+  },
+  {
+   "id": "qp-5e20e0ff",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": -16,
+   "s2": -324
+  },
+  {
+   "id": "qp-5e6d0611",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 501,
+   "s2": 20
+  },
+  {
+   "id": "qp-5ec4e68c",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 1200,
+   "s2": 192
+  },
+  {
+   "id": "qp-5ee5c08d",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9990
+  },
+  {
+   "id": "qp-5f98af8c",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 798
+  },
+  {
+   "id": "qp-60fbd0f7",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 428,
+   "s2": 99
+  },
+  {
+   "id": "qp-6114fc32",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 0,
+   "s2": -434
+  },
+  {
+   "id": "qp-61f1ff03",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9996,
+   "s2": 9992
+  },
+  {
+   "id": "qp-63764b73",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 410,
+   "s2": 85
+  },
+  {
+   "id": "qp-638c3ae5",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 460,
+   "s2": -235
+  },
+  {
+   "id": "qp-6415a5d4",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 39
+  },
+  {
+   "id": "qp-64170678",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 834
+  },
+  {
+   "id": "qp-6427b066",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 233,
+   "s2": -31
+  },
+  {
+   "id": "qp-645ed8cf",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9993
+  },
+  {
+   "id": "qp-64b4c00c",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": -417
+  },
+  {
+   "id": "qp-64d79f89",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9996
+  },
+  {
+   "id": "qp-65a248d1",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 480,
+   "s2": 44
+  },
+  {
+   "id": "qp-6620b7df",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 608,
+   "s2": -31
+  },
+  {
+   "id": "qp-66af75c0",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9996
+  },
+  {
+   "id": "qp-66b4a154",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 527,
+   "s2": 0
+  },
+  {
+   "id": "qp-674cece0",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9993
+  },
+  {
+   "id": "qp-675079a2",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 352,
+   "s2": -106
+  },
+  {
+   "id": "qp-6802276a",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9985
+  },
+  {
+   "id": "qp-6851f707",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 421,
+   "s2": -90
+  },
+  {
+   "id": "qp-68e81205",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 831
+  },
+  {
+   "id": "qp-694c1632",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9995
+  },
+  {
+   "id": "qp-6986a3e8",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 279,
+   "s2": -176
+  },
+  {
+   "id": "qp-6a16bc0b",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 209,
+   "s2": -250
+  },
+  {
+   "id": "qp-6a584c51",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 492,
+   "s2": 0
+  },
+  {
+   "id": "qp-6ab0202b",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9993
+  },
+  {
+   "id": "qp-6b75650b",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 538,
+   "s2": -16
+  },
+  {
+   "id": "qp-6c2a69bf",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 592,
+   "s2": -348
+  },
+  {
+   "id": "qp-6c9ae67d",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 483,
+   "s2": 60
+  },
+  {
+   "id": "qp-6d142fb8",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 576
+  },
+  {
+   "id": "qp-6d4457e9",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 426,
+   "s2": 47
+  },
+  {
+   "id": "qp-6dbf1792",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 398,
+   "s2": 40
+  },
+  {
+   "id": "qp-6e1a0ffc",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 418,
+   "s2": -14
+  },
+  {
+   "id": "qp-6ef9b05c",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 381,
+   "s2": -237
+  },
+  {
+   "id": "qp-6f549849",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 525
+  },
+  {
+   "id": "qp-6fbdf0ec",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 474,
+   "s2": -256
+  },
+  {
+   "id": "qp-6fc3b584",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 1,
+   "s2": -414
+  },
+  {
+   "id": "qp-6fd48f57",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9986
+  },
+  {
+   "id": "qp-70aa6c87",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 786
+  },
+  {
+   "id": "qp-70bffad1",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 688
+  },
+  {
+   "id": "qp-716755b9",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 447,
+   "s2": 117
+  },
+  {
+   "id": "qp-7170ded0",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9996,
+   "s2": 9992
+  },
+  {
+   "id": "qp-72784169",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 289,
+   "s2": -40
+  },
+  {
+   "id": "qp-7283d1ab",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 381,
+   "s2": 59
+  },
+  {
+   "id": "qp-73125c84",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": -123,
+   "s2": -419
+  },
+  {
+   "id": "qp-73c57b01",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9994
+  },
+  {
+   "id": "qp-73d837b3",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 379,
+   "s2": 34
+  },
+  {
+   "id": "qp-74d597fc",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 224,
+   "s2": -7
+  },
+  {
+   "id": "qp-74f77141",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 649
+  },
+  {
+   "id": "qp-7541fcd7",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9987
+  },
+  {
+   "id": "qp-7618464c",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9994
+  },
+  {
+   "id": "qp-77608287",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 606,
+   "s2": 135
+  },
+  {
+   "id": "qp-78041edb",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 358,
+   "s2": -35
+  },
+  {
+   "id": "qp-787f3b34",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": -40,
+   "s2": -471
+  },
+  {
+   "id": "qp-79801eae",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 957
+  },
+  {
+   "id": "qp-79999393",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 371,
+   "s2": 0
+  },
+  {
+   "id": "qp-7a4e51e4",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 340,
+   "s2": 73
+  },
+  {
+   "id": "qp-7bc16ccc",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 657,
+   "s2": 35
+  },
+  {
+   "id": "qp-7c225e54",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 431,
+   "s2": -182
+  },
+  {
+   "id": "qp-7c8ff447",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 251,
+   "s2": -133
+  },
+  {
+   "id": "qp-7cb9d0b5",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 647
+  },
+  {
+   "id": "qp-7df28018",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9994
+  },
+  {
+   "id": "qp-7f043485",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 544
+  },
+  {
+   "id": "qp-7f154b4c",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 281,
+   "s2": -211
+  },
+  {
+   "id": "qp-7f31b3a5",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9994
+  },
+  {
+   "id": "qp-7fddbd04",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 516
+  },
+  {
+   "id": "qp-809188fc",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 278,
+   "s2": -198
+  },
+  {
+   "id": "qp-80ca1e61",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9995
+  },
+  {
+   "id": "qp-81241178",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 434,
+   "s2": -23
+  },
+  {
+   "id": "qp-81366711",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 363,
+   "s2": 53
+  },
+  {
+   "id": "qp-81f6adfb",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 284,
+   "s2": -51
+  },
+  {
+   "id": "qp-820aa8ad",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 306,
+   "s2": -8
+  },
+  {
+   "id": "qp-820d40ed",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 50,
+   "s2": -422
+  },
+  {
+   "id": "qp-8216a04a",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 564,
+   "s2": -324
+  },
+  {
+   "id": "qp-82424684",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 348,
+   "s2": 35
+  },
+  {
+   "id": "qp-82a620b9",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 688
+  },
+  {
+   "id": "qp-82b6176d",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 592
+  },
+  {
+   "id": "qp-8305d137",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 24,
+   "s2": -441
+  },
+  {
+   "id": "qp-8337f4d1",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9994
+  },
+  {
+   "id": "qp-83437329",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 345,
+   "s2": -401
+  },
+  {
+   "id": "qp-83ab6d5d",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 567,
+   "s2": 12
+  },
+  {
+   "id": "qp-83e44f82",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 673
+  },
+  {
+   "id": "qp-84940cd1",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 589,
+   "s2": -366
+  },
+  {
+   "id": "qp-84fde857",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 593,
+   "s2": -317
+  },
+  {
+   "id": "qp-84fecb1e",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": -17,
+   "s2": -300
+  },
+  {
+   "id": "qp-85071efe",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 249,
+   "s2": -279
+  },
+  {
+   "id": "qp-8570fcef",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9988,
+   "s2": 147
+  },
+  {
+   "id": "qp-8590b984",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 141,
+   "s2": -237
+  },
+  {
+   "id": "qp-85dafdea",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 316,
+   "s2": 0
+  },
+  {
+   "id": "qp-8695d968",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 541,
+   "s2": 0
+  },
+  {
+   "id": "qp-87f6dfef",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 339,
+   "s2": -24
+  },
+  {
+   "id": "qp-882daa38",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 855
+  },
+  {
+   "id": "qp-88680aa2",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9993
+  },
+  {
+   "id": "qp-8881ac6d",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 324,
+   "s2": 44
+  },
+  {
+   "id": "qp-899e9b60",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": -66,
+   "s2": -514
+  },
+  {
+   "id": "qp-8a6c66dd",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 453,
+   "s2": -117
+  },
+  {
+   "id": "qp-8b040d57",
+   "goal": "defence",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": -43,
+   "s2": -497
+  },
+  {
+   "id": "qp-8b092d20",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 477
+  },
+  {
+   "id": "qp-8b65b669",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9982
+  },
+  {
+   "id": "qp-8bbcc364",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 527,
+   "s2": -92
+  },
+  {
+   "id": "qp-8c001c0e",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 240,
+   "s2": -103
+  },
+  {
+   "id": "qp-8d04bbad",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 255,
+   "s2": -28
+  },
+  {
+   "id": "qp-8d2ca00e",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 373,
+   "s2": -401
+  },
+  {
+   "id": "qp-8e4d830e",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9990
+  },
+  {
+   "id": "qp-8f75842a",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 252,
+   "s2": -48
+  },
+  {
+   "id": "qp-9028b4c8",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 409,
+   "s2": 65
+  },
+  {
+   "id": "qp-9091ec5b",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 448,
+   "s2": -221
+  },
+  {
+   "id": "qp-91470ebb",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 286,
+   "s2": -103
+  },
+  {
+   "id": "qp-93b1357b",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 687
+  },
+  {
+   "id": "qp-95664a34",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 3,
+   "s2": -467
+  },
+  {
+   "id": "qp-964454a0",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 651,
+   "s2": 52
+  },
+  {
+   "id": "qp-96542345",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 521,
+   "s2": 47
+  },
+  {
+   "id": "qp-976db608",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 0
+  },
+  {
+   "id": "qp-97c434e0",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 715
+  },
+  {
+   "id": "qp-98e5ca54",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 365,
+   "s2": 25
+  },
+  {
+   "id": "qp-99083adb",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 658,
+   "s2": 30
+  },
+  {
+   "id": "qp-9974513f",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 448,
+   "s2": 117
+  },
+  {
+   "id": "qp-999508b0",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 551,
+   "s2": 23
+  },
+  {
+   "id": "qp-9ada84e7",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9996,
+   "s2": 827
+  },
+  {
+   "id": "qp-9afc4ec1",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 549,
+   "s2": -503
+  },
+  {
+   "id": "qp-9b22f3cd",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": -51
+  },
+  {
+   "id": "qp-9b55b1ef",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 227,
+   "s2": -9991
+  },
+  {
+   "id": "qp-9b947332",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 1013
+  },
+  {
+   "id": "qp-9c37c925",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 596
+  },
+  {
+   "id": "qp-9c5f34af",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9993
+  },
+  {
+   "id": "qp-9c9f15b2",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 415,
+   "s2": 59
+  },
+  {
+   "id": "qp-9ca8f874",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 509,
+   "s2": 24
+  },
+  {
+   "id": "qp-9cfcf7c3",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": -322
+  },
+  {
+   "id": "qp-9d9e2b64",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 614
+  },
+  {
+   "id": "qp-9db179dc",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 422,
+   "s2": 52
+  },
+  {
+   "id": "qp-9df26b62",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 415,
+   "s2": 77
+  },
+  {
+   "id": "qp-9e03ccf2",
+   "goal": "defence",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 128,
+   "s2": -9980
+  },
+  {
+   "id": "qp-9e259441",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 503
+  },
+  {
+   "id": "qp-9e7c2c95",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 690
+  },
+  {
+   "id": "qp-9ed95911",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 24,
+   "s2": -319
+  },
+  {
+   "id": "qp-9eed876f",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": -118,
+   "s2": -506
+  },
+  {
+   "id": "qp-a0aa408c",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 927
+  },
+  {
+   "id": "qp-a15ff1f8",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 437,
+   "s2": 213
+  },
+  {
+   "id": "qp-a1e4dffc",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 968,
+   "s2": 104
+  },
+  {
+   "id": "qp-a2162757",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 485,
+   "s2": -42
+  },
+  {
+   "id": "qp-a249e44a",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 405,
+   "s2": -35
+  },
+  {
+   "id": "qp-a2acfa3d",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 592,
+   "s2": 16
+  },
+  {
+   "id": "qp-a4685fbc",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 497,
+   "s2": 55
+  },
+  {
+   "id": "qp-a5e261cd",
+   "goal": "defence",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 46,
+   "s2": -436
+  },
+  {
+   "id": "qp-a5fb6adf",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9996,
+   "s2": 550
+  },
+  {
+   "id": "qp-a6b49881",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 392,
+   "s2": 7
+  },
+  {
+   "id": "qp-a704418f",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 361,
+   "s2": -17
+  },
+  {
+   "id": "qp-a7515483",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 9994
+  },
+  {
+   "id": "qp-a75eeec6",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 400,
+   "s2": -159
+  },
+  {
+   "id": "qp-a807a4b8",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 572,
+   "s2": 39
+  },
+  {
+   "id": "qp-a82ce57f",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": -57,
+   "s2": -419
+  },
+  {
+   "id": "qp-a82d0ffd",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 367,
+   "s2": 57
+  },
+  {
+   "id": "qp-a89acfd2",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 168
+  },
+  {
+   "id": "qp-a8fa9d6c",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 653,
+   "s2": -79
+  },
+  {
+   "id": "qp-a9ed4ea6",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9985
+  },
+  {
+   "id": "qp-ab2ad80f",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 523,
+   "s2": 18
+  },
+  {
+   "id": "qp-accc426e",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 530
+  },
+  {
+   "id": "qp-ad92883c",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9995
+  },
+  {
+   "id": "qp-adb07238",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 175
+  },
+  {
+   "id": "qp-af0129db",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 349,
+   "s2": -346
+  },
+  {
+   "id": "qp-afc47523",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 446,
+   "s2": 5
+  },
+  {
+   "id": "qp-b06220ce",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 632,
+   "s2": 44
+  },
+  {
+   "id": "qp-b1541b26",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 540,
+   "s2": 0
+  },
+  {
+   "id": "qp-b22956af",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 958
+  },
+  {
+   "id": "qp-b3722bbd",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 315,
+   "s2": 0
+  },
+  {
+   "id": "qp-b3ac1b15",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 309,
+   "s2": -8
+  },
+  {
+   "id": "qp-b3f6b7ce",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 0,
+   "s2": -367
+  },
+  {
+   "id": "qp-b41d8a92",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9996
+  },
+  {
+   "id": "qp-b43f51e4",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 297,
+   "s2": -47
+  },
+  {
+   "id": "qp-b4f86b74",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 431,
+   "s2": -530
+  },
+  {
+   "id": "qp-b502d065",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 9992
+  },
+  {
+   "id": "qp-b54ec95d",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 592,
+   "s2": 216
+  },
+  {
+   "id": "qp-b54f6b1b",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": -401
+  },
+  {
+   "id": "qp-b5941c94",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 458,
+   "s2": -297
+  },
+  {
+   "id": "qp-b624c5d5",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 610
+  },
+  {
+   "id": "qp-b63cb5c5",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 249,
+   "s2": -174
+  },
+  {
+   "id": "qp-b652e11d",
+   "goal": "defence",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": -49,
+   "s2": -486
+  },
+  {
+   "id": "qp-b7676bda",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 171,
+   "s2": -144
+  },
+  {
+   "id": "qp-b79bb520",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 400,
+   "s2": -10
+  },
+  {
+   "id": "qp-b820ff28",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 983
+  },
+  {
+   "id": "qp-b824f6ff",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9994
+  },
+  {
+   "id": "qp-b88a2245",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 79,
+   "s2": -212
+  },
+  {
+   "id": "qp-b8a136c8",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 346,
+   "s2": 84
+  },
+  {
+   "id": "qp-b8a9ada9",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 813
+  },
+  {
+   "id": "qp-b91e0352",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 315,
+   "s2": -206
+  },
+  {
+   "id": "qp-b945c087",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 460,
+   "s2": 147
+  },
+  {
+   "id": "qp-b9c0bf35",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 711
+  },
+  {
+   "id": "qp-b9de0ad2",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 431,
+   "s2": -233
+  },
+  {
+   "id": "qp-bb5fc9e5",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 313,
+   "s2": 10
+  },
+  {
+   "id": "qp-bb7f577a",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9994
+  },
+  {
+   "id": "qp-bbae18bc",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 812
+  },
+  {
+   "id": "qp-bc915565",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9,
+   "s2": -319
+  },
+  {
+   "id": "qp-bd112d67",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 280,
+   "s2": -125
+  },
+  {
+   "id": "qp-be0647a2",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 264,
+   "s2": 0
+  },
+  {
+   "id": "qp-be2cc48e",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9996,
+   "s2": 9991
+  },
+  {
+   "id": "qp-bf753f8d",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 565,
+   "s2": 0
+  },
+  {
+   "id": "qp-bf7a4256",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9996,
+   "s2": 589
+  },
+  {
+   "id": "qp-bfc5969f",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9996,
+   "s2": 722
+  },
+  {
+   "id": "qp-c057ace5",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 454,
+   "s2": -246
+  },
+  {
+   "id": "qp-c1fd365d",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 498,
+   "s2": -80
+  },
+  {
+   "id": "qp-c21d35cf",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 889
+  },
+  {
+   "id": "qp-c294f79b",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 736
+  },
+  {
+   "id": "qp-c2b75518",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 1028
+  },
+  {
+   "id": "qp-c3554147",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 996
+  },
+  {
+   "id": "qp-c550eea0",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 100,
+   "s2": -174
+  },
+  {
+   "id": "qp-c59f57b0",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 571,
+   "s2": 121
+  },
+  {
+   "id": "qp-c5d139c4",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 489,
+   "s2": 122
+  },
+  {
+   "id": "qp-c6df2b97",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 148,
+   "s2": -137
+  },
+  {
+   "id": "qp-c6f41db0",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 312,
+   "s2": -385
+  },
+  {
+   "id": "qp-c7864b17",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 662
+  },
+  {
+   "id": "qp-c7d944f1",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 484,
+   "s2": 112
+  },
+  {
+   "id": "qp-c844eb09",
+   "goal": "defence",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": -138,
+   "s2": -391
+  },
+  {
+   "id": "qp-c901c96e",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 489,
+   "s2": 83
+  },
+  {
+   "id": "qp-cb05b457",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 244,
+   "s2": -12
+  },
+  {
+   "id": "qp-cb5fbf9a",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 329,
+   "s2": -169
+  },
+  {
+   "id": "qp-cb6df812",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 406,
+   "s2": 110
+  },
+  {
+   "id": "qp-cbac0cbd",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 118,
+   "s2": -173
+  },
+  {
+   "id": "qp-cbaef89a",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 107,
+   "s2": -267
+  },
+  {
+   "id": "qp-ccf1e92d",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9993
+  },
+  {
+   "id": "qp-cdfd99e4",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 422,
+   "s2": -125
+  },
+  {
+   "id": "qp-ce13eddf",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 449,
+   "s2": -54
+  },
+  {
+   "id": "qp-cf24e08b",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9985
+  },
+  {
+   "id": "qp-cf466e89",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 289,
+   "s2": -270
+  },
+  {
+   "id": "qp-cf531f11",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 532,
+   "s2": 0
+  },
+  {
+   "id": "qp-cf89f24c",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 368,
+   "s2": 14
+  },
+  {
+   "id": "qp-d1034a55",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 692
+  },
+  {
+   "id": "qp-d130cef1",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 353,
+   "s2": 1
+  },
+  {
+   "id": "qp-d209274c",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 586
+  },
+  {
+   "id": "qp-d2502f9d",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": -19,
+   "s2": -457
+  },
+  {
+   "id": "qp-d2877c01",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 428,
+   "s2": 19
+  },
+  {
+   "id": "qp-d2ef5d60",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 447,
+   "s2": -58
+  },
+  {
+   "id": "qp-d347b9a4",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 411,
+   "s2": -132
+  },
+  {
+   "id": "qp-d390d270",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9995
+  },
+  {
+   "id": "qp-d3c46592",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9993
+  },
+  {
+   "id": "qp-d478cbd7",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 2,
+   "s2": -370
+  },
+  {
+   "id": "qp-d544ace9",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 439,
+   "s2": -8
+  },
+  {
+   "id": "qp-d5ae222a",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 571
+  },
+  {
+   "id": "qp-d5b9f021",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 259,
+   "s2": -100
+  },
+  {
+   "id": "qp-d5fb5bc6",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 344,
+   "s2": -116
+  },
+  {
+   "id": "qp-d6c52ed1",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9986
+  },
+  {
+   "id": "qp-d776bfcb",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 687,
+   "s2": -262
+  },
+  {
+   "id": "qp-d78045c4",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9996,
+   "s2": 972
+  },
+  {
+   "id": "qp-d7b03efc",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 354,
+   "s2": 10
+  },
+  {
+   "id": "qp-d7c81499",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 203,
+   "s2": -100
+  },
+  {
+   "id": "qp-d7eb5cd1",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 892
+  },
+  {
+   "id": "qp-d7ed0b69",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9996,
+   "s2": 9994
+  },
+  {
+   "id": "qp-d7f2753d",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 0
+  },
+  {
+   "id": "qp-d8b1844d",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 383,
+   "s2": 60
+  },
+  {
+   "id": "qp-d97ac894",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 444,
+   "s2": 0
+  },
+  {
+   "id": "qp-d9df1674",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 534
+  },
+  {
+   "id": "qp-da1c5fe5",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 1221
+  },
+  {
+   "id": "qp-dade5504",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9996,
+   "s2": 9993
+  },
+  {
+   "id": "qp-dbadd989",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9995
+  },
+  {
+   "id": "qp-dbf0f6f1",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 456,
+   "s2": 20
+  },
+  {
+   "id": "qp-dc8718d5",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 478,
+   "s2": 0
+  },
+  {
+   "id": "qp-dc895948",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 502,
+   "s2": 106
+  },
+  {
+   "id": "qp-dd8c5322",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 0,
+   "s2": -307
+  },
+  {
+   "id": "qp-dde1bb43",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 246,
+   "s2": -302
+  },
+  {
+   "id": "qp-de4549d0",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9993
+  },
+  {
+   "id": "qp-de6186ff",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 452,
+   "s2": 0
+  },
+  {
+   "id": "qp-de63ce36",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9994
+  },
+  {
+   "id": "qp-df02681a",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 536,
+   "s2": 21
+  },
+  {
+   "id": "qp-df7f7814",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 455,
+   "s2": 76
+  },
+  {
+   "id": "qp-df83db49",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 385,
+   "s2": 46
+  },
+  {
+   "id": "qp-dfd7a1d4",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 329,
+   "s2": -74
+  },
+  {
+   "id": "qp-e03b9fc6",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 293
+  },
+  {
+   "id": "qp-e0c84228",
+   "goal": "best",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 329,
+   "s2": -24
+  },
+  {
+   "id": "qp-e0cfb0ca",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 736
+  },
+  {
+   "id": "qp-e0e14c36",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 504,
+   "s2": 0
+  },
+  {
+   "id": "qp-e1406981",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9993
+  },
+  {
+   "id": "qp-e1496bb3",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 0,
+   "s2": -344
+  },
+  {
+   "id": "qp-e1c1626b",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 451,
+   "s2": 0
+  },
+  {
+   "id": "qp-e2820dce",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 545,
+   "s2": 0
+  },
+  {
+   "id": "qp-e2acf171",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 688,
+   "s2": 10
+  },
+  {
+   "id": "qp-e2f306b5",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9996
+  },
+  {
+   "id": "qp-e3ab5dcf",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": -40,
+   "s2": -364
+  },
+  {
+   "id": "qp-e3e55f51",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 294,
+   "s2": 59
+  },
+  {
+   "id": "qp-e477771a",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 350,
+   "s2": -300
+  },
+  {
+   "id": "qp-e5b7fc5f",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": -904
+  },
+  {
+   "id": "qp-e74af106",
+   "goal": "defence",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": -26,
+   "s2": -434
+  },
+  {
+   "id": "qp-e766195d",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 411,
+   "s2": 110
+  },
+  {
+   "id": "qp-e8884289",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 392,
+   "s2": 85
+  },
+  {
+   "id": "qp-e95a6cd1",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 453,
+   "s2": 110
+  },
+  {
+   "id": "qp-e99f5d9c",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 374,
+   "s2": -21
+  },
+  {
+   "id": "qp-e9af2543",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 36,
+   "s2": -512
+  },
+  {
+   "id": "qp-e9c23fd6",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": -127,
+   "s2": -897
+  },
+  {
+   "id": "qp-ea560972",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 575,
+   "s2": 29
+  },
+  {
+   "id": "qp-ea746783",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 473
+  },
+  {
+   "id": "qp-eaa995aa",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 550,
+   "s2": 71
+  },
+  {
+   "id": "qp-eb001106",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 403,
+   "s2": 29
+  },
+  {
+   "id": "qp-eb9494b6",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 263,
+   "s2": -23
+  },
+  {
+   "id": "qp-ebe14ff1",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": -22,
+   "s2": -363
+  },
+  {
+   "id": "qp-ec013c50",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 800
+  },
+  {
+   "id": "qp-ed0e788c",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 911
+  },
+  {
+   "id": "qp-ed28d546",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 68,
+   "s2": -207
+  },
+  {
+   "id": "qp-edbb2f53",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 594,
+   "s2": -526
+  },
+  {
+   "id": "qp-ede6355e",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 307,
+   "s2": 21
+  },
+  {
+   "id": "qp-ee5b2654",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9996,
+   "s2": -494
+  },
+  {
+   "id": "qp-ee6c7315",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 657,
+   "s2": -522
+  },
+  {
+   "id": "qp-ee8266f7",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9996
+  },
+  {
+   "id": "qp-ee9ba2fb",
+   "goal": "defence",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 11,
+   "s2": -381
+  },
+  {
+   "id": "qp-eec3c9ed",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 373,
+   "s2": 20
+  },
+  {
+   "id": "qp-eeeddd97",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 312,
+   "s2": -55
+  },
+  {
+   "id": "qp-ef28b1d5",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 418,
+   "s2": 15
+  },
+  {
+   "id": "qp-ef879882",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 395,
+   "s2": 0
+  },
+  {
+   "id": "qp-f017ca57",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 322,
+   "s2": -145
+  },
+  {
+   "id": "qp-f043a2b2",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": -47,
+   "s2": -438
+  },
+  {
+   "id": "qp-f154ec0c",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 372,
+   "s2": 46
+  },
+  {
+   "id": "qp-f1eccb6a",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 859
+  },
+  {
+   "id": "qp-f21c1ac8",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9987
+  },
+  {
+   "id": "qp-f3213544",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9996,
+   "s2": 733
+  },
+  {
+   "id": "qp-f348b56d",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9990
+  },
+  {
+   "id": "qp-f36f0099",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 282,
+   "s2": -31
+  },
+  {
+   "id": "qp-f52a86b8",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 404,
+   "s2": -2
+  },
+  {
+   "id": "qp-f56fdf85",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 299,
+   "s2": 6
+  },
+  {
+   "id": "qp-f5a2a73b",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9995
+  },
+  {
+   "id": "qp-f5addcd3",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 557
+  },
+  {
+   "id": "qp-f5fea9a5",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9996
+  },
+  {
+   "id": "qp-f665e0ea",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 405,
+   "s2": 109
+  },
+  {
+   "id": "qp-f6af2a2e",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 43,
+   "s2": -248
+  },
+  {
+   "id": "qp-f717fe75",
+   "goal": "material",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 247,
+   "s2": -39
+  },
+  {
+   "id": "qp-f7280bbc",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 391,
+   "s2": -228
+  },
+  {
+   "id": "qp-f8393380",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 979
+  },
+  {
+   "id": "qp-f8c39b3b",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 0
+  },
+  {
+   "id": "qp-f9a3eea3",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9993
+  },
+  {
+   "id": "qp-f9b4ee45",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 851
+  },
+  {
+   "id": "qp-f9edd0fc",
+   "goal": "defence",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 252,
+   "s2": -371
+  },
+  {
+   "id": "qp-fa1ff910",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 298,
+   "s2": -540
+  },
+  {
+   "id": "qp-fa820baf",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 541,
+   "s2": 99
+  },
+  {
+   "id": "qp-faa97dcf",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 710
+  },
+  {
+   "id": "qp-fac3f1d1",
+   "goal": "mate",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 9997,
+   "s2": 9979
+  },
+  {
+   "id": "qp-fac9d286",
+   "goal": "best",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 316,
+   "s2": -253
+  },
+  {
+   "id": "qp-fb298b79",
+   "goal": "mate",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 9999,
+   "s2": 333
+  },
+  {
+   "id": "qp-fb90380a",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 272,
+   "s2": -316
+  },
+  {
+   "id": "qp-fbca9cbb",
+   "goal": "best",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 613,
+   "s2": 53
+  },
+  {
+   "id": "qp-fdc5d706",
+   "goal": "mate",
+   "level": "easy",
+   "ok": true,
+   "errors": [],
+   "s1": 9998,
+   "s2": 9981
+  },
+  {
+   "id": "qp-fe45553b",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 327,
+   "s2": 51
+  },
+  {
+   "id": "qp-feeab252",
+   "goal": "defence",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": -4,
+   "s2": -397
+  },
+  {
+   "id": "qp-ff39cc52",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 372,
+   "s2": -239
+  },
+  {
+   "id": "qp-ff4c63b0",
+   "goal": "material",
+   "level": "medium",
+   "ok": true,
+   "errors": [],
+   "s1": 396,
+   "s2": -42
+  },
+  {
+   "id": "qp-ff70806c",
+   "goal": "material",
+   "level": "hard",
+   "ok": true,
+   "errors": [],
+   "s1": 499,
+   "s2": 112
+  }
+ ]
+}

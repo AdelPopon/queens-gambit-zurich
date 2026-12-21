@@ -1,6 +1,41 @@
 # QGZ Chess Puzzles
 
 Public pages: `/aufgaben/` (German) and `/en/puzzles/` (English).
+
+## Platform (since 21.12.2026)
+
+The page opens on a start screen with three equal modes. None opens by itself;
+each one continues where this browser stopped (localStorage, no account).
+
+| Mode | Content | Code |
+|---|---|---|
+| **Puzzles** | free training: 500 engine-checked puzzles (`data/training-puzzles.json`), random within All / Easy / Medium / Hard, no repeat before the cycle is used up | `js/puzzles/training.js`, generator `tools/training-puzzles/` |
+| **Learning Path** | the QGZ teaching exercises below (`data/puzzles.json`, unchanged) as a map of units (one unit per topic), level filter, progress, Continue learning | `js/puzzles/path.js` (exercise player: `app.js`) |
+| **Class Mode** | the group-lesson view described below, unchanged | `js/puzzles/app.js` |
+
+Shared: `js/puzzles/platform.js` (start screen, navigation, theme, storage),
+`css/platform.css` (both themes: `html[data-pz-theme="light"|"dark"]`, all colours
+as `--x-*` variables). Theme: Light / Dark / System, saved and the same in all modes.
+
+Links: `?mode=puzzles|path|class`. Old links keep working: `?p=<id>` opens that
+exercise in the Learning Path, `?p=<id>&class=1` in Class Mode.
+
+Browser storage (never sent anywhere): `qgz-pz-theme`, `qgz-pz-settings` (board
+settings, shared), `qgz-pz-training` (difficulty, cycles, current puzzle and moves),
+`qgz-pz-path` (solved exercises by id, level, path, unit, last exercise),
+`qgz-pz-class` (exercise, board input, board only, flipped). Progress is stored by
+exercise id, so EN/DE and every level share it.
+
+Learning Path levels: All; Easy/Medium = level 1; Medium = level 2; Hard = level 3;
+Extra Hard = level-3 exercises that ask for the most (a forced line of at least
+three own moves, a best move to be explained against a good alternative in a
+line of two or more moves, or "find every good move"). Defined in `pathLevel()` in
+`js/puzzles/path.js`; the exercises themselves are not changed. A unit opens when
+the unit before it is complete; an exercise counts as done when it is solved
+(not when the solution was shown), exactly as before.
+
+## Teaching exercises (Learning Path and Class Mode)
+
 Exercises: `data/puzzles.json` (format version 2). Editor: `tools/puzzle-editor.html`.
 
 ## Four learning paths
@@ -47,7 +82,8 @@ switches pupils' moves on the projected board on or off.
 | Part | File |
 |---|---|
 | Exercises | `data/puzzles.json`, loaded at runtime (no build needed to publish new puzzles) |
-| Page | `tools/puzzles.html` → `aufgaben/` and `en/puzzles/` (built by `tools/build.py`; German texts in `i18n/de.json`) |
+| Page | `tools/puzzles.html` → `aufgaben/` and `en/puzzles/` (built by `tools/build.py`; German texts in `i18n/de.json`; interface texts EN/DE inside the scripts) |
+| Platform, Puzzles, Learning Path | `js/puzzles/platform.js`, `training.js`, `path.js`, `css/platform.css` |
 | Page logic and class mode | `js/puzzles/app.js` (interface texts EN/DE inside) |
 | Exercise logic and validation | `js/puzzles/core.js` (shared by page, editor and build check) |
 | Board | `js/puzzles/board.js` (shared with the home page board; arrows added) |
@@ -57,8 +93,8 @@ switches pupils' moves on the projected board on or off.
 | Check | `tools/validate_puzzles.js` (run by `tools/build.py`) |
 
 No accounts, cookies or external services on the public page. Browser storage
-holds only the arrow settings (`qgz-puzzles-settings` in localStorage) and, for
-the installed app, the offline copy kept by the service worker.
+holds only the keys listed under "Platform" and, for the installed app, the
+offline copy kept by the service worker.
 
 ## Web app (install on the home screen)
 
@@ -71,7 +107,10 @@ the page to the home screen.
 
 ## Settings
 
-The gear under the board: arrows on/off, arrow thickness, arrow transparency.
+Learning Path: the gear under the board (arrows on/off, thickness, transparency).
+Puzzles: the gear next to the difficulty (puzzle mission, legal moves, last move,
+coordinates, animations, move method, white always on bottom, sound, arrow
+opacity and thickness). The arrow settings are shared.
 
 ## Adding or changing puzzles (no code needed)
 

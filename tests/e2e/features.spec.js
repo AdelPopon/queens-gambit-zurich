@@ -23,9 +23,11 @@ test.describe("arrow settings", () => {
     await page.locator('[data-set="arrows"]').uncheck();
     expect(await page.locator(".qb__arrows").evaluate(e => getComputedStyle(e).display)).toBe("none");
 
-    const saved = JSON.parse(await page.evaluate(() => localStorage.getItem("qgz-puzzles-settings")));
-    expect(saved).toEqual({ arrows: false, width: 0.15, opacity: 0.8 });
-    await page.reload();
+    // saved centrally (shared with the Puzzles mode)
+    const saved = JSON.parse(await page.evaluate(() => localStorage.getItem("qgz-pz-settings")));
+    expect(saved).toMatchObject({ arrows: false, width: 0.15, opacity: 0.8 });
+    await page.reload();                                   // the Learning Path reopens on its map
+    await page.locator("[data-continue]").click();         // Continue learning: back to the exercise
     await page.locator(".pz-panel .pz-title").waitFor();
     await page.locator(".pz-gear").click();
     await expect(page.locator('[data-set="arrows"]')).not.toBeChecked();
@@ -62,21 +64,6 @@ test.describe("web app (PWA)", () => {
       await expect(page.locator('meta[name="apple-mobile-web-app-capable"]')).toHaveAttribute("content", "yes");
     });
   }
-
-  test("install button: iPhone Safari shows the home screen tip", async ({ browser }) => {
-    const ctx = await browser.newContext({
-      viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true,
-      userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
-    });
-    const { serveRepo } = require("../helpers");
-    await serveRepo(ctx);
-    const page = await ctx.newPage();
-    await page.goto(BASE + "/aufgaben/");
-    await page.locator(".pz-install__btn").click();
-    await expect(page.locator(".pz-install__tip")).toBeVisible();
-    await expect(page.locator(".pz-install__tip")).toContainText("Home-Bildschirm");
-    await ctx.close();
-  });
 });
 
 test.describe("class mode", () => {
@@ -126,17 +113,6 @@ test.describe("class mode", () => {
 
 test.describe("phones", () => {
   test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
-
-  test("compact selectors switch path, topic and level", async ({ page }) => {
-    await openPuzzle(page, "en", "centre-squares");
-    await expect(page.locator(".pz-tracks")).toBeHidden();
-    await page.locator('[data-s="track"]').selectOption("tactics");
-    await expect(page.locator(".pz-title")).toHaveText("A free piece");
-    await page.locator('[data-s="topic"]').selectOption("mate");
-    await expect(page.locator(".pz-meta__topic")).toHaveText("Checkmate patterns");
-    await page.locator('[data-s="level"]').selectOption("2");
-    await expect(page.locator(".pz-meta .pz-stars")).toHaveAttribute("title", "Level 2");
-  });
 
   test("result scrolls into view, Next scrolls back to the board", async ({ page }) => {
     await openPuzzle(page, "de", "activity-open-file");

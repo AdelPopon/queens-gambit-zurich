@@ -305,9 +305,6 @@ html.pz-classmode, html.pz-classmode body { overflow: hidden; }
    so the bar is not shown. */
 .pzp__focusbar { display: none; }
 @media (max-width: 719px) {
-  body:has(.pzp) { --header-h: 0px; }
-  body:has(.pzp) .site-header { display: none; }
-  .pzp { padding-top: 0; }
   .pzp__focusbar {
     display: flex; align-items: center; position: sticky; top: 0; z-index: 40;
     margin: 0 0 .6rem; padding: calc(env(safe-area-inset-top, 0px) + .45rem) var(--gutter, 1rem) .45rem;

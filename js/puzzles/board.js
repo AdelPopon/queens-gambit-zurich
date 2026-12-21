@@ -143,6 +143,25 @@
     });
   };
 
+  /* Glide the piece from one square to the other, then show fenAfter.
+     ms = 0: no animation. done() is called at the end. */
+  Board.prototype.animate = function (uci, fenAfter, ms, done) {
+    var self = this, from = this.cells[uci.slice(0, 2)], to = this.cells[uci.slice(2, 4)];
+    var img = from && from.querySelector(".qb__pc");
+    var reduce = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!ms || !img || !to || reduce) { this.setFen(fenAfter); if (done) done(); return; }
+    var a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    from.classList.add("is-moving");
+    img.style.transition = "transform " + ms + "ms cubic-bezier(.3,.7,.4,1)";
+    img.style.transform = "translate(" + (b.left - a.left) + "px," + (b.top - a.top) + "px)";
+    setTimeout(function () {
+      img.style.transition = ""; img.style.transform = "";
+      from.classList.remove("is-moving");
+      self.setFen(fenAfter);
+      if (done) done();
+    }, ms + 10);
+  };
+
   Board.prototype.mark = function (sq, cls) { if (this.cells[sq]) this.cells[sq].classList.add(cls); };
   Board.prototype.unmark = function (sq, cls) { if (this.cells[sq]) this.cells[sq].classList.remove(cls); };
   Board.prototype.clearMarks = function (cls) {

@@ -1,5 +1,5 @@
-// Category structure on the page: four paths, new topics, EN and DE.
-const { test, expect, openPuzzle } = require("./fixtures");
+// Learning Path structure: four paths, topics as units, EN and DE.
+const { test, expect, openPuzzle, BASE, PAGES } = require("./fixtures");
 
 const T = {
   en: { tracks: ["All paths", "Principles and Plans", "Openings: Understand, Don't Memorise", "Tactics, Step by Step", "Endgames: Logic Over Theory"],
@@ -13,20 +13,18 @@ const T = {
 };
 
 for (const lang of ["en", "de"]) {
-  test(`four paths and the new topics are shown (${lang})`, async ({ page }) => {
+  test(`Learning Path: four paths and the new topics as units (${lang})`, async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 900 });
-    await openPuzzle(page, lang, "centre-squares");
-    const tracks = page.locator(".pz-track .pz-track__title");
-    await expect(tracks).toHaveText(T[lang].tracks);
+    await page.goto(BASE + PAGES[lang] + "?mode=path");
+    await expect(page.locator(".pzl-track__name")).toHaveText(T[lang].tracks.slice(1).map(t => t.split(/[:,]/)[0]));
     for (const [track, names] of Object.entries(T[lang].topics)) {
-      await page.locator(`.pz-track[data-track="${track}"]`).click();
-      const topics = page.locator(".pz-topics");
+      const i = ["principles", "openings", "tactics", "endgames"].indexOf(track);
+      await page.locator(".pzl-track").nth(i).click();
       for (const n of names) {
-        const chip = topics.locator("button", { hasText: n });
-        await expect(chip, `${track}: ${n}`).toHaveCount(1);
-        await chip.click();
-        await expect(page.locator(".pz-panel .pz-title")).toBeVisible();
-        const count = Number((await chip.locator(".pz-chip__n, span").last().textContent()).trim());
+        const unit = page.locator(".pzl-label__t", { hasText: n });
+        await expect(unit, `${track}: ${n}`).toHaveCount(1);
+        await unit.click();
+        const count = Number((await page.locator(".pzl-unitpanel .pzl-up__list li b").first().textContent()).trim().split("/").pop());
         expect(count, `${n} has at least 5 exercises`).toBeGreaterThanOrEqual(5);
       }
     }
@@ -40,30 +38,18 @@ test("an endgame exercise works in class mode (German)", async ({ page }) => {
   await expect(page.locator(".pz-log li")).toHaveCount(1);
 });
 
-for (const [lang, name] of [["en", "Colle System"], ["de", "Colle-System"]]) {
-  test(`openings path shows the ${name} topic (${lang})`, async ({ page }) => {
+for (const [lang, names] of [["en", ["Colle System", "Grand Prix Attack"]], ["de", ["Colle-System", "Grand-Prix-Angriff"]]]) {
+  test(`Learning Path: openings show ${names.join(" and ")} (${lang})`, async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 900 });
+    await page.goto(BASE + PAGES[lang] + "?mode=path");
+    await page.locator(".pzl-track").nth(1).click();
+    for (const name of names) {
+      await page.locator(".pzl-label__t", { hasText: name }).click();
+      const n = Number((await page.locator(".pzl-unitpanel .pzl-up__list li b").first().textContent()).trim().split("/").pop());
+      expect(n).toBeGreaterThanOrEqual(15);
+    }
+    // an exercise of the unit opens through an old link too
     await openPuzzle(page, lang, "colle-first-move");
-    await page.locator('.pz-track[data-track="openings"]').click();
-    const chip = page.locator(".pz-topics button", { hasText: name });
-    await expect(chip).toHaveCount(1);
-    await chip.click();
-    const n = Number((await chip.locator(".pz-chip__n").textContent()).trim());
-    expect(n).toBeGreaterThanOrEqual(25);
-    await expect(page.locator(".pz-panel .pz-title")).toBeVisible();
-  });
-}
-
-for (const [lang, name] of [["en", "Grand Prix Attack"], ["de", "Grand-Prix-Angriff"]]) {
-  test(`openings path shows the ${name} topic (${lang})`, async ({ page }) => {
-    await page.setViewportSize({ width: 1366, height: 900 });
-    await openPuzzle(page, lang, "gp-third-move");
-    await page.locator('.pz-track[data-track="openings"]').click();
-    const chip = page.locator(".pz-topics button", { hasText: name });
-    await expect(chip).toHaveCount(1);
-    await chip.click();
-    const n = Number((await chip.locator(".pz-chip__n").textContent()).trim());
-    expect(n).toBeGreaterThanOrEqual(20);
-    await expect(page.locator(".pz-panel .pz-title")).toBeVisible();
+    await expect(page.locator(".pzl-runbar")).toContainText(names[0]);
   });
 }

@@ -1,15 +1,14 @@
 <!-- Source of the QGZ Chess Puzzles page (English).
      tools/build.py inserts it into /en/puzzles/ and, translated with
-     i18n/de.json, into /aufgaben/. The exercises come from data/puzzles.json
-     (edit them with tools/puzzle-editor.html, see PUZZLES.md).
-     Behaviour: js/puzzles/core.js + app.js. Styles: css/puzzles.css. -->
-  <section class="section pzp" id="top-of-page" aria-labelledby="pzp-title">
+     i18n/de.json, into /aufgaben/. Three modes (see PUZZLES.md):
+     Puzzles (data/training-puzzles.json), Learning Path and Class Mode
+     (data/puzzles.json). Behaviour: js/puzzles/platform.js, training.js,
+     path.js, app.js, core.js. Styles: css/platform.css, css/puzzles.css. -->
+  <section class="section pzp" id="top-of-page" aria-labelledby="pzp-title" data-pzx-view="home">
     <div class="container">
       <header class="pzp__head">
         <p class="eyebrow">Queen's Gambit Zürich · Puzzles</p>
         <h1 class="pzp__title" id="pzp-title">Chess puzzles</h1>
-        <p class="pzp__lead">Original exercises by Queen's Gambit Zürich: principles and plans, a few key openings you understand instead of memorising, tactics step by step, and endgames solved with logic instead of theory. Questions and hints guide you to the answer. For children and adults, free and without an account.</p>
-        <p class="pzp__note">Teaching a group? Class mode shows a large board for the projector, and you control questions, hints and moves.</p>
       </header>
       <div data-pz-app>
         <noscript><p class="pz-empty">The puzzles need JavaScript.</p></noscript>

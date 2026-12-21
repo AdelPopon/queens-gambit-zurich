@@ -4,7 +4,7 @@
   "description": "Automatic tests for the QGZ website (puzzle section). Not part of the published site.",
   "scripts": {
     "test": "npm run test:data && npm run test:e2e",
-    "test:data": "node --test tests/data/puzzles.test.js",
+    "test:data": "node --test tests/data/puzzles.test.js tests/data/training.test.js",
     "test:e2e": "playwright test",
     "puzzles:build": "python3 tools/puzzle-gen/build.py && python3 tools/build.py",
     "puzzles:check": "python3 tools/puzzle-gen/build.py --check",

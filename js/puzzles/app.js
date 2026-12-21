@@ -7,8 +7,14 @@
    js/puzzles/core.js. Mounts on [data-pz-app]; the editor mounts it too:
    QGZPuzzles.mount(el, {lang, collection, only: puzzleId, embedded: true}).
 
-   Links: ?p=<puzzle id> opens an exercise, ?track=<id> a path,
-   &class=1 starts class mode. No cookies, no browser storage. */
+   Inside the Chess Puzzles platform (js/puzzles/platform.js) it runs as
+     opts.platform = "path"   the exercise player of the Learning Path: opts.list
+                              (exercise ids of one unit), opts.startId,
+                              opts.onSolved(id), opts.onChange({id, index})
+     opts.platform = "class"  Class Mode: opts.startId, opts.onChange(state),
+                              opts.onExit()
+   The exercise logic is the same in every case. No cookies; the browser keeps
+   only settings and the place reached (localStorage). */
 (function (root) {
   "use strict";
   var P = root.QGZPuzzle;
@@ -83,11 +89,14 @@
   var SETTINGS_KEY = "qgz-puzzles-settings";
   var DEFAULTS = { arrows: true, width: 0.1, opacity: 0.5 };
   function loadSettings() {
+    if (root.QGZPz) { var c = root.QGZPz.Settings.all(); return { arrows: c.arrows !== false, width: +c.width || DEFAULTS.width, opacity: +c.opacity || DEFAULTS.opacity }; }
     var o = {};
     try { o = JSON.parse(root.localStorage.getItem(SETTINGS_KEY) || "{}") || {}; } catch (e) { o = {}; }
     return { arrows: o.arrows !== false, width: +o.width || DEFAULTS.width, opacity: +o.opacity || DEFAULTS.opacity };
   }
-  function saveSettings(st) { try { root.localStorage.setItem(SETTINGS_KEY, JSON.stringify(st)); } catch (e) { /* storage unavailable */ } }
+  function saveSettings(st) {
+    if (root.QGZPz) { ["arrows", "width", "opacity"].forEach(function (k) { root.QGZPz.Settings.set(k, st[k]); }); return; }
+    try { root.localStorage.setItem(SETTINGS_KEY, JSON.stringify(st)); } catch (e) { /* storage unavailable */ } }
 
   /* Last exercise reached (kept only in this browser, never sent anywhere) */
   var POS_KEY = "qgz-puzzles-last";
@@ -113,8 +122,8 @@
     this.filter = { track: null, topic: "all", level: 0 };
     this.solvedIds = {};
     this.classMode = false;
-    this.textOff = false;
-    this.boardInput = true;
+    this.textOff = !!this.opts.textOff;
+    this.boardInput = this.opts.boardInput !== false;
     this.timers = [];
     this.settings = loadSettings();
   }
@@ -136,6 +145,7 @@
   App.prototype.init = function (col) {
     this.col = col;
     this.tracks = col.tracks;
+    if (this.opts.platform) return this.initPlatform();
     var q = new URLSearchParams(root.location.search);
     var want = this.opts.only || q.get("p");
     // No exercise in the link: continue where this browser stopped last time
@@ -156,14 +166,51 @@
     if (q.get("class") === "1" && !this.opts.embedded) this.enterClass();
   };
 
+  App.prototype.initPlatform = function () {
+    var o = this.opts, col = this.col, want = o.startId;
+    var byId = {};
+    col.puzzles.forEach(function (p) { byId[p.id] = p; });
+    if (o.platform === "path") {
+      this.unit = (o.list || []).map(function (id) { return byId[id]; }).filter(Boolean);
+      this.build();
+      this.applyFilter(want && byId[want] ? want : null);
+      return;
+    }
+    // class mode: every exercise of every path, as before
+    var first = want && byId[want];
+    this.filter.track = first ? first.track : this.tracks[0].id;
+    this.build();
+    this.applyFilter(first ? first.id : null);
+    this.enterClass();
+    if (o.flipped && this.puzzle) this.act("f");
+    if (this.textOff) this.root.classList.add("pz--textoff");
+    this.renderActions();
+  };
+  App.prototype.changed = function () {
+    if (!this.opts.onChange || !this.puzzle) return;
+    this.opts.onChange(this.opts.platform === "class"
+      ? { id: this.puzzle.id, boardInput: this.boardInput, textOff: this.textOff, flipped: this.board.orientation !== this.s.player }
+      : { id: this.puzzle.id, index: this.index });
+  };
+  App.prototype.destroy = function () {
+    this.clearTimers();
+    if (this.keyHandler) document.removeEventListener("keydown", this.keyHandler);
+    if (this.classMode) {
+      document.documentElement.classList.remove("pz-classmode");
+      try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { /* ignore */ }
+      if (this.placeholder && this.placeholder.parentNode) this.placeholder.remove();
+    }
+    if (this.root && this.root.parentNode) this.root.remove();
+  };
+
   /* ---------------- Layout ---------------- */
   App.prototype.build = function () {
     var self = this, t = this.t;
     this.host.innerHTML = "";
-    this.root = el("div", "pz" + (this.opts.embedded ? " pz--embedded" : ""));
+    this.root = el("div", "pz" + (this.opts.embedded ? " pz--embedded" : "") + (this.opts.platform ? " pz--" + this.opts.platform : ""));
     this.host.appendChild(this.root);
 
-    if (!this.opts.embedded) {
+    if (!this.opts.embedded && !this.opts.platform) {
       this.trackNav = el("div", "pz-tracks");
       this.trackNav.setAttribute("role", "tablist");
       var allBtn = el("button", "pz-track pz-track--all",
@@ -232,7 +279,7 @@
     this.classBar.querySelector("[data-pz-exit]").addEventListener("click", function () { self.exitClass(); });
     this.classBar.querySelector("[data-pz-full]").addEventListener("click", function () { self.fullscreen(); });
     this.inputBtn = this.classBar.querySelector("[data-pz-input]");
-    this.inputBtn.addEventListener("click", function () { self.boardInput = !self.boardInput; self.renderInputBtn(); });
+    this.inputBtn.addEventListener("click", function () { self.boardInput = !self.boardInput; self.renderInputBtn(); self.changed(); });
     this.renderInputBtn();
 
     var main = el("div", "pz-main");
@@ -264,7 +311,7 @@
     });
 
     this.applySettings();
-    if (!this.opts.embedded) { this.setupIntro(); this.setupInstall(); }
+    if (!this.opts.embedded && !this.opts.platform) { this.setupIntro(); this.setupInstall(); }
 
     if (!this.opts.embedded) {
       this.keyHandler = function (e) { self.onKey(e); };
@@ -323,6 +370,7 @@
     if (this.selBar) this.fillSelBar(tr);
     var all = this.col.puzzles;
     if (this.opts.only) this.list = all.filter(function (p) { return p.id === self.opts.only; });
+    else if (this.unit) this.list = this.unit;
     else this.list = all.filter(function (p) {
       return self.inTrackTopic(p) && (!f.level || p.level === f.level);
     });
@@ -335,7 +383,7 @@
     var idx = 0;
     if (wantId) this.list.forEach(function (p, i) { if (p.id === wantId) idx = i; });
     this.go(idx, !wantId);
-    if (!this.opts.embedded && !this.opts.only) {
+    if (!this.opts.embedded && !this.opts.only && !this.opts.platform) {
       try {
         var u = new URL(root.location.href), had = u.searchParams.get("track");
         if (f.track === "all") u.searchParams.set("track", "all"); else u.searchParams.delete("track");
@@ -376,10 +424,12 @@
     if (!this.list.length) return;
     this.index = (i + this.list.length) % this.list.length;
     this.load(this.list[this.index]);
+    if (this.opts.platform) return this.changed();
     if (!this.opts.embedded && !this.opts.only) savePos({ id: this.puzzle.id, track: this.filter.track, topic: this.filter.topic, level: this.filter.level });
     if (!quiet && !this.opts.embedded) this.updateUrl();
   };
   App.prototype.updateUrl = function () {
+    if (this.opts.platform) return;
     try {
       var u = new URL(root.location.href);
       u.searchParams.set("p", this.puzzle.id);
@@ -606,8 +656,8 @@
     if (a === "next") { this.go(this.index + 1); return this.scrollToBoard(); }
     if (a === "prev") { this.go(this.index - 1); return this.scrollToBoard(); }
     if (a === "r") { this.load(p); return this.scrollToBoard(); }
-    if (a === "f") { this.board.setOrientation(this.board.orientation === "w" ? "b" : "w"); this.markLast(P.lastMove(this.s) || (p.line && p.line[p.line.length - 1])); this.showHintMarks(); return; }
-    if (a === "b") { this.textOff = !this.textOff; this.root.classList.toggle("pz--textoff", this.textOff); return this.renderActions(); }
+    if (a === "f") { this.board.setOrientation(this.board.orientation === "w" ? "b" : "w"); this.markLast(P.lastMove(this.s) || (p.line && p.line[p.line.length - 1])); this.showHintMarks(); return this.changed(); }
+    if (a === "b") { this.textOff = !this.textOff; this.root.classList.toggle("pz--textoff", this.textOff); this.changed(); return this.renderActions(); }
     if (a === "l") return this.replayLine();
     if (a === "e") return this.startExplore();
     if (a === "ex") return this.stopExplore();
@@ -777,6 +827,7 @@
   App.prototype.finish = function (byTeacher) {
     var shown = byTeacher || this.revealed || this.revealedMove;
     if (!shown) this.solvedIds[this.puzzle.id] = true;
+    if (!shown && this.opts.onSolved) { var id = this.puzzle.id, cb = this.opts.onSolved; setTimeout(function () { cb(id); }, 0); }
     this.feedback = { kind: "ok", text: shown ? this.t.shown : (this.s.mistakes === 0 && !this.hShown && !this.s.goodTried ? this.t.solvedFirst : this.t.solved) };
     if (this.revealedMove) this.revealed = true;
   };
@@ -1062,6 +1113,7 @@
   };
   App.prototype.exitClass = function () {
     if (!this.classMode) return;
+    if (this.opts.platform === "class" && this.opts.onExit) return this.opts.onExit();
     this.classMode = false;
     this.textOff = false;
     this.root.classList.remove("pz--class", "pz--textoff");
@@ -1108,7 +1160,7 @@
 
   function auto() {
     var host = document.querySelector("[data-pz-app]");
-    if (!host || host.dataset.pzManual) return;
+    if (!host || host.dataset.pzManual || root.QGZPz) return;  // the platform mounts the modes
     var v = host.getAttribute("data-pz-data") || "/data/puzzles.json";
     root.QGZPuzzles.mount(host, { url: v });
     // Offline support for the installed app (scope: this page's folder)
