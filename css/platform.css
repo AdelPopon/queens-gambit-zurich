@@ -874,3 +874,35 @@ html[data-pz-theme="dark"] .pzx-acc__msg:has(.pzx-acc__ok) { background: rgba(19
 .pzp:has(.pzx-setpop:not([hidden])), .pzp:has(.pzt-reportpop:not([hidden])) { position: relative; z-index: 90; }
 .pzx-setpop__theme { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
 .pzx-setpop .pzt-setrows { display: grid; gap: .15rem; margin-top: .35rem; padding-top: .35rem; border-top: 1px solid var(--x-border); }
+/* Learning Path: explanation of the skills (info button) */
+button.pzl-skills__i { padding: 0; background: transparent; cursor: pointer; }
+button.pzl-skills__i:hover, button.pzl-skills__i[aria-expanded="true"] { border-color: var(--x-accent); color: var(--x-accent); }
+.pzl-skills__tip { grid-column: 1 / -1; display: grid; gap: .3rem; margin: .1rem 0 .3rem; padding: .65rem .75rem; border-radius: var(--x-radius-sm); border: 1px solid var(--x-border-2); background: var(--x-solid); color: var(--x-text); font-size: .84rem; line-height: 1.45; box-shadow: var(--x-shadow); }
+.pzl-skills__tip[hidden] { display: none; }
+.pzl-skills__tip p { margin: 0; color: var(--x-muted); }
+.pzl-skills__tip strong { font-size: .88rem; }
+/* Contrast (Settings → Appearance): only the page, card and panel surfaces and their borders.
+   --x-c = 1 is the original look; texts, board, pieces, icons and brand colours do not use these values. */
+:root { --x-c: 1; }
+html[data-pz-theme] body:has(.pzx) {
+  --x-surface: rgb(255 255 255 / clamp(.2, calc(.72 * var(--x-c)), 1));
+  --x-surface-2: rgb(255 255 255 / clamp(.35, calc(.9 * var(--x-c)), 1));
+  --x-border: rgb(57 73 171 / clamp(.03, calc(.12 * var(--x-c) * var(--x-c)), .4));
+  --x-border-2: rgb(16 29 64 / clamp(.05, calc(.16 * var(--x-c) * var(--x-c)), .45));
+  --x-shadow: 0 10px 30px rgb(32 35 52 / calc(.07 * var(--x-c) * var(--x-c))), 0 2px 6px rgb(57 73 171 / calc(.05 * var(--x-c) * var(--x-c)));
+  --x-shadow-lg: 0 18px 44px rgb(32 35 52 / calc(.12 * var(--x-c) * var(--x-c)));
+}
+html[data-pz-theme="dark"] body:has(.pzx) {
+  --x-surface: rgb(calc(30 + (var(--x-c) - 1) * 40) calc(34 + (var(--x-c) - 1) * 42) calc(54 + (var(--x-c) - 1) * 50) / clamp(.25, calc(.72 * var(--x-c)), 1));
+  --x-surface-2: rgb(calc(38 + (var(--x-c) - 1) * 40) calc(43 + (var(--x-c) - 1) * 42) calc(66 + (var(--x-c) - 1) * 50) / clamp(.4, calc(.9 * var(--x-c)), 1));
+  --x-solid: rgb(calc(28 + (var(--x-c) - 1) * 30) calc(32 + (var(--x-c) - 1) * 32) calc(52 + (var(--x-c) - 1) * 40));
+  --x-border: rgb(140 170 255 / clamp(.04, calc(.14 * var(--x-c) * var(--x-c)), .45));
+  --x-border-2: rgb(160 185 255 / clamp(.06, calc(.22 * var(--x-c) * var(--x-c)), .5));
+  --x-shadow: 0 12px 32px rgb(0 0 0 / calc(.35 * var(--x-c))), inset 0 1px 0 rgb(255 255 255 / calc(.04 * var(--x-c)));
+  --x-shadow-lg: 0 22px 50px rgb(0 0 0 / calc(.5 * var(--x-c)));
+}
+.pzx-setpop__contrast { padding-top: .2rem; }
+.pzx-setpop__ctop { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.pzx-setpop__ctop .pzx-linkbtn { font-size: .8rem; }
+.pzx-setpop__ctop .pzx-linkbtn[hidden] { display: none; }
+.pzx-setpop__ctop { width: 100%; }
