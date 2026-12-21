@@ -28,6 +28,7 @@
       reportComment: "Comment (optional)", reportSend: "Send report", reportThanks: "Thank you! Your report has been sent.",
       reportFail: "The report could not be sent. Please try again later.", reportLimit: "You have already reported this puzzle, or sent many reports. Thank you!",
       reportEmail: "Send by email", cancel: "Cancel",
+      boardSettings: "Board settings", interaction: "Interaction",
       share: "Share this puzzle", shareText: "Can you solve this chess puzzle?", copied: "Link copied", copyFail: "Copy this link:",
       right: "Correct! Keep going.", solved: "Solved!", solvedFirst: "Solved at the first try!",
       wrong: "Not the right move. Try again.", shown: "Here is the solution.", hintTxt: "Look at the highlighted piece.",
@@ -55,6 +56,7 @@
       reportComment: "Kommentar (freiwillig)", reportSend: "Meldung senden", reportThanks: "Danke! Deine Meldung wurde gesendet.",
       reportFail: "Die Meldung konnte nicht gesendet werden. Bitte versuche es später noch einmal.", reportLimit: "Du hast dieses Puzzle schon gemeldet oder viele Meldungen gesendet. Danke!",
       reportEmail: "Per E-Mail senden", cancel: "Abbrechen",
+      boardSettings: "Brett", interaction: "Bedienung",
       share: "Dieses Puzzle teilen", shareText: "Kannst du dieses Schachpuzzle lösen?", copied: "Link kopiert", copyFail: "Kopiere diesen Link:",
       right: "Richtig! Weiter so.", solved: "Gelöst!", solvedFirst: "Beim ersten Versuch gelöst!",
       wrong: "Nicht der richtige Zug. Versuch es noch einmal.", shown: "Hier ist die Lösung.", hintTxt: "Schau dir die markierte Figur an.",
@@ -264,8 +266,12 @@
         opts.map(function (o) { return '<button type="button" role="radio" data-seg="' + k + '" data-val="' + o + '" aria-checked="' + (s[k] === o) + '">' + E(t[o]) + "</button>"; }).join("") + "</div></div>";
     }
     function range(k, min, max, step) { return '<label class="pzt-row pzt-row--range"><span>' + E(t[k]) + '</span><input type="range" min="' + min + '" max="' + max + '" step="' + step + '" data-set="' + k + '" value="' + s[k] + '"></label>'; }
-    sec.innerHTML = sw("mission") + sw("legal") + sw("lastMove") + sw("coords") + seg("anim", ["off", "fast", "normal"]) + seg("method", ["drag", "click", "both"]) +
-      sw("whiteBottom") + sw("sound") + range("opacity", 0.2, 1, 0.05) + range("width", 0.06, 0.22, 0.01);
+    // desktop: grouped in Board settings and Interaction (CSS order); phones keep the list as it was
+    sec.className = "pzt-setrows pzt-setrows--puzzles";
+    sec.innerHTML = '<p class="pzx-setpop__h pzt-seth pzt-seth--board">' + E(this.t.boardSettings) + "</p>" +
+      sw("mission") + sw("legal") + sw("lastMove") + sw("coords") + seg("anim", ["off", "fast", "normal"]) + seg("method", ["drag", "click", "both"]) +
+      sw("whiteBottom") + sw("sound") + range("opacity", 0.2, 1, 0.05) + range("width", 0.06, 0.22, 0.01) +
+      '<p class="pzx-setpop__h pzt-seth pzt-seth--interaction">' + E(this.t.interaction) + "</p>";
     sec.addEventListener("input", function (e) {
       var k = e.target.dataset.set;
       if (!k) return;
