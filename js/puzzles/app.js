@@ -44,7 +44,10 @@
       moreLeft: "Not quite: there is another good move. Look again.", onlyWas: "The move you found was the only good one.",
       alsoRight: "Also right", stuck: "Stuck? Ask for a question or a hint.", opening: "Opening",
       exercise: "Exercise", goTo: "Go to exercise number", pick: "Choose an exercise", count: "{n} exercises", boardInput: "Moves on the board",
-      on: "on", off: "off"
+      on: "on", off: "off",
+      act: { assessment: "Position assessment", candidates: "Candidate moves", plan: "Find the plan", mistake: "Find the mistake",
+             opponent: "Opponent's perspective", prophylaxis: "Prophylactic thinking", play: "Play the position", compare: "Compare positions", game: "Game analysis" },
+      contTitle: "The game continued", contPlay: "Play the continuation", compareWith: "Compare with"
     },
     de: {
       white: "Weiss am Zug", black: "Schwarz am Zug", all: "Alle", level: "Stufe",
@@ -69,7 +72,10 @@
       moreLeft: "Nicht ganz: Es gibt noch einen guten Zug. Schau noch einmal.", onlyWas: "Dein gefundener Zug war der einzige gute.",
       alsoRight: "Auch richtig", stuck: "Kommst du nicht weiter? Frag nach einer Frage oder einem Tipp.", opening: "Eröffnung",
       exercise: "Aufgabe", goTo: "Zu Aufgabe Nummer", pick: "Aufgabe wählen", count: "{n} Aufgaben", boardInput: "Züge auf dem Brett",
-      on: "an", off: "aus"
+      on: "an", off: "aus",
+      act: { assessment: "Stellung bewerten", candidates: "Kandidatenzüge", plan: "Finde den Plan", mistake: "Finde den Fehler",
+             opponent: "Aus Sicht des Gegners", prophylaxis: "Prophylaktisch denken", play: "Spiel die Stellung", compare: "Stellungen vergleichen", game: "Partieanalyse" },
+      contTitle: "So ging die Partie weiter", contPlay: "Fortsetzung nachspielen", compareWith: "Vergleiche mit"
     }
   };
   /* Universal icons for the most frequent actions (24x24, stroke). */
@@ -450,7 +456,7 @@
     this.puzzle = p;
     this.s = P.start(p);
     this.qShown = 0; this.hShown = 0; this.answersShown = {};
-    this.whyDone = false; this.whyPicked = []; this.explainForced = false;
+    this.whyDone = false; this.whyPicked = []; this.explainForced = false; this.reported = false;
     this.scrollKey = null;
     this.feedback = null; this.revealed = false; this.revealedMove = false; this.selected = null;
     this.board.setOrientation(this.s.player);
@@ -475,11 +481,14 @@
     var tp = tr && tr.topics.filter(function (x) { return x.id === p.topic; })[0];
     var html = '<div class="pz-meta">' +
       '<span class="pz-meta__topic">' + esc(tp ? this.tx(tp.title) : "") + "</span>" +
-      '<span class="pz-stars" title="' + esc(t.level + " " + p.level) + '">' + "★★★".slice(0, p.level) + '<span class="pz-stars__off">' + "★★★".slice(p.level) + "</span></span>" +
+      '<span class="pz-stars" title="' + esc(t.level + " " + p.level) + '">' + "★★★★".slice(0, p.level) + '<span class="pz-stars__off">' + "★★★".slice(Math.min(p.level, 3)) + "</span></span>" +
+      (p.activity && t.act ? '<span class="pz-activity">' + esc(t.act[p.activity]) + "</span>" : "") +
       (p.opening ? '<span class="pz-opening">' + esc(this.tx(p.opening)) + "</span>" : "") + "</div>";
     html += '<h2 class="pz-title" tabindex="-1">' + esc(this.tx(p.title)) + "</h2>";
     if (p.line && p.line.length) html += '<p class="pz-line"><span class="pz-visually-hidden">' + esc(t.line) + ": </span>" + esc(this.san(P.lineSan(p))) + "</p>";
+    if (p.game) html += '<p class="pz-game">' + esc(p.game.white + " – " + p.game.black + (p.game.event ? ", " + p.game.event : "") + " " + p.game.year) + "</p>";
     html += '<p class="pz-task">' + esc(this.tx(p.task)) + "</p>";
+    if (p.compare) html += '<figure class="pz-compare"><div class="pz-compare__board" data-compare></div><figcaption><strong>' + esc(t.compareWith) + ":</strong> " + esc(this.tx(p.compare.label)) + "</figcaption></figure>";
     html += '<p class="pz-turn"><span class="pz-turn__dot pz-turn__dot--' + s.player + '" aria-hidden="true"></span>' + esc(s.player === "w" ? t.white : t.black) + "</p>";
 
     if (p.answer.type === "choice") {
@@ -541,9 +550,15 @@
     if ((s.done || this.revealed) && !needWhy) {
       html += '<div class="pz-explain"><p>' + esc(this.tx(p.explanation)) + "</p>" +
         (p.takeaway ? '<p class="pz-takeaway"><strong>' + esc(t.takeaway) + ":</strong> " + esc(this.tx(p.takeaway)) + "</p>" : "") + "</div>";
+      var cont = P.continuationSan ? P.continuationSan(p) : [];
+      if (cont.length) html += '<div class="pz-cont"><p><strong>' + esc(t.contTitle) + ":</strong> " + esc(this.san(cont.map(function (m) { return m.san; }).join(" "))) + '</p><button type="button" class="pz-linkbtn" data-cont>' + esc(t.contPlay) + "</button></div>";
     }
     this.panel.innerHTML = html;
     this.panel.classList.toggle("is-done", s.done);
+    var cmp = this.panel.querySelector("[data-compare]");
+    if (cmp && root.QGZBoard) { var mb = new root.QGZBoard(cmp, { lang: this.lang, label: t.compareWith }); mb.setOrientation(s.player); mb.setFen(p.compare.fen); cmp.setAttribute("aria-readonly", "true"); }
+    var cb = this.panel.querySelector("[data-cont]");
+    if (cb) cb.addEventListener("click", function () { self.playContinuation(); });
 
     [].forEach.call(this.panel.querySelectorAll("[data-opt]"), function (b) {
       var o = p.answer.options.filter(function (x) { return x.id === b.dataset.opt; })[0];
@@ -706,6 +721,7 @@
 
   App.prototype.showSolution = function () {
     var self = this, a = this.puzzle.answer;
+    this.report(false);
     this.revealed = true;
     this.feedback = { kind: "hint", text: this.t.shown };
     if (a.type === "move") {
@@ -724,6 +740,26 @@
     }
     this.render();
     this.showSolutionMarks();
+  };
+
+  /* The game continuation from the exercise position (after solving), then back. */
+  App.prototype.playContinuation = function () {
+    var self = this, p = this.puzzle;
+    var cont = P.continuationSan(p);
+    if (!cont.length) return;
+    this.clearTimers();
+    var c = new root.Chess(P.positionOf(p)), i = 0;
+    this.board.setArrows([]); this.board.clearMarks();
+    this.board.setFen(c.fen());
+    var step = function () {
+      if (i >= cont.length) return;
+      var u = cont[i++].uci;
+      c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" });
+      self.board.setFen(c.fen());
+      self.board.clearMarks("is-last"); self.board.mark(u.slice(0, 2), "is-last"); self.board.mark(u.slice(2, 4), "is-last");
+      self.later(step, 900);
+    };
+    this.later(step, 400);
   };
 
   /* Replays the opening line from the start position, then returns. */
@@ -824,8 +860,17 @@
     }
   };
 
+  /* Learning Path: one result per exercise load (for Review & Practice and skills) */
+  App.prototype.report = function (solved) {
+    if (this.reported || !this.opts.onResult) return;
+    this.reported = true;
+    var s = this.s;
+    this.opts.onResult({ id: this.puzzle.id, solved: solved, mistakes: s.mistakes || 0,
+      hints: this.hShown || 0, questions: this.qShown || 0 });
+  };
   App.prototype.finish = function (byTeacher) {
     var shown = byTeacher || this.revealed || this.revealedMove;
+    this.report(!shown);
     if (!shown) this.solvedIds[this.puzzle.id] = true;
     if (!shown && this.opts.onSolved) { var id = this.puzzle.id, cb = this.opts.onSolved; setTimeout(function () { cb(id); }, 0); }
     this.feedback = { kind: "ok", text: shown ? this.t.shown : (this.s.mistakes === 0 && !this.hShown && !this.s.goodTried ? this.t.solvedFirst : this.t.solved) };

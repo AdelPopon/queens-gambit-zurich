@@ -245,8 +245,10 @@ test("no empty subcategory and no empty level: every topic outside the openings 
   assert.equal(new Set(ids).size, ids.length, "unique ids");
   const pos = col.puzzles.map(p => p.fen || p.line);
   const dup = pos.filter((x, i) => pos.indexOf(x) !== i);
-  // the same start position may be reused only for a deliberate two-step pair (find the threat, then stop it)
-  assert.ok(dup.length <= 3, `few repeated start positions (${dup.length})`);
+  // the same start position may be reused only for a deliberate two-step pair (find the threat, then stop it:
+  // lp-opp-* / lp-pro-* of the same position)
+  const pairs = dup.filter(x => col.puzzles.filter(p => p.fen === x).every(p => /^lp-(opp|pro)-/.test(p.id))).length;
+  assert.ok(dup.length - pairs <= 3, `few repeated start positions (${dup.length - pairs})`);
 });
 
 test("the generator and engine-check tools are in the repository", () => {
@@ -277,7 +279,8 @@ test("Colle System: at least 25 exercises, bilingual, Socratic, with good moves 
   assert.ok(list.filter(p => p.prompts).length >= 2, "guided sequences");
   // the other openings keep their exercises
   const others = { italian: 7, "queens-gambit": 10, sicilian: 8, "french-caro": 8, london: 5, flexibility: 14 };
-  Object.entries(others).forEach(([t, n]) => assert.equal(col.puzzles.filter(p => p.track === "openings" && p.topic === t).length, n, `${t} unchanged`));
+  // (the Learning Path stage of 21.12.2026 added exercises to every opening: at least the old ones remain)
+  Object.entries(others).forEach(([t, n]) => assert.ok(col.puzzles.filter(p => p.track === "openings" && p.topic === t && !p.id.startsWith("lp-")).length === n, `${t} unchanged`));
 });
 
 test("Grand Prix Attack: at least 20 exercises, mostly for White, bilingual, Socratic, all levels", () => {
@@ -302,5 +305,6 @@ test("Grand Prix Attack: at least 20 exercises, mostly for White, bilingual, Soc
   assert.ok(list.filter(p => (p.answer.goodMoves || []).length && p.answer.whyBest).length >= 3, "good moves with a why-question");
   assert.ok(list.some(p => p.prompts && p.answer.lines[0].length >= 3), "guided sequence");
   const others = { italian: 7, "queens-gambit": 10, sicilian: 8, "french-caro": 8, london: 5, colle: 25, flexibility: 14 };
-  Object.entries(others).forEach(([t, n]) => assert.equal(col.puzzles.filter(p => p.track === "openings" && p.topic === t).length, n, `${t} unchanged`));
+  // (the Learning Path stage of 21.12.2026 added exercises to every opening: at least the old ones remain)
+  Object.entries(others).forEach(([t, n]) => assert.ok(col.puzzles.filter(p => p.track === "openings" && p.topic === t && !p.id.startsWith("lp-")).length === n, `${t} unchanged`));
 });

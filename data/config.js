@@ -10,6 +10,13 @@
    ========================================================================== */
 
 window.QGZ_CONFIG = {
+  // Chess Puzzles: optional account and sync (Supabase free plan).
+  // url: "https://<project>.supabase.co", anonKey: the project's public "anon"
+  // key (safe in the browser; Row Level Security protects the data). While url
+  // is null the puzzles work without accounts, as before.
+  // Setup: tools/supabase/README.md
+  supabase: { url: null, anonKey: null },
+
   links: {
     // Main "Join the community" destination (WhatsApp community invite URL)
     whatsapp: null,

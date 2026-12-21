@@ -252,7 +252,14 @@
     var track = (col.tracks || []).filter(function (t) { return t.id === p.track; })[0];
     if (!track) E("unknown track \"" + p.track + "\"");
     else if (!(track.topics || []).some(function (t) { return t.id === p.topic; })) E("unknown topic \"" + p.topic + "\" for track " + p.track);
-    if ([1, 2, 3].indexOf(p.level) < 0) E("level must be 1, 2 or 3");
+    if ([1, 2, 3, 4].indexOf(p.level) < 0) E("level must be 1, 2, 3 or 4 (4 = Extra Hard)");
+    if (p.activity && ACTIVITIES.indexOf(p.activity) < 0) E("unknown activity " + p.activity);
+    if (p.skill && SKILLS.indexOf(p.skill) < 0) E("unknown skill " + p.skill);
+    if (p.compare) {
+      try { new Chess(p.compare.fen); } catch (ex) { E("compare: bad position"); }
+      needText(p.compare.label, "compare label", errs);
+    }
+    if (p.game && (!p.game.white || !p.game.black || !p.game.year)) E("game needs white, black and year");
     var e2 = [];
     needText(p.title, "title", e2);
     needText(p.task, "task", e2);
@@ -277,6 +284,10 @@
       if (v.isGameOver()) E("the game is already over in this position");
     } catch (ex) { E("position: " + ex.message); return errs; }
 
+    if (p.continuation) {
+      var cc = new Chess(startFen);
+      p.continuation.forEach(function (u, i) { if (!play(cc, u)) E("continuation move " + (i + 1) + " (" + u + ") is illegal"); });
+    }
     var a = p.answer;
     if (!a || ["move", "choice", "squares"].indexOf(a.type) < 0) { E("answer.type must be move, choice or squares"); return errs; }
     if (a.type === "move") {
@@ -337,6 +348,21 @@
     return errs;
   }
 
+  /* Learning Path activities and skills (optional fields of an exercise) */
+  var ACTIVITIES = ["assessment", "candidates", "plan", "mistake", "opponent", "prophylaxis", "play", "compare", "game"];
+  var SKILLS = ["positional", "tactical", "strategic", "defensive", "opening", "endgame"];
+  /* The game went on like this (UCI from the start position of the exercise): SAN list */
+  function continuationSan(p) {
+    if (!p.continuation || !p.continuation.length) return [];
+    var c = new Chess(positionOf(p)), out = [];
+    p.continuation.forEach(function (u) {
+      var n = c.moveNumber(), w = c.turn() === "w";
+      var m = play(c, u);
+      if (m) out.push({ uci: u, san: (w ? n + ". " : (out.length ? "" : n + "... ")) + m.san });
+    });
+    return out;
+  }
+
   function validateCollection(col) {
     var errs = [];
     if (!col || col.version !== 2) return ["puzzles.json must have \"version\": 2"];
@@ -360,6 +386,6 @@
     START_FEN: START_FEN, text: text, positionOf: positionOf, lineSan: lineSan, san: san,
     start: start, fen: fen, lastMove: lastMove, inCheckSquare: inCheckSquare, targets: targets,
     isPromotion: isPromotion, tryMove: tryMove, nextSolutionMove: nextSolutionMove,
-    choose: choose, confirmOnly: confirmOnly, foundCount: foundCount, tap: tap, validatePuzzle: validatePuzzle, validateCollection: validateCollection
+    choose: choose, confirmOnly: confirmOnly, continuationSan: continuationSan, ACTIVITIES: ACTIVITIES, SKILLS: SKILLS, foundCount: foundCount, tap: tap, validatePuzzle: validatePuzzle, validateCollection: validateCollection
   };
 })(typeof window !== "undefined" ? window : globalThis);

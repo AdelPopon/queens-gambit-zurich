@@ -270,7 +270,7 @@ PRIVACY = {
         Email: <span class="legal__email">{EMAIL}</span>; for QGZ Kids: <span class="legal__email">kids@queensgambitzurich.ch</span></p>
 
         <h2>2. In short</h2>
-        <p>This website has no user accounts and uses no cookies. We only ask for personal data in forms that you use voluntarily: the registration for selected events (section 5), the registration for QGZ Kids courses (section 6), the newsletter form (section 7) and the “Get involved” form (section 8). To see how many people visit the website, we use GoatCounter, a privacy-friendly visitor statistics service that stores no personal data (section 3). The website does not embed content from social networks. Fonts, images and scripts are delivered from this website itself. On the QGZ Kids course registration page, what you type is kept in your browser tab until you close it, so that nothing is lost if the page reloads; it is sent to us only when you submit the form. We do not sell personal data and make no automated decisions about you.</p>
+        <p>This website uses no cookies. User accounts exist only for the chess puzzles and are optional (section 9). We only ask for personal data in forms that you use voluntarily: the registration for selected events (section 5), the registration for QGZ Kids courses (section 6), the newsletter form (section 7) and the “Get involved” form (section 8). To see how many people visit the website, we use GoatCounter, a privacy-friendly visitor statistics service that stores no personal data (section 3). The website does not embed content from social networks. Fonts, images and scripts are delivered from this website itself. On the QGZ Kids course registration page, what you type is kept in your browser tab until you close it, so that nothing is lost if the page reloads; it is sent to us only when you submit the form. We do not sell personal data and make no automated decisions about you.</p>
 
         <h2>3. Hosting, technical data and visitor statistics</h2>
         <p>This website is hosted on GitHub Pages, a service of GitHub, Inc., USA. When you visit the website, your browser connects to GitHub's servers, which necessarily process technical data such as your IP address, the date and time of the request and your browser type in order to deliver the pages. According to GitHub, visitors' IP addresses are logged and stored for security purposes. We do not receive or analyse this data ourselves.</p>
@@ -305,16 +305,20 @@ PRIVACY = {
         <p>We use this data only to get in touch with you about your offer. We do not use it for advertising or newsletters, and we do not pass it on to anyone else. Only the QGZ organisers have access. The form works as described in section 5.</p>
         <p>You send the form by ticking the consent box. You can withdraw your consent at any time by emailing <span class="legal__email">{EMAIL}</span>; we then delete your details. Otherwise we delete them when they are no longer needed, at the latest 12 months after our last contact with you.</p>
 
-        <h2>9. Links to other websites</h2>
+        <h2>9. Chess puzzles: progress and optional account</h2>
+        <p>On the chess puzzle pages your progress, your results and your settings are saved in your own browser (local storage) so that you can continue where you stopped. This data stays on your device; we do not receive it. You can delete it at any time by clearing the website data in your browser.</p>
+        <p>If you want to continue on other devices, you can create an account. It is optional; the puzzles work without it. For the account we process your email address (to send you a sign-in link) and your learning data: progress, results used for review and skill indicators, and your settings. We do not ask for your name and do not use the data for advertising or anything else. The data is stored with Supabase (Supabase Inc., USA) on servers in the EU (Frankfurt, Germany); Supabase processes it on our behalf. Each person can access only their own data. You can delete your account and all its data at any time in the account menu on the puzzle page; we keep no copy except in our weekly backups, which we overwrite after 3 months. Children under 16 should create an account only with the consent of a parent.</p>
+
+        <h2>10. Links to other websites</h2>
         <p>Our website links to our Instagram profile, our photo gallery on Pixieset, websites of our partners and other external websites. No data is sent to these services when you visit our website; it is only when you follow a link that you leave our website, and the privacy policy of that provider applies, for Instagram that of Meta Platforms.</p>
 
-        <h2>10. Your rights</h2>
+        <h2>11. Your rights</h2>
         <p>Under the FADP you can ask us for information about the personal data we process about you, request its correction or deletion, object to its processing and ask to receive the data you gave us in a common electronic format. Where we process data on the basis of your consent, you can withdraw it at any time with effect for the future. Please write to <span class="legal__email">{EMAIL}</span> or, for QGZ Kids, to <span class="legal__email">kids@queensgambitzurich.ch</span>. You can also contact the Swiss Federal Data Protection and Information Commissioner (FDPIC) at <a href="https://www.edoeb.admin.ch" target="_blank" rel="noopener">edoeb.admin.ch</a>.</p>
 
-        <h2>11. Changes</h2>
+        <h2>12. Changes</h2>
         <p>We will update this privacy policy if the website or the way we process data changes. The current version is always published on this page.</p>
 
-        <p class="legal__updated">Last updated: 16 December 2026</p>
+        <p class="legal__updated">Last updated: 21 December 2026</p>
 """,
     "de": f"""
         <p>Diese Datenschutzerklärung erklärt, wie Queen's Gambit Zürich Personendaten bearbeitet, wenn du diese Website besuchst, dich für einen Anlass anmeldest, ein Kind für einen Kurs von QGZ Kids anmeldest, unseren Newsletter abonnierst, deine Hilfe anbietest oder uns kontaktierst. Sie richtet sich nach dem Schweizer Bundesgesetz über den Datenschutz (DSG).</p>
@@ -325,7 +329,7 @@ PRIVACY = {
         E-Mail: <span class="legal__email">{EMAIL}</span>; für QGZ Kids: <span class="legal__email">kids@queensgambitzurich.ch</span></p>
 
         <h2>2. Kurz zusammengefasst</h2>
-        <p>Diese Website hat keine Benutzerkonten und verwendet keine Cookies. Personendaten erfragen wir nur in Formularen, die du freiwillig nutzt: bei der Anmeldung für ausgewählte Anlässe (Abschnitt 5), bei der Anmeldung für Kurse von QGZ Kids (Abschnitt 6), im Newsletter-Formular (Abschnitt 7) und im Formular «Mithelfen» (Abschnitt 8). Um zu sehen, wie viele Personen die Website besuchen, verwenden wir GoatCounter, einen datenschutzfreundlichen Dienst für Besucherstatistiken, der keine Personendaten speichert (Abschnitt 3). Die Website bindet keine Inhalte sozialer Netzwerke ein. Schriften, Bilder und Skripte werden direkt von dieser Website geladen. Auf der Anmeldeseite für Kurse von QGZ Kids bleibt das Eingegebene in deinem Browser-Tab gespeichert, bis du ihn schliesst, damit beim Neuladen nichts verloren geht; an uns übermittelt wird es erst beim Absenden. Wir verkaufen keine Personendaten und treffen keine automatisierten Entscheidungen über dich.</p>
+        <p>Diese Website verwendet keine Cookies. Benutzerkonten gibt es nur für die Schachaufgaben, und sie sind freiwillig (Abschnitt 9). Personendaten erfragen wir nur in Formularen, die du freiwillig nutzt: bei der Anmeldung für ausgewählte Anlässe (Abschnitt 5), bei der Anmeldung für Kurse von QGZ Kids (Abschnitt 6), im Newsletter-Formular (Abschnitt 7) und im Formular «Mithelfen» (Abschnitt 8). Um zu sehen, wie viele Personen die Website besuchen, verwenden wir GoatCounter, einen datenschutzfreundlichen Dienst für Besucherstatistiken, der keine Personendaten speichert (Abschnitt 3). Die Website bindet keine Inhalte sozialer Netzwerke ein. Schriften, Bilder und Skripte werden direkt von dieser Website geladen. Auf der Anmeldeseite für Kurse von QGZ Kids bleibt das Eingegebene in deinem Browser-Tab gespeichert, bis du ihn schliesst, damit beim Neuladen nichts verloren geht; an uns übermittelt wird es erst beim Absenden. Wir verkaufen keine Personendaten und treffen keine automatisierten Entscheidungen über dich.</p>
 
         <h2>3. Hosting, technische Daten und Besucherstatistik</h2>
         <p>Diese Website wird bei GitHub Pages gehostet, einem Dienst der GitHub, Inc., USA. Wenn du die Website besuchst, verbindet sich dein Browser mit den Servern von GitHub. Dabei werden zwangsläufig technische Daten wie deine IP-Adresse, Datum und Uhrzeit der Anfrage und dein Browsertyp bearbeitet, damit die Seiten ausgeliefert werden können. Gemäss GitHub werden die IP-Adressen der Besucherinnen und Besucher aus Sicherheitsgründen protokolliert und gespeichert. Wir selbst erhalten und analysieren diese Daten nicht.</p>
@@ -360,16 +364,20 @@ PRIVACY = {
         <p>Wir verwenden diese Daten nur, um wegen deines Angebots mit dir Kontakt aufzunehmen. Wir verwenden sie weder für Werbung noch für Newsletter und geben sie nicht an Dritte weiter. Zugriff haben nur die Organisatorinnen und Organisatoren von QGZ. Das Formular funktioniert wie in Abschnitt 5 beschrieben.</p>
         <p>Du sendest das Formular ab, indem du das Einwilligungsfeld ankreuzt. Du kannst deine Einwilligung jederzeit widerrufen, indem du an <span class="legal__email">{EMAIL}</span> schreibst; wir löschen deine Angaben dann. Andernfalls löschen wir sie, sobald sie nicht mehr benötigt werden, spätestens 12 Monate nach unserem letzten Kontakt mit dir.</p>
 
-        <h2>9. Links zu anderen Websites</h2>
+        <h2>9. Schachaufgaben: Fortschritt und freiwilliges Konto</h2>
+        <p>Auf den Seiten mit den Schachaufgaben werden dein Fortschritt, deine Ergebnisse und deine Einstellungen in deinem eigenen Browser gespeichert (lokaler Speicher), damit du dort weitermachen kannst, wo du aufgehört hast. Diese Daten bleiben auf deinem Gerät; wir erhalten sie nicht. Du kannst sie jederzeit löschen, indem du die Websitedaten in deinem Browser löschst.</p>
+        <p>Wenn du auf anderen Geräten weitermachen möchtest, kannst du ein Konto erstellen. Es ist freiwillig; die Aufgaben funktionieren auch ohne. Für das Konto bearbeiten wir deine E-Mail-Adresse (um dir einen Anmeldelink zu senden) und deine Lerndaten: Fortschritt, Ergebnisse für die Wiederholung und die Anzeige der Fähigkeiten sowie deine Einstellungen. Wir fragen nicht nach deinem Namen und verwenden die Daten weder für Werbung noch für andere Zwecke. Die Daten werden bei Supabase (Supabase Inc., USA) auf Servern in der EU (Frankfurt, Deutschland) gespeichert; Supabase bearbeitet sie in unserem Auftrag. Jede Person hat nur Zugriff auf ihre eigenen Daten. Du kannst dein Konto und alle zugehörigen Daten jederzeit im Kontomenü auf der Aufgabenseite löschen; eine Kopie bleibt nur in unseren wöchentlichen Sicherungen, die wir nach 3 Monaten überschreiben. Kinder unter 16 Jahren sollten ein Konto nur mit Einverständnis eines Elternteils erstellen.</p>
+
+        <h2>10. Links zu anderen Websites</h2>
         <p>Unsere Website verlinkt auf unser Instagram-Profil, unsere Fotogalerie bei Pixieset, auf Websites unserer Partner und auf weitere externe Websites. Beim Besuch unserer Website werden keine Daten an diese Dienste übermittelt. Erst wenn du einem Link folgst, verlässt du unsere Website; dann gilt die Datenschutzerklärung des jeweiligen Anbieters, bei Instagram diejenige von Meta Platforms.</p>
 
-        <h2>10. Deine Rechte</h2>
+        <h2>11. Deine Rechte</h2>
         <p>Gemäss DSG kannst du Auskunft über die Personendaten verlangen, die wir über dich bearbeiten, deren Berichtigung oder Löschung verlangen, der Bearbeitung widersprechen und verlangen, die Daten, die du uns gegeben hast, in einem gängigen elektronischen Format zu erhalten. Bearbeiten wir Daten aufgrund deiner Einwilligung, kannst du diese jederzeit mit Wirkung für die Zukunft widerrufen. Schreib uns dazu an <span class="legal__email">{EMAIL}</span> oder, für QGZ Kids, an <span class="legal__email">kids@queensgambitzurich.ch</span>. Du kannst dich auch an den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) wenden: <a href="https://www.edoeb.admin.ch" target="_blank" rel="noopener">edoeb.admin.ch</a>.</p>
 
-        <h2>11. Änderungen</h2>
+        <h2>12. Änderungen</h2>
         <p>Wir passen diese Datenschutzerklärung an, wenn sich die Website oder die Bearbeitung von Daten ändert. Die aktuelle Version ist jeweils auf dieser Seite veröffentlicht.</p>
 
-        <p class="legal__updated">Zuletzt aktualisiert: 16. Dezember 2026</p>
+        <p class="legal__updated">Zuletzt aktualisiert: 21. Dezember 2026</p>
 """,
 }
 
@@ -816,7 +824,7 @@ PUZZLE_PAGES = {
 }
 # pieces.js and board.js come with the shared scripts of the home page
 PUZZLE_SCRIPTS = ("vendor/chess.js", "puzzles/core.js", "puzzles/app.js", "puzzles/training.js",
-                  "puzzles/path.js", "puzzles/platform.js")
+                  "puzzles/path.js", "puzzles/sync.js", "puzzles/platform.js")
 # Theme before the first paint (Light / Dark / System, saved by js/puzzles/platform.js)
 PUZZLE_THEME_HEAD = """<script>
 (function () {{
