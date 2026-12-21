@@ -16,7 +16,8 @@ for (const lang of ["en", "de"]) {
     await expect(all.locator(".pz-track__title")).toHaveText(label);
     await all.click();
     await expect(all).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator(".pz-boardbar")).toContainText(`${word} 1 `);
+    await expect(page.locator(".pz-boardbar")).toContainText(word);
+    await expect(page.locator(".pz-boardbar [data-pz-jump]")).toHaveValue("1");   // the number is a field (jump to any exercise)
     await expect(page.locator(".pz-boardbar")).toContainText(String(TOTAL));
     // topics of all four paths are offered, plus "All"
     await expect(page.locator(".pz-topics button")).toHaveCount(TOPICS + 1);
