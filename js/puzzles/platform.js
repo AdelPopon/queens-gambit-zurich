@@ -90,7 +90,11 @@
       acc: {
         title: "Account (optional)", btn: "Account", intro: "Without an account your progress stays in this browser. With an account it is saved and available on all your devices.",
         email: "Email", send: "Send sign-in link", sent: "Check your inbox and open the link, on this device or any other. This page signs in by itself.",
-        have: "Already have an account? Enter the same email: you sign in and get your saved progress.", waiting: "Waiting for the link from the email…",
+        have: "Already have an account? Enter the same email: you sign in and get your saved progress.",
+        login: "Log in", signup: "Sign up", choose: "Log in or sign up", loginIntro: "You already have an account: enter its email.", signupIntro: "New here? Create a free account with your email.",
+        sendLogin: "Send sign-in link", sendSignup: "Create account",
+        secureH: "Secure sign-in", secure: "For your security, we use passwordless authentication. Check your email for a secure sign-in link to access your account and sync your progress.",
+        noAccount: "There is no account with this email yet. Choose Sign up to create one.", tooMany: "Too many emails in a short time. Please wait a few minutes and try again.", waiting: "Waiting for the link from the email…",
         handed: "Done: you are signed in where you asked for the link (for example the installed app). You can close this page.", bad: "Please enter a valid email address.",
         stores: "Stored: your progress, results for review, skills and settings. No name, no tracking.", minors: "Under 16? Please ask a parent before creating an account.",
         privacy: "Privacy policy", signedIn: "Signed in as {e}", synced: "Synced {t}", syncing: "Syncing…", offline: "Offline: saved in this browser, synced later.",
@@ -109,7 +113,11 @@
       acc: {
         title: "Konto (freiwillig)", btn: "Konto", intro: "Ohne Konto bleibt dein Fortschritt in diesem Browser. Mit Konto wird er gespeichert und ist auf all deinen Geräten verfügbar.",
         email: "E-Mail", send: "Anmeldelink senden", sent: "Schau in dein Postfach und öffne den Link, auf diesem oder einem anderen Gerät. Diese Seite meldet dich von selbst an.",
-        have: "Du hast schon ein Konto? Gib dieselbe E-Mail ein: Du wirst angemeldet und erhältst deinen gespeicherten Fortschritt.", waiting: "Warte auf den Link aus der E-Mail…",
+        have: "Du hast schon ein Konto? Gib dieselbe E-Mail ein: Du wirst angemeldet und erhältst deinen gespeicherten Fortschritt.",
+        login: "Anmelden", signup: "Registrieren", choose: "Anmelden oder registrieren", loginIntro: "Du hast schon ein Konto: Gib seine E-Mail-Adresse ein.", signupIntro: "Neu hier? Erstelle mit deiner E-Mail ein kostenloses Konto.",
+        sendLogin: "Anmeldelink senden", sendSignup: "Konto erstellen",
+        secureH: "Sichere Anmeldung", secure: "Zu deiner Sicherheit melden wir dich ohne Passwort an. In deiner E-Mail findest du einen sicheren Anmeldelink, mit dem du auf dein Konto zugreifst und deinen Fortschritt synchronisierst.",
+        noAccount: "Mit dieser E-Mail gibt es noch kein Konto. Wähle Registrieren, um eines zu erstellen.", tooMany: "Zu viele E-Mails in kurzer Zeit. Bitte warte ein paar Minuten und versuch es noch einmal.", waiting: "Warte auf den Link aus der E-Mail…",
         handed: "Fertig: Du bist dort angemeldet, wo du den Link angefordert hast (zum Beispiel in der installierten App). Du kannst diese Seite schliessen.", bad: "Bitte gib eine gültige E-Mail-Adresse ein.",
         stores: "Gespeichert werden: dein Fortschritt, Ergebnisse für die Wiederholung, Fähigkeiten und Einstellungen. Kein Name, kein Tracking.", minors: "Unter 16? Frag bitte zuerst deine Eltern, bevor du ein Konto erstellst.",
         privacy: "Datenschutzerklärung", signedIn: "Angemeldet als {e}", synced: "Synchronisiert {t}", syncing: "Wird synchronisiert…", offline: "Offline: in diesem Browser gespeichert, wird später synchronisiert.",
@@ -261,19 +269,37 @@
     var priv = this.lang === "de" ? "/datenschutz/" : "/en/privacy/";
     if (!s && this.handed) { pop.innerHTML = '<strong class="pzx-acc__h">' + esc(a.title) + '</strong><p class="pzx-acc__msg" role="status">' + esc(a.handed) + "</p>"; return; }
     if (!s) {
-      pop.innerHTML = '<strong class="pzx-acc__h">' + esc(a.title) + '</strong><p>' + esc(a.intro) + '</p><p>' + esc(a.have) + '</p>' +
+      var mode = this.accMode || "login", login = mode === "login";
+      pop.innerHTML = '<strong class="pzx-acc__h">' + esc(a.title) + '</strong><p>' + esc(a.intro) + '</p>' +
+        '<div class="pzx-acc__tabs" role="radiogroup" aria-label="' + esc(a.choose) + '">' +
+        '<button type="button" role="radio" data-accmode="login" aria-checked="' + login + '">' + esc(a.login) + "</button>" +
+        '<button type="button" role="radio" data-accmode="signup" aria-checked="' + !login + '">' + esc(a.signup) + "</button></div>" +
+        '<p class="pzx-acc__lead">' + esc(login ? a.loginIntro : a.signupIntro) + "</p>" +
         '<form class="pzx-acc__form" novalidate><label><span class="pzx-vh">' + esc(a.email) + '</span><input type="email" required autocomplete="email" placeholder="' + esc(a.email) + '"></label>' +
-        '<button type="submit" class="pzl-start">' + esc(a.send) + '</button></form><p class="pzx-acc__msg" role="status"></p>' +
-        '<p class="pzx-acc__small">' + esc(a.stores) + " " + esc(a.minors) + ' <a href="' + priv + '">' + esc(a.privacy) + "</a></p>";
+        '<button type="submit" class="pzl-start">' + esc(login ? a.sendLogin : a.sendSignup) + '</button></form>' +
+        '<div class="pzx-acc__msg" role="status" aria-live="polite"></div>' +
+        '<p class="pzx-acc__small">' + esc(a.stores) + (login ? "" : " " + esc(a.minors)) + ' <a href="' + priv + '">' + esc(a.privacy) + "</a></p>";
       var f = pop.querySelector("form"), msg = pop.querySelector(".pzx-acc__msg");
+      var secure = function () { msg.innerHTML = '<strong class="pzx-acc__ok">' + esc(a.secureH) + "</strong><span>" + esc(a.secure) + "</span>"; };
+      [].forEach.call(pop.querySelectorAll("[data-accmode]"), function (b) {
+        b.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var v = f.querySelector("input").value;
+          self.accMode = b.dataset.accmode; self.renderAccount();
+          var inp = pop.querySelector(".pzx-acc__form input"); if (inp) inp.value = v;
+        });
+      });
       f.addEventListener("submit", function (e) {
         e.preventDefault();
         var v = f.querySelector("input").value.trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { msg.textContent = a.bad; return; }
         msg.textContent = "…";
-        S.sendLink(v).then(function () { msg.textContent = a.sent; }, function () { msg.textContent = a.error; });
+        S.sendLink(v, !login).then(function () { if (login) secure(); else msg.textContent = a.sent; }, function (err) {
+          var st = +String(err && err.message || "").replace(/\D+/g, "");
+          msg.textContent = login && (st === 400 || st === 422) ? a.noAccount : st === 429 ? a.tooMany : a.error;
+        });
       });
-      if (S.waiting()) msg.textContent = a.sent + " " + a.waiting;
+      if (S.waiting()) { if (login) secure(); else msg.textContent = a.sent + " " + a.waiting; }
       return;
     }
     var when = S.lastSync() ? new Date(S.lastSync()).toLocaleString(this.lang === "de" ? "de-CH" : "en-GB", { dateStyle: "short", timeStyle: "short" }) : "";

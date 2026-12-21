@@ -126,10 +126,11 @@
        person back to this page). The link carries a one-time pairing id: if it is
        opened in another browser (Safari instead of the installed app, the Gmail
        app, another device), that page hands the session over to this one. */
-    sendLink: function (email) {
+    sendLink: function (email, create) {
       var pair = newPair();
       var back = root.location.origin + root.location.pathname + "?mode=path&qgzpair=" + pair;
-      return api("/auth/v1/otp?redirect_to=" + encodeURIComponent(back), { method: "POST", anon: true, body: { email: email, create_user: true } })
+      // Log in (create === false) never creates an account; Sign up does
+      return api("/auth/v1/otp?redirect_to=" + encodeURIComponent(back), { method: "POST", anon: true, body: { email: email, create_user: create !== false } })
         .then(function (r) { ls(PAIR, { id: pair, at: now() }); Sync.waitHandoff(); return r; });
     },
     /* after the link: tokens arrive in the address (#access_token=...).
