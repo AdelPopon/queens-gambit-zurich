@@ -16,6 +16,8 @@ each one continues where this browser stopped (localStorage, no account).
 Shared: `js/puzzles/platform.js` (start screen, navigation, theme, storage),
 `css/platform.css` (both themes: `html[data-pz-theme="light"|"dark"]`, all colours
 as `--x-*` variables). Theme: Light / Dark / System, saved and the same in all modes.
+Light theme surfaces follow the glass of the home page (`css/atmosphere.css`); Contrast changes them in a
+linear way (never plain white, borders and shadows always visible).
 
 Links: `?mode=puzzles|path|class`. Old links keep working: `?p=<id>` opens that
 exercise in the Learning Path, `?p=<id>&class=1` in Class Mode.
