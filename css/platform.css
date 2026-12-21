@@ -887,16 +887,27 @@ button.pzl-skills__i:hover, button.pzl-skills__i[aria-expanded="true"] { border-
 .pzl-skills__tip p { margin: 0; color: var(--x-muted); }
 .pzl-skills__tip strong { font-size: .88rem; }
 /* Contrast (Settings → Appearance): only the page, card and panel surfaces and their borders.
-   --x-c = 1 is the original look; texts, board, pieces, icons and brand colours do not use these values. */
+   --x-c = 1 is the original look; texts, board, pieces, icons and brand colours do not use these values.
+   Light theme: glass like the home page (css/atmosphere.css): translucent white, light edge, blue shadow.
+   --x-d runs from -.6 to +.6. All values are linear, so a surface never becomes plain white and
+   borders and shadows never disappear. */
 :root { --x-c: 1; }
-html[data-pz-theme] body:has(.pzx) {
-  --x-surface: rgb(255 255 255 / clamp(.2, calc(.72 * var(--x-c)), 1));
-  --x-surface-2: rgb(255 255 255 / clamp(.35, calc(.9 * var(--x-c)), 1));
-  --x-border: rgb(57 73 171 / clamp(.03, calc(.12 * var(--x-c) * var(--x-c)), .4));
-  --x-border-2: rgb(16 29 64 / clamp(.05, calc(.16 * var(--x-c) * var(--x-c)), .45));
-  --x-shadow: 0 10px 30px rgb(32 35 52 / calc(.07 * var(--x-c) * var(--x-c))), 0 2px 6px rgb(57 73 171 / calc(.05 * var(--x-c) * var(--x-c)));
-  --x-shadow-lg: 0 18px 44px rgb(32 35 52 / calc(.12 * var(--x-c) * var(--x-c)));
+html[data-pz-theme="light"] body:has(.pzx) {
+  --x-d: calc(var(--x-c) - 1);
+  --x-a: .56;                             /* opacity of the main cards */
+  --x-surface: linear-gradient(155deg, rgb(255 255 255 / calc(var(--x-a) + .08 + .2 * var(--x-d))), rgb(234 243 255 / calc(var(--x-a) - .12 + .2 * var(--x-d))));
+  --x-surface-2: rgb(255 255 255 / calc(.54 + .2 * var(--x-d)));
+  --x-inner: rgb(255 255 255 / calc(.4 + .2 * var(--x-d)));   /* panels and controls on top of a card */
+  --x-solid: #F3F8FF;                     /* menus, sheets, messages: opaque, ice blue */
+  --x-edge: rgb(255 255 255 / .82);       /* light edge of the glass */
+  --x-border: rgb(57 73 171 / calc(.15 + .12 * var(--x-d)));
+  --x-border-2: rgb(16 29 64 / calc(.2 + .13 * var(--x-d)));
+  --x-shadow: 0 0 0 1px rgb(57 73 171 / calc(.06 + .07 * var(--x-d))), 0 16px 42px rgb(30 64 175 / calc(.12 + .11 * var(--x-d))), 0 2px 8px rgb(32 35 52 / calc(.05 + .05 * var(--x-d))), inset 0 1px 0 rgb(255 255 255 / .9);
+  --x-shadow-lg: 0 0 0 1px rgb(57 73 171 / calc(.07 + .07 * var(--x-d))), 0 24px 58px rgb(30 64 175 / calc(.19 + .13 * var(--x-d))), inset 0 1px 0 #fff;
+  --x-faint: #626985;
+  --x-sel-bg: var(--x-navy);              /* small selectors: Deep Navy, like the EN/DE switch */
 }
+@media (max-width: 719px) { html[data-pz-theme="light"] body:has(.pzx) { --x-a: .6; } }
 html[data-pz-theme="dark"] body:has(.pzx) {
   --x-surface: rgb(calc(18 + (var(--x-c) - 1) * 34) calc(34 + (var(--x-c) - 1) * 44) calc(56 + (var(--x-c) - 1) * 54) / clamp(.25, calc(.7 * var(--x-c)), 1));
   --x-surface-2: rgb(calc(24 + (var(--x-c) - 1) * 34) calc(42 + (var(--x-c) - 1) * 44) calc(66 + (var(--x-c) - 1) * 54) / clamp(.4, calc(.9 * var(--x-c)), 1));
@@ -988,6 +999,57 @@ html[data-pz-theme="dark"] .pzt-toast { background: #1F334C; border: 1px solid v
   .pzt-setrows--puzzles .pzt-row--seg { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: .6rem; min-height: 40px; padding: .2rem 0; }
   .pzt-setrows--puzzles .pzt-row--seg .pzt-mini { margin-left: 0; }
   .pzt-setrows--puzzles .pzt-mini button { min-height: 26px; padding: .15rem .5rem; font-size: .76rem; white-space: nowrap; }
+}
+/* ======================= Light theme: QGZ glass ======================= */
+/* Colours only. :where() keeps the specificity low, so hover, glow and unit states stay as they are;
+   the dark theme is never matched. */
+@media (min-width: 720px) {
+html[data-pz-theme="light"] body:has(.pzx)::before {   /* page light of the home page, plus its hero glow */
+  background:
+    radial-gradient(42rem 34rem at 96% 2%, rgba(64, 140, 255, .26), transparent 68%),
+    radial-gradient(34rem 30rem at 0% 30%, rgba(120, 170, 255, .22), transparent 70%),
+    radial-gradient(40rem 32rem at 100% 62%, rgba(57, 73, 171, .12), transparent 70%),
+    radial-gradient(36rem 30rem at 10% 100%, rgba(64, 140, 255, .18), transparent 70%),
+    radial-gradient(46rem 34rem at 62% 52%, rgba(64, 140, 255, .2), transparent 72%),
+    radial-gradient(30rem 26rem at 28% 78%, rgba(170, 205, 255, .4), transparent 70%);
+}
+}
+:where(html[data-pz-theme="light"]) :is(.pzx-mode, .pzt-side, .pzl-nav, .pzl-mapcard, .pzl-continue, .pzl-unitpanel) { border-color: var(--x-edge); }
+:where(html[data-pz-theme="light"]) :is(.pzx-mode, .pzt-side, .pzl-nav, .pzl-mapcard, .pzl-continue) { -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
+:where(html[data-pz-theme="light"]) .pzl-continue { background: linear-gradient(135deg, rgb(255 255 255 / calc(.66 + .2 * var(--x-d))), rgb(205 224 255 / calc(.5 + .2 * var(--x-d)))); }
+:where(html[data-pz-theme="light"]) .pzl-mapcard { background: linear-gradient(155deg, rgb(255 255 255 / calc(var(--x-a) - .06 + .2 * var(--x-d))), rgb(234 243 255 / calc(var(--x-a) - .12 + .2 * var(--x-d))) 40rem); }
+:where(html[data-pz-theme="light"]) :is(.pzl-unitpanel, .pzt-btn, .pzt-btn--next) { background: var(--x-inner); }
+:where(html[data-pz-theme="light"]) .pzt-btn--next.is-primary { background: var(--x-primary); }
+:where(html[data-pz-theme="light"]) .pzt-report__row .pzt-btn.is-primary { background: var(--x-primary); }
+:where(html[data-pz-theme="light"]) .pzl-label { background: rgb(243 248 255 / .86); }
+:where(html[data-pz-theme="light"]) :is(.pzl-title, .pzl-maptitle, .pzl-up__title, .pzx-mode__name, .pzl-track__name, .pzl-track__ico, .pzl-unit:not(.is-locked) .pzl-label__t) { color: var(--x-navy); }
+/* the chosen track keeps the electric blue gradient */
+:where(html[data-pz-theme="light"]) :is(.pzl-track[aria-pressed="true"], .pzl-track[aria-pressed="true"]:hover:not(:disabled)) { background: linear-gradient(135deg, #2F8BFF, var(--x-electric) 50%, #0B5FD6); }
+:where(html[data-pz-theme="light"]) .pzl-track[aria-pressed="true"] :is(.pzl-track__name, .pzl-track__ico) { color: inherit; }
+
+/* Exercise player (Learning Path) and Class Mode */
+html[data-pz-theme="light"] .pz-panel {
+  background: var(--x-surface); border-color: var(--x-edge); box-shadow: var(--x-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+}
+:where(html[data-pz-theme="light"]) .pz-option { background: var(--x-surface-2); }
+@media (min-width: 720px) {   /* on phones these buttons are transparent */
+  :where(html[data-pz-theme="light"]) :is(.pz-gear, .pz-iconbtn) { background: var(--x-surface-2); }
+  :where(html[data-pz-theme="light"]) .pz-gear[aria-expanded="true"] { background: var(--x-navy); }
+}
+:where(html[data-pz-theme="light"]) .pz-option.is-right { background: rgba(35, 118, 79, .11); }
+:where(html[data-pz-theme="light"]) .pz-option.is-wrong { background: rgba(178, 58, 52, .09); }
+:where(html[data-pz-theme="light"]) .pz-pop { background: var(--x-solid); }
+html[data-pz-theme="light"] .pz--class {
+  background:
+    radial-gradient(46rem 36rem at 96% 2%, rgba(64, 140, 255, .24), transparent 70%),
+    radial-gradient(40rem 32rem at 70% 100%, rgba(64, 140, 255, .16), transparent 70%),
+    linear-gradient(180deg, #EEF5FF 0%, #F1F6FF 40%, #E8EEFF 100%);
+}
+html[data-pz-theme="light"] .pz-select { background: var(--x-solid); }
+/* phones: the bar stays readable while the page scrolls under it */
+@media (max-width: 719px) {
+  html[data-pz-theme="light"] .pzx:not([data-view="home"]) .pzx-bar { background: rgba(236, 244, 255, .82); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
 }
 /* Dark theme: thin white bevel on the front face of the map diamonds (units and checkpoints),
    brighter along the two upper edges; colours, glow and thickness unchanged, independent of Contrast */
