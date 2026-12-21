@@ -23,3 +23,14 @@ Activities (field `activity`): assessment, candidates, plan, mistake, opponent,
 prophylaxis, play, compare (field `compare`: second position), game (fields `game`
 and `continuation`: the game's moves after the exercise). Field `skill` sets the
 skill indicator; `checkpoint: true` puts the exercise into the unit's checkpoint.
+
+## Final units: Review & Practice (100 exercises, 21.12.2026)
+
+`tools/puzzle-gen/content/lp3.json` (module `c_lp3`): 25 exercises per path, levels
+Easy 5, Medium 7, Hard 7, Extra Hard 6, all with `final: true`. Built with
+`build_set.py` (pools in `LP_POOLS`) and chosen so that the activities and topics vary
+and no position repeats one already on the site (FEN check against all of `data/`).
+Easy ones are the simplest Medium candidates (opponent's view, assessment, one-move
+tactics). Final exercises are used only by the final unit of their path
+(`js/puzzles/path.js`, `finalList`), never in units, checkpoints, the personal
+review's new picks or Class Mode. Check: `python3 tools/puzzle-gen/verify.py --module c_lp3`.

@@ -32,12 +32,16 @@
       pathDone: "You completed every unit of this path at this level.", status: { completed: "Completed", progress: "In progress", available: "Available", locked: "Locked" },
       loading: "Loading exercises…", error: "The exercises could not be loaded. Please reload the page.", empty: "No exercises at this level in this path.",
       close: "Close", solvedN: "{n} of {t} solved",
-      checkpoint: "Checkpoint", checkTxt: "New positions on the same topic. Show what you can do on your own.", checkStart: "Start checkpoint", checkRetry: "Try again",
+      checkpoint: "Checkpoint", checkTxt: "Apply what you've learned.", checkStart: "Start checkpoint", checkRetry: "Try again",
       checkDone: "Checkpoint finished", checkRes: "{n} of {t} solved on your own.", checkReview: "The others are waiting in Review & Practice.",
       review: "Review & Practice", reviewN: "{n} recommended", reviewNone: "Nothing to review yet", reviewTopics: "To consolidate: {t}", reviewDone: "Review finished",
       reviewEnd: "{n} of {t} solved on your own. Exercises that still need help come back sooner.",
       skills: "Skills", skillsInfo: "Average of your results in each area (alone at the first try = 100, with help less, solution shown = 0), weighted by level. Shown from {k} exercises.",
       skillsHow: "How skills are calculated", skillsCalc: "Each exercise you finish counts for its area: solved alone at the first try = 100, with hints or several tries less, solution shown = 0. Harder levels count more. The indicator is the weighted average.", skillsWhen: "An indicator appears once you have finished at least {k} exercises in that area.",
+      final: "Review & Practice", finalSub: "Final unit", finalInfo: "Revisit what you studied, new positions and mixed exercises.",
+      finalLocked: "Complete every unit and checkpoint of this path to open it.", finalStart: "Start practice", finalAgain: "Practise again",
+      finalDone: "Practice finished", finalRes: "{n} of {t} solved on your own. You can practise again with a new selection at any time.",
+      finalReviewN: "Review", finalNewN: "New positions", finalMixN: "Mixed",
       notYet: "not enough data", basedOn: "{n} exercises", skillsLater: "Shown after {k} exercises in an area.",
       sk: { positional: "Positional Understanding", tactical: "Tactical Awareness", strategic: "Strategic Planning", defensive: "Defensive Thinking", opening: "Opening Understanding", endgame: "Endgame Technique" }
     },
@@ -51,12 +55,16 @@
       pathDone: "Du hast alle Einheiten dieses Pfads auf dieser Stufe abgeschlossen.", status: { completed: "Abgeschlossen", progress: "In Arbeit", available: "Offen", locked: "Gesperrt" },
       loading: "Aufgaben werden geladen…", error: "Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.", empty: "Keine Aufgaben auf dieser Stufe in diesem Pfad.",
       close: "Schliessen", solvedN: "{n} von {t} gelöst",
-      checkpoint: "Checkpoint", checkTxt: "Neue Stellungen zum selben Thema. Zeig, was du selbstständig kannst.", checkStart: "Checkpoint starten", checkRetry: "Noch einmal",
+      checkpoint: "Checkpoint", checkTxt: "Wende an, was du gelernt hast.", checkStart: "Checkpoint starten", checkRetry: "Noch einmal",
       checkDone: "Checkpoint beendet", checkRes: "{n} von {t} selbstständig gelöst.", checkReview: "Die anderen warten in «Wiederholen & Üben».",
       review: "Wiederholen & Üben", reviewN: "{n} empfohlen", reviewNone: "Noch nichts zu wiederholen", reviewTopics: "Festigen: {t}", reviewDone: "Wiederholung beendet",
       reviewEnd: "{n} von {t} selbstständig gelöst. Aufgaben, bei denen du noch Hilfe brauchst, kommen früher wieder.",
       skills: "Fähigkeiten", skillsInfo: "Durchschnitt deiner Ergebnisse in jedem Bereich (allein beim ersten Versuch = 100, mit Hilfe weniger, Lösung angezeigt = 0), nach Stufe gewichtet. Ab {k} Aufgaben angezeigt.",
       skillsHow: "So werden die Fähigkeiten berechnet", skillsCalc: "Jede Aufgabe, die du abschliesst, zählt für ihren Bereich: allein beim ersten Versuch gelöst = 100, mit Tipps oder mehreren Versuchen weniger, Lösung angezeigt = 0. Schwierigere Stufen zählen mehr. Die Anzeige ist der gewichtete Durchschnitt.", skillsWhen: "Eine Anzeige erscheint, sobald du in diesem Bereich mindestens {k} Aufgaben abgeschlossen hast.",
+      final: "Wiederholen & Üben", finalSub: "Abschlusseinheit", finalInfo: "Wiederhole, was du gelernt hast, mit neuen Stellungen und gemischten Aufgaben.",
+      finalLocked: "Schliesse alle Einheiten und Checkpoints dieses Pfads ab, um sie zu öffnen.", finalStart: "Üben starten", finalAgain: "Noch einmal üben",
+      finalDone: "Übung beendet", finalRes: "{n} von {t} selbstständig gelöst. Du kannst jederzeit mit einer neuen Auswahl weiterüben.",
+      finalReviewN: "Wiederholung", finalNewN: "Neue Stellungen", finalMixN: "Gemischt",
       notYet: "noch zu wenige Daten", basedOn: "{n} Aufgaben", skillsLater: "Wird nach {k} Aufgaben in einem Bereich angezeigt.",
       sk: { positional: "Positionelles Verständnis", tactical: "Taktisches Gespür", strategic: "Strategische Planung", defensive: "Verteidigung und Vorbeugung", opening: "Eröffnungsverständnis", endgame: "Endspieltechnik" }
     }
@@ -157,6 +165,10 @@
     if (want) {
       this.st.level = "all";
       this.st.track = want.track;
+      if (want.final) {
+        // an exercise of a final Review & Practice unit: open it on its own
+        return this.openRun("final", shortTitle(this.tx(this.track(want.track).title)), this.t.final, [want], function () { self.showMap(); });
+      }
       if (want.checkpoint) {
         // a checkpoint exercise: open the checkpoint of its unit, starting there
         var u = this.units(want.track).filter(function (x) { return x.id === want.topic; })[0];
@@ -177,8 +189,8 @@
   Path.prototype.units = function (trackId, lv) {
     var self = this, tr = this.track(trackId), out = [];
     tr.topics.forEach(function (tp) {
-      var list = self.col.puzzles.filter(function (p) { return p.track === trackId && p.topic === tp.id && !p.checkpoint && self.inLevel(p, lv); });
-      var checks = self.col.puzzles.filter(function (p) { return p.track === trackId && p.topic === tp.id && p.checkpoint; });
+      var list = self.col.puzzles.filter(function (p) { return p.track === trackId && p.topic === tp.id && !p.checkpoint && !p.final && self.inLevel(p, lv); });
+      var checks = self.col.puzzles.filter(function (p) { return p.track === trackId && p.topic === tp.id && p.checkpoint && !p.final; });
       var lvChecks = checks.filter(function (p) { return self.inLevel(p, lv); });
       if (lv === "all" || !lv && self.st.level === "all") list.sort(function (a, b) { return a.level - b.level || a._i - b._i; });
       if (!list.length) return;
@@ -199,9 +211,73 @@
     return out;
   };
   Path.prototype.trackProgress = function (trackId) {
-    var self = this, all = this.col.puzzles.filter(function (p) { return p.track === trackId && self.inLevel(p); });
-    var d = all.filter(function (p) { return self.st.done[p.id]; }).length;
-    return { n: d, t: all.length, pct: all.length ? Math.round(100 * d / all.length) : 0 };
+    var self = this, all = this.col.puzzles.filter(function (p) { return p.track === trackId && !p.final && self.inLevel(p); });
+    var d = all.filter(function (p) { return self.st.done[p.id]; }).length, t = all.length;
+    if (t && this.hasFinal(trackId)) { t += FINAL_N; if (this.finalDone(trackId)) d += FINAL_N; }
+    return { n: d, t: t, pct: t ? Math.round(100 * d / t) : 0 };
+  };
+
+  /* ---------------- Final unit: Review & Practice of a path ---------------- */
+  var FINAL_N = 12;
+  Path.prototype.finalPool = function (trackId) { return this.col.puzzles.filter(function (p) { return p.track === trackId && p.final; }); };
+  Path.prototype.hasFinal = function (trackId) { return this.finalPool(trackId).length > 0; };
+  Path.prototype.finalKey = function (trackId) { return trackId + "/" + this.st.level; };
+  Path.prototype.finalDone = function (trackId) { var f = (this.st.finals || {})[this.finalKey(trackId)]; return !!(f && f.at); };
+  Path.prototype.finalOpen = function (trackId, units) {
+    units = units || this.units(trackId);
+    return units.length > 0 && units.every(function (u) { return u.complete && (!u.check.length || u.checkDone); });
+  };
+  /* A new selection each time: exercises already done in this path, new positions and mixed
+     ones (new positions from other topics of the path), at the chosen level */
+  Path.prototype.finalList = function (trackId) {
+    var self = this, rnd = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
+    var lv = this.st.level, near = function (p) { return lv === "all" || Math.abs(p.level - (+lv.slice(1))) <= 1; };
+    var seen = rnd(this.col.puzzles.filter(function (p) { return p.track === trackId && !p.final && self.st.done[p.id] && self.inLevel(p); }));
+    // weaker results first among the seen ones
+    seen.sort(function (a, b) { var sa = self.st.stats[a.id], sb = self.st.stats[b.id]; return (sa ? sa.v : 1) - (sb ? sb.v : 1); });
+    var pool = this.finalPool(trackId), fresh = rnd(pool.filter(function (p) { return self.inLevel(p); }));
+    if (fresh.length < 8) fresh = fresh.concat(rnd(pool.filter(function (p) { return !self.inLevel(p) && near(p); })));
+    var out = [], used = {}, topics = {};
+    function take(list, n, newTopic) {
+      for (var i = 0; i < list.length && n > 0; i++) {
+        var p = list[i];
+        if (used[p.id] || (newTopic && topics[p.topic])) continue;
+        out.push(p); used[p.id] = 1; topics[p.topic] = 1; n--;
+      }
+    }
+    take(seen.slice(0, 12), 4);                   // review
+    take(fresh, 5);                                // new positions
+    take(fresh, 3, true);                          // mixed: new positions from topics not in the session yet
+    take(fresh, FINAL_N - out.length);             // fill up
+    take(seen, FINAL_N - out.length);
+    return rnd(out);
+  };
+  Path.prototype.openFinal = function (trackId) {
+    var self = this, t = this.t, list = this.finalList(trackId);
+    if (!list.length) return;
+    this.openRun("final", shortTitle(this.tx(this.track(trackId).title)), t.final, list, function (n, total) {
+      self.st.finals = self.st.finals || {};
+      var k = self.finalKey(trackId), prev = self.st.finals[k] || {};
+      self.st.finals[k] = { at: Date.now(), n: n, t: total, runs: (prev.runs || 0) + 1 };
+      self.save();
+      self.endMessage(t.finalDone, fmt(t.finalRes, { n: n, t: total }), [
+        [t.finalAgain, function () { self.openFinal(trackId); }], [t.backMap, function () { self.selUnit = "final"; self.showMap(); }]]);
+    });
+  };
+  Path.prototype.finalInfo = function (trackId, state) {
+    var t = this.t, E = this.E.bind(this), f = (this.st.finals || {})[this.finalKey(trackId)];
+    function row(icon, label, val) { return '<li>' + ico(icon) + "<span>" + E(label) + "</span>" + val + "</li>"; }
+    var btn = state === "locked" ? '<button type="button" class="pzl-start" disabled>' + ico(I.lock) + "<span>" + E(t.locked) + "</span></button>" +
+      '<p class="pzl-locked">' + E(t.finalLocked) + "</p>" :
+      '<button type="button" class="pzl-start" data-start>' + ico(I.play) + "<span>" + E(f && f.at ? t.finalAgain : t.finalStart) + "</span></button>";
+    return '<p class="pzl-up__n"><span class="pzl-up__state is-' + state + '">' + E(t.status[state]) + "</span>" + E(t.finalSub) + "</p>" +
+      '<h4 class="pzl-up__title">' + E(t.final) + "</h4>" +
+      '<div class="pzl-up__art pzl-up__art--final" aria-hidden="true">' + ico(I.loop) + "</div>" +
+      '<ul class="pzl-up__list">' +
+      row(I.list, t.exercises, "<b>" + FINAL_N + "</b>") +
+      row(I.loop, t.finalReviewN, ico(I.check, "is-ok")) + row(I.flag, t.finalNewN, ico(I.check, "is-ok")) + row(I.bars, t.finalMixN, ico(I.check, "is-ok")) +
+      (f && f.at ? row(I.check, t.status.completed, "<b>" + f.n + " / " + f.t + "</b>") : "") +
+      "</ul>" + btn;
   };
 
   /* ---------------- Layout ---------------- */
@@ -267,7 +343,7 @@
     var tr = this.track(this.st.track), card = this.box.querySelector("[data-mapcard]");
     var units = this.units(tr.id), pr = this.trackProgress(tr.id);
     this.unitsNow = units;
-    var html = '<div class="pzl-maphead"><div><h3 class="pzl-maptitle">' + E(shortTitle(this.tx(tr.title))) + '</h3><p class="pzl-mapintro">' + E(this.tx(tr.intro)) + "</p></div>" +
+    var html = '<div class="pzl-maphead"><div><h3 class="pzl-maptitle">' + E(shortTitle(this.tx(tr.title))) + "</h3></div>" +
       '<div class="pzl-mapprog"><span><strong>' + pr.pct + "%</strong> " + E(t.complete) + '</span><span class="pzl-bar pzl-bar--lg" aria-hidden="true"><span style="width:' + pr.pct + '%"></span></span></div></div>';
     if (!units.length) {
       card.innerHTML = html + '<p class="pzx-loading">' + E(t.empty) + "</p>";
@@ -289,9 +365,22 @@
           ico(cst === "completed" ? I.check : cst === "locked" ? I.lock : I.flag) + '</button><span class="pzl-check__t">' + E(t.checkpoint) + "</span></li>";
       }
     });
+    if (this.hasFinal(tr.id)) {
+      var fst = !this.finalOpen(tr.id, units) ? "locked" : this.finalDone(tr.id) ? "completed" : "available";
+      this.finalState = fst;
+      var fside = ["c", "l", "c", "r"][units.length % 4];
+      html += '<li class="pzl-unit pzl-final is-' + fst + " pzl-unit--" + fside + '" data-unit="final">' +
+        '<button type="button" class="pzl-node" aria-label="' + E(t.final + " · " + t.status[fst]) + '">' + ico(fst === "locked" ? I.lock : I.loop, "pzl-node__ico") + "</button>" +
+        '<button type="button" class="pzl-label" tabindex="-1" aria-hidden="true"><span class="pzl-label__n">' + E(t.finalSub) + '</span><span class="pzl-label__t">' + E(t.final) + "</span>" +
+        (fst === "completed" ? ico(I.check, "pzl-label__ico is-ok") : "") + "</button></li>";
+    }
     html += '</ol><aside class="pzl-unitpanel" data-panel></aside></div>';
     card.innerHTML = html;
     [].forEach.call(card.querySelectorAll("[data-unit]"), function (li) {
+      if (li.dataset.unit === "final") {
+        [].forEach.call(li.querySelectorAll("button"), function (b) { b.addEventListener("click", function () { self.selectUnit({ id: "final", final: true }, true); }); });
+        return;
+      }
       var u = units.filter(function (x) { return x.id === li.dataset.unit; })[0];
       [].forEach.call(li.querySelectorAll("button"), function (b) { b.addEventListener("click", function () { self.selectUnit(u, true); }); });
     });
@@ -299,7 +388,9 @@
       var u = units.filter(function (x) { return x.id === b.closest("[data-check]").dataset.check; })[0];
       b.addEventListener("click", function () { self.openCheck(self.st.track, u); });
     });
-    var sel = units.filter(function (u) { return u.id === self.selUnit; })[0] || units.filter(function (u) { return u.current; })[0] || units[units.length - 1];
+    var sel = this.selUnit === "final" && this.hasFinal(tr.id) ? { id: "final", final: true } :
+      units.filter(function (u) { return u.id === self.selUnit; })[0] || units.filter(function (u) { return u.current; })[0] ||
+      (this.hasFinal(tr.id) && this.finalOpen(tr.id, units) ? { id: "final", final: true } : units[units.length - 1]);
     this.selectUnit(sel, false);
     this.drawPath();
   };
@@ -347,7 +438,7 @@
       '<button type="button" class="pzl-start" data-start>' + ico(I.play) + "<span>" + E(u.complete ? t.review : u.solved ? t.cont : t.start) + "</span></button>";
     function row(icon, label, val) { return '<li>' + ico(icon) + "<span>" + E(label) + "</span>" + val + "</li>"; }
     var ok = ico(I.check, "is-ok");
-    return '<p class="pzl-up__n">' + E(t.unit + " " + u.n) + " · " + E(t.status[u.state]) + "</p>" +
+    return '<p class="pzl-up__n"><span class="pzl-up__state is-' + u.state + '">' + E(t.status[u.state]) + "</span>" + E(t.unit + " " + u.n) + "</p>" +
       '<h4 class="pzl-up__title">' + E(this.tx(u.title)) + "</h4>" +
       '<div class="pzl-up__art" aria-hidden="true"><img alt="" src="' + root.QGZ_PIECES["w" + (UNIT_PIECE[u.id] || "N")] + '"></div>' +
       '<ul class="pzl-up__list">' +
@@ -362,19 +453,21 @@
     if (!u || !panel) return;
     this.selUnit = u.id;
     [].forEach.call(this.box.querySelectorAll("[data-unit]"), function (li) { li.classList.toggle("is-selected", li.dataset.unit === u.id); });
-    panel.innerHTML = this.unitInfo(u);
+    var info = function () { return u.final ? self.finalInfo(self.st.track, self.finalState || "locked") : self.unitInfo(u); };
+    var go = function () { if (u.final) self.openFinal(self.st.track); else self.openUnit(self.st.track, u.id); };
+    panel.innerHTML = info();
     var sb = panel.querySelector("[data-start]");
-    if (sb) sb.addEventListener("click", function () { self.openUnit(self.st.track, u.id); });
+    if (sb) sb.addEventListener("click", go);
     // phones: the unit details open in a sheet from the bottom
     if (user && root.matchMedia && root.matchMedia("(max-width: 899px)").matches) {
       var sheet = this.box.querySelector("[data-sheet]");
-      sheet.innerHTML = '<div class="pzl-sheet__in" role="dialog" aria-modal="true"><button type="button" class="pzx-iconbtn pzl-sheet__x" data-x aria-label="' + this.E(this.t.close) + '">✕</button>' + this.unitInfo(u) + "</div>";
+      sheet.innerHTML = '<div class="pzl-sheet__in" role="dialog" aria-modal="true"><button type="button" class="pzx-iconbtn pzl-sheet__x" data-x aria-label="' + this.E(this.t.close) + '">✕</button>' + info() + "</div>";
       sheet.hidden = false;
       var close = function () { sheet.hidden = true; sheet.innerHTML = ""; };
       sheet.querySelector("[data-x]").addEventListener("click", close);
       sheet.addEventListener("click", function (e) { if (e.target === sheet) close(); }, { once: true });
       var b2 = sheet.querySelector("[data-start]");
-      if (b2) b2.addEventListener("click", function () { close(); self.openUnit(self.st.track, u.id); });
+      if (b2) b2.addEventListener("click", function () { close(); go(); });
       var f = sheet.querySelector("[data-start]") || sheet.querySelector("[data-x]");
       if (f) f.focus();
     }
@@ -519,7 +612,7 @@
     weak.slice(0, 6).forEach(function (w) {
       out.push(w.p); used[w.p.id] = 1;
       var fresh = self.col.puzzles.filter(function (q) {
-        return q.track === w.p.track && q.topic === w.p.topic && !used[q.id] && !self.st.stats[q.id] && !self.st.done[q.id] && Math.abs(q.level - w.p.level) <= 1;
+        return q.track === w.p.track && q.topic === w.p.topic && !q.final && !used[q.id] && !self.st.stats[q.id] && !self.st.done[q.id] && Math.abs(q.level - w.p.level) <= 1;
       })[0];
       if (fresh) { out.push(fresh); used[fresh.id] = 1; }
     });

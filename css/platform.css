@@ -1062,3 +1062,31 @@ html[data-pz-theme="dark"] .pzl-cnode::after {
   -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 html[data-pz-theme="dark"] .pzl-node > *, html[data-pz-theme="dark"] .pzl-cnode > * { position: relative; z-index: 1; }
+
+/* ======================= Learning Path refinements (21.12) ======================= */
+/* the chosen path: its icon in the turquoise of the progress bar, no glow */
+.pzl-track[aria-pressed="true"] .pzl-track__ico { color: var(--x-done); }
+
+/* unit panel: clearer hierarchy, illustration on the glass, quieter lines, mockup button */
+.pzl-up__n { display: flex; align-items: center; gap: .5rem; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: var(--x-faint); }
+.pzl-up__state { padding: .15rem .5rem; border-radius: 999px; font: 700 .7rem/1.3 var(--font-body); letter-spacing: .05em; background: rgba(20, 121, 255, .1); color: var(--x-electric); }
+.pzl-up__state.is-completed { background: rgba(25, 211, 197, .14); color: var(--x-done-2); }
+.pzl-up__state.is-locked { background: var(--x-track-bg); color: var(--x-faint); }
+html[data-pz-theme="dark"] .pzl-up__state { background: rgba(143, 179, 255, .12); color: #A9C4FF; }
+html[data-pz-theme="dark"] .pzl-up__state.is-completed { background: rgba(25, 211, 197, .14); color: #5FF6E5; }
+html[data-pz-theme="dark"] .pzl-up__state.is-locked { background: rgba(255, 255, 255, .06); color: var(--x-faint); }
+.pzl-up__title { font-size: 1.45rem; line-height: 1.15; letter-spacing: -.015em; }
+.pzl-up__art, html[data-pz-theme="dark"] .pzl-up__art { background: radial-gradient(ellipse at 50% 80%, rgba(25, 211, 197, .28), transparent 62%); border-radius: 14px; }
+.pzl-up__art--final { color: var(--x-done); }
+.pzl-up__art--final .pzx-ico { width: 64px; height: 64px; stroke-width: 1.4; }
+.pzl-up__list li { border-top-color: color-mix(in srgb, var(--x-border) 55%, transparent); }
+.pzl-up__list li:last-child { border-bottom-color: color-mix(in srgb, var(--x-border) 55%, transparent); }
+html[data-pz-theme="dark"] .pzl-up__list li > .pzx-ico:not(.is-ok) { color: #8FB3FF; }
+.pzl-start:not(:disabled) {
+  border-radius: 14px; background: linear-gradient(180deg, #3D95FF 0%, var(--x-electric) 52%, #0B5FD6 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 10px 24px rgba(20, 121, 255, .35);
+}
+html[data-pz-theme="dark"] .pzl-start:not(:disabled) {
+  background: linear-gradient(180deg, #3D95FF 0%, var(--x-electric) 52%, #0B5FD6 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 0 24px rgba(20, 121, 255, .45);
+}

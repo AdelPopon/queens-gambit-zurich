@@ -185,6 +185,8 @@
   };
 
   App.prototype.init = function (col) {
+    // exercises of the Learning Path's final Review & Practice units stay in the Learning Path only
+    if (this.opts.platform !== "path" && col.puzzles.some(function (p) { return p.final; })) col = Object.assign({}, col, { puzzles: col.puzzles.filter(function (p) { return !p.final; }) });
     this.col = col;
     this.tracks = col.tracks;
     if (this.opts.platform) return this.initPlatform();

@@ -51,6 +51,8 @@
     });
     base.checks = Object.assign({}, a.checks || {});
     Object.keys(b.checks || {}).forEach(function (k) { var x = base.checks[k], y = b.checks[k]; base.checks[k] = !x || (y.at || 0) > (x.at || 0) ? y : x; });
+    base.finals = Object.assign({}, a.finals || {});   // final Review & Practice units: the latest result
+    Object.keys(b.finals || {}).forEach(function (k) { var x = base.finals[k], y = b.finals[k]; base.finals[k] = !x || (y.at || 0) > (x.at || 0) ? y : x; });
     base._t = Math.max(a._t || 0, b._t || 0);
     return base;
   }
