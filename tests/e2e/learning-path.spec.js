@@ -6,11 +6,17 @@ const byId = Object.fromEntries(DATA.puzzles.map(p => [p.id, p]));
 const store = (page, k) => page.evaluate(key => JSON.parse(localStorage.getItem(key)), k);
 const setPath = (page, v) => page.evaluate(val => localStorage.setItem("qgz-pz-path", JSON.stringify(val)), v);
 
-test("collection: 499 exercises, the agreed levels, checkpoints in every topic", async () => {
-  const lv = [0, 0, 0, 0, 0];
-  DATA.puzzles.forEach(p => lv[p.level]++);
-  expect(DATA.puzzles.length).toBe(499);
+test("collection: 599 exercises, the agreed levels, checkpoints in every topic, 25 final exercises per path", async () => {
+  const lv = [0, 0, 0, 0, 0], fl = [0, 0, 0, 0, 0];
+  DATA.puzzles.forEach(p => (p.final ? fl : lv)[p.level]++);
+  expect(DATA.puzzles.length).toBe(599);
   expect(lv.slice(1)).toEqual([79, 150, 170, 100]);
+  expect(fl.slice(1)).toEqual([20, 28, 28, 24]);
+  for (const t of DATA.tracks) {
+    const f = DATA.puzzles.filter(p => p.track === t.id && p.final);
+    expect(f.length, `${t.id} final`).toBe(25);
+    expect(f.some(p => p.checkpoint), `${t.id} final not in checkpoints`).toBe(false);
+  }
   for (const t of DATA.tracks) for (const tp of t.topics) {
     const n = DATA.puzzles.filter(p => p.track === t.id && p.topic === tp.id && p.checkpoint).length;
     expect(n, `${t.id}/${tp.id} checkpoint`).toBeGreaterThanOrEqual(1);
@@ -99,6 +105,23 @@ test("Review & Practice: weak exercises and new positions on the same topic", as
   const p2 = DATA.puzzles.find(p => p.title.en === second && p.topic === "fork");
   expect(p2, "a new fork position follows").toBeTruthy();
   expect(p2.id).not.toBe(weak.id);
+});
+
+test("final Review & Practice: locked until the path is done, then a repeatable mixed session", async ({ page }) => {
+  await page.goto(BASE + PAGES.en + "?mode=path");
+  await expect(page.locator('[data-unit="final"]')).toHaveClass(/is-locked/);
+  const done = Object.fromEntries(DATA.puzzles.filter(p => p.track === "principles" && !p.final).map(p => [p.id, 1]));
+  await setPath(page, { done });
+  await page.goto(BASE + PAGES.en + "?mode=path");
+  const fin = page.locator('[data-unit="final"]');
+  await expect(fin).toHaveClass(/is-available/);
+  await fin.locator(".pzl-node").click();
+  const panel = page.locator(".pzl-unitpanel:visible, .pzl-sheet__in").first();
+  await expect(panel).toContainText("Review & Practice");
+  await panel.locator("[data-start]").click();
+  await expect(page.locator(".pzl-runbar")).toContainText("Review & Practice");
+  const title = await page.locator(".pz-panel .pz-title").textContent();
+  expect(DATA.puzzles.some(p => p.track === "principles" && p.title.en === title)).toBe(true);
 });
 
 test("skills: shown from 5 exercises, 'not enough data' before (German)", async ({ page }) => {
