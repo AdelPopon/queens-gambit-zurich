@@ -955,3 +955,26 @@ html[data-pz-theme="dark"] .pzt-toast { background: #2A3150; border: 1px solid v
   .pzt-toast { border-radius: 12px; }
 }
 @media (min-width: 900px) { .pzt-nextrow .pzt-btn--next { grid-column: auto; } }
+/* Puzzles Settings on desktop: Appearance, Board settings, Interaction (like the Learning Path); no overlapping rows */
+.pzt-seth { display: none; }
+@media (min-width: 900px) {
+  .pzx-setpop:has(.pzt-setrows--puzzles:not([hidden])) { display: block; }
+  .pzx-setpop:has(.pzt-setrows--puzzles:not([hidden])) > * + * { margin-top: .15rem; }
+  .pzt-setrows--puzzles { display: flex; flex-direction: column; gap: .15rem; }
+  .pzt-setrows--puzzles .pzt-seth { display: block; }
+  .pzt-setrows--puzzles .pzt-seth--board { order: 0; margin-top: .1rem; }
+  .pzt-setrows--puzzles > .pzt-row:has([data-set="mission"]) { order: 1; }
+  .pzt-setrows--puzzles > .pzt-row:has([data-set="legal"]) { order: 2; }
+  .pzt-setrows--puzzles > .pzt-row:has([data-set="lastMove"]) { order: 3; }
+  .pzt-setrows--puzzles > .pzt-row:has([data-set="coords"]) { order: 4; }
+  .pzt-setrows--puzzles > .pzt-row:has([data-set="whiteBottom"]) { order: 5; }
+  .pzt-setrows--puzzles > .pzt-row:has([data-seg="anim"]) { order: 6; }
+  .pzt-setrows--puzzles > .pzt-row:has([data-set="width"]) { order: 7; }
+  .pzt-setrows--puzzles > .pzt-row:has([data-set="opacity"]) { order: 8; }
+  .pzt-setrows--puzzles .pzt-seth--interaction { order: 9; }
+  .pzt-setrows--puzzles > .pzt-row:has([data-seg="method"]) { order: 10; }
+  .pzt-setrows--puzzles > .pzt-row:has([data-set="sound"]) { order: 11; }
+  .pzt-setrows--puzzles .pzt-row--seg { display: flex; flex-wrap: wrap; align-items: center; row-gap: .4rem; min-height: 42px; padding: .3rem 0; height: auto; }
+  .pzt-setrows--puzzles .pzt-row--seg .pzt-mini { margin-left: auto; }
+  .pzt-setrows--puzzles .pzt-row { flex: 0 0 auto; }
+}
