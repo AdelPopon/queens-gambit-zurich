@@ -6,10 +6,12 @@ test.describe("arrow settings", () => {
     await openPuzzle(page, "en", "ita-b-ng5");
     for (let i = 0; i < 3; i++) await page.locator(".pz-act--help").click();   // questions, then hint with arrows
     await expect(page.locator(".qb__arrow")).toHaveCount(2);
-    await page.locator(".pz-gear").click();
-    await expect(page.locator(".pz-pop")).toBeVisible();
+    await expect(page.locator(".pz-gear")).toHaveCount(0);              // Learning Path: Settings in the top bar
+    // open without moving the mouse across the answer options (hovering one shows its own arrow)
+    await page.locator("[data-setbtn]").dispatchEvent("click");
+    await expect(page.locator(".pzx-setpop")).toBeVisible();
 
-    const width = page.locator('[data-set="width"]');
+    const width = page.locator('.pzl-setrows [data-set="width"]');
     await width.fill("0.2");
     await expect(page.locator(".qb__arrows")).toHaveCount(1);          // one layer, redrawn
     await expect(page.locator(".qb__arrow line").first()).toHaveAttribute("stroke-width", "0.2");
@@ -17,10 +19,10 @@ test.describe("arrow settings", () => {
     for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowLeft");
     await expect(page.locator(".qb__arrow line").first()).toHaveAttribute("stroke-width", "0.15");
 
-    await page.locator('[data-set="opacity"]').fill("0.8");
+    await page.locator('.pzl-setrows [data-set="opacity"]').fill("0.8");
     expect(await page.locator(".qb__arrows").evaluate(e => getComputedStyle(e).opacity)).toBe("0.8");
 
-    await page.locator('[data-set="arrows"]').uncheck();
+    await page.locator('.pzl-setrows [data-set="arrows"]').uncheck();
     expect(await page.locator(".qb__arrows").evaluate(e => getComputedStyle(e).display)).toBe("none");
 
     // saved centrally (shared with the Puzzles mode)
@@ -29,9 +31,9 @@ test.describe("arrow settings", () => {
     await page.reload();                                   // the Learning Path reopens on its map
     await page.locator("[data-continue]").click();         // Continue learning: back to the exercise
     await page.locator(".pz-panel .pz-title").waitFor();
-    await page.locator(".pz-gear").click();
-    await expect(page.locator('[data-set="arrows"]')).not.toBeChecked();
-    await expect(page.locator('[data-set="width"]')).toHaveValue("0.15");
+    await page.locator("[data-setbtn]").click();
+    await expect(page.locator('.pzl-setrows [data-set="arrows"]')).not.toBeChecked();
+    await expect(page.locator('.pzl-setrows [data-set="width"]')).toHaveValue("0.15");
   });
 
   test("defaults: thin, half transparent", async ({ page }) => {

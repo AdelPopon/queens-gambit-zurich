@@ -427,9 +427,11 @@
 
   /* A mode adds its own settings to the Settings menu (shown only in that mode) */
   Platform.prototype.addSettings = function (mode, node) {
+    var slot = this.bar.querySelector("[data-modeset]"), old = slot.querySelector('[data-for="' + mode + '"]');
+    if (old) old.remove();   // a rebuilt view brings its section again
     node.setAttribute("data-for", mode);
     node.hidden = this.mode !== mode;
-    this.bar.querySelector("[data-modeset]").appendChild(node);
+    slot.appendChild(node);
   };
   Platform.prototype.emitSettings = function () { /* hook for modes */ };
   /* Desktop: the licence line starts at the left edge of the chessboard */

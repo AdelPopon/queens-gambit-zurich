@@ -100,3 +100,9 @@ receives links, they open in Safari; the Gmail app uses its own browser), that
 page hands the session to the waiting device through `put_sign_in_handoff` /
 `claim_sign_in_handoff` (one use, 10 minutes, stored in `private`). In the same
 browser (desktop) nothing changes.
+
+## Learning Path reports (`reports-path.sql`, applied 21.12.2026)
+
+"Report a problem" in the Learning Path writes to the same table
+`puzzle_reports` with `source = 'path'` and `problem` (position, question,
+answer, explanation, translation, other). Puzzles reports have `source = 'puzzles'`.
