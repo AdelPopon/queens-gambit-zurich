@@ -37,6 +37,7 @@
       review: "Review & Practice", reviewN: "{n} recommended", reviewNone: "Nothing to review yet", reviewTopics: "To consolidate: {t}", reviewDone: "Review finished",
       reviewEnd: "{n} of {t} solved on your own. Exercises that still need help come back sooner.",
       skills: "Skills", skillsInfo: "Average of your results in each area (alone at the first try = 100, with help less, solution shown = 0), weighted by level. Shown from {k} exercises.",
+      skillsHow: "How skills are calculated", skillsCalc: "Each exercise you finish counts for its area: solved alone at the first try = 100, with hints or several tries less, solution shown = 0. Harder levels count more. The indicator is the weighted average.", skillsWhen: "An indicator appears once you have finished at least {k} exercises in that area.",
       notYet: "not enough data", basedOn: "{n} exercises", skillsLater: "Shown after {k} exercises in an area.",
       sk: { positional: "Positional Understanding", tactical: "Tactical Awareness", strategic: "Strategic Planning", defensive: "Defensive Thinking", opening: "Opening Understanding", endgame: "Endgame Technique" }
     },
@@ -55,6 +56,7 @@
       review: "Wiederholen & Üben", reviewN: "{n} empfohlen", reviewNone: "Noch nichts zu wiederholen", reviewTopics: "Festigen: {t}", reviewDone: "Wiederholung beendet",
       reviewEnd: "{n} von {t} selbstständig gelöst. Aufgaben, bei denen du noch Hilfe brauchst, kommen früher wieder.",
       skills: "Fähigkeiten", skillsInfo: "Durchschnitt deiner Ergebnisse in jedem Bereich (allein beim ersten Versuch = 100, mit Hilfe weniger, Lösung angezeigt = 0), nach Stufe gewichtet. Ab {k} Aufgaben angezeigt.",
+      skillsHow: "So werden die Fähigkeiten berechnet", skillsCalc: "Jede Aufgabe, die du abschliesst, zählt für ihren Bereich: allein beim ersten Versuch gelöst = 100, mit Tipps oder mehreren Versuchen weniger, Lösung angezeigt = 0. Schwierigere Stufen zählen mehr. Die Anzeige ist der gewichtete Durchschnitt.", skillsWhen: "Eine Anzeige erscheint, sobald du in diesem Bereich mindestens {k} Aufgaben abgeschlossen hast.",
       notYet: "noch zu wenige Daten", basedOn: "{n} Aufgaben", skillsLater: "Wird nach {k} Aufgaben in einem Bereich angezeigt.",
       sk: { positional: "Positionelles Verständnis", tactical: "Taktisches Gespür", strategic: "Strategische Planung", defensive: "Verteidigung und Vorbeugung", opening: "Eröffnungsverständnis", endgame: "Endspieltechnik" }
     }
@@ -556,9 +558,23 @@
     if (!box) return;
     var sc = this.skillScores();
     var any = SKILLS.some(function (k) { return sc[k].n >= MIN_SKILL; });
-    var head = '<p class="pzl-skills__h"><span>' + E(t.skills) + '</span><span class="pzl-skills__i" tabindex="0" title="' + E(fmt(t.skillsInfo, { k: MIN_SKILL })) + '" aria-label="' + E(fmt(t.skillsInfo, { k: MIN_SKILL })) + '">i</span></p>';
+    var open = !!this.skillsTipOpen;
+    var head = '<p class="pzl-skills__h"><span>' + E(t.skills) + '</span><button type="button" class="pzl-skills__i" data-skillinfo aria-expanded="' + open + '" aria-label="' + E(t.skillsHow) + '" title="' + E(t.skillsHow) + '">i</button></p>' +
+      '<div class="pzl-skills__tip" data-skilltip role="note"' + (open ? "" : " hidden") + '><strong>' + E(t.skillsHow) + "</strong><p>" + E(t.skillsCalc) + "</p><p>" + E(fmt(t.skillsWhen, { k: MIN_SKILL })) + "</p></div>";
+    var self = this;
+    var bindTip = function () {
+      var b = box.querySelector("[data-skillinfo]"), tip = box.querySelector("[data-skilltip]");
+      b.addEventListener("click", function (e) { e.stopPropagation(); self.skillsTipOpen = tip.hidden; tip.hidden = !tip.hidden; b.setAttribute("aria-expanded", tip.hidden ? "false" : "true"); });
+      if (!self.skillsTipDoc) {
+        self.skillsTipDoc = true;
+        var shut = function () { var tp = self.box.querySelector("[data-skilltip]"), bb = self.box.querySelector("[data-skillinfo]"); if (tp && !tp.hidden) { tp.hidden = true; self.skillsTipOpen = false; if (bb) bb.setAttribute("aria-expanded", "false"); } };
+        document.addEventListener("click", function (e) { var tp = self.box.querySelector("[data-skilltip]"); if (tp && !tp.contains(e.target)) shut(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
+      }
+    };
     if (!any) {   // nothing to show yet: one short line instead of six empty rows
       box.innerHTML = head + '<p class="pzl-skills__empty">' + E(fmt(t.skillsLater, { k: MIN_SKILL })) + "</p>";
+      bindTip();
       return;
     }
     box.innerHTML = head +
@@ -568,6 +584,7 @@
           (ok ? '<span class="pzl-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span><span class="pzl-skill__v">' + pct + '</span><span class="pzx-vh">' + E(fmt(t.basedOn, { n: a.n })) + "</span>"
               : '<span class="pzl-skill__none">' + E(t.notYet) + "</span>") + "</div>";
       }).join("");
+    bindTip();
   };
 
   /* A run that is not a unit: checkpoint or review */

@@ -31,7 +31,7 @@
   /* Board and training settings, shared by all three modes */
   var SETTINGS_KEY = "qgz-pz-settings";
   var DEFAULTS = {
-    mission: true, legal: true, lastMove: true, coords: true, anim: "fast",
+    contrast: 1, mission: true, legal: true, lastMove: true, coords: true, anim: "fast",
     method: "both", whiteBottom: false, sound: false, arrows: true, opacity: 0.5, width: 0.1
   };
   var Settings = {
@@ -65,6 +65,11 @@
   var THEME_KEY = "qgz-pz-theme";
   var mq = root.matchMedia ? root.matchMedia("(prefers-color-scheme: dark)") : null;
   function themePref() { var t = Store.get(THEME_KEY, "system"); return t === "light" || t === "dark" ? t : "system"; }
+  function applyContrast() {
+    var c = +Settings.all().contrast;
+    if (!(c > 0)) c = 1;
+    document.documentElement.style.setProperty("--x-c", Math.max(0.4, Math.min(1.6, c)));
+  }
   function applyTheme() {
     var pref = themePref();
     var eff = pref === "system" ? (mq && mq.matches ? "dark" : "light") : pref;
@@ -76,6 +81,7 @@
   }
   if (mq && mq.addEventListener) mq.addEventListener("change", applyTheme);
   applyTheme();
+  applyContrast();
 
   /* ---------------- Interface texts (EN / DE) ---------------- */
   var UI = {
@@ -84,7 +90,7 @@
       modes: { puzzles: "Puzzles", path: "Learning Path", "class": "Class Mode" },
       tag: { puzzles: "Free training", path: "Step by step", "class": "Teach a group" },
       resume: "Continue", home: "All modes", back: "Back",
-      theme: "Theme", light: "Light", dark: "Dark", system: "System", settings: "Settings", appearance: "Appearance", close: "Close",
+      theme: "Theme", light: "Light", dark: "Dark", system: "System", settings: "Settings", appearance: "Appearance", close: "Close", contrast: "Contrast", reset: "Reset",
       loading: "Loading…", error: "The puzzles could not be loaded. Please reload the page.",
       credit: "Chess pieces: Colin M.L. Burnett (BSD licence). Move rules: chess.js (BSD licence).",
       acc: {
@@ -107,7 +113,7 @@
       modes: { puzzles: "Puzzles", path: "Lernpfad", "class": "Klassenmodus" },
       tag: { puzzles: "Freies Training", path: "Schritt für Schritt", "class": "In der Gruppe unterrichten" },
       resume: "Weitermachen", home: "Alle Modi", back: "Zurück",
-      theme: "Design", light: "Hell", dark: "Dunkel", system: "System", settings: "Einstellungen", appearance: "Erscheinungsbild", close: "Schliessen",
+      theme: "Design", light: "Hell", dark: "Dunkel", system: "System", settings: "Einstellungen", appearance: "Erscheinungsbild", close: "Schliessen", contrast: "Kontrast", reset: "Zurücksetzen",
       loading: "Wird geladen…", error: "Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.",
       credit: "Schachfiguren: Colin M.L. Burnett (BSD-Lizenz). Zugregeln: chess.js (BSD-Lizenz).",
       acc: {
@@ -179,6 +185,8 @@
         return '<button type="button" role="radio" class="pzx-theme__opt" data-theme="' + k + '" title="' + esc(t[k]) + '" aria-label="' + esc(t[k]) + '">' +
           svg(k === "light" ? "sun" : k === "dark" ? "moon" : "auto") + "</button>";
       }).join("") + "</div></div>" +
+      '<label class="pzt-row pzt-row--range pzx-setpop__contrast"><span class="pzx-setpop__ctop"><span>' + esc(t.contrast) + '</span><button type="button" class="pzx-linkbtn" data-contrastreset>' + esc(t.reset) + '</button></span>' +
+      '<input type="range" min="0.4" max="1.6" step="0.05" data-contrast value="' + Settings.all().contrast + '"></label>' +
       '<div data-modeset></div>' +
       "</div></div>";
     this.rootEl.appendChild(this.bar);
@@ -190,6 +198,13 @@
       document.addEventListener("click", function (e) { if (!sp.hidden && e.target.isConnected && !wrap.contains(e.target)) close(); });
       sp.addEventListener("keydown", function (e) { if (e.key === "Escape") { close(); sb.focus(); } });
       self.closeSettings = close;
+      // Contrast: separation between page, cards and panels (texts, board and brand colours stay)
+      var cr = sp.querySelector("[data-contrast]"), rs = sp.querySelector("[data-contrastreset]");
+      function showReset() { rs.hidden = Math.abs(+cr.value - 1) < 0.001; }
+      cr.addEventListener("input", function () { Settings.set("contrast", +cr.value); applyContrast(); showReset(); });
+      rs.addEventListener("click", function (e) { e.preventDefault(); cr.value = 1; Settings.set("contrast", 1); applyContrast(); showReset(); });
+      Settings.on(function () { var v = Settings.all().contrast; if (+cr.value !== v) cr.value = v; applyContrast(); showReset(); });
+      showReset();
     })();
     this.buildAccount();
     this.bar.querySelector("[data-home]").addEventListener("click", function () { self.show(null); });
@@ -344,6 +359,8 @@
     if (this.mode && !this.views[this.mode]) this.views[this.mode] = this.mount(this.mode);
     if (!this.mode) this.renderResume();
     applyTheme(); this.renderTheme();
+    applyContrast();
+    var cr = this.bar.querySelector("[data-contrast]"); if (cr) cr.value = Settings.all().contrast;
   };
 
   Platform.prototype.renderTheme = function () {

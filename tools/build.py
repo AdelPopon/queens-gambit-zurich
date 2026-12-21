@@ -834,6 +834,7 @@ PUZZLE_THEME_HEAD = """<script>
   try {{ t = JSON.parse(localStorage.getItem("qgz-pz-theme")) || "system"; }} catch (e) {{}}
   var dark = t === "dark" || (t !== "light" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.setAttribute("data-pz-theme", dark ? "dark" : "light");
+  try {{ var c = +(JSON.parse(localStorage.getItem("qgz-pz-settings")) || {{}}).contrast; if (c > 0) document.documentElement.style.setProperty("--x-c", c); }} catch (e) {{}}
 }})();
 </script>
 """
