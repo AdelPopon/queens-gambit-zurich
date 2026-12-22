@@ -361,8 +361,8 @@
       if (u.check.length) {
         var cst = !u.complete ? "locked" : u.checkDone ? "completed" : "available";
         html += '<li class="pzl-check is-' + cst + " pzl-unit--" + side + '" data-check="' + u.id + '">' +
-          '<button type="button" class="pzl-cnode" aria-label="' + E(t.checkpoint + ": " + self.tx(u.title) + " · " + t.status[cst]) + '"' + (cst === "locked" ? " disabled" : "") + ">" +
-          ico(cst === "completed" ? I.check : cst === "locked" ? I.lock : I.flag) + '</button><span class="pzl-check__t">' + E(t.checkpoint) + "</span></li>";
+          '<button type="button" class="pzl-cnode" aria-label="' + E(t.checkpoint + ": " + self.tx(u.title) + " · " + t.status[cst]) + '" title="' + E(t.checkpoint + " · " + t.status[cst]) + '"' + (cst === "locked" ? " disabled" : "") + ">" +
+          ico(cst === "completed" ? I.check : cst === "locked" ? I.lock : I.flag) + "</button></li>";
       }
     });
     if (this.hasFinal(tr.id)) {

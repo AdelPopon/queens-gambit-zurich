@@ -1109,3 +1109,94 @@ html[data-pz-theme="dark"] .pzl-start:not(:disabled) {
    which makes Safari on iPhone scroll the page away from the text being typed) */
 .pz-reportform, .pzt-report { position: relative; }
 .pzt-report__hp { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; opacity: 0; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
+
+/* ======================= Learning Path map: sizes, checkpoints, cards (22.12) ======================= */
+/* Units: the unit in progress keeps its size (84px), all others about 20% smaller */
+.pzl-node { width: 56px; height: 56px; margin: 8px; border-radius: 13px; }
+.pzl-node__pc { width: 32px; height: 32px; }
+.pzl-node__ico { width: 24px; height: 24px; }
+.pzl-unit.is-current .pzl-node { width: 84px; height: 84px; margin: 4px; border-radius: 16px; }
+.pzl-unit.is-current .pzl-node__pc { width: 50px; height: 50px; }
+/* light: the unit in progress a little brighter, clearer edge and surface reflection, same glow */
+html:not([data-pz-theme="dark"]) .pzl-unit.is-current .pzl-node {
+  border: 2px solid rgba(255, 255, 255, .95);
+  background: linear-gradient(145deg, #7DC1FF 0%, #3A97FF 38%, var(--x-electric) 62%, #0D5ED2 100%);
+  box-shadow: 0 9px 0 #0A47A3, 0 0 0 5px rgba(20, 121, 255, .18), 0 0 30px rgba(20, 121, 255, .6), 0 0 64px rgba(20, 121, 255, .3),
+              inset 2px 2px 0 rgba(255, 255, 255, .55), inset 0 0 14px rgba(255, 255, 255, .22);
+}
+
+/* Checkpoints: smaller like the units, icon only, clearer against the background */
+.pzl-check { gap: 0; }
+.pzl-check.pzl-unit--l { padding-left: calc(4% + 58px); }
+.pzl-check.pzl-unit--c { padding-left: calc(20% + 58px); }
+.pzl-check.pzl-unit--r { padding-left: calc(27% + 58px); }
+.pzl-cnode { width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .85); }
+.pzl-cnode > * { width: 15px; height: 15px; }
+.pzl-check__t { display: none; }
+.pzl-check.is-available .pzl-cnode { background: linear-gradient(145deg, #4DA3FF, #1260D6); box-shadow: 0 4px 0 #0B4BAA, 0 6px 12px rgba(20, 121, 255, .3); }
+.pzl-check.is-completed .pzl-cnode { box-shadow: 0 4px 0 #0E968C, 0 0 10px rgba(25, 211, 197, .35); }
+.pzl-check.is-locked .pzl-cnode {
+  border-color: rgba(57, 73, 171, .3); background: linear-gradient(145deg, #F4F7FD, #C9D3E7); color: #44507A;
+  box-shadow: 0 4px 0 #A9B5CF, 0 6px 12px rgba(32, 35, 52, .12);
+}
+html[data-pz-theme="dark"] .pzl-check.is-locked .pzl-cnode {
+  border: 1px solid rgba(140, 200, 240, .3); background: linear-gradient(145deg, #2E4A6E, #1E3554); color: #A9BEDA;
+  box-shadow: 0 4px 0 #0D1828, 0 6px 12px rgba(0, 0, 0, .35);
+}
+html[data-pz-theme="dark"] .pzl-check.is-available .pzl-cnode { box-shadow: 0 4px 0 #0D3A85, 0 0 12px rgba(20, 121, 255, .45); }
+html[data-pz-theme="dark"] .pzl-check.is-completed .pzl-cnode { box-shadow: 0 4px 0 #0B7E76, 0 0 12px rgba(25, 211, 197, .45); }
+
+/* Unit cards: about 15% narrower; long titles wrap; the card in progress a little larger,
+   with one thin luminous border (no double border) */
+.pzl-unit { min-width: 0; }
+.pzl-label { flex: 0 1 auto; min-width: 0; width: 212px; max-width: 100%; padding: .5rem .85rem; }
+.pzl-label__t { font-size: 1rem; overflow-wrap: anywhere; }
+.pzl-label__n { font-size: .82rem; }
+.pzl-unit.is-current .pzl-label {
+  width: 236px; padding: .6rem 1rem;
+  border: 1.5px solid #3D95FF; box-shadow: 0 0 14px rgba(20, 121, 255, .28), 0 4px 14px rgba(32, 35, 52, .06);
+}
+.pzl-unit.is-current .pzl-label__t { font-size: 1.08rem; }
+.pzl-unit.is-current .pzl-label::before { border-left: 1.5px solid #3D95FF; border-bottom: 1.5px solid #3D95FF; }
+html[data-pz-theme="dark"] .pzl-unit.is-current .pzl-label { border: 1.5px solid #3FE7D6; box-shadow: 0 0 16px rgba(25, 211, 197, .3), 0 8px 20px rgba(0, 0, 0, .3); }
+html[data-pz-theme="dark"] .pzl-unit.is-current .pzl-label::before { border-left-color: #3FE7D6; border-bottom-color: #3FE7D6; }
+/* the selected unit: just a brighter border, never a second frame */
+.pzl-unit.is-selected .pzl-label { outline: none; border-color: var(--x-electric); }
+html[data-pz-theme="dark"] .pzl-unit.is-selected .pzl-label { border-color: var(--x-turq); }
+.pzl-label:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; }
+/* narrower windows: less offset of the winding line, so the cards stay left of the unit panel */
+@media (max-width: 1280px) {
+  .pzl-unit--c { padding-left: 12%; }
+  .pzl-unit--r { padding-left: 18%; }
+  .pzl-check.pzl-unit--c { padding-left: calc(12% + 58px); }
+  .pzl-check.pzl-unit--r { padding-left: calc(18% + 58px); }
+}
+@media (max-width: 1100px) {
+  .pzl-unit--l { padding-left: 0; }
+  .pzl-unit--c { padding-left: 7%; }
+  .pzl-unit--r { padding-left: 12%; }
+  .pzl-check.pzl-unit--l { padding-left: 58px; }
+  .pzl-check.pzl-unit--c { padding-left: calc(7% + 58px); }
+  .pzl-check.pzl-unit--r { padding-left: calc(12% + 58px); }
+  .pzl-unit { gap: .9rem; }
+}
+/* phones and tablets: same proportions on the smaller map */
+@media (max-width: 899px) {
+  .pzl-node { width: 44px; height: 44px; border-radius: 11px; }
+  .pzl-node__pc { width: 29px; height: 29px; }
+  .pzl-node__ico { width: 22px; height: 22px; }
+  .pzl-unit.is-current .pzl-node { width: 64px; height: 64px; border-radius: 13px; }
+  .pzl-unit.is-current .pzl-node__pc { width: 44px; height: 44px; }
+  .pzl-label { width: auto; flex: 0 1 15rem; }
+  .pzl-unit.is-current .pzl-label { width: auto; flex: 0 1 16.5rem; }
+  .pzl-cnode { width: 28px; height: 28px; border-radius: 7px; }
+  .pzl-cnode > * { width: 14px; height: 14px; }
+  .pzl-check.pzl-unit--l, .pzl-check.pzl-unit--c, .pzl-check.pzl-unit--r { padding-left: 56px; }
+  .pzl-unit--l { padding-left: 0; }
+  .pzl-unit--c { padding-left: 9%; }
+  .pzl-unit--r { padding-left: 18%; }
+}
+@media (max-width: 420px) {
+  .pzl-unit--c { padding-left: 5%; }
+  .pzl-unit--r { padding-left: 10%; }
+}
