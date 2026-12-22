@@ -183,7 +183,7 @@ test("Learning Path: locked units, start, solve, progress and unit complete", as
 test("Learning Path: every level has units in at least one path, Extra Hard included", async ({ page }) => {
   await page.goto(BASE + PAGES.en + "?mode=path");
   for (const lv of ["all", "l1", "l2", "l3", "l4"]) {
-    await page.locator("[data-level]").selectOption(lv);
+    await page.locator(`[data-lv="${lv}"]`).click();
     let found = 0;
     for (let t = 0; t < 4; t++) {
       const tr = page.locator(".pzl-track").nth(t);
@@ -195,7 +195,11 @@ test("Learning Path: every level has units in at least one path, Extra Hard incl
   }
   // the level choice is kept
   await page.reload();
-  await expect(page.locator("[data-level]")).toHaveValue("l4");
+  await expect(page.locator('[data-lv="l4"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("[data-level]")).toHaveValue("4");
+  // the slider works too: back to Mixed
+  await page.locator("[data-level]").fill("0");
+  await expect(page.locator('[data-lv="all"]')).toHaveAttribute("aria-pressed", "true");
 });
 
 test("Class Mode: state restored, Exit returns to the start screen", async ({ page }) => {

@@ -28,7 +28,7 @@
   var UI = {
     en: {
       title: "Learning Path", lead: "A structured and progressive way to improve your chess understanding.",
-      chooseLevel: "Choose level", levels: { all: "All (complete path)", l1: "Easy", l2: "Medium", l3: "Hard", l4: "Extra Hard" },
+      chooseLevel: "Choose level", levels: { all: "Mixed", l1: "Easy", l2: "Medium", l3: "Hard", l4: "Extra Hard" },
       paths: "Paths", complete: "complete", unit: "Unit", exercises: "Exercises", questions: "Guiding questions", hints: "Hints", explanation: "Explanation",
       start: "Start unit", cont: "Continue unit", review: "Review", locked: "Locked", lockedTxt: "Complete the unit before to open this one.",
       contLearning: "Continue learning", startLearning: "Start learning", map: "Map", of: "of",
@@ -60,7 +60,7 @@
     },
     de: {
       title: "Lernpfad", lead: "Strukturiert und Schritt für Schritt zu einem besseren Schachverständnis.",
-      chooseLevel: "Stufe wählen", levels: { all: "Alle (ganzer Pfad)", l1: "Leicht", l2: "Mittel", l3: "Schwer", l4: "Extra schwer" },
+      chooseLevel: "Stufe wählen", levels: { all: "Gemischt", l1: "Leicht", l2: "Mittel", l3: "Schwer", l4: "Extra schwer" },
       paths: "Pfade", complete: "abgeschlossen", unit: "Einheit", exercises: "Aufgaben", questions: "Leitfragen", hints: "Tipps", explanation: "Erklärung",
       start: "Einheit starten", cont: "Einheit fortsetzen", review: "Wiederholen", locked: "Gesperrt", lockedTxt: "Schliesse zuerst die Einheit davor ab.",
       contLearning: "Weiterlernen", startLearning: "Loslegen", map: "Karte", of: "von",
@@ -369,31 +369,43 @@
     var self = this, t = this.t, E = this.E.bind(this);
     this.box.innerHTML =
       '<div class="pzl">' +
-      '<header class="pzl-head"><div class="pzl-head__text"><h2 class="pzl-title">' + E(t.title) + '</h2><p class="pzl-lead">' + E(t.lead) + "</p></div>" +
-      '<div class="pzl-headbtns"><button type="button" class="pzl-continue" data-continue></button><button type="button" class="pzl-continue pzl-review" data-review></button></div></header>' +
       '<div class="pzl-body">' +
-      '<section class="pzl-mapcard"><div class="pzl-mapmain" data-mapcard></div>' +
+      '<section class="pzl-mapcard" aria-label="' + E(t.title) + '"><div class="pzl-mapmain">' +
+      '<div class="pzl-acts"><button type="button" class="pzl-act pzl-act--go" data-continue></button><button type="button" class="pzl-act pzl-act--review" data-review></button></div>' +
+      '<div data-mapcard></div></div>' +
       '<aside class="pzl-side"><div class="pzl-mapprog" data-prog></div>' +
       '<nav class="pzl-nav" aria-label="' + E(t.paths) + '">' +
-      '<label class="pzl-level"><span>' + E(t.chooseLevel) + '</span><select data-level>' +
-      LEVELS.map(function (k) { return '<option value="' + k + '">' + E(t.levels[k]) + "</option>"; }).join("") +
-      '</select></label><div class="pzl-tracks" data-tracks></div><div class="pzl-dev" data-skills></div></nav></aside>' +
+      '<div class="pzl-lvl"><input type="range" class="pzl-lvl__range" min="0" max="' + (LEVELS.length - 1) + '" step="1" value="0" data-level aria-label="' + E(t.chooseLevel) + '">' +
+      '<div class="pzl-lvl__labels">' + LEVELS.map(function (k) { return '<button type="button" class="pzl-lvl__opt" data-lv="' + k + '" aria-pressed="false">' + E(t.levels[k]) + "</button>"; }).join("") + "</div></div>" +
+      '<div class="pzl-tracks" data-tracks></div><div class="pzl-dev" data-skills></div></nav></aside>' +
       "</section></div>" +
       '<div class="pzl-run" data-run hidden></div>' +
       '<div class="pzl-modal" data-modal hidden></div>' +
       "</div>";
     this.rootEl = this.box.querySelector(".pzl");
-    this.box.querySelector("[data-level]").addEventListener("change", function (e) {
-      self.st.level = e.target.value; self.st.unit = null; self.save(); self.showMap();
-    });
+    // difficulty: slider with five steps (Mixed, Easy, Medium, Hard, Extra Hard); labels clickable
+    var range = this.box.querySelector("[data-level]");
+    var setLevel = function (k) { if (k === self.st.level) return self.showLevel(); self.st.level = k; self.st.unit = null; self.save(); self.showMap(); };
+    range.addEventListener("input", function () { self.showLevel(LEVELS[+range.value]); });
+    range.addEventListener("change", function () { setLevel(LEVELS[+range.value]); });
+    [].forEach.call(this.box.querySelectorAll("[data-lv]"), function (b) { b.addEventListener("click", function () { setLevel(b.dataset.lv); }); });
     this.box.querySelector("[data-continue]").addEventListener("click", function () { self.continueLearning(); });
     this.box.querySelector("[data-review]").addEventListener("click", function () { self.openReview(); });
+  };
+
+  Path.prototype.showLevel = function (k) {
+    k = k || this.st.level;
+    var range = this.box.querySelector("[data-level]"), i = Math.max(0, LEVELS.indexOf(k));
+    if (+range.value !== i) range.value = i;
+    range.style.setProperty("--pzl-lvl", (i / (LEVELS.length - 1) * 100) + "%");
+    range.setAttribute("aria-valuetext", this.t.levels[k]);
+    [].forEach.call(this.box.querySelectorAll("[data-lv]"), function (b) { b.setAttribute("aria-pressed", b.dataset.lv === k ? "true" : "false"); });
   };
 
   Path.prototype.showMap = function () {
     this.closeRun();
     this.rootEl.classList.remove("is-running");
-    this.box.querySelector("[data-level]").value = this.st.level;
+    this.showLevel();
     this.renderTracks();
     this.renderMap();
     this.renderContinue();
@@ -416,7 +428,7 @@
         '<span class="pzl-bar" aria-hidden="true"><span style="width:' + pr.pct + '%"></span></span>' +
         '<span class="pzl-track__pct">' + pr.pct + "%</span>" +
         '<span class="pzx-vh">' + E(fmt(t.solvedN, pr)) + "</span>";
-      b.addEventListener("click", function () { self.st.track = tr.id; self.save(); self.renderTracks(); self.renderMap(); });
+      b.addEventListener("click", function () { self.st.track = tr.id; self.save(); self.renderTracks(); self.renderMap(); self.renderContinue(); self.renderReview(); });
       box.appendChild(b);
     });
   };
@@ -427,7 +439,7 @@
     var tr = this.track(this.st.track), card = this.box.querySelector("[data-mapcard]");
     var units = this.units(tr.id), pr = this.trackProgress(tr.id);
     this.unitsNow = units;
-    var html = '<div class="pzl-maphead"><div><h3 class="pzl-maptitle">' + E(shortTitle(this.tx(tr.title))) + "</h3></div></div>";
+    var html = "";
     // the path's progress sits right above the side card
     this.box.querySelector("[data-prog]").innerHTML = '<span><strong>' + pr.pct + "%</strong> " + E(t.complete) + '</span><span class="pzl-bar pzl-bar--lg" aria-hidden="true"><span style="width:' + pr.pct + '%"></span></span>';
     if (!units.length) {
@@ -560,28 +572,20 @@
     }
   };
 
+  /* Continue learning and Review & Practice work on the path and the level chosen in the side card */
+  Path.prototype.lastHere = function () {
+    var last = this.st.last, p = last && this.byId[last.id];
+    return p && p.track === this.st.track && !p.final && this.inLevel(p) ? p : null;
+  };
   Path.prototype.renderContinue = function () {
-    var t = this.t, E = this.E.bind(this), b = this.box.querySelector("[data-continue]");
-    var last = this.st.last, p = last && this.byId[last.id], tr = p && this.track(p.track);
-    var label = t.startLearning, sub = "";
-    if (p && tr) {
-      var units = this.units(p.track, this.inLevel(p) ? this.st.level : "all");
-      var u = units.filter(function (x) { return x.id === p.topic; })[0];
-      label = t.contLearning;
-      sub = shortTitle(this.tx(tr.title)) + (u ? " · " + t.unit + " " + u.n + ": " + this.tx(u.title) : "");
-    } else {
-      sub = shortTitle(this.tx(this.track(this.st.track).title));
-    }
-    b.innerHTML = '<span class="pzl-continue__play">' + ico(I.play) + '</span><span class="pzl-continue__txt"><strong>' + E(label) + "</strong><span>" + E(sub) + "</span></span>" + ico(I.chev, "pzl-continue__chev");
+    var t = this.t, E = this.E.bind(this), b = this.box.querySelector("[data-continue]"), self = this;
+    var started = !!this.lastHere() || this.col.puzzles.some(function (p) { return p.track === self.st.track && self.st.done[p.id] && self.inLevel(p); });
+    b.innerHTML = ico(I.play, "pzl-act__ico") + "<span>" + E(started ? t.contLearning : t.startLearning) + "</span>";
   };
 
   Path.prototype.continueLearning = function () {
-    var last = this.st.last, p = last && this.byId[last.id];
-    if (p) {
-      if (!this.inLevel(p)) this.st.level = "all";
-      this.st.track = p.track;
-      return this.openUnit(p.track, p.topic, p.id);
-    }
+    var p = this.lastHere();
+    if (p) return this.openUnit(p.track, p.topic, p.id);
     var units = this.units(this.st.track), u = units.filter(function (x) { return x.current; })[0] || units[0];
     if (u) this.openUnit(this.st.track, u.id);
   };
@@ -700,21 +704,22 @@
     var self = this, now = Date.now(), weak = [];
     Object.keys(this.st.stats).forEach(function (id) {
       var p = self.byId[id], st = self.st.stats[id];
-      if (!p || st.box >= 4) return;
+      if (!p || st.box >= 4 || p.track !== self.st.track || p.final || !self.inLevel(p)) return;
       var trouble = st.shown * 2 + st.help + (st.v < .99 ? 1 : 0) - st.alone * .5;
       if (trouble <= 0 && st.box >= 2) return;
       if (st.due > now && st.v >= .99) return;
       weak.push({ p: p, score: trouble + (5 - st.box) * .5 + (st.due <= now ? 1 : 0) });
     });
     // opened but not finished
-    if (this.st.last && this.byId[this.st.last.id] && !this.st.done[this.st.last.id] && !this.st.stats[this.st.last.id]) weak.push({ p: this.byId[this.st.last.id], score: 1 });
+    var lh = this.lastHere();
+    if (lh && !this.st.done[lh.id] && !this.st.stats[lh.id]) weak.push({ p: lh, score: 1 });
     weak.sort(function (a, b) { return b.score - a.score; });
     // the same idea in a position not seen yet: same topic, not tried, near the same level
     var used = {}, out = [];
     weak.slice(0, 6).forEach(function (w) {
       out.push(w.p); used[w.p.id] = 1;
       var fresh = self.col.puzzles.filter(function (q) {
-        return q.track === w.p.track && q.topic === w.p.topic && !q.final && !used[q.id] && !self.st.stats[q.id] && !self.st.done[q.id] && Math.abs(q.level - w.p.level) <= 1;
+        return q.track === w.p.track && q.topic === w.p.topic && !q.final && !q.checkpoint && !used[q.id] && !self.st.stats[q.id] && !self.st.done[q.id] && self.inLevel(q) && Math.abs(q.level - w.p.level) <= 1;
       })[0];
       if (fresh) { out.push(fresh); used[fresh.id] = 1; }
     });
@@ -724,16 +729,10 @@
   Path.prototype.renderReview = function () {
     var t = this.t, E = this.E.bind(this), b = this.box.querySelector("[data-review]");
     if (!b) return;
-    var r = this.reviewList(), self = this;
-    var topics = [];
-    r.weak.forEach(function (w) {
-      var tr = self.track(w.p.track), tp = tr.topics.filter(function (x) { return x.id === w.p.topic; })[0];
-      var name = tp ? self.tx(tp.title) : "";
-      if (name && topics.indexOf(name) < 0) topics.push(name);
-    });
+    var r = this.reviewList();
     b.disabled = !r.list.length;
-    b.innerHTML = '<span class="pzl-review__ico">' + ico(I.loop) + '</span><span class="pzl-continue__txt"><strong>' + E(t.review) + "</strong><span>" +
-      E(r.list.length ? fmt(t.reviewN, { n: r.list.length }) + (topics.length ? " · " + fmt(t.reviewTopics, { t: topics.slice(0, 3).join(", ") }) : "") : t.reviewNone) + "</span></span>";
+    b.title = r.list.length ? fmt(t.reviewN, { n: r.list.length }) : t.reviewNone;
+    b.innerHTML = ico(I.loop, "pzl-act__ico") + "<span>" + E(t.review) + "</span>";
   };
 
   /* ---------------- Your chess development: skills ----------------
