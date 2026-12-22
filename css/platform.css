@@ -1406,3 +1406,9 @@ html[data-pz-theme="dark"] .pzl-label__new { color: #5FF6E5; }
 .pz.pz--path .pz-actions .pz-act--finishbtn { flex: 1 0 auto; white-space: nowrap; }
 .pz--path .pz-actrow { flex-wrap: wrap; row-gap: .3rem; }
 .pz--path .pz-actrow > .pz-actions { flex: 1 1 auto; min-width: min-content; }
+
+/* Learning Path exercises: one navigation row (All modes, Map ... Account, Settings); the
+   mode name and the run title are not repeated above the board (22.12) */
+.pzx-bar .pzl-tomap { display: none; }
+.pzx[data-view="path"]:has(.pzl.is-running) .pzx-bar .pzl-tomap { display: inline-flex; }
+.pzx[data-view="path"]:has(.pzl.is-running) .pzx-bar__mode { display: none; }

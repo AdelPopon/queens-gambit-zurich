@@ -50,6 +50,6 @@ for (const [lang, names] of [["en", ["Colle System", "Grand Prix Attack"]], ["de
     }
     // an exercise of the unit opens through an old link too
     await openPuzzle(page, lang, "colle-first-move");
-    await expect(page.locator(".pzl-runbar")).toContainText(names[0]);
+    await expect(page.locator(".pz-panel")).toContainText(names[0]);
   });
 }
