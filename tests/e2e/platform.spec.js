@@ -348,3 +348,93 @@ test("Puzzles: report a puzzle (sent to Supabase, no puzzle ID on screen)", asyn
   await expect(page.locator(".pzt-report__msg")).toContainText("already reported");
   expect(sent).toHaveLength(1);
 });
+
+/* ---------- Rotate board (Puzzles and Learning Path) ---------- */
+const view = (page, box) => page.locator(box + " .qb").first().evaluate(el => ({
+  first: el.querySelector(".qb__sq").dataset.sq,
+  order: [...el.querySelectorAll(".qb__sq")].map(c => c.dataset.sq).join(),
+  ranks: [...el.querySelectorAll(".qb__coord--rank")].map(c => c.textContent).join(""),
+  files: [...el.querySelectorAll(".qb__coord--file")].map(c => c.textContent).join(""),
+  // what stands on and is marked on each square, whatever the view
+  squares: [...el.querySelectorAll(".qb__sq")].map(c => c.dataset.sq + ":" + ((c.querySelector(".qb__pc") || { dataset: {} }).dataset.pc || "") + ":" + [...c.classList].sort().join(".")).sort().join(" "),
+  arrow: (el.querySelector(".qb__arrow line") || { getAttribute: () => null }).getAttribute("x1"),
+  size: el.getBoundingClientRect().width
+}));
+const turned = (a, b) => {
+  expect(b.order).toBe(a.order.split(",").reverse().join());
+  expect(b.ranks).toBe([...a.ranks].reverse().join(""));
+  expect(b.files).toBe([...a.files].reverse().join(""));
+  expect(b.squares).toBe(a.squares);
+  expect(b.size).toBe(a.size);
+};
+
+for (const lang of ["en", "de"]) {
+  test(`Rotate board in Puzzles: only the view changes, next puzzle has its own view again (${lang})`, async ({ page }) => {
+    await page.goto(BASE + PAGES[lang] + "?mode=puzzles");
+    await page.locator(".pzt .qb").waitFor();
+    const rot = page.locator(".pzt-rotate");
+    await expect(rot).toHaveAttribute("aria-label", { en: "Rotate board", de: "Brett drehen" }[lang]);
+    // second hint: a marked square and an arrow are on the board
+    await page.locator('[data-act="hint"]').click();
+    await page.locator('[data-act="hint"]').click();
+    const saved = await page.evaluate(() => localStorage.getItem("qgz-pz-training"));
+    const a = await view(page, ".pzt");
+    expect(a.arrow).not.toBeNull();
+    await rot.click();
+    const b = await view(page, ".pzt");
+    turned(a, b);
+    expect(+a.arrow + +b.arrow).toBeCloseTo(8, 3);
+    expect(await page.evaluate(() => localStorage.getItem("qgz-pz-training"))).toBe(saved);
+    // the puzzle can be solved on the turned board, and another setting does not turn it back
+    await page.evaluate(() => QGZPz.Settings.set("coords", true));
+    await solveCurrent(page);
+    await expect(page.locator(".pzt")).toHaveClass(/is-done/);
+    expect((await view(page, ".pzt")).first).toBe(b.first);
+    await rot.click();
+    expect((await view(page, ".pzt")).first).toBe(a.first);
+    await rot.click();
+    await page.locator('[data-act="retry"]').click();
+    expect((await view(page, ".pzt")).first).toBe(b.first);
+    // next puzzle: the side to move is at the bottom
+    await page.locator('[data-act="next"]').click();
+    const id = (await store(page, "qgz-pz-training")).current.id;
+    expect((await view(page, ".pzt")).first).toBe(byId[id].fen.split(" ")[1] === "w" ? "a8" : "h1");
+  });
+
+  test(`Rotate board in the Learning Path: at any time, next exercise has its own view again (${lang})`, async ({ page }) => {
+    await page.goto(BASE + PAGES[lang] + "?mode=path");
+    await page.locator('[data-unit="centre"] .pzl-node').click();
+    await page.locator(".pzl-drop [data-start]").click();
+    await page.locator(".pz--path .qb .qb__sq").first().waitFor();
+    const rot = page.locator(".pz--path [data-rotate]");
+    await expect(rot).toHaveAttribute("aria-label", { en: "Rotate board", de: "Brett drehen" }[lang]);
+    const a = await view(page, ".pz--path"), saved = await page.evaluate(() => localStorage.getItem("qgz-pz-path"));
+    const text = await page.locator(".pz--path .pz-panel").innerText();
+    await rot.click();
+    turned(a, await view(page, ".pz--path"));
+    expect(await page.locator(".pz--path .pz-panel").innerText()).toBe(text);
+    expect(await page.evaluate(() => localStorage.getItem("qgz-pz-path"))).toBe(saved);
+    // also while exploring the position
+    await page.locator('.pz--path [data-act="e"]').click();
+    const e = await view(page, ".pz--path");
+    await rot.click();
+    turned(e, await view(page, ".pz--path"));
+    await page.locator('.pz--path [data-act="ex"]').click();
+    await rot.click();
+    await page.locator('.pz--path [data-act="next"]').click();
+    expect((await view(page, ".pz--path")).first).toBe(a.first);   // both exercises: White at the bottom
+  });
+}
+
+test("Rotate board respects White always on bottom; Class Mode keeps only its own Flip board", async ({ page }) => {
+  await page.goto(BASE + PAGES.en + "?mode=puzzles");
+  await page.locator(".pzt .qb").waitFor();
+  await page.evaluate(() => QGZPz.Settings.set("whiteBottom", true));
+  await page.locator(".pzt-rotate").click();
+  expect((await view(page, ".pzt")).first).toBe("h1");
+  await page.locator('[data-act="next"]').click();
+  expect((await view(page, ".pzt")).first).toBe("a8");
+  await page.goto(BASE + PAGES.en + "?mode=class");
+  await page.locator('.pz--class [data-act="f"]').waitFor();
+  await expect(page.locator("[data-rotate], .pzt-rotate")).toHaveCount(0);
+});

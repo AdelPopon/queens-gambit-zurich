@@ -3,7 +3,7 @@
    - onSquare(sq): a square was tapped/clicked or chosen with the keyboard
    - onDrop(from, to): a piece was dragged from one square to another
    - canDrag(sq): may the piece on sq be dragged?
-   Methods: setFen, setOrientation, mark(sq, cls), clearMarks(cls), flash(sq, cls) */
+   Methods: setFen, setOrientation, rotate, mark(sq, cls), clearMarks(cls), flash(sq, cls) */
 (function (root) {
   "use strict";
   var FILES = "abcdefgh";
@@ -125,6 +125,22 @@
     if (c === this.orientation) return;
     this.orientation = c;
     this.build();
+    this.drawArrows();
+  };
+
+  /* Rotate board button: turns the view by 180 degrees and nothing else. The squares are moved,
+     not rebuilt, so marks, the chosen piece, arrows and running feedback stay on their squares. */
+  Board.prototype.rotate = function () {
+    var self = this, rows = this.el.querySelectorAll(".qb__row");
+    this.orientation = this.orientation === "w" ? "b" : "w";
+    [].forEach.call(this.el.querySelectorAll(".qb__coord"), function (c) { c.remove(); });
+    this.squares().forEach(function (sq, i) {
+      var cell = self.cells[sq], img = cell.querySelector(".qb__pc"), r = Math.floor(i / 8);
+      if (img) { img.style.transition = ""; img.style.transform = ""; }   // a piece on its way: animate() ends as usual
+      if (r === 7) cell.insertAdjacentHTML("afterbegin", '<span class="qb__coord qb__coord--file" aria-hidden="true">' + sq[0] + "</span>");
+      if (i % 8 === 0) cell.insertAdjacentHTML("afterbegin", '<span class="qb__coord qb__coord--rank" aria-hidden="true">' + sq[1] + "</span>");
+      rows[r].appendChild(cell);
+    });
     this.drawArrows();
   };
 
@@ -259,5 +275,8 @@
   };
 
   root.QGZBoard = Board;
+  /* Icon of the Rotate board button (Puzzles and Learning Path): a small board between two turning arrows */
+  root.QGZBoard.ROTATE_ICON = '<path d="M3 10.2A9.2 9.2 0 0 1 19.6 6.9"/><path d="M20.2 2.9v4.3h-4.3"/><path d="M21 13.8A9.2 9.2 0 0 1 4.4 17.1"/><path d="M3.8 21.1v-4.3h4.3"/>' +
+    '<path d="M8.4 8.4H12V12H8.4zM12 12h3.6v3.6H12z" fill="currentColor" stroke="none"/><rect x="8.4" y="8.4" width="7.2" height="7.2" rx=".4" stroke-width="1"/>';
   root.QGZBoard.parseFen = parseFen;
 })(window);

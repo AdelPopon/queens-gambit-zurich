@@ -1323,3 +1323,18 @@ html[data-pz-theme="dark"] .pzl-label__new { color: #5FF6E5; }
 @media (max-width: 899px) { .pzl-maphead { margin-bottom: 1rem; } }
 .pzl-dev .pzl-dev__h { margin-top: .5rem; padding-top: .85rem; border-top: 1px solid var(--x-border); }
 .pzl-side > .pzl-mapprog { padding: .25rem 0 0; }
+
+/* Rotate board: Puzzles and Learning Path, bottom right of the board, without changing its size */
+.pzt-boardcol { position: relative; }
+.pzt-rotate { position: absolute; z-index: 2; width: 36px; height: 36px; }
+@media (min-width: 900px) {
+  .pzt-rotate { top: calc(100% + .45rem); right: max(0px, (100% - max(280px, min(680px, 100svh - var(--header-h, 68px) - 7rem))) / 2); }
+}
+@media (max-width: 899px) {   /* first line of the panel right below the board */
+  .pzt-rotate { top: calc(100% + .55rem + .5rem); right: .7rem; }
+  .pzt-status { padding-right: 40px; }
+}
+.pz-boardbar .pz-count { margin-right: auto; }
+.pz-boardbar .pz-rotate { flex: 0 0 auto; margin-block: -4px; }   /* the line keeps its height */
+@media (max-width: 719px) { .pz-boardbar .pz-rotate { margin-block: -5px -11px; } }
+.pz-rotate .pz-icon, .pzt-rotate .pzx-ico { width: 24px; height: 24px; fill: none; stroke-width: 1.7; }
