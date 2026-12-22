@@ -571,8 +571,11 @@
     if (this.ps.recorded || !this.p || this.shared) return;
     this.ps.recorded = true;
     var ps = this.ps, v = ps.shown ? 0 : Math.max(.3, 1 - .15 * Math.min(ps.mistakes, 3) - .1 * Math.min(ps.hints, 3));
+    // quality for the skills (same scale as the Learning Path): 1 − 0.5 per mistake − 0.25 per hint, 0 with the solution
+    var q = ps.shown ? 0 : Math.max(0, 1 - .5 * ps.mistakes - .25 * ps.hints);
     var r = this.st.res[this.p.id] || { n: 0, s: 0 };
-    if (!r.n) r.f = +v.toFixed(2);
+    if (!r.n) { r.f = +v.toFixed(2); r.qf = +q.toFixed(3); }
+    r.ql = +q.toFixed(3);
     r.n++; r.s = +((r.s || 0) + v).toFixed(2); r.v = +v.toFixed(2); r.l = this.p.level; r.g = this.p.goal; r.at = Date.now();
     this.st.res[this.p.id] = r;
     this.save();

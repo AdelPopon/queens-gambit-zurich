@@ -41,8 +41,8 @@
       checkDone: "Checkpoint finished", checkRes: "{n} of {t} solved on your own.", checkReview: "The others are waiting in Review & Practice.",
       review: "Review & Practice", reviewN: "{n} recommended", reviewNone: "Nothing to review yet", reviewTopics: "To consolidate: {t}", reviewDone: "Review finished",
       reviewEnd: "{n} of {t} solved on your own. Exercises that still need help come back sooner.",
-      skills: "Skills", skillsInfo: "Average of your results in each area (alone at the first try = 100, with help less, solution shown = 0), weighted by level. Shown from {k} exercises.",
-      skillsHow: "How skills are calculated", skillsCalc: "Each exercise you finish counts for its area: solved alone at the first try = 100, with hints or several tries less, solution shown = 0. Harder levels count more. The indicator is the weighted average.", skillsWhen: "An indicator appears once you have finished at least {k} exercises in that area.",
+      skills: "Skills",
+      skillsHow: "How skills are calculated",
       final: "Review & Practice", finalSub: "Final unit", finalInfo: "Revisit what you studied, new positions and mixed exercises.",
       finalLocked: "Complete every unit and checkpoint of this path to open it.", finalStart: "Start practice", finalAgain: "Practise again",
       finalDone: "Practice finished", finalRes: "{n} of {t} solved on your own. You can practise again with a new selection at any time.",
@@ -52,10 +52,11 @@
       exDone: "Exercises completed", exSrc: "Puzzles & Learning Path", days: "Active training days", daysN: "{n} days", day1: "1 day",
       avg: "Average session", min: "{n} min", noTime: "not recorded yet", monthUp: "+{n} this month", monthDown: "−{n} this month", monthSame: "no change this month",
       notEnough: "Not enough data", exN: "{n} exercises", ex1: "1 exercise", newEx: "+{n} new exercises", newEx1: "+1 new exercise", practiseNew: "Practise new exercises",
-      skillsCalc2: "Every exercise you finish in the Learning Path and every Puzzles puzzle that clearly belongs to an area (checkmate and winning material: tactics; defence: defensive thinking) counts once, however often you repeat it.",
-      skillsCalc3: "What counts: solving alone at the first try, mistakes, hints and shown solutions, and the latest try. Each level has a ceiling (Easy up to 55%, Medium 75%, Hard 90%, Extra Hard 100%), so a high value needs harder exercises.",
-      skillsCalc4: "With few exercises the value stays close to the middle; it becomes more reliable with more exercises and more different topics. Steady results and the same idea solved in different positions count more. Values are rounded to 5%.",
-      skillsWhen2: "A value appears from {k} exercises in an area. The change is compared with the end of last month.",
+      skillsCalc2: "Each skill shows how much of the whole programme for that area you have mastered: all Learning Path exercises of the area in every path and level, plus the Puzzles puzzles that belong to it (checkmate and winning material: tactics; defence: defensive thinking). It does not depend on the path or level you have chosen.",
+      skillsCalc3: "An exercise counts fully only when it is solved right at the first try, alone: no mistakes, hints, guiding questions or solution. Mistakes, guessing, wrong answers to the follow-up question and help count less; a shown solution counts nothing; exercises not tried yet count nothing. Harder exercises weigh more. Repeating an exercise only changes its last result, which counts for a quarter.",
+      skillsCalc4: "So the bars grow slowly with the whole programme. 100% means every exercise of the area solved right at the first try; values are rounded down, so 100% never appears early. New exercises make the programme larger: what you have mastered stays, and the extension is shown under the bar.",
+      skillsWhen2: "A value appears from {k} exercises in at least two topics and is provisional below {f}. The change this month counts what you have added since the end of last month.",
+      provisional: "provisional", progExt: "Programme: +{n} new exercises", progExt1: "Programme: +1 new exercise",
       sk: { positional: "Positional Understanding", tactical: "Tactical Awareness", strategic: "Strategic Planning", defensive: "Defensive Thinking", opening: "Opening Understanding", endgame: "Endgame Technique" }
     },
     de: {
@@ -73,8 +74,8 @@
       checkDone: "Checkpoint beendet", checkRes: "{n} von {t} selbstständig gelöst.", checkReview: "Die anderen warten in «Wiederholen & Üben».",
       review: "Wiederholen & Üben", reviewN: "{n} empfohlen", reviewNone: "Noch nichts zu wiederholen", reviewTopics: "Festigen: {t}", reviewDone: "Wiederholung beendet",
       reviewEnd: "{n} von {t} selbstständig gelöst. Aufgaben, bei denen du noch Hilfe brauchst, kommen früher wieder.",
-      skills: "Fähigkeiten", skillsInfo: "Durchschnitt deiner Ergebnisse in jedem Bereich (allein beim ersten Versuch = 100, mit Hilfe weniger, Lösung angezeigt = 0), nach Stufe gewichtet. Ab {k} Aufgaben angezeigt.",
-      skillsHow: "So werden die Fähigkeiten berechnet", skillsCalc: "Jede Aufgabe, die du abschliesst, zählt für ihren Bereich: allein beim ersten Versuch gelöst = 100, mit Tipps oder mehreren Versuchen weniger, Lösung angezeigt = 0. Schwierigere Stufen zählen mehr. Die Anzeige ist der gewichtete Durchschnitt.", skillsWhen: "Eine Anzeige erscheint, sobald du in diesem Bereich mindestens {k} Aufgaben abgeschlossen hast.",
+      skills: "Fähigkeiten",
+      skillsHow: "So werden die Fähigkeiten berechnet",
       final: "Wiederholen & Üben", finalSub: "Abschlusseinheit", finalInfo: "Wiederhole, was du gelernt hast, mit neuen Stellungen und gemischten Aufgaben.",
       finalLocked: "Schliesse alle Einheiten und Checkpoints dieses Pfads ab, um sie zu öffnen.", finalStart: "Üben starten", finalAgain: "Noch einmal üben",
       finalDone: "Übung beendet", finalRes: "{n} von {t} selbstständig gelöst. Du kannst jederzeit mit einer neuen Auswahl weiterüben.",
@@ -84,10 +85,11 @@
       exDone: "Abgeschlossene Aufgaben", exSrc: "Puzzles & Lernpfad", days: "Aktive Trainingstage", daysN: "{n} Tage", day1: "1 Tag",
       avg: "Durchschnittliche Sitzung", min: "{n} Min.", noTime: "noch nicht erfasst", monthUp: "+{n} diesen Monat", monthDown: "−{n} diesen Monat", monthSame: "unverändert diesen Monat",
       notEnough: "Zu wenige Daten", exN: "{n} Aufgaben", ex1: "1 Aufgabe", newEx: "+{n} neue Aufgaben", newEx1: "+1 neue Aufgabe", practiseNew: "Neue Aufgaben üben",
-      skillsCalc2: "Jede abgeschlossene Aufgabe im Lernpfad und jedes Puzzle, das eindeutig zu einem Bereich gehört (Matt und Materialgewinn: Taktik; Verteidigung: Verteidigung und Vorbeugung), zählt einmal, egal wie oft du es wiederholst.",
-      skillsCalc3: "Es zählen: allein beim ersten Versuch gelöst, Fehler, Tipps und angezeigte Lösungen sowie der letzte Versuch. Jede Stufe hat eine Obergrenze (Leicht bis 55 %, Mittel 75 %, Schwer 90 %, Extra schwer 100 %), für einen hohen Wert braucht es also schwierigere Aufgaben.",
-      skillsCalc4: "Mit wenigen Aufgaben bleibt der Wert nahe der Mitte; er wird mit mehr Aufgaben und mehr verschiedenen Themen zuverlässiger. Gleichmässige Ergebnisse und dieselbe Idee in verschiedenen Stellungen zählen mehr. Werte sind auf 5 % gerundet.",
-      skillsWhen2: "Ein Wert erscheint ab {k} Aufgaben in einem Bereich. Die Veränderung wird mit dem Ende des letzten Monats verglichen.",
+      skillsCalc2: "Jede Fähigkeit zeigt, wie viel des ganzen Programms für diesen Bereich du beherrschst: alle Lernpfad-Aufgaben des Bereichs in allen Kategorien und Stufen, dazu die Puzzles, die dazugehören (Matt und Materialgewinn: Taktik; Verteidigung: Verteidigung und Vorbeugung). Sie hängt nicht von der gewählten Kategorie oder Stufe ab.",
+      skillsCalc3: "Eine Aufgabe zählt nur dann voll, wenn sie beim ersten Versuch allein richtig gelöst ist: ohne Fehler, Tipps, Leitfragen oder Lösung. Fehler, Raten, falsche Antworten auf die Nachfrage und Hilfe zählen weniger; eine angezeigte Lösung zählt nichts; noch nicht versuchte Aufgaben zählen nichts. Schwierigere Aufgaben wiegen mehr. Eine Wiederholung ändert nur das letzte Ergebnis, das zu einem Viertel zählt.",
+      skillsCalc4: "So wachsen die Balken langsam mit dem ganzen Programm. 100 % heisst: jede Aufgabe des Bereichs beim ersten Versuch richtig gelöst. Werte werden abgerundet, 100 % erscheint also nie zu früh. Neue Aufgaben machen das Programm grösser: Was du beherrschst, bleibt, und die Erweiterung wird unter dem Balken angezeigt.",
+      skillsWhen2: "Ein Wert erscheint ab {k} Aufgaben in mindestens zwei Themen und ist unter {f} vorläufig. Die Veränderung diesen Monat zählt, was seit Ende des letzten Monats dazugekommen ist.",
+      provisional: "vorläufig", progExt: "Programm: +{n} neue Aufgaben", progExt1: "Programm: +1 neue Aufgabe",
       sk: { positional: "Positionelles Verständnis", tactical: "Taktisches Gespür", strategic: "Strategische Planung", defensive: "Verteidigung und Vorbeugung", opening: "Eröffnungsverständnis", endgame: "Endspieltechnik" }
     }
   };
@@ -685,6 +687,10 @@
     var st = this.st.stats[r.id] || { tries: 0, alone: 0, help: 0, shown: 0, box: 0, sum: 0 };
     var v = resultValue(r);
     if (!st.tries) st.f = +v.toFixed(2);                   // result of the first try
+    if (r.quality != null) {                               // skills v2 (22.12.2026): quality of the first and the latest try
+      if (!st.tries) st.qf = r.quality;
+      st.ql = r.quality;
+    }
     st.tries++; st.sum = +(st.sum + v).toFixed(3); st.last = Date.now();
     st.v = +v.toFixed(2);                                  // latest result
     st.lv = Math.max(st.lv || 0, (this.byId[r.id] || {}).level || 1);   // highest level it was solved at
@@ -735,55 +741,74 @@
     b.innerHTML = ico(I.loop, "pzl-act__ico") + "<span>" + E(t.review) + "</span>";
   };
 
-  /* ---------------- Your chess development: skills ----------------
-     Evidence: every Learning Path exercise tried, and every Puzzles puzzle whose goal clearly belongs
-     to one area (checkmate, win material: tactical awareness; defence: defensive thinking; "best move"
-     is not counted, it can belong to any area). Each exercise counts once, however often it is
-     repeated; repeating only changes its result.
-       result of an exercise  60% first try + 40% latest try (each: 1 alone at the first go, less with
-                              mistakes, hints and guiding questions, 0 with the solution shown)
-       level ceiling          Easy .55, Medium .75, Hard .90, Extra Hard 1.0: easy exercises alone
-                              can never give more than 55%
-       weight                 the level (1-4): harder exercises tell more
-       reliability            weighted mean pulled towards 50% by a prior worth 6 weight units, so a
-                              few exercises never give 80%; the pull fades as exercises add up
-       variety                x .85 with one topic, x .925 with two, x 1 from three topics
-       consistency            x (1 - .3 x standard deviation of the results)
-     Shown from 8 exercises in an area, rounded to 5%. New exercises in the catalogue change nothing:
-     only results count, never the size of the catalogue. */
-  var MIN_SKILL = 8, CAP = [0, .55, .75, .9, 1], PRIOR = .5, PRIOR_W = 6;
+  /* ---------------- Your chess development: skills (method 2, 22.12.2026) ----------------
+     A skill is the share of the whole teaching programme for that area that has been mastered:
+       programme      every Learning Path exercise of the area (all four paths, checkpoints and final
+                      units included) and the Puzzles puzzles that clearly belong to it (checkmate and
+                      winning material: tactical awareness; defence: defensive thinking; "best move" is
+                      not counted, it can belong to any area). Never the chosen path or level.
+       weight         Easy 1, Medium 1.5, Hard 2, Extra Hard 2.5; Puzzles puzzles half of that
+       quality q      per exercise 0.75 x first try + 0.25 x latest try (see App.quality: 1 only for the
+                      right answer at the first go, alone; a wrong pick in a choice is negative, so
+                      guessing averages 0); not tried = 0
+       skill          sum(weight x q) / sum(weight of the whole programme), never below 0
+     So exercises not tried add nothing, a few perfect exercises give a small value, and 100% needs
+     every exercise of the area right at the first try (and at the latest try) with no mistake, hint,
+     guiding question or solution. Shown rounded down, so 100 appears only when it is exact.
+     Shown from 8 exercises in at least 2 topics; "provisional" below 20.
+     Results recorded before method 2 (no quality yet) are converted from the recorded result only:
+     solved alone at the first go = 1, otherwise (result - .55) / .45 x 0.5, solution shown = 0.
+     The monthly change counts the points earned (sum weight x q) in % of today's programme and is only
+     compared with months already measured with method 2; a larger programme is shown as such. */
+  var SKILL_METHOD = 2, MIN_SKILL = 8, MIN_TOPICS = 2, FIRM_SKILL = 20;
+  var LW = [0, 1, 1.5, 2, 2.5], CLASSIC_W = .5;
   var PUZ_SKILL = { mate: "tactical", material: "tactical", defence: "defensive" }, PUZ_LEVEL = { easy: 1, medium: 2, hard: 3 };
-  Path.prototype.skillEvidence = function () {
-    var self = this, ev = {};
-    SKILLS.forEach(function (k) { ev[k] = []; });
-    Object.keys(this.st.stats).forEach(function (id) {
-      var p = self.byId[id], st = self.st.stats[id];
-      if (!p || !st.tries) return;
-      var mean = st.sum / st.tries, first = st.f != null ? st.f : mean, last = st.v != null ? st.v : mean;
-      ev[skillOf(p)].push({ r: .6 * first + .4 * last, d: Math.min(Math.max(st.lv || p.level || 1, 1), 4), topic: p.track + "/" + p.topic });
-    });
-    var tr = (this.Z.Store.get("qgz-pz-training", null) || {}).res || {};
-    Object.keys(tr).forEach(function (id) {
-      var r = tr[id], k = PUZ_SKILL[r.g], d = PUZ_LEVEL[r.l];
-      if (!k || !d || !r.n) return;
-      var first = r.f != null ? r.f : r.s / r.n, last = r.v != null ? r.v : first;
-      ev[k].push({ r: .6 * first + .4 * last, d: d, topic: "puzzles/" + r.g });
-    });
-    return ev;
+  function legacyQ(v) { return v == null ? 0 : v >= .99 ? 1 : Math.max(0, (v - .55) / .45) * .5; }
+  function exQ(first, last) { return Math.max(-1, Math.min(1, .75 * first + .25 * last)); }
+  function lvOf(x) { return Math.min(Math.max(Math.round(+x || 1), 1), 4); }
+  /* the Puzzles puzzles are part of the programme: loaded once (the file is small and cached) */
+  Path.prototype.loadClassics = function () {
+    var self = this;
+    if (this.classics || this.classicsLoading) return;
+    this.classicsLoading = true;
+    var host = document.querySelector("[data-pz-app]");
+    var url = (host && host.getAttribute("data-pz-training")) || "/data/training-puzzles.json";
+    fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { self.classics = (d.puzzles || d).map(function (p) { return { id: p.id, goal: p.goal, level: p.level }; }); self.renderSkills(); })
+      .catch(function () { self.classicsFailed = true; self.renderSkills(); });
   };
   Path.prototype.skillScores = function () {
-    var ev = this.skillEvidence(), out = {};
+    var self = this, out = {}, tr = (this.Z.Store.get("qgz-pz-training", null) || {}).res || {};
+    SKILLS.forEach(function (k) { out[k] = { n: 0, pts: 0, tot: 0, count: 0, topics: {} }; });
+    // the Learning Path programme
+    this.col.puzzles.forEach(function (p) {
+      var o = out[skillOf(p)], w = LW[lvOf(p.level)], st = self.st.stats[p.id];
+      o.tot += w; o.count++;
+      if (!st || !st.tries) return;
+      var mean = st.sum / st.tries;
+      var first = st.qf != null ? st.qf : legacyQ(st.f != null ? st.f : mean);
+      var last = st.ql != null ? st.ql : legacyQ(st.v != null ? st.v : mean);
+      o.pts += w * exQ(first, last); o.n++; o.topics[p.track + "/" + p.topic] = 1;
+    });
+    // the Puzzles puzzles that belong to an area
+    (this.classics || []).forEach(function (p) {
+      var k = PUZ_SKILL[p.goal], d = PUZ_LEVEL[p.level];
+      if (!k || !d) return;
+      var o = out[k], w = LW[d] * CLASSIC_W, r = tr[p.id];
+      o.tot += w; o.count++;
+      if (!r || !r.n) return;
+      var mean = r.s / r.n;
+      var first = r.qf != null ? r.qf : legacyQ(r.f != null ? r.f : mean);
+      var last = r.ql != null ? r.ql : legacyQ(r.v != null ? r.v : mean);
+      o.pts += w * exQ(first, last); o.n++; o.topics["puzzles/" + p.goal] = 1;
+    });
     SKILLS.forEach(function (k) {
-      var items = ev[k], n = items.length, sw = 0, swc = 0, sr = 0, topics = {};
-      items.forEach(function (x) { var c = x.r * CAP[x.d]; sw += x.d; swc += x.d * c; sr += x.r; topics[x.topic] = 1; });
-      var o = { n: n, ok: n >= MIN_SKILL };
-      if (n) {
-        var mean = sr / n, sd = Math.sqrt(items.reduce(function (a, x) { return a + (x.r - mean) * (x.r - mean); }, 0) / n);
-        var t = Object.keys(topics).length, variety = t >= 3 ? 1 : t === 2 ? .925 : .85;
-        var raw = (swc + PRIOR * PRIOR_W) / (sw + PRIOR_W);
-        o.value = Math.max(0, Math.min(100, Math.round(raw * variety * (1 - .3 * sd) * 100 / 5) * 5));
-      }
-      out[k] = o;
+      var o = out[k], nt = Object.keys(o.topics).length;
+      o.ok = o.n >= MIN_SKILL && nt >= MIN_TOPICS;
+      o.provisional = o.n < FIRM_SKILL;
+      var share = o.tot ? Math.max(0, o.pts / o.tot) : 0;       // wrong guesses can cancel lucky ones, never below 0
+      o.value = share >= 1 - 1e-9 ? 100 : Math.floor(share * 100);   // rounded down: 100 only when exact
+      delete o.topics;
     });
     return out;
   };
@@ -800,20 +825,32 @@
     var t = this.t, E = this.E.bind(this), box = this.box.querySelector("[data-skills]"), self = this;
     if (!box) return;
     var A = this.Z.Activity, st = A ? A.stats() : { minutes: 0, week: 0, days: 0, sessions: 0, avg: 0 };
-    var sc = this.skillScores(), snap = {};
-    SKILLS.forEach(function (k) { if (sc[k].ok) snap[k] = sc[k].value; });
-    var prev = A ? A.skillSnapshot(snap) : null;
+    if (!this.classics && !this.classicsFailed) this.loadClassics();
+    var ready = !!this.classics || !!this.classicsFailed;    // the whole programme is known
+    var sc = this.skillScores(), snap = { m: SKILL_METHOD, v: {}, p: {}, c: {} };
+    SKILLS.forEach(function (k) { if (sc[k].ok) snap.v[k] = sc[k].value; snap.p[k] = Math.round(sc[k].pts * 1000) / 1000; snap.c[k] = sc[k].count; });
+    var mo = A && this.classics ? A.skillSnapshot(snap) : null;
+    var prev = mo && mo.prev && mo.prev.m === SKILL_METHOD ? mo.prev : null;   // never compare with an older method
     var open = !!this.skillsTipOpen;
     var stat = function (label, value, sub) { return '<div class="pzl-stat"><span class="pzl-stat__l">' + E(label) + '</span><strong class="pzl-stat__v">' + E(value) + "</strong>" + (sub ? '<span class="pzl-stat__s">' + E(sub) + "</span>" : "") + "</div>"; };
     var exN = this.completedCount();
     var html = '<p class="pzl-skills__h"><span>' + E(t.skills) + '</span><button type="button" class="pzl-skills__i" data-skillinfo aria-expanded="' + open + '" aria-label="' + E(t.skillsHow) + '" title="' + E(t.skillsHow) + '">i</button></p>' +
-      '<div class="pzl-skills__tip" data-skilltip role="note"' + (open ? "" : " hidden") + '><strong>' + E(t.skillsHow) + "</strong><p>" + E(t.skillsCalc2) + "</p><p>" + E(t.skillsCalc3) + "</p><p>" + E(t.skillsCalc4) + "</p><p>" + E(fmt(t.skillsWhen2, { k: MIN_SKILL })) + "</p></div>" +
+      '<div class="pzl-skills__tip" data-skilltip role="note"' + (open ? "" : " hidden") + '><strong>' + E(t.skillsHow) + "</strong><p>" + E(t.skillsCalc2) + "</p><p>" + E(t.skillsCalc3) + "</p><p>" + E(t.skillsCalc4) + "</p><p>" + E(fmt(t.skillsWhen2, { k: MIN_SKILL, f: FIRM_SKILL })) + "</p></div>" +
       '<div class="pzl-skills">' + SKILLS.map(function (k) {
-        var a = sc[k], cnt = a.n === 1 ? t.ex1 : fmt(t.exN, { n: a.n }), ch = "";
-        if (a.ok && prev && prev[k] != null) { var d = a.value - prev[k]; ch = d > 0 ? fmt(t.monthUp, { n: d }) : d < 0 ? fmt(t.monthDown, { n: -d }) : t.monthSame; }
-        return '<div class="pzl-skill' + (a.ok ? "" : " is-none") + '"><span class="pzl-skill__n">' + E(t.sk[k]) + '</span><span class="pzl-skill__v">' + (a.ok ? a.value + "%" : E(t.notEnough)) + "</span>" +
-          '<span class="pzl-bar pzl-skill__bar" aria-hidden="true"><span style="width:' + (a.ok ? a.value : 0) + '%"></span></span>' +
-          '<span class="pzl-skill__m"><span>' + E(cnt) + "</span>" + (ch ? '<span class="pzl-skill__ch' + (ch.charAt(0) === "+" ? " is-up" : "") + '">' + E(ch) + "</span>" : "") + "</span></div>";
+        var a = sc[k], ok = a.ok && ready, cnt = a.n === 1 ? t.ex1 : fmt(t.exN, { n: a.n }), ch = "", ext = "";
+        if (ok && a.provisional) cnt += " · " + t.provisional;
+        // change this month: points earned since last month, in % of today's programme (a larger
+        // programme does not count as a drop; it is shown on its own line)
+        if (ok && prev && prev.p && prev.p[k] != null && a.tot) {
+          var d = Math.round((a.pts - prev.p[k]) / a.tot * 100);
+          ch = d > 0 ? fmt(t.monthUp, { n: d }) : d < 0 ? fmt(t.monthDown, { n: -d }) : t.monthSame;
+        }
+        var base = prev && prev.c ? prev.c[k] : mo && mo.cur && mo.cur.c0 ? mo.cur.c0[k] : null;
+        if (ok && base != null && a.count > base) ext = fmt(a.count - base === 1 ? t.progExt1 : t.progExt, { n: a.count - base });
+        return '<div class="pzl-skill' + (ok ? "" : " is-none") + '"><span class="pzl-skill__n">' + E(t.sk[k]) + '</span><span class="pzl-skill__v">' + (ok ? a.value + "%" : E(ready ? t.notEnough : "…")) + "</span>" +
+          '<span class="pzl-bar pzl-skill__bar" aria-hidden="true"><span style="width:' + (ok ? a.value : 0) + '%"></span></span>' +
+          '<span class="pzl-skill__m"><span>' + E(cnt) + "</span>" + (ch ? '<span class="pzl-skill__ch' + (ch.charAt(0) === "+" ? " is-up" : "") + '">' + E(ch) + "</span>" : "") + "</span>" +
+          (ext ? '<span class="pzl-skill__ext">' + E(ext) + "</span>" : "") + "</div>";
       }).join("") + "</div>" +
       '<h4 class="pzl-dev__h">' + E(t.dev) + "</h4>" +
       '<div class="pzl-stats" role="group" aria-label="' + E(t.stats) + '">' +

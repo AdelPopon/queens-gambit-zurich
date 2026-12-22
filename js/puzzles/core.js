@@ -112,7 +112,13 @@
     var anyMate = a.mate && probe.isCheckmate();
     if (!keep.length && !anyMate && ply === 0) {
       var good = (a.goodMoves || []).filter(function (g) { return g.move === uci || g.move === uci.slice(0, 4); })[0];
-      if (good) { s.goodTried = (s.goodTried || 0) + 1; return { ok: false, reason: "good", note: good.text }; }
+      if (good) {
+        // a valid move that is not the aim of the exercise: "acceptable" ones are not counted,
+        // the others (the default) count as suboptimal (less than a first-try answer, not an error)
+        s.goodTried = (s.goodTried || 0) + 1;
+        if (good.kind !== "acceptable") s.subopt = (s.subopt || 0) + 1;
+        return { ok: false, reason: "good", note: good.text };
+      }
     }
     if (!keep.length && !anyMate) {
       s.mistakes++;
