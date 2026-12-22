@@ -54,7 +54,8 @@ test("Extra Hard: level 4 exercises show four stars and their own level", async 
   await page.goto(BASE + PAGES.en + "?mode=path");
   await page.locator("[data-level]").selectOption("l4");
   await expect(page.locator(".pzl-unit").first()).toBeVisible();
-  await page.locator(".pzl-unitpanel [data-start]").click();
+  await page.locator(".pzl-unit.is-current .pzl-label").click();
+  await page.locator(".pzl-drop [data-start]").click();
   const t = await page.locator(".pz-panel .pz-title").textContent();
   const p = DATA.puzzles.find(x => x.title.en === t && x.level === 4);
   expect(p, "an Extra Hard exercise").toBeTruthy();
@@ -116,8 +117,8 @@ test("final Review & Practice: locked until the path is done, then a repeatable 
   const fin = page.locator('[data-unit="final"]');
   await expect(fin).toHaveClass(/is-available/);
   await fin.locator(".pzl-node").click();
-  const panel = page.locator(".pzl-unitpanel:visible, .pzl-sheet__in").first();
-  await expect(panel).toContainText("Review & Practice");
+  const panel = page.locator(".pzl-drop:visible");
+  await expect(panel).toContainText("Start practice");
   await panel.locator("[data-start]").click();
   await expect(page.locator(".pzl-runbar")).toContainText("Review & Practice");
   const title = await page.locator(".pz-panel .pz-title").textContent();
@@ -207,7 +208,8 @@ test("account: Supabase unavailable, the page keeps working from the browser", a
   await page.evaluate(() => localStorage.setItem("qgz-pz-session", JSON.stringify({ access_token: "tok-1", refresh_token: "r", expires_at: Date.now() / 1000 + 3600, email: "a@b.c", user: "u1" })));
   await page.goto(BASE + PAGES.en + "?mode=path");
   await expect(page.locator(".pzl-unit").first()).toBeVisible();
-  await page.locator(".pzl-unitpanel [data-start]").click();
+  await page.locator(".pzl-unit.is-current .pzl-label").click();
+  await page.locator(".pzl-drop [data-start]").click();
   await expect(page.locator(".pz-panel .pz-title")).toBeVisible();
   expect(db.calls.length).toBeGreaterThan(0);
   expect(pageErrors).toEqual([]);

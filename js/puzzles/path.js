@@ -270,9 +270,7 @@
     var btn = state === "locked" ? '<button type="button" class="pzl-start" disabled>' + ico(I.lock) + "<span>" + E(t.locked) + "</span></button>" +
       '<p class="pzl-locked">' + E(t.finalLocked) + "</p>" :
       '<button type="button" class="pzl-start" data-start>' + ico(I.play) + "<span>" + E(f && f.at ? t.finalAgain : t.finalStart) + "</span></button>";
-    return '<p class="pzl-up__n"><span class="pzl-up__state is-' + state + '">' + E(t.status[state]) + "</span>" + E(t.finalSub) + "</p>" +
-      '<h4 class="pzl-up__title">' + E(t.final) + "</h4>" +
-      '<div class="pzl-up__art pzl-up__art--final" aria-hidden="true">' + ico(I.loop) + "</div>" +
+    return '<p class="pzl-up__n"><span class="pzl-up__state is-' + state + '">' + E(t.status[state]) + "</span></p>" +
       '<ul class="pzl-up__list">' +
       row(I.list, t.exercises, "<b>" + FINAL_N + "</b>") +
       row(I.loop, t.finalReviewN, ico(I.check, "is-ok")) + row(I.flag, t.finalNewN, ico(I.check, "is-ok")) + row(I.bars, t.finalMixN, ico(I.check, "is-ok")) +
@@ -288,14 +286,13 @@
       '<header class="pzl-head"><div class="pzl-head__text"><h2 class="pzl-title">' + E(t.title) + '</h2><p class="pzl-lead">' + E(t.lead) + "</p></div>" +
       '<div class="pzl-headbtns"><button type="button" class="pzl-continue" data-continue></button><button type="button" class="pzl-continue pzl-review" data-review></button></div></header>' +
       '<div class="pzl-body">' +
+      '<section class="pzl-mapcard"><div class="pzl-mapmain" data-mapcard></div>' +
       '<nav class="pzl-nav" aria-label="' + E(t.paths) + '">' +
       '<label class="pzl-level"><span>' + E(t.chooseLevel) + '</span><select data-level>' +
       LEVELS.map(function (k) { return '<option value="' + k + '">' + E(t.levels[k]) + "</option>"; }).join("") +
       '</select></label><div class="pzl-tracks" data-tracks></div><div class="pzl-skills" data-skills></div></nav>' +
-      '<section class="pzl-mapcard" data-mapcard></section>' +
-      "</div>" +
+      "</section></div>" +
       '<div class="pzl-run" data-run hidden></div>' +
-      '<div class="pzl-sheet" data-sheet hidden></div>' +
       '<div class="pzl-modal" data-modal hidden></div>' +
       "</div>";
     this.rootEl = this.box.querySelector(".pzl");
@@ -355,9 +352,10 @@
       var node = u.state === "completed" ? ico(I.check, "pzl-node__ico") : u.state === "locked" ? ico(I.lock, "pzl-node__ico") :
         '<img class="pzl-node__pc" alt="" src="' + root.QGZ_PIECES["w" + (UNIT_PIECE[u.id] || "N")] + '">';
       html += '<li class="pzl-unit is-' + u.state + (u.current ? " is-current" : "") + " pzl-unit--" + side + '" data-unit="' + u.id + '">' +
-        '<button type="button" class="pzl-node" aria-label="' + E(t.unit + " " + u.n + ": " + self.tx(u.title) + " · " + t.status[u.state]) + '">' + node + "</button>" +
+        '<button type="button" class="pzl-node" aria-expanded="false" aria-controls="pzl-drop-' + u.id + '" aria-label="' + E(t.unit + " " + u.n + ": " + self.tx(u.title) + " · " + t.status[u.state]) + '">' + node + "</button>" +
         '<button type="button" class="pzl-label" tabindex="-1" aria-hidden="true"><span class="pzl-label__n">' + E(t.unit + " " + u.n) + '</span><span class="pzl-label__t">' + E(self.tx(u.title)) + "</span>" +
-        (u.state === "completed" ? ico(I.check, "pzl-label__ico is-ok") : u.current ? ico(I.play, "pzl-label__ico is-play") : "") + "</button></li>";
+        (u.state === "completed" ? ico(I.check, "pzl-label__ico is-ok") : u.current ? ico(I.play, "pzl-label__ico is-play") : "") + "</button>" +
+        '<div class="pzl-drop" id="pzl-drop-' + u.id + '" data-drop hidden></div></li>';
       if (u.check.length) {
         var cst = !u.complete ? "locked" : u.checkDone ? "completed" : "available";
         html += '<li class="pzl-check is-' + cst + " pzl-unit--" + side + '" data-check="' + u.id + '">' +
@@ -370,11 +368,12 @@
       this.finalState = fst;
       var fside = ["c", "l", "c", "r"][units.length % 4];
       html += '<li class="pzl-unit pzl-final is-' + fst + " pzl-unit--" + fside + '" data-unit="final">' +
-        '<button type="button" class="pzl-node" aria-label="' + E(t.final + " · " + t.status[fst]) + '">' + ico(fst === "locked" ? I.lock : I.loop, "pzl-node__ico") + "</button>" +
+        '<button type="button" class="pzl-node" aria-expanded="false" aria-controls="pzl-drop-final" aria-label="' + E(t.final + " · " + t.status[fst]) + '">' + ico(fst === "locked" ? I.lock : I.loop, "pzl-node__ico") + "</button>" +
         '<button type="button" class="pzl-label" tabindex="-1" aria-hidden="true"><span class="pzl-label__n">' + E(t.finalSub) + '</span><span class="pzl-label__t">' + E(t.final) + "</span>" +
-        (fst === "completed" ? ico(I.check, "pzl-label__ico is-ok") : "") + "</button></li>";
+        (fst === "completed" ? ico(I.check, "pzl-label__ico is-ok") : "") + "</button>" +
+        '<div class="pzl-drop" id="pzl-drop-final" data-drop hidden></div></li>';
     }
-    html += '</ol><aside class="pzl-unitpanel" data-panel></aside></div>';
+    html += "</ol></div>";
     card.innerHTML = html;
     [].forEach.call(card.querySelectorAll("[data-unit]"), function (li) {
       if (li.dataset.unit === "final") {
@@ -388,10 +387,10 @@
       var u = units.filter(function (x) { return x.id === b.closest("[data-check]").dataset.check; })[0];
       b.addEventListener("click", function () { self.openCheck(self.st.track, u); });
     });
+    // the dropdown that was open stays open (e.g. back from a unit); none at the start
     var sel = this.selUnit === "final" && this.hasFinal(tr.id) ? { id: "final", final: true } :
-      units.filter(function (u) { return u.id === self.selUnit; })[0] || units.filter(function (u) { return u.current; })[0] ||
-      (this.hasFinal(tr.id) && this.finalOpen(tr.id, units) ? { id: "final", final: true } : units[units.length - 1]);
-    this.selectUnit(sel, false);
+      units.filter(function (u) { return u.id === self.selUnit; })[0];
+    if (sel) this.selectUnit(sel, false);
     this.drawPath();
   };
 
@@ -438,9 +437,7 @@
       '<button type="button" class="pzl-start" data-start>' + ico(I.play) + "<span>" + E(u.complete ? t.review : u.solved ? t.cont : t.start) + "</span></button>";
     function row(icon, label, val) { return '<li>' + ico(icon) + "<span>" + E(label) + "</span>" + val + "</li>"; }
     var ok = ico(I.check, "is-ok");
-    return '<p class="pzl-up__n"><span class="pzl-up__state is-' + u.state + '">' + E(t.status[u.state]) + "</span>" + E(t.unit + " " + u.n) + "</p>" +
-      '<h4 class="pzl-up__title">' + E(this.tx(u.title)) + "</h4>" +
-      '<div class="pzl-up__art" aria-hidden="true"><img alt="" src="' + root.QGZ_PIECES["w" + (UNIT_PIECE[u.id] || "N")] + '"></div>' +
+    return '<p class="pzl-up__n"><span class="pzl-up__state is-' + u.state + '">' + E(t.status[u.state]) + "</span></p>" +
       '<ul class="pzl-up__list">' +
       row(I.list, t.exercises, '<b>' + (u.solved ? u.solved + " / " : "") + u.list.length + "</b>") +
       (hasQ ? row(I.q, t.questions, ok) : "") + (hasH ? row(I.bulb, t.hints, ok) : "") + row(I.bars, t.explanation, ok) +
@@ -448,28 +445,29 @@
       (u.check.length ? '<p class="pzl-up__check">' + ico(I.flag) + "<span>" + E(t.checkpoint + ": " + t.checkTxt) + "</span></p>" : "");
   };
 
+  /* A click on a unit opens its details right under its card (one at a time); a second click closes them */
   Path.prototype.selectUnit = function (u, user) {
-    var self = this, panel = this.box.querySelector("[data-panel]");
-    if (!u || !panel) return;
-    this.selUnit = u.id;
-    [].forEach.call(this.box.querySelectorAll("[data-unit]"), function (li) { li.classList.toggle("is-selected", li.dataset.unit === u.id); });
-    var info = function () { return u.final ? self.finalInfo(self.st.track, self.finalState || "locked") : self.unitInfo(u); };
-    var go = function () { if (u.final) self.openFinal(self.st.track); else self.openUnit(self.st.track, u.id); };
-    panel.innerHTML = info();
-    var sb = panel.querySelector("[data-start]");
-    if (sb) sb.addEventListener("click", go);
-    // phones: the unit details open in a sheet from the bottom
-    if (user && root.matchMedia && root.matchMedia("(max-width: 899px)").matches) {
-      var sheet = this.box.querySelector("[data-sheet]");
-      sheet.innerHTML = '<div class="pzl-sheet__in" role="dialog" aria-modal="true"><button type="button" class="pzx-iconbtn pzl-sheet__x" data-x aria-label="' + this.E(this.t.close) + '">✕</button>' + info() + "</div>";
-      sheet.hidden = false;
-      var close = function () { sheet.hidden = true; sheet.innerHTML = ""; };
-      sheet.querySelector("[data-x]").addEventListener("click", close);
-      sheet.addEventListener("click", function (e) { if (e.target === sheet) close(); }, { once: true });
-      var b2 = sheet.querySelector("[data-start]");
-      if (b2) b2.addEventListener("click", function () { close(); go(); });
-      var f = sheet.querySelector("[data-start]") || sheet.querySelector("[data-x]");
-      if (f) f.focus();
+    var self = this, map = this.box.querySelector("[data-map]");
+    if (!u || !map) return;
+    var li = map.querySelector('[data-unit="' + u.id + '"]');
+    if (!li) return;
+    var open = user && this.selUnit === u.id && li.classList.contains("is-open") ? null : u.id;
+    this.selUnit = open;
+    [].forEach.call(map.querySelectorAll("[data-unit]"), function (x) {
+      var on = x.dataset.unit === open, d = x.querySelector("[data-drop]"), nb = x.querySelector(".pzl-node");
+      x.classList.toggle("is-selected", on); x.classList.toggle("is-open", on);
+      if (nb) nb.setAttribute("aria-expanded", on ? "true" : "false");
+      if (!d) return;
+      if (!on) { d.hidden = true; d.innerHTML = ""; return; }
+      d.innerHTML = '<div class="pzl-drop__in">' + (u.final ? self.finalInfo(self.st.track, self.finalState || "locked") : self.unitInfo(u)) + "</div>";
+      d.hidden = false;
+      var sb = d.querySelector("[data-start]");
+      if (sb) sb.addEventListener("click", function () { if (u.final) self.openFinal(self.st.track); else self.openUnit(self.st.track, u.id); });
+    });
+    this.drawPath();
+    if (open && user) {
+      var d = li.querySelector("[data-drop]"), r = d.getBoundingClientRect();
+      if (r.bottom > root.innerHeight - 12 && d.scrollIntoView) d.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
   };
 

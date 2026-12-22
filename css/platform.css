@@ -1200,3 +1200,63 @@ html[data-pz-theme="dark"] .pzl-unit.is-selected .pzl-label { border-color: var(
   .pzl-unit--c { padding-left: 5%; }
   .pzl-unit--r { padding-left: 10%; }
 }
+
+/* ======================= Learning Path layout: one main box, unit details as dropdown (22.12) ======================= */
+/* The path box takes the whole width; level, paths and skills sit in its right column
+   (where the unit panel was), inside the same box */
+.pzl-body { grid-template-columns: minmax(0, 1fr); }
+.pzl-mapcard { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 1.4rem; align-items: start; }
+.pzl-mapmain { min-width: 0; }
+.pzl-mapgrid { display: block; }
+.pzl-mapcard > .pzl-nav {
+  position: sticky; top: calc(var(--header-h, 68px) + 1rem);
+  background: var(--x-surface-2); box-shadow: var(--x-shadow); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+:where(html[data-pz-theme="light"]) .pzl-mapcard > .pzl-nav { background: var(--x-inner); -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (max-width: 1100px) { .pzl-mapcard { grid-template-columns: minmax(0, 1fr) 236px; gap: 1rem; } }
+@media (max-width: 899px) {
+  .pzl-mapcard { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .pzl-mapcard > .pzl-nav { order: -1; position: static; }
+}
+
+/* Unit details: a compact dropdown right under the unit's card, as wide as the card */
+.pzl-unit { flex-wrap: wrap; row-gap: 0; --pzl-nb: 72px; --pzl-gap: 1.1rem; --pzl-lw: 212px; column-gap: var(--pzl-gap); }
+.pzl-unit.is-current { --pzl-nb: 92px; --pzl-lw: 236px; }
+.pzl-drop { flex: 0 0 100%; box-sizing: border-box; padding-left: calc(var(--pzl-nb) + var(--pzl-gap)); margin: .1rem 0 .3rem; position: relative; z-index: 2; }
+.pzl-drop[hidden] { display: none; }
+.pzl-drop__in {
+  width: var(--pzl-lw); max-width: 100%; box-sizing: border-box; display: grid; gap: .55rem; padding: .7rem .8rem .75rem;
+  border-radius: 14px; border: 1px solid var(--x-border-2); background: var(--x-solid); color: var(--x-text);
+  box-shadow: 0 8px 22px rgba(32, 35, 52, .1); font-size: .9rem; animation: pzl-drop .18s ease-out;
+}
+html[data-pz-theme="dark"] .pzl-drop__in { border-color: rgba(140, 200, 240, .2); box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
+@keyframes pzl-drop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pzl-drop__in { animation: none; } }
+.pzl-drop .pzl-up__n { margin: 0; }
+.pzl-drop .pzl-up__list li { min-height: 36px; gap: .6rem; font-size: .88rem; }
+.pzl-drop .pzl-up__list .pzx-ico { width: 18px; height: 18px; }
+.pzl-drop .pzl-start { min-height: 42px; font-size: .95rem; border-radius: 12px; }
+.pzl-drop .pzl-locked { margin: -.2rem 0 0; font-size: .8rem; }
+.pzl-drop .pzl-up__check { font-size: .8rem; }
+.pzl-drop .pzl-up__check .pzx-ico { width: 16px; height: 16px; }
+.pzl-label { cursor: pointer; }
+.pzl-unit.is-open .pzl-label { border-color: var(--x-electric); }
+html[data-pz-theme="dark"] .pzl-unit.is-open .pzl-label { border-color: var(--x-turq); }
+@media (max-width: 1100px) { .pzl-unit { --pzl-gap: .9rem; } }
+@media (max-width: 899px) {
+  .pzl-unit { --pzl-nb: 60px; --pzl-gap: .8rem; --pzl-lw: 15rem; }
+  .pzl-unit.is-current { --pzl-nb: 72px; --pzl-lw: 16.5rem; }
+}
+
+/* Light theme: the unit in progress keeps its blue tile, with a soft turquoise glow, one thin white
+   edge (no extra outline) and a small, even 3D base with the same shape as the tile */
+html:not([data-pz-theme="dark"]) .pzl-unit.is-current .pzl-node {
+  border: 1.5px solid rgba(255, 255, 255, .9);
+  background: linear-gradient(145deg, #7DC1FF 0%, #3A97FF 38%, var(--x-electric) 62%, #0D5ED2 100%);
+  box-shadow: 4.5px 4.5px 0 #0B4CB0, 0 0 24px rgba(25, 211, 197, .55), 0 0 52px rgba(25, 211, 197, .28);
+}
+html:not([data-pz-theme="dark"]) .pzl-unit.is-current .pzl-node:hover { box-shadow: 4.5px 4.5px 0 #0B4CB0, 0 0 28px rgba(25, 211, 197, .6), 0 0 56px rgba(25, 211, 197, .3); }
+/* the card never moves under its tile: it fills the row up to its width, the dropdown takes the next row */
+.pzl-label, .pzl-unit.is-current .pzl-label { flex: 1 1 0%; width: auto; min-width: 0; max-width: var(--pzl-lw); }
+.pzl-drop__in { width: var(--pzl-lw); }
+.pzl-drop__in { width: 100%; max-width: var(--pzl-lw); }
