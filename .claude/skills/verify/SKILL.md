@@ -37,7 +37,7 @@ Rules:
 
 ## Part 2: pull request and merge
 
-1. One branch and one pull request per batch of related work. The description says, in plain language: what a visitor will notice, what was checked and how, what was not checked.
+1. One branch and one pull request per request or round of changes; grouping is optional. The description says, in plain language: what a visitor will notice, what was checked and how, what was not checked.
 2. **Structural lane: open the pull request and wait.** Watch the checks until they finish, with whatever this client offers: `gh pr checks --watch`, the client's own GitHub tools, or `gh api repos/<owner>/<repo>/commits/<sha>/check-runs`. If none of them works here, ask Adela to read the result on the pull request page. Puzzle changes take 10 to 17 minutes. Do not merge in the meantime, and do not push again without need: each push starts the check from zero. **Quick lane: merge at once**, and read the result if a check started.
 3. **Green: merge. Red: do not merge.** Read the failure, fix it on the branch, wait again.
 4. **No check started?** The workflows only run when puzzle or school course files change. Then the local runs from part 1 are the only gate: green there, merge. A database change is checked with a read-only query, or with test data in a transaction that is rolled back.

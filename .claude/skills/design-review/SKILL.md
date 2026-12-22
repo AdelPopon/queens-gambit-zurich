@@ -65,7 +65,7 @@ Each issue names the element, the problem (a width, an offset, a contrast ratio,
 
 ## 5. When designing something new
 
-Start from the visitor and the one thing they should do on this screen. If Adela gave a mockup or a clear description, follow it. Offer alternatives only when she asks for them. Polish comes last, in one pass over all widths, not one pull request per pixel.
+Start from the visitor and the one thing they should do on this screen. If Adela gave a mockup or a clear description, follow it. Offer alternatives only when she asks for them. Show a first working version early: Adela refines by looking at it, in as many rounds as she needs.
 
 ## 6. After fixes
 

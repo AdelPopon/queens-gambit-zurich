@@ -1,6 +1,6 @@
 ---
 name: fix-issue
-description: "Handles a reported fault the careful way: see it first, find the cause, find the same fault elsewhere, fix it once, add a test, prove it. Use when Adela reports something broken, wrong, ugly or \"a small issue\", when a test fails, when a fix did not hold, or when the same area has needed several fixes in a row."
+description: "Handles a reported fault the careful way: see it first, find the cause, find the same fault elsewhere, fix it once, add a test, prove it. Use when Adela reports something broken, wrong, ugly or \"a small issue\", when a test fails, or when a fix did not hold. Not for the next round of visual changes: that is normal iterative work."
 ---
 
 # Fix an issue
@@ -9,7 +9,7 @@ A small issue fixed at the place it showed up usually comes back somewhere else:
 
 ## Steps
 
-1. **Collect.** A small text or visual fix goes straight through the quick lane in `CLAUDE.md`. When several issues come in at once, list them all in the task list or the chat before touching any, with the page, the device and the theme if known. Then group those that look like one cause.
+1. **Take it in.** A small text or visual fix goes straight through the quick lane in `CLAUDE.md`. When several issues come in one message, keep track of all of them; group those with the same cause only if that makes the work simpler. Never ask Adela to collect issues first.
 
 2. **See it.** Reproduce before reading any code:
    - a visible fault: take pictures of the page (`node .claude/skills/design-review/shots.js <path>`) or open it in a browser at the width and theme reported, and look for errors in the console;

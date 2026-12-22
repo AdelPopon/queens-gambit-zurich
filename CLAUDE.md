@@ -79,11 +79,11 @@ A price or a form is structural even when only one number changes. When a reques
 1. **A question is not an order.** When Adela asks for an opinion or discusses an idea, answer and change nothing. Work starts when she asks for the change.
 2. **Her request is the approval.** Do what she asked through to the end: branch, commit, push, pull request, merge. No second confirmation, prices and legal text included, and no pull request left open once its checks are green, unless she says not to merge. Ask only when something was not requested, cannot be undone (deleting data or files), would send real registrations or emails, or when a wrong guess would be costly.
 3. **Only what was asked.** No extra redesign, refactoring, options or features. Something else worth fixing is one line in the report, not a change.
-4. **Batch what arrives together.** Several small things in one message go on one branch and in one pull request. In the structural lane, run the nearest test file locally first and open the pull request when the work is complete, so the long check (10 to 17 minutes for puzzles) runs once.
+4. **Visual work goes in rounds.** Adela often needs to see a first version before she can say what comes next. Publish it, let her look, then do the next round: several small pull requests in a row are normal. Never ask her to collect or group changes first. Grouping is optional: things that arrive in one message may share a pull request when that is simpler. In the structural lane, run the nearest test file locally first and open the pull request when the work is complete, so the long check (10 to 17 minutes for puzzles) runs once.
 5. **See the fault before fixing it**, and look for the same cause in the places it plausibly reaches (skill `fix-issue`).
 6. **Prove before saying done, in proportion.** Check what the change touches, once, after the last edit. Do not repeat a check that already passed on the same code. If a needed check could not run, say which one. A failing test is a finding: fix the cause, never loosen the test just to pass.
 7. **Report briefly and honestly**: what changed, what was checked, what was not, what is open. Bad news goes first.
-8. **Know when to stop.** If the same thing has been fixed twice and is still wrong, stop patching, find the cause and tell Adela.
+8. **Know when to stop.** If the same fault has been fixed twice and is still there (a new round of visual changes is not a fault), stop patching, find the cause and tell Adela.
 9. **Never** reset or force-push `main`, and never test against the live Sheets: use the mock backends in `registration/*/test/`.
 
 Harry proposes changes with pull requests; Adela decides.
@@ -101,15 +101,15 @@ Skills live in `.claude/skills/`. Claude loads one when the work calls for it; A
 
 | Skill | When |
 |---|---|
-| `grill-me` | only when Adela asks to be interviewed about an idea |
-| `brainstorm` | only when Adela asks for ideas or options |
+| `grill-me` | only when Adela asks for it |
+| `brainstorm` | only when Adela asks for it |
 | `ideal-state` | structural work: a short list of what done means |
 | `fix-issue` | something is broken or looks wrong |
 | `design-review` | a new screen or component, a larger visual change, or when Adela asks for a critique |
 | `verify` | before a merge: which checks belong to which change |
 | `second-look` | when Adela asks, or for a large change to accounts, database, saved progress, forms or prices |
 
-One skill does not start another by itself, except `verify` before a merge.
+One skill does not start another by itself, except `verify` before a merge. Ideas are usually weighed and solutions chosen before the work reaches Claude: carry out the request, do not reopen the choice.
 
 ## House rules for content
 
