@@ -58,10 +58,18 @@ with mistakes, questions or hints less; solution shown = 0). Exercises that need
 help come back sooner (boxes 0-5: again after 0, 1, 3, 7, 14, 30 days), each followed by a
 not yet seen exercise of the same topic, so the idea is practised in a new position.
 
-**Skills**: six indicators (Positional Understanding, Tactical Awareness, Strategic
-Planning, Defensive Thinking, Opening Understanding, Endgame Technique): average result
-of the exercises tried in that area, weighted by level (1 / 1.2 / 1.5 / 2), shown only
-from 5 exercises. Separate from the completion percentages.
+**Skills** (method 2, since 22.12.2026; code and full rule in `skillScores()` in
+`js/puzzles/path.js` and `App.prototype.quality` in `js/puzzles/app.js`): six indicators
+(Positional Understanding, Tactical Awareness, Strategic Planning, Defensive Thinking,
+Opening Understanding, Endgame Technique). Each is the share of the whole programme of
+its area that has been mastered: every Learning Path exercise of the area plus the
+Puzzles puzzles of goal mate/material (tactical) and defence (defensive), weighted by
+level (1 / 1.5 / 2 / 2.5; Puzzles half). Per exercise 0.75 x first try + 0.25 x latest
+try; not tried = 0; a wrong pick in a choice is negative (-1/(n-1)), so guessing averages
+0. 100% only when every exercise of the area is right at the first try with no help;
+rounded down. Shown from 8 exercises in 2 topics, provisional below 20. Results from
+before method 2 are converted from the recorded result only. Separate from the
+completion percentages.
 
 **Optional account** (Supabase, `js/puzzles/sync.js`, setup and backup in
 `tools/supabase/README.md`): the same data synced between devices; off while
@@ -140,7 +148,7 @@ the page to the home screen.
 
 ## Rotate board
 
-Puzzles and Learning Path have a "Rotate board" button at the bottom right of the board. It turns the view by
+Puzzles and Learning Path have a "Rotate board" button in the top bar, right after Settings. It turns the view by
 180 degrees and changes nothing else (position, answers, results, saved progress). Start again / Retry keeps the
 chosen view; the next exercise starts with its own again (Puzzles: "White always on bottom" is respected).
 Class Mode has its own "Flip board" (key F).
@@ -200,7 +208,10 @@ Answer types:
   is checked). `"mate": true` = every line ends in mate, and any mating move is accepted.
   Optional on `move` exercises: `"goodMoves": [{"move": "f1d1", "text": {en,de}}]`
   are playable first moves that are not the best: the page shows the short
-  Socratic text (amber) and lets the learner look for the best move.
+  Socratic text (amber) and lets the learner look for the best move. For the skills
+  they count as suboptimal (less than a first-try answer, not an error); add
+  `"kind": "acceptable"` to one that should not count at all. Moves as good as the
+  solution belong in `lines` (fully right).
   `"whyBest": {"q": {en,de}, "options": [{"id", "label": {en,de}, "ok", "why": {en,de}}]}`
   is asked after the best move is found, before the explanation.
 - `{"type": "choice", "options": [{"id":"e3", "label":{en,de}, "ok":true, "why":{en,de}, "move":"e2e3"}]}`

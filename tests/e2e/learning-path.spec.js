@@ -132,29 +132,66 @@ test("final Review & Practice: locked until the path is done, then a repeatable 
   expect(DATA.puzzles.some(p => p.track === "principles" && p.title.en === title)).toBe(true);
 });
 
-test("skills: shown from 8 exercises, rounded to 5%, easy exercises never above 55% (German)", async ({ page }) => {
-  // 8 Easy fork exercises, all solved alone at the first try
-  const tac = DATA.puzzles.filter(p => p.track === "tactics" && p.level === 1 && !p.final).slice(0, 8);
-  const stats = Object.fromEntries(tac.map(p => [p.id, { tries: 1, alone: 1, help: 0, shown: 0, box: 1, sum: 1, v: 1, f: 1, last: 1, due: 1 }]));
+test("skills: share of the whole programme, from 8 exercises in 2 topics, provisional below 20 (German)", async ({ page }) => {
+  // 8 tactics exercises from two topics, all solved alone at the first try (recorded with method 2)
+  const tac = DATA.puzzles.filter(p => p.track === "tactics" && p.topic !== "defence" && !p.final);
+  const topics = [...new Set(tac.map(p => p.topic))].slice(0, 2);
+  const eight = topics.flatMap(t => tac.filter(p => p.topic === t).slice(0, 4));
+  const rec = { tries: 1, alone: 1, help: 0, shown: 0, box: 1, sum: 1, v: 1, f: 1, qf: 1, ql: 1, last: 1, due: 1 };
+  const stats = Object.fromEntries(eight.map(p => [p.id, rec]));
   await page.goto(BASE + PAGES.de);
   await setPath(page, { done: {}, stats });
   await page.goto(BASE + PAGES.de + "?mode=path");
   const rows = page.locator(".pzl-dev .pzl-skill");
   await expect(rows).toHaveCount(6);
   await expect(rows.nth(1)).toContainText("Taktisches Gespür");
+  await expect(rows.nth(1).locator(".pzl-skill__v")).toHaveText(/^\d+%$/);
   const v = Number((await rows.nth(1).locator(".pzl-skill__v").textContent()).replace("%", ""));
-  expect(v % 5).toBe(0);
-  expect(v).toBeLessThanOrEqual(55);
-  await expect(rows.nth(1)).toContainText("8 Aufgaben");
+  // 8 perfect exercises out of more than 600 in the area: a small value, never a high one
+  expect(v).toBeGreaterThanOrEqual(0);
+  expect(v).toBeLessThanOrEqual(3);
+  await expect(rows.nth(1)).toContainText("8 Aufgaben · vorläufig");
   await expect(rows.nth(0).locator(".pzl-skill__v")).toHaveText("Zu wenige Daten");
-  // with only 7 exercises: no value yet
-  const seven = Object.fromEntries(Object.entries(stats).slice(0, 7));
-  await setPath(page, { done: {}, stats: seven });
+  // with only 7 exercises, or 8 from one topic: no value yet
+  await setPath(page, { done: {}, stats: Object.fromEntries(eight.slice(0, 7).map(p => [p.id, rec])) });
+  await page.reload();
+  await expect(page.locator(".pzl-dev .pzl-skill").nth(1).locator(".pzl-skill__v")).toHaveText("Zu wenige Daten");
+  const oneTopic = tac.filter(p => p.topic === topics[0]).slice(0, 8);
+  await setPath(page, { done: {}, stats: Object.fromEntries(oneTopic.map(p => [p.id, rec])) });
   await page.reload();
   await expect(page.locator(".pzl-dev .pzl-skill").nth(1).locator(".pzl-skill__v")).toHaveText("Zu wenige Daten");
   // completion is separate from skills; training statistics are shown
   await expect(page.locator(".pzl-track").nth(2).locator(".pzl-track__pct")).toHaveText("0%");
   await expect(page.locator(".pzl-stat")).toHaveCount(4);
+});
+
+test("skills: 100% only when every exercise of the area is right at the first try", async ({ page }) => {
+  const mine = DATA.puzzles.filter(p => p.track === "endgames");
+  const perfect = { tries: 1, sum: 1, v: 1, f: 1, qf: 1, ql: 1, box: 1, due: 1 };
+  const stats = Object.fromEntries(mine.map(p => [p.id, perfect]));
+  await page.goto(BASE + PAGES.en);
+  await setPath(page, { done: {}, stats });
+  await page.goto(BASE + PAGES.en + "?mode=path");
+  const end = page.locator(".pzl-dev .pzl-skill").nth(5);
+  await expect(end.locator(".pzl-skill__v")).toHaveText("100%");
+  // one exercise with one hint at the first try: never shown as 100%, even after a perfect repeat
+  stats[mine[0].id] = { tries: 2, sum: 1.75, v: 1, f: .75, qf: .75, ql: 1, box: 1, due: 1 };
+  await setPath(page, { done: {}, stats });
+  await page.reload();
+  await expect(end.locator(".pzl-skill__v")).toHaveText("99%");
+});
+
+test("skills: a wrong answer is recorded for the first try (Learning Path)", async ({ page }) => {
+  await page.goto(BASE + PAGES.en + "?mode=path");
+  await page.locator(".pzl-unit.is-current .pzl-label").click();
+  await page.locator(".pzl-drop [data-start]").click();
+  await expect(page.locator(".pz-panel .pz-title")).toHaveText(byId["centre-squares"].title.en);
+  await page.locator('.pz .qb__sq[data-sq="a1"]').click();
+  for (const q of byId["centre-squares"].answer.squares) await page.locator(`.pz .qb__sq[data-sq="${q}"]`).click();
+  await expect(page.locator(".pz-explain")).toBeVisible();
+  const st = (await store(page, "qgz-pz-path")).stats["centre-squares"];
+  expect(st.qf).toBe(.5);
+  expect(st.ql).toBe(.5);
 });
 
 test("units completed before stay completed when new exercises are added (+N new exercises)", async ({ page }) => {

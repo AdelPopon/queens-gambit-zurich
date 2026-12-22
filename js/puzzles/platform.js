@@ -90,7 +90,7 @@
       modes: { puzzles: "Puzzles", path: "Learning Path", "class": "Class Mode" },
       tag: { puzzles: "Free training", path: "Step by step", "class": "Teach a group" },
       resume: "Continue", home: "All modes", back: "Back",
-      theme: "Theme", light: "Light", dark: "Dark", system: "System", settings: "Settings", appearance: "Appearance", close: "Close", contrast: "Contrast", reset: "Reset",
+      theme: "Theme", light: "Light", dark: "Dark", system: "System", settings: "Settings", rotate: "Rotate board", appearance: "Appearance", close: "Close", contrast: "Contrast", reset: "Reset",
       loading: "Loading…", error: "The puzzles could not be loaded. Please reload the page.",
       credit: "Chess pieces: Colin M.L. Burnett (BSD licence). Move rules: chess.js (BSD licence).",
       acc: {
@@ -113,7 +113,7 @@
       modes: { puzzles: "Puzzles", path: "Lernpfad", "class": "Klassenmodus" },
       tag: { puzzles: "Freies Training", path: "Schritt für Schritt", "class": "In der Gruppe unterrichten" },
       resume: "Weitermachen", home: "Alle Modi", back: "Zurück",
-      theme: "Design", light: "Hell", dark: "Dunkel", system: "System", settings: "Einstellungen", appearance: "Erscheinungsbild", close: "Schliessen", contrast: "Kontrast", reset: "Zurücksetzen",
+      theme: "Design", light: "Hell", dark: "Dunkel", system: "System", settings: "Einstellungen", rotate: "Brett drehen", appearance: "Erscheinungsbild", close: "Schliessen", contrast: "Kontrast", reset: "Zurücksetzen",
       loading: "Wird geladen…", error: "Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.",
       credit: "Schachfiguren: Colin M.L. Burnett (BSD-Lizenz). Zugregeln: chess.js (BSD-Lizenz).",
       acc: {
@@ -138,6 +138,7 @@
     path: '<circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.8"/>',
     "class": '<rect x="3" y="3.5" width="18" height="12.5" rx="1.6"/><path d="M8 20.5h8M12 16v4.5"/><path d="M8.5 12.5V9M12 12.5V7M15.5 12.5v-2"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
+    rotate: '<path d="M4 7.6 7.6 4l3.6 3.6"/><path d="M7.6 4.4v11.2c0 2.3 1 3.7 3 4.2"/><path d="M20 16.4 16.4 20l-3.6-3.6"/><path d="M16.4 19.6V8.4c0-2.3-1-3.7-3-4.2"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     gear: '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3 1a7.4 7.4 0 0 0-2.6-1.5L14.2 2.6h-4l-.4 2.5a7.4 7.4 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a7.4 7.4 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 2.6-1.5l2.3 1 2-3.4Z"/>',
@@ -188,8 +189,11 @@
       '<label class="pzt-row pzt-row--range pzx-setpop__contrast"><span class="pzx-setpop__ctop"><span>' + esc(t.contrast) + '</span><button type="button" class="pzx-linkbtn" data-contrastreset>' + esc(t.reset) + '</button></span>' +
       '<input type="range" min="0.4" max="1.6" step="0.05" data-contrast value="' + Settings.all().contrast + '"></label>' +
       '<div data-modeset></div>' +
-      "</div></div>";
+      "</div></div>" +
+      // Rotate board: only while a board of Puzzles or the Learning Path is open (css); turns the view, nothing else
+      '<button type="button" class="pzx-iconbtn pzx-rotate" data-rotate aria-label="' + esc(t.rotate) + '" title="' + esc(t.rotate) + '">' + svg("rotate") + "</button>";
     this.rootEl.appendChild(this.bar);
+    this.bar.querySelector("[data-rotate]").addEventListener("click", function () { var v = self.views[self.mode]; if (v && v.rotate) v.rotate(); });
     (function () {
       var sb = self.bar.querySelector("[data-setbtn]"), sp = self.bar.querySelector("[data-setpop]"), wrap = self.bar.querySelector(".pzx-set");
       function close() { sp.hidden = true; sb.setAttribute("aria-expanded", "false"); self.emitSettings("close"); }
@@ -572,12 +576,18 @@
       return { minutes: all.length, week: week, days: days, sessions: sessions, avg: sessions ? Math.round(all.length / sessions) : 0 };
     },
     /* monthly snapshot of the skills, for the change since last month */
-    skillSnapshot: function (values) {
+    /* Monthly skill snapshot. snap = { v: shown values, m: method, p: points, c: programme size per area }.
+       Returns { prev: last month's snapshot or null, cur: this month's }. With method 2 the first
+       snapshot of a month also keeps c0, the programme size at its start, so a larger programme can be
+       shown during the month. Snapshots of an older method are never compared with newer ones. */
+    skillSnapshot: function (snap) {
       var now = new Date(), k = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2), a = Activity.get();
       var prev = Object.keys(a.sk).filter(function (x) { return x < k; }).sort().pop();
-      var cur = a.sk[k];
-      if (!cur || JSON.stringify(cur.v) !== JSON.stringify(values)) { a.sk[k] = { at: Date.now(), v: values }; Store.set(ACT_KEY, a); }
-      return prev ? a.sk[prev].v : null;
+      var cur = a.sk[k], next = { at: Date.now(), v: snap.v, m: snap.m, p: snap.p, c: snap.c };
+      next.c0 = cur && cur.m === snap.m && cur.c0 ? cur.c0 : snap.c;
+      var same = cur && JSON.stringify([cur.v, cur.m, cur.p, cur.c, cur.c0]) === JSON.stringify([next.v, next.m, next.p, next.c, next.c0]);
+      if (!same) { a.sk[k] = next; Store.set(ACT_KEY, a); cur = next; }
+      return { prev: prev ? a.sk[prev] : null, cur: cur };
     }
   };
   /* The tracker: counts engaged seconds per minute and saves a minute once it has 20 seconds */

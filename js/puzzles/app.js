@@ -30,7 +30,7 @@
       wrongSq: "Not this square.", foundSq: "Yes! {n} left.", solved: "Solved!",
       solvedFirst: "Solved at the first try!", shown: "Here is the solution.", yourTurn: "Your turn again.",
       reply: "Reply", takeaway: "Remember", moves: "Moves", line: "How we got here",
-      replay: "Replay the moves", classMode: "Class mode", exit: "Exit", flip: "Flip board", rotate: "Rotate board",
+      replay: "Replay the moves", classMode: "Class mode", exit: "Exit", flip: "Flip board",
       boardOnly: "Board only", showText: "Show text", move: "Next move", explain: "Explanation",
       fullscreen: "Full screen", keys: "Keys", empty: "No exercises match this choice.",
       loading: "Loading exercises…", error: "The exercises could not be loaded. Please reload the page.",
@@ -61,7 +61,7 @@
       wrongSq: "Nicht dieses Feld.", foundSq: "Ja! Noch {n}.", solved: "Gelöst!",
       solvedFirst: "Beim ersten Versuch gelöst!", shown: "Hier ist die Lösung.", yourTurn: "Du bist wieder am Zug.",
       reply: "Antwort", takeaway: "Merke", moves: "Züge", line: "So kam es zu dieser Stellung",
-      replay: "Züge nachspielen", classMode: "Klassenmodus", exit: "Beenden", flip: "Brett drehen", rotate: "Brett drehen",
+      replay: "Züge nachspielen", classMode: "Klassenmodus", exit: "Beenden", flip: "Brett drehen",
       boardOnly: "Nur Brett", showText: "Text zeigen", move: "Nächster Zug", explain: "Erklärung",
       fullscreen: "Vollbild", keys: "Tasten", empty: "Keine Aufgaben für diese Auswahl.",
       loading: "Aufgaben werden geladen…", error: "Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.",
@@ -525,7 +525,7 @@
     this.puzzle = p;
     this.s = P.start(p);
     this.qShown = 0; this.hShown = 0; this.answersShown = {};
-    if (this.closeReport) this.closeReport(); this.whyDone = false; this.whyPicked = []; this.explainForced = false; this.reported = false; this.pendingFeedback = null; this.pendingComplete = null;
+    if (this.closeReport) this.closeReport(); this.whyDone = false; this.whyPicked = []; this.whyWrong = 0; this.explainForced = false; this.reported = false; this.pendingFeedback = null; this.pendingComplete = null;
     this.scrollKey = null;
     this.feedback = null; this.revealed = false; this.revealedMove = false; this.selected = null;
     this.board.setOrientation(this.s.player);
@@ -736,10 +736,7 @@
     var n = this.index + 1, tot = this.list.length, solved = this.solvedIds[this.puzzle.id];
     var html = '<span class="pz-count">' + esc(this.t.exercise) + ' <input type="number" class="pz-count__n" data-pz-jump inputmode="numeric" min="1" max="' + tot + '" value="' + n + '" aria-label="' + esc(this.t.goTo) + '" title="' + esc(this.t.goTo) + '"> ' + esc(this.t.of) + " " + tot + (solved ? ' <span class="pz-count__ok" aria-hidden="true">✓</span>' : "") + "</span>";
     if (!this.classMode && this.puzzle.line && this.puzzle.line.length) html += '<button type="button" class="pz-iconbtn" data-replay aria-label="' + esc(this.t.replay) + '" title="' + esc(this.t.replay) + '">' + icon("replay") + "</button>";
-    if (!this.classMode) html += '<button type="button" class="pz-iconbtn pz-rotate" data-rotate aria-label="' + esc(this.t.rotate) + '" title="' + esc(this.t.rotate) + '"><svg class="pz-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + root.QGZBoard.ROTATE_ICON + "</svg></button>";
     this.boardBar.innerHTML = html;
-    var rot = this.boardBar.querySelector("[data-rotate]");
-    if (rot) rot.addEventListener("click", function () { self.rotateBoard(); });
     var self = this, rb = this.boardBar.querySelector("[data-replay]");
     if (rb) rb.addEventListener("click", function () { self.replayLine(); });
     // Tap the number, type another one, Enter: jump straight to that exercise
@@ -976,7 +973,24 @@
     this.reported = true;
     var s = this.s;
     this.opts.onResult({ id: this.puzzle.id, solved: solved, mistakes: s.mistakes || 0,
-      hints: this.hShown || 0, questions: this.qShown || 0 });
+      hints: this.hShown || 0, questions: this.qShown || 0, why: this.whyWrong || 0, subopt: s.subopt || 0,
+      quality: this.quality(solved) });
+  };
+  /* Quality of one try, for the skills (1 only for the right answer at the first go, alone):
+       choices with n options        a wrong first pick gives -1/(n-1), whatever follows: so guessing
+                                     is worth nothing on average (formula scoring) and lucky guesses
+                                     are cancelled by unlucky ones; right at the first pick: 1
+       moves and squares             1 − 0.5 per mistake (two mistakes: 0)
+       solution shown                0 (or the negative value of a wrong pick)
+       then, from a positive value,  0.25 per hint, 0.10 per guiding question, 0.25 per wrong answer to
+       minus                         the follow-up question, 0.15 per suboptimal (valid but not aimed) move */
+  App.prototype.quality = function (solved) {
+    var a = this.puzzle.answer, s = this.s, m = s.mistakes || 0, q;
+    if (a.type === "choice" && m > 0) return -Math.round(1000 / (Math.max(2, (a.options || []).length) - 1)) / 1000;
+    if (!solved) return 0;
+    q = a.type === "choice" ? 1 : Math.max(0, 1 - .5 * m);
+    q -= .25 * (this.hShown || 0) + .1 * (this.qShown || 0) + .25 * (this.whyWrong || 0) + .15 * (s.subopt || 0);
+    return Math.round(Math.max(0, Math.min(1, q)) * 1000) / 1000;
   };
   App.prototype.finish = function (byTeacher) {
     var shown = byTeacher || this.revealed || this.revealedMove, self = this;
@@ -1189,6 +1203,7 @@
     var wb = this.puzzle.answer.whyBest, o = wb.options.filter(function (x) { return x.id === id; })[0];
     if (!o || this.whyDone || this.whyPicked.indexOf(id) > -1) return;
     this.whyPicked.push(id);
+    if (!o.ok) this.whyWrong = (this.whyWrong || 0) + 1;
     if (o.ok) {
       this.whyDone = true;
       if (this.pendingFeedback) { this.feedback = this.pendingFeedback; this.pendingFeedback = null; }

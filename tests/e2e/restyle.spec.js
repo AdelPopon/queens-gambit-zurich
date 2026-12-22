@@ -3,9 +3,9 @@ const { test, expect, openPuzzle, playMove } = require("./fixtures");
 
 const LABELS = {
   en: { about: "About the puzzles", cls: "Class mode",
-        icons: ["Previous", "Next exercise", "Start again", "Undo", "Replay the moves", "Reset position", "Rotate board"] },
+        icons: ["Previous", "Next exercise", "Start again", "Undo", "Replay the moves", "Reset position"] },
   de: { about: "Über die Aufgaben", cls: "Klassenmodus",
-        icons: ["Zurück", "Nächste Aufgabe", "Neu beginnen", "Zug zurück", "Züge nachspielen", "Stellung zurücksetzen", "Brett drehen"] },
+        icons: ["Zurück", "Nächste Aufgabe", "Neu beginnen", "Zug zurück", "Züge nachspielen", "Stellung zurücksetzen"] },
 };
 const SIZES = { desktop: { width: 1366, height: 900 }, mobile: { width: 390, height: 844 } };
 

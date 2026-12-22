@@ -85,13 +85,22 @@ for (let c = 1; c < NOW.catalogue; c++) test(`growing catalogue: no unit is lost
   expect(Object.keys(everything).length).toBeGreaterThan(400);
 });
 
-test("growing catalogue: skills stay the same, a new player starts normally", async ({ page }) => {
+test("growing catalogue: mastered points stay the same, the programme only grows, a new player starts normally", async ({ page }) => {
   const st = progress(22, OLD);
-  const skills = () => page.evaluate(() => { const p = window.__path; return JSON.stringify(p.skillEvidence()); });
-  await open(page, OLD, st);
+  const skills = () => page.evaluate(() => { const p = window.__path, s = p.skillScores(), o = {};
+    Object.keys(s).forEach(k => { o[k] = { pts: Math.round(s[k].pts * 1e6), n: s[k].n, count: s[k].count }; }); return o; });
+  // growth alone (the same levels as today): what was mastered keeps its points, the programme grows
+  const GROW = JSON.parse(JSON.stringify(OLD)), lvNow = Object.fromEntries(NOW.puzzles.map(p => [p.id, p.level]));
+  GROW.puzzles.forEach(p => { p.level = lvNow[p.id]; });
+  await open(page, GROW, st);
   const before = await skills();
   await open(page, NOW, st);
-  expect(await skills()).toBe(before);
+  const after = await skills();
+  for (const k of Object.keys(before)) {
+    expect(after[k].pts, k).toBe(before[k].pts);
+    expect(after[k].n, k).toBe(before[k].n);
+    expect(after[k].count, k).toBeGreaterThanOrEqual(before[k].count);
+  }
   // new player: only the first unit of each path is open
   await page.evaluate(() => localStorage.removeItem("qgz-pz-path"));
   await page.reload();
