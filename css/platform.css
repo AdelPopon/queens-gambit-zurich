@@ -1090,3 +1090,22 @@ html[data-pz-theme="dark"] .pzl-start:not(:disabled) {
   background: linear-gradient(180deg, #3D95FF 0%, var(--x-electric) 52%, #0B5FD6 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 0 24px rgba(20, 121, 255, .45);
 }
+
+/* ======================= Phones: account panel and Learning Path report (22.12) ======================= */
+/* Account panel: while open on a phone it sits directly in <body> (not inside the sticky top bar),
+   fixed under the bar; it scrolls inside and its rows never shrink, so every option stays reachable. */
+@media (max-width: 719px) {
+  .pzx-acc__pop.pzx-acc__pop--sheet {
+    position: fixed; left: .75rem; right: .75rem; width: auto; max-width: none; z-index: 200;
+    display: flex; flex-direction: column; gap: .6rem;
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+  .pzx-acc__pop--sheet > * { flex: 0 0 auto; }
+  .pzx-acc__pop--sheet > .pzx-acc__del { align-self: flex-start; }
+  .pzx-acc__pop--sheet button:focus-visible, .pzx-acc__pop--sheet input:focus-visible, .pzx-acc__pop--sheet a:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; }
+}
+/* Report forms: the hidden anti-spam field stays inside the form (no element far off screen,
+   which makes Safari on iPhone scroll the page away from the text being typed) */
+.pz-reportform, .pzt-report { position: relative; }
+.pzt-report__hp { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; opacity: 0; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
