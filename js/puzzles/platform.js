@@ -7,7 +7,7 @@
      Class Mode     the group-lesson view of the teaching exercises (js/puzzles/app.js)
 
    Everything is kept in this browser only (localStorage), never sent anywhere.
-   Keys: qgz-pz-theme, qgz-pz-settings, qgz-pz-training, qgz-pz-path, qgz-pz-class.
+   Keys: qgz-pz-theme, qgz-pz-settings, qgz-pz-training, qgz-pz-path, qgz-pz-class, qgz-pz-activity.
    Links: ?mode=puzzles|path|class opens a mode; ?p=<exercise id> opens a
    teaching exercise in the Learning Path (with &class=1: in Class Mode). */
 (function (root) {
@@ -504,12 +504,116 @@
     return (host && host.getAttribute("data-pz-data")) || "/data/puzzles.json";
   }
 
-  root.QGZPz = { Store: Store, Settings: Settings, UI: UI, esc: esc, el: el, applyTheme: applyTheme, dataUrl: dataUrl };
+  /* ---------------- Training time (qgz-pz-activity) ----------------
+     Only real training counts: Puzzles, or an exercise running in the Learning Path; the page
+     visible and in front; some input (mouse, touch, keys) in the last 3 minutes. Time is kept as the
+     minutes of each local day in which at least 20 seconds were trained ("540-562,600" = 9:00-9:22
+     and 10:00). Minutes are a set: two tabs or two devices training at the same time count each
+     minute once (merged as a union when syncing). Sessions, active days and the weekly increase
+     are derived from these minutes; nothing is invented for the time before this was recorded. */
+  var ACT_KEY = "qgz-pz-activity", IDLE = 180000, TICK = 5000, MIN_SEC = 20, GAP = 10;
+  function dayKey(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function parseMins(str) {
+    var out = {};
+    String(str || "").split(",").forEach(function (r) {
+      if (!r) return;
+      var ab = r.split("-"), a = +ab[0], b = ab.length > 1 ? +ab[1] : a;
+      for (var m = a; m <= b && m < 1440; m++) if (m >= 0) out[m] = 1;
+    });
+    return out;
+  }
+  function packMins(set) {
+    var ms = Object.keys(set).map(Number).sort(function (x, y) { return x - y; }), out = [], i = 0;
+    while (i < ms.length) {
+      var a = ms[i], b = a;
+      while (i + 1 < ms.length && ms[i + 1] === b + 1) { b = ms[++i]; }
+      out.push(a === b ? String(a) : a + "-" + b); i++;
+    }
+    return out.join(",");
+  }
+  function mergeActivity(a, b) {
+    if (!a) return b; if (!b) return a;
+    var out = { m: {}, sk: {}, _t: Math.max(a._t || 0, b._t || 0) };
+    [a.m || {}, b.m || {}].forEach(function (m) {
+      Object.keys(m).forEach(function (d) { out.m[d] = packMins(Object.assign(parseMins(out.m[d]), parseMins(m[d]))); });
+    });
+    [a.sk || {}, b.sk || {}].forEach(function (sk) {
+      Object.keys(sk).forEach(function (k) { var x = out.sk[k], y = sk[k]; out.sk[k] = !x || (y.at || 0) > (x.at || 0) ? y : x; });
+    });
+    return out;
+  }
+  var Activity = {
+    key: ACT_KEY, merge: mergeActivity, parse: parseMins,
+    get: function () { var a = Store.get(ACT_KEY, null) || {}; a.m = a.m || {}; a.sk = a.sk || {}; return a; },
+    /* add trained minutes (minute-of-day numbers) to a day, re-reading the store so other tabs are kept */
+    addMinutes: function (day, mins) {
+      var a = Activity.get(), set = parseMins(a.m[day]), n = Object.keys(set).length;
+      mins.forEach(function (m) { set[m] = 1; });
+      if (Object.keys(set).length === n) return;
+      a.m[day] = packMins(set);
+      Store.set(ACT_KEY, a);
+    },
+    stats: function (now) {
+      now = now || new Date();
+      var a = Activity.get(), all = [], days = 0, week = 0;
+      var monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+      Object.keys(a.m).sort().forEach(function (d) {
+        var ms = Object.keys(parseMins(a.m[d])).map(Number);
+        if (!ms.length) return;
+        days++;
+        var p = d.split("-"), base = new Date(+p[0], +p[1] - 1, +p[2]);
+        if (base >= monday) week += ms.length;
+        var t0 = base.getTime() / 60000;
+        ms.forEach(function (m) { all.push(t0 + m); });
+      });
+      all.sort(function (x, y) { return x - y; });
+      var sessions = 0;
+      all.forEach(function (m, i) { if (!i || m - all[i - 1] > GAP) sessions++; });
+      return { minutes: all.length, week: week, days: days, sessions: sessions, avg: sessions ? Math.round(all.length / sessions) : 0 };
+    },
+    /* monthly snapshot of the skills, for the change since last month */
+    skillSnapshot: function (values) {
+      var now = new Date(), k = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2), a = Activity.get();
+      var prev = Object.keys(a.sk).filter(function (x) { return x < k; }).sort().pop();
+      var cur = a.sk[k];
+      if (!cur || JSON.stringify(cur.v) !== JSON.stringify(values)) { a.sk[k] = { at: Date.now(), v: values }; Store.set(ACT_KEY, a); }
+      return prev ? a.sk[prev].v : null;
+    }
+  };
+  /* The tracker: counts engaged seconds per minute and saves a minute once it has 20 seconds */
+  function startTracker(platform) {
+    if (root.__qgzTracker) return;
+    root.__qgzTracker = true;
+    var lastInput = Date.now(), bucket = {}, saved = {};
+    ["pointerdown", "keydown", "touchstart", "wheel", "mousemove"].forEach(function (ev) {
+      document.addEventListener(ev, function () { lastInput = Date.now(); }, { passive: true, capture: true });
+    });
+    function training() {
+      var m = platform.mode;
+      if (m === "puzzles") return true;
+      if (m === "path") return !!document.querySelector(".pzl.is-running");
+      return false;
+    }
+    setInterval(function () {
+      var now = Date.now();
+      if (document.visibilityState !== "visible" || (document.hasFocus && !document.hasFocus())) return;
+      if (now - lastInput > IDLE || !training()) return;
+      var d = new Date(now), day = dayKey(d), min = d.getHours() * 60 + d.getMinutes(), k = day + "|" + min;
+      bucket[k] = (bucket[k] || 0) + TICK / 1000;
+      if (bucket[k] >= MIN_SEC && !saved[k]) { saved[k] = 1; Activity.addMinutes(day, [min]); }
+      // forget old buckets
+      if (Object.keys(bucket).length > 30) Object.keys(bucket).slice(0, 15).forEach(function (x) { delete bucket[x]; });
+    }, TICK);
+  }
+
+  root.QGZPz = { Store: Store, Settings: Settings, UI: UI, esc: esc, el: el, applyTheme: applyTheme, dataUrl: dataUrl, Activity: Activity };
 
   function auto() {
     var host = document.querySelector("[data-pz-app]");
     if (!host || host.dataset.pzManual) return;
-    new Platform(host).start();
+    var pf = new Platform(host);
+    pf.start();
+    startTracker(pf);
     // Offline support for the installed app (scope: this page's folder)
     if ("serviceWorker" in root.navigator && root.location.protocol === "https:" && /\/$/.test(root.location.pathname)) {
       root.navigator.serviceWorker.register("sw.js").catch(function () { /* offline support unavailable */ });

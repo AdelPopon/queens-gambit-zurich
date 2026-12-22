@@ -10,14 +10,14 @@
    Auth and REST endpoints are called with fetch.
 
    Synced keys: qgz-pz-path, qgz-pz-training, qgz-pz-class, qgz-pz-settings,
-   qgz-pz-theme. Merge, never overwrite: solved exercises are joined, results
+   qgz-pz-theme, qgz-pz-activity (training minutes: joined as a set). Merge, never overwrite: solved exercises are joined, results
    per exercise keep the record with more tries, everything else takes the newer
    copy (each saved value carries its time "_t"). If Supabase cannot be reached,
    nothing changes for the person: the browser copy keeps working. */
 (function (root) {
   "use strict";
   var cfg = (root.QGZ_CONFIG && root.QGZ_CONFIG.supabase) || {};
-  var KEYS = ["qgz-pz-path", "qgz-pz-training", "qgz-pz-class", "qgz-pz-settings", "qgz-pz-theme"];
+  var KEYS = ["qgz-pz-path", "qgz-pz-training", "qgz-pz-class", "qgz-pz-settings", "qgz-pz-theme", "qgz-pz-activity"];
   var SESSION = "qgz-pz-session", SYNCED = "qgz-pz-synced", PAIR = "qgz-pz-pair";
   var PAIR_MS = 10 * 60 * 1000;
   function newPair() {
@@ -51,16 +51,31 @@
     });
     base.checks = Object.assign({}, a.checks || {});
     Object.keys(b.checks || {}).forEach(function (k) { var x = base.checks[k], y = b.checks[k]; base.checks[k] = !x || (y.at || 0) > (x.at || 0) ? y : x; });
+    base.ud = Object.assign({}, b.ud || {}, a.ud || {});   // units once completed stay completed
     base.finals = Object.assign({}, a.finals || {});   // final Review & Practice units: the latest result
     Object.keys(b.finals || {}).forEach(function (k) { var x = base.finals[k], y = b.finals[k]; base.finals[k] = !x || (y.at || 0) > (x.at || 0) ? y : x; });
     base._t = Math.max(a._t || 0, b._t || 0);
     return base;
   }
+  /* Puzzles: the newer copy for the current puzzle and queues, results per puzzle joined */
+  function mergeTraining(a, b) {
+    if (!a) return b; if (!b) return a;
+    var base = JSON.parse(JSON.stringify(newer(a, b)));
+    base.res = {};
+    [a.res || {}, b.res || {}].forEach(function (r) {
+      Object.keys(r).forEach(function (id) { var x = base.res[id], y = r[id]; base.res[id] = !x || (y.n || 0) > (x.n || 0) || ((y.n || 0) === (x.n || 0) && (y.at || 0) > (x.at || 0)) ? y : x; });
+    });
+    return base;
+  }
+  function mergeActivity(a, b) {
+    var A = root.QGZPz && root.QGZPz.Activity;
+    return A ? A.merge(a, b) : newer(a, b);
+  }
   function merge(local, remote) {
     var out = {};
     KEYS.forEach(function (k) {
       var a = local[k], b = remote[k];
-      out[k] = k === "qgz-pz-path" ? mergePath(a, b) : (a && typeof a === "object" && b && typeof b === "object") ? newer(a, b)
+      out[k] = k === "qgz-pz-path" ? mergePath(a, b) : k === "qgz-pz-training" ? mergeTraining(a, b) : k === "qgz-pz-activity" ? mergeActivity(a, b) : (a && typeof a === "object" && b && typeof b === "object") ? newer(a, b)
         : (b && b.v !== undefined && a && a.v !== undefined) ? newer(a, b) : (a != null ? a : b);
     });
     return out;

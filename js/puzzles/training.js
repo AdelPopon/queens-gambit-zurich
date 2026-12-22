@@ -130,6 +130,7 @@
     this.st = this.Z.Store.get(KEY, null) || {};
     if (LEVELS.indexOf(this.st.level) < 0) this.st.level = "all";
     this.st.queues = this.st.queues || {};
+    this.st.res = this.st.res || {};   // per puzzle: n tries, f first and v latest result, l level, g goal
     this.timers = [];
   }
 
@@ -356,7 +357,7 @@
     if (saved && saved.played) {
       saved.played.forEach(function (u) { self.apply(u, true); });
       this.ps.played = saved.played.slice();
-      this.ps.done = !!saved.done; this.ps.shown = !!saved.shown;
+      this.ps.done = !!saved.done; this.ps.shown = !!saved.shown; this.ps.recorded = !!saved.done;
       this.ps.mistakes = saved.mistakes || 0;
       this.ps.tries = (saved.tries || []).slice(0, 30);
     }
@@ -492,7 +493,7 @@
     this.feedback(this.t.shown, "hint");
     var go = function () {
       var u = self.expected();
-      if (!u) { self.busy = false; self.ps.done = true; self.board.setArrows([]); self.renderStatus(); self.store(); return; }
+      if (!u) { self.busy = false; self.ps.done = true; self.recordResult(); self.board.setArrows([]); self.renderStatus(); self.store(); return; }
       self.board.setArrows([{ from: u.slice(0, 2), to: u.slice(2, 4), cls: "is-good" }]);
       self.later(function () {
         self.board.setArrows([]);
@@ -558,9 +559,23 @@
     });
   };
 
+  /* Result of a finished try (for the skills and the exercises completed): 1 = solved alone at
+     the first try, less with mistakes and hints, 0 = solution shown. Retries add a try. */
+  Training.prototype.recordResult = function () {
+    if (this.ps.recorded || !this.p || this.shared) return;
+    this.ps.recorded = true;
+    var ps = this.ps, v = ps.shown ? 0 : Math.max(.3, 1 - .15 * Math.min(ps.mistakes, 3) - .1 * Math.min(ps.hints, 3));
+    var r = this.st.res[this.p.id] || { n: 0, s: 0 };
+    if (!r.n) r.f = +v.toFixed(2);
+    r.n++; r.s = +((r.s || 0) + v).toFixed(2); r.v = +v.toFixed(2); r.l = this.p.level; r.g = this.p.goal; r.at = Date.now();
+    this.st.res[this.p.id] = r;
+    this.save();
+  };
+
   Training.prototype.solved = function () {
     this.busy = false;
     this.ps.done = true;
+    this.recordResult();
     if (this.s.sound) tone("ok");
     this.feedback(this.ps.mistakes || this.ps.hints ? this.t.solved : this.t.solvedFirst, "ok");
     this.renderStatus();
