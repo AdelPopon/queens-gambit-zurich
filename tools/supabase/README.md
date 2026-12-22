@@ -106,3 +106,27 @@ browser (desktop) nothing changes.
 "Report a problem" in the Learning Path writes to the same table
 `puzzle_reports` with `source = 'path'` and `problem` (position, question,
 answer, explanation, translation, other). Puzzles reports have `source = 'puzzles'`.
+
+## Email for every new report (`reports-notify.sql`, applied 22.12.2026)
+
+New row in `puzzle_reports` -> trigger with `pg_net` -> Edge Function
+`notify-report` (`functions/notify-report/`) -> Resend -> administrator's inbox.
+Subject: "QGZ Learning Platform | New Report". Free plans only.
+
+- The report is saved first. If the email fails it stays saved, and the email is
+  tried again every 10 minutes with growing pauses (up to 12 tries).
+- No duplicates: one row per report in `private.report_notifications`
+  (pending, sending, sent, failed), claimed once, plus Resend's idempotency key.
+- The email never contains the hashed sender.
+- `RESEND_API_KEY`: only in the dashboard, Edge Functions -> Secrets. Never in
+  this repository. The secret between database and function is in Vault.
+- Sender and recipient: table `private.report_mail_settings` (one row, to be
+  filled once after running the SQL). `onboarding@resend.dev` works without a
+  domain, but only to the address of the Resend account itself.
+- Resend free plan: 100 emails a day, 3,000 a month.
+
+State of the emails (SQL Editor):
+
+```sql
+select * from private.report_notifications order by report_id desc;
+```
