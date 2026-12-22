@@ -151,6 +151,6 @@ for (const lang of ["en", "de"]) for (const width of [390, 320]) {
     };
     expect(await row()).toEqual(["prev", "r", "e", "next"]);
     await page.locator(".pz-act--e").click();
-    expect(await row()).toEqual(["prev", "r", "ex", "u", "next"]);
+    expect(await row()).toEqual(["prev", "ex", "u", "x", "next"]);
   });
 }
