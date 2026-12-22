@@ -138,6 +138,13 @@ uses its copy only offline. The "Install app" button appears when the browser
 offers installation (Android/Chrome); on iPhone/iPad Safari it shows how to add
 the page to the home screen.
 
+## Rotate board
+
+Puzzles and Learning Path have a "Rotate board" button at the bottom right of the board. It turns the view by
+180 degrees and changes nothing else (position, answers, results, saved progress). Start again / Retry keeps the
+chosen view; the next exercise starts with its own again (Puzzles: "White always on bottom" is respected).
+Class Mode has its own "Flip board" (key F).
+
 ## Settings
 
 Learning Path: the gear under the board (arrows on/off, thickness, transparency).
