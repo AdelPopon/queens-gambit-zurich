@@ -30,7 +30,7 @@
       wrongSq: "Not this square.", foundSq: "Yes! {n} left.", solved: "Solved!",
       solvedFirst: "Solved at the first try!", shown: "Here is the solution.", yourTurn: "Your turn again.",
       reply: "Reply", takeaway: "Remember", moves: "Moves", line: "How we got here",
-      replay: "Replay the moves", classMode: "Class mode", exit: "Exit", flip: "Flip board", rotate: "Rotate board",
+      replay: "Replay the moves", classMode: "Class mode", exit: "Exit", flip: "Flip board",
       boardOnly: "Board only", showText: "Show text", move: "Next move", explain: "Explanation",
       fullscreen: "Full screen", keys: "Keys", empty: "No exercises match this choice.",
       loading: "Loading exercises…", error: "The exercises could not be loaded. Please reload the page.",
@@ -61,7 +61,7 @@
       wrongSq: "Nicht dieses Feld.", foundSq: "Ja! Noch {n}.", solved: "Gelöst!",
       solvedFirst: "Beim ersten Versuch gelöst!", shown: "Hier ist die Lösung.", yourTurn: "Du bist wieder am Zug.",
       reply: "Antwort", takeaway: "Merke", moves: "Züge", line: "So kam es zu dieser Stellung",
-      replay: "Züge nachspielen", classMode: "Klassenmodus", exit: "Beenden", flip: "Brett drehen", rotate: "Brett drehen",
+      replay: "Züge nachspielen", classMode: "Klassenmodus", exit: "Beenden", flip: "Brett drehen",
       boardOnly: "Nur Brett", showText: "Text zeigen", move: "Nächster Zug", explain: "Erklärung",
       fullscreen: "Vollbild", keys: "Tasten", empty: "Keine Aufgaben für diese Auswahl.",
       loading: "Aufgaben werden geladen…", error: "Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.",
@@ -736,10 +736,7 @@
     var n = this.index + 1, tot = this.list.length, solved = this.solvedIds[this.puzzle.id];
     var html = '<span class="pz-count">' + esc(this.t.exercise) + ' <input type="number" class="pz-count__n" data-pz-jump inputmode="numeric" min="1" max="' + tot + '" value="' + n + '" aria-label="' + esc(this.t.goTo) + '" title="' + esc(this.t.goTo) + '"> ' + esc(this.t.of) + " " + tot + (solved ? ' <span class="pz-count__ok" aria-hidden="true">✓</span>' : "") + "</span>";
     if (!this.classMode && this.puzzle.line && this.puzzle.line.length) html += '<button type="button" class="pz-iconbtn" data-replay aria-label="' + esc(this.t.replay) + '" title="' + esc(this.t.replay) + '">' + icon("replay") + "</button>";
-    if (!this.classMode) html += '<button type="button" class="pz-iconbtn pz-rotate" data-rotate aria-label="' + esc(this.t.rotate) + '" title="' + esc(this.t.rotate) + '"><svg class="pz-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + root.QGZBoard.ROTATE_ICON + "</svg></button>";
     this.boardBar.innerHTML = html;
-    var rot = this.boardBar.querySelector("[data-rotate]");
-    if (rot) rot.addEventListener("click", function () { self.rotateBoard(); });
     var self = this, rb = this.boardBar.querySelector("[data-replay]");
     if (rb) rb.addEventListener("click", function () { self.replayLine(); });
     // Tap the number, type another one, Enter: jump straight to that exercise
