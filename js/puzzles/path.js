@@ -164,7 +164,7 @@
     if (LEVELS.indexOf(s.level) < 0) s.level = "all";
     this.st = s;
   }
-  Path.prototype.save = function () { this.Z.Store.set(KEY, this.st); };
+  Path.prototype.save = function () { this.st.seen = root.QGZPath.count(this.st); this.Z.Store.set(KEY, this.st); };
   Path.prototype.tx = function (o) { return root.QGZPuzzle.text(o, this.lang); };
   Path.prototype.E = function (s) { return this.Z.esc(s); };
 
@@ -211,7 +211,9 @@
 
   /* ---------------- The catalogue grows: keep what was reached ----------------
      st.cat  = catalogue this progress was last looked at with (0 or missing: look again),
-     st.from = catalogue it began with (missing: 1).
+     st.from = catalogue it began with (missing: 1),
+     st.seen = how many results it held then, or at the last save of this page. If the number is
+               different, a page from before (still open or offline) has joined or added results: look again.
      When the site has a newer catalogue, look at the progress once with every EARLIER one it has
      lived through, at every level, and write down
        ud   units that were complete (they stay complete; new exercises show as "+N new exercises"),
@@ -222,12 +224,13 @@
      st.cat is 0 and the joined progress is looked at in the same way. */
   Path.prototype.keepProgress = function () {
     var st = this.st, now = this.col.catalogue || 1, self = this;
-    if ((st.cat || 0) >= now) return;
     if (!(st.last || Object.keys(st.done).length || Object.keys(st.stats).length)) {   // a new player
-      st.cat = st.from = now;
+      st.cat = now;
+      st.from = st.from || now;
       return;
     }
     Object.keys(st.stats).forEach(function (id) { var p = self.byId[id], r = st.stats[id]; if (p && !r.lv) r.lv = levelAt(p, 1); });
+    if ((st.cat || 0) >= now && st.seen === root.QGZPath.count(st)) return;
     for (var c = st.from || 1; c < now; c++) this.keepFrom(c);
     st.cat = now;
     this.save();
@@ -918,6 +921,8 @@
   }
 
   root.QGZPath = {
+    // results held in saved progress (also used by sync.js, see keepProgress)
+    count: function (st) { return Object.keys(st.done || {}).length + Object.keys(st.checks || {}).length; },
     UI: UI, level: pathLevel, skillOf: skillOf, resultValue: resultValue,
     mount: function (box, ctx) {
       var p = new Path(box, ctx);

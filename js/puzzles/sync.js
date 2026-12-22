@@ -54,10 +54,12 @@
     Object.keys(b.checks || {}).forEach(function (k) { var x = base.checks[k], y = b.checks[k]; base.checks[k] = !x || (y.at || 0) > (x.at || 0) ? y : x; });
     base.ud = Object.assign({}, b.ud || {}, a.ud || {});   // units once completed stay completed
     base.op = Object.assign({}, b.op || {}, a.op || {});   // units once open stay open
-    // one copy holds everything the other has solved: it has been looked at (path.js, keepProgress);
-    // otherwise 0 = look again at the joined progress
-    var A = Object.keys(a.done || {}), B = Object.keys(b.done || {}), has = function (x, ids) { return ids.every(function (id) { return (x.done || {})[id]; }); };
-    base.cat = Math.max(has(a, B) ? a.cat || 0 : 0, has(b, A) ? b.cat || 0 : 0);
+    // one copy holds everything the other has reached, and has been looked at (path.js, keepProgress):
+    // keep its mark; otherwise 0 = look again at the joined progress
+    var keys = function (x) { return Object.keys(x.done || {}).concat(Object.keys(x.checks || {}).map(function (k) { return "/" + k; })); };
+    var mark = function (x, y) { var X = keys(x), has = {}; X.forEach(function (k) { has[k] = 1; }); return x.seen === X.length && keys(y).every(function (k) { return has[k]; }) ? x.cat || 0 : 0; };
+    base.cat = Math.max(mark(a, b), mark(b, a));
+    base.seen = keys(base).length;
     base.from = Math.min(a.from || 1, b.from || 1);
     base.finals = Object.assign({}, a.finals || {});   // final Review & Practice units: the latest result
     Object.keys(b.finals || {}).forEach(function (k) { var x = base.finals[k], y = b.finals[k]; base.finals[k] = !x || (y.at || 0) > (x.at || 0) ? y : x; });

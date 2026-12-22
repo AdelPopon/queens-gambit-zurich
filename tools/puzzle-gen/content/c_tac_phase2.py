@@ -126,12 +126,12 @@ X("t2-safe-false-threat", "safety", 2, ("Real threat or scare?", "Echte Drohung 
 X("t2-safe-both-problems", "safety", 3, ("Your bishop is attacked, so is theirs", "Dein Läufer ist angegriffen, der andere auch"),
   ("White to move. Your bishop on c6 can be taken by two pawns, and you attack the bishop on c3. Find the retreat that keeps everything.", "Weiss am Zug. Dein Läufer c6 kann von zwei Bauern geschlagen werden, und du greifst den Läufer c3 an. Finde den Rückzug, der alles behält."),
   moves("Bd5"),
-  ("Bd5! No pawn can attack the bishop there at once, it looks at f7, and the pressure on c3 stays. After trades on d2 White is simply a knight ahead. Ba4 also saves the bishop, but ...b5 attacks it again and wins it back, and Bxd7+ gives back the extra piece. Among several safe squares choose the one where the next pawn cannot follow.",
-   "Ld5! Dort kann kein Bauer den Läufer sofort angreifen, er schaut nach f7, und der Druck auf c3 bleibt. Nach dem Tausch auf d2 hat Weiss einfach einen Springer mehr. Auch La4 rettet den Läufer, aber ...b5 greift ihn wieder an und gewinnt ihn zurück, und Lxd7+ gibt die Mehrfigur zurück. Wähle unter mehreren sicheren Feldern das, wohin der nächste Bauer nicht folgen kann."),
+  ("Bd5! The bishop looks at f7, and the pressure on c3 stays. If ...e6 attacks it, it still has a good retreat on c4. After trades on d2 White is simply a knight ahead. Ba4 also saves the bishop, but ...b5 attacks it again and wins it back, and Bxd7+ gives back the extra piece. Among several safe squares choose the one that leaves a second retreat.",
+   "Ld5! Der Läufer schaut nach f7, und der Druck auf c3 bleibt. Greift ...e6 ihn an, hat er auf c4 noch ein gutes Feld. Nach dem Tausch auf d2 hat Weiss einfach einen Springer mehr. Auch La4 rettet den Läufer, aber ...b5 greift ihn wieder an und gewinnt ihn zurück, und Lxd7+ gibt die Mehrfigur zurück. Wähle unter mehreren sicheren Feldern das, von dem aus es noch einen weiteren Rückzug gibt."),
   [("Count the pieces: who is ahead right now?", "Zähle die Figuren: Wer hat im Moment mehr?", "White, by a knight, if the bishop survives.", "Weiss, um einen Springer, wenn der Läufer überlebt."),
-   ("From which squares can a black pawn chase the bishop again?", "Auf welchen Feldern kann ein schwarzer Bauer den Läufer wieder vertreiben?", "On a4 and b5.", "Auf a4 und b5.")],
+   ("On which squares could the b-pawn take or chase the bishop next?", "Auf welchen Feldern könnte der b-Bauer den Läufer als Nächstes schlagen oder vertreiben?", "On a4 and b5.", "Auf a4 und b5.")],
   [("Look for a square in the centre.", "Such ein Feld im Zentrum.", "c6")],
-  ("Safe today is not enough: can it be attacked again next move?", "Jetzt sicher genügt nicht: Kann die Figur gleich wieder angegriffen werden?"),
+  ("Safe now is not enough: if it is attacked again, does it still have a square?", "Jetzt sicher genügt nicht: Hat die Figur noch ein Feld, wenn sie wieder angegriffen wird?"),
   fen="r1b1k2r/1p1ppp1p/p1B3p1/q1p5/4P3/1Pb4P/P1PB1PP1/R2QK1NR w KQkq - 2 10", act="candidates",
   good=[("Bxd7+", "You get a pawn and then the bishop on c3, but Black takes your bishop: only equal. Can you keep the extra piece?", "Du bekommst einen Bauern und dann den Läufer c3, aber Schwarz schlägt deinen Läufer: nur ausgeglichen. Kannst du die Mehrfigur behalten?")],
   why=("Why is Bd5 better than Bxd7+?", "Warum ist Ld5 besser als Lxd7+?",
@@ -348,7 +348,7 @@ X("t2-disc-and-fork", "discovered", 3, ("First uncover, then fork", "Erst abzieh
   fen="8/1pp2p1k/p4P1p/2P5/1Br2nK1/P4P2/1PP5/4R3 b - - 2 37",
   prompts=[("The rook blocks on e4. Which jump attacks king and rook?", "Der Turm blockt auf e4. Welcher Sprung greift König und Turm an?")])
 
-X("t2-disc-mill", "discovered", 3, ("The windmill", "Die Mühle"),
+X("t2-disc-mill", "discovered", 3, ("The windmill", "Die Zwickmühle"),
   ("White to move. Your rook on g7 can leave with check and come back with check, again and again. Tap every black piece or pawn that it can collect on the 7th row.", "Weiss am Zug. Dein Turm g7 kann mit Schach wegziehen und mit Schach zurückkehren, immer wieder. Tippe alles an, was er dabei auf der 7. Reihe einsammeln kann."),
   squares("all", "f7 b7 a7"),
   ("Rxf7+ Kg8 Rg7+ Kh8 Rxb7+ Kg8 Rg7+ Kh8 Rxa7+: each time the bishop on f6 gives the check when the rook leaves g7, and the king can only step back and forth. This is called a windmill. A famous example is Torre against Lasker, Moscow 1925. The bishop does the work, and the rook collects.",
@@ -386,8 +386,8 @@ X("t2-disc-compare", "discovered", 2, ("One square makes the difference", "Ein F
 X("t2-disc-pawn-opens", "discovered", 4, ("A pawn opens the file", "Ein Bauer öffnet die Linie"),
   ("White to move. Your rook on e1 faces the queen on e6, with your own pawn in between. Find the pawn move and judge what Black gets for the queen.", "Weiss am Zug. Dein Turm e1 steht der Dame e6 gegenüber, dazwischen dein eigener Bauer. Finde den Bauernzug und beurteile, was Schwarz für die Dame bekommt."),
   moves("exd6"),
-  ("exd6! uncovers the rook. If the queen retreats, White takes on e8 or c5. Black's best is to give her for two rooks: ...Qxe1+ Rxe1 Rxe1+ Kh2. On paper that is not much for White, but the pawn on d6 runs, the knight on c5 hangs, and Qf6 threatens mate because of the bishop on h6. When you calculate a discovered attack, also look at what your other pieces do afterwards.",
-   "exd6! öffnet den Turm. Zieht die Dame weg, schlägt Weiss auf e8 oder c5. Am besten gibt Schwarz sie für zwei Türme: ...Dxe1+ Txe1 Txe1+ Kh2. Auf dem Papier ist das wenig für Weiss, aber der Bauer d6 läuft, der Springer c5 hängt, und Df6 droht wegen des Läufers h6 Matt. Schau beim Abzugsangriff auch, was deine übrigen Figuren danach tun."),
+  ("exd6! uncovers the rook. If the queen retreats, White takes on e8 or pushes d7. Black's best is to give her for two rooks: ...Qxe1+ Rxe1 Rxe1+ Kh2. On paper that is not much for White, but the pawn on d6 runs, the knight on c5 has lost its protection, and Qf6 threatens mate because of the bishop on h6. When you calculate a discovered attack, also look at what your other pieces do afterwards.",
+   "exd6! öffnet den Turm. Zieht die Dame weg, schlägt Weiss auf e8 oder zieht d7. Am besten gibt Schwarz sie für zwei Türme: ...Dxe1+ Txe1 Txe1+ Kh2. Auf dem Papier ist das wenig für Weiss, aber der Bauer d6 läuft, der Springer c5 hat seine Deckung verloren, und Df6 droht wegen des Läufers h6 Matt. Schau beim Abzugsangriff auch, was deine übrigen Figuren danach tun."),
   [("What does the rook see when the pawn leaves e5?", "Was sieht der Turm, wenn der Bauer e5 verlässt?", "The queen on e6.", "Die Dame e6."), ("What can Black get for the queen?", "Was kann Schwarz für die Dame bekommen?", "Two rooks.", "Zwei Türme."), ("Which mate does the bishop on h6 make possible?", "Welches Matt macht der Läufer h6 möglich?", "Qf6 and Qg7.", "Df6 und Dg7.")],
   [("The pawn should take something as it leaves.", "Der Bauer soll beim Wegziehen etwas schlagen.", "e1 e6")],
   ("Count what you get, then look at the position that is left.", "Zähle, was du bekommst, und beurteile dann die Stellung, die übrig bleibt."),
@@ -440,8 +440,8 @@ X("t2-defl-clear-file", "deflection", 3, ("Your own rook is in the way", "Dein e
 X("t2-defl-busy-knight", "deflection", 3, ("The busy knight", "Der beschäftigte Springer"),
   ("Black to move. The white knight on e2 does two jobs. Find out which, and use it. (2 moves)", "Schwarz am Zug. Der weisse Springer e2 hat zwei Aufgaben. Finde heraus, welche, und nutze es aus. (2 Züge)"),
   moves("Nxd4 Nxd4 Qxc1+"),
-  ("...Nxd4! The knight on e2 protects d4 and also the bishop on c1. If it takes on d4, ...Qxc1+ wins the bishop with check, and the rook on h1 falls next. If White leaves the knight alone, ...Nc2+ comes. Black's queen on c8 looked passive, but she was watching c1 all the time.",
-   "...Sxd4! Der Springer e2 deckt d4 und auch den Läufer c1. Schlägt er auf d4, gewinnt ...Dxc1+ den Läufer mit Schach, und als Nächstes fällt der Turm h1. Lässt Weiss den Springer stehen, folgt ...Sc2+. Die schwarze Dame c8 sah passiv aus, aber sie hatte die ganze Zeit c1 im Blick."),
+  ("...Nxd4! The knight on e2 protects d4 and also the bishop on c1. If it takes on d4, ...Qxc1+ wins the bishop with check, and the rook on h1 falls next. The knight also attacks the queen on b3. If she moves away, ...Nc2+ can follow. Black's queen on c8 looked passive, but she was watching c1 all the time.",
+   "...Sxd4! Der Springer e2 deckt d4 und auch den Läufer c1. Schlägt er auf d4, gewinnt ...Dxc1+ den Läufer mit Schach, und als Nächstes fällt der Turm h1. Der Springer greift auch die Dame b3 an. Zieht sie weg, kann ...Sc2+ folgen. Die schwarze Dame c8 sah passiv aus, aber sie hatte die ganze Zeit c1 im Blick."),
   [("What does the knight on e2 protect?", "Was deckt der Springer e2?", "d4 and c1.", "d4 und c1."), ("What stands between your queen and the bishop on c1?", "Was steht zwischen deiner Dame und dem Läufer c1?", "After your knight leaves c6, nothing.", "Nichts mehr, sobald dein Springer c6 verlässt.")],
   [("Open the c-file with a capture.", "Öffne die c-Linie mit einem Schlagzug.", "c8 c1 d4")],
   ("Force an overloaded piece to do one of its jobs.", "Zwing eine überlastete Figur, eine ihrer Aufgaben zu erfüllen."),
@@ -516,7 +516,7 @@ X("t2-fork-check-first", "fork", 2, ("King and knight on one file", "König und 
   ("A protected rook between king and piece attacks both.", "Ein gedeckter Turm zwischen König und Figur greift beide an."),
   fen="6k1/5pp1/1p6/1Kb4p/r1P5/1N5P/6P1/3R4 b - - 1 42", prompts=[("The king moved. Collect.", "Der König ist gezogen. Hol dir die Figur.")])
 
-X("t2-fork-when-not", "fork", 2, ("A fork that loses", "Eine Gabel, die verliert"),
+X("t2-fork-when-not", "fork", 2, ("Fork now?", "Jetzt gabeln?"),
   ("White to move. Nc7 would attack both rooks. What happens if you play it now?", "Weiss am Zug. Sc7 würde beide Türme angreifen. Was passiert, wenn du es jetzt spielst?"),
   choice(("mate", "Black ignores the fork: ...Re1 is mate", "Schwarz beachtet die Gabel nicht: ...Te1 ist matt", True, "Right: your back row is empty.", "Richtig: Deine Grundreihe ist leer."),
          ("wins", "White wins a rook", "Weiss gewinnt einen Turm", False, "Only if Black has nothing stronger. Look at your own king.", "Nur wenn Schwarz nichts Stärkeres hat. Schau auf deinen eigenen König."),
@@ -582,7 +582,9 @@ X("t2-lines-pin-queen", "lines", 3, ("Even a queen can be pinned", "Auch eine Da
   [("Bring the rook to the g-file.", "Bring den Turm auf die g-Linie.", "g6 g8")],
   ("Queen in front of her king: pin her with a protected rook.", "Dame vor dem eigenen König: Fessle sie mit einem gedeckten Turm."),
   fen="r5k1/5p2/p2B1nqQ/2p1R3/1p4pP/P7/1PP2PP1/6K1 w - - 2 35", act="candidates",
-  good=[("Qxg6+", "Playable: you stay a pawn or two ahead. But what if the queen could not leave the g-file at all?", "Spielbar: Du behältst einen oder zwei Bauern mehr. Aber was, wenn die Dame die g-Linie gar nicht verlassen könnte?")])
+  good=[("Qxg6+", "Playable: you stay a pawn or two ahead. But what if the queen could not leave the g-file at all?", "Spielbar: Du behältst einen oder zwei Bauern mehr. Aber was, wenn die Dame die g-Linie gar nicht verlassen könnte?"),
+        ("Qf4", "This wins too, but it lets her go. What if the queen could not leave the g-file at all?", "Auch das gewinnt, lässt sie aber gehen. Was, wenn die Dame die g-Linie gar nicht verlassen könnte?"),
+        ("Qe3", "This wins too, but it lets her go. What if the queen could not leave the g-file at all?", "Auch das gewinnt, lässt sie aber gehen. Was, wenn die Dame die g-Linie gar nicht verlassen könnte?")])
 
 X("t2-lines-unpin-castle", "lines", 3, ("Break the pin with a threat", "Brich die Fesselung mit einer Drohung"),
   ("White to move. Your knight on c3 is pinned by the bishop on b4 and cannot take the queen on d5. Find the move that ends the pin and creates a threat.", "Weiss am Zug. Dein Springer c3 ist vom Läufer b4 gefesselt und kann die Dame d5 nicht schlagen. Finde den Zug, der die Fesselung beendet und droht."),
@@ -639,11 +641,11 @@ X("t2-lines-through-queen", "lines", 3, ("Through the queen", "Durch die Dame hi
   prompts=[("The queen had to take. Is the c-file open?", "Die Dame musste schlagen. Ist die c-Linie offen?")])
 
 # ================= Removing the defender =================
-X("t2-rem-trade-guard", "removal", 2, ("Take the piece behind the fork", "Schaff Platz für die Gabel"),
+X("t2-rem-trade-guard", "removal", 2, ("Make room for the fork", "Schaff Platz für die Gabel"),
   ("White to move. The king on d7 attacks your rook on e6. Win material with two captures. (2 moves)", "Weiss am Zug. Der König d7 greift deinen Turm e6 an. Gewinne mit zwei Schlagzügen Material. (2 Züge)"),
   moves("Rxe7+ Nxe7 Nxb6+"),
-  ("Rxe7+! The attacked rook takes the bishop with check. After ...Nxe7 or ...Kxe7 the knight captures on b6: with the king on d7 it is even a check. White has two pieces for a rook, and more. If your piece is attacked, compare: retreat, or sell it as dearly as possible?",
-   "Txe7+! Der angegriffene Turm schlägt mit Schach den Läufer. Nach ...Sxe7 oder ...Kxe7 schlägt der Springer auf b6: Steht der König auf d7, sogar mit Schach. Weiss hat zwei Figuren für einen Turm und noch mehr. Wenn deine Figur angegriffen ist, vergleiche: Rückzug, oder sie so teuer wie möglich verkaufen?"),
+  ("Rxe7+! The attacked rook takes the bishop with check. After ...Nxe7 or ...Kxe7 the knight captures on b6: with the king on d7 it is even a check. White has won a bishop and a rook for one rook. If your piece is attacked, compare: retreat, or sell it as dearly as possible?",
+   "Txe7+! Der angegriffene Turm schlägt mit Schach den Läufer. Nach ...Sxe7 oder ...Kxe7 schlägt der Springer auf b6: Steht der König auf d7, sogar mit Schach. Weiss hat Läufer und Turm für einen Turm gewonnen. Wenn deine Figur angegriffen ist, vergleiche: Rückzug, oder sie so teuer wie möglich verkaufen?"),
   [("Which black pieces can your rook and your knight take?", "Welche schwarzen Figuren können dein Turm und dein Springer schlagen?", "The bishop on e7 and the rook on b6.", "Den Läufer e7 und den Turm b6."), ("Which capture comes with check?", "Welcher Schlagzug kommt mit Schach?", "First the one on e7.", "Zuerst der auf e7.")],
   [("The rook goes first.", "Der Turm geht zuerst.", "e7 b6")],
   ("Attacked piece: sell it for the highest price.", "Angegriffene Figur: Verkauf sie zum höchsten Preis."),
@@ -663,8 +665,8 @@ X("t2-rem-chase-guard", "removal", 2, ("Chase the guard away", "Verjage den Wäc
 X("t2-rem-attacked-rook", "removal", 2, ("The attacked rook strikes first", "Der angegriffene Turm schlägt zuerst zu"),
   ("White to move. Your rook on d3 and your knight on b5 are both attacked. Find the capture that removes the most important black piece.", "Weiss am Zug. Dein Turm d3 und dein Springer b5 sind beide angegriffen. Finde den Schlagzug, der die wichtigste schwarze Figur beseitigt."),
   moves("Rxd6"),
-  ("Rxd6! removes the bishop, and the rook is protected by the knight. If ...Rxd6 Nxd6, White has two pieces for a rook; if ...axb5, the rook takes on d8 with check. Moving the rook away would lose the knight. When two of your pieces hang, a capture with one of them often protects the other.",
-   "Txd6! beseitigt den Läufer, und der Springer deckt den Turm. Nach ...Txd6 Sxd6 hat Weiss zwei Figuren für einen Turm; nach ...axb5 schlägt der Turm mit Schach auf d8. Zieht der Turm nur weg, geht der Springer verloren. Hängen zwei deiner Figuren, deckt ein Schlagzug mit der einen oft die andere."),
+  ("Rxd6! removes the bishop, and the rook is protected by the knight. If ...Rxd6 Nxd6, White has won a bishop; if ...axb5, the rook takes on d8 with check. Moving the rook away would lose the knight. When two of your pieces hang, a capture with one of them often protects the other.",
+   "Txd6! beseitigt den Läufer, und der Springer deckt den Turm. Nach ...Txd6 Sxd6 hat Weiss einen Läufer gewonnen; nach ...axb5 schlägt der Turm mit Schach auf d8. Zieht der Turm nur weg, geht der Springer verloren. Hängen zwei deiner Figuren, deckt ein Schlagzug mit der einen oft die andere."),
   [("What attacks your rook, and what attacks your knight?", "Was greift deinen Turm an, was deinen Springer?", "The knight on b2, and the a6 pawn.", "Der Springer b2 und der Bauer a6."), ("What does your knight on b5 protect?", "Was deckt dein Springer b5?", "Among others d6.", "Unter anderem d6.")],
   [("The rook and the knight can work together on d6.", "Turm und Springer arbeiten auf d6 zusammen.", "d6")],
   ("Two pieces hanging: look for a capture that connects them.", "Zwei hängende Figuren: Such einen Schlagzug, der sie verbindet."),
@@ -714,7 +716,7 @@ X("t2-comb-blackburne", "combos", 3, ("Greed is punished", "Gier wird bestraft")
   [("Which white pieces still stand at home around the king?", "Welche weissen Figuren stehen noch zu Hause um den König?", "Queen, bishop c1, knight b1 and both rooks.", "Dame, Läufer c1, Springer b1 und beide Türme."), ("What can your queen take with a threat?", "Was kann deine Dame mit Drohung schlagen?", "The pawn on g2: the rook on h1 is next.", "Den Bauern g2: Der Turm h1 ist der Nächste."), ("Which square does your knight on d4 dream of?", "Von welchem Feld träumt dein Springer d4?", "f3.", "Von f3.")],
   [("The queen escapes with a threat.", "Die Dame entkommt mit einer Drohung.", "g2 h1")],
   ("Counterattack can be stronger than defence when the king is boxed in.", "Gegenangriff kann stärker sein als Verteidigung, wenn der König eingesperrt ist."),
-  line="e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7", opening=("Blackburne Gambit", "Blackburne-Gambit"), act="play",
+  line="e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7", opening=("Blackburne Shilling Gambit", "Blackburne-Shilling-Gambit"), act="play",
   prompts=[("The rook moved. Which file leads to the king?", "Der Turm ist gezogen. Welche Linie führt zum König?"), ("The bishop on e2 is pinned. Who gives the last check?", "Der Läufer e2 ist gefesselt. Wer gibt das letzte Schach?")])
 
 X("t2-comb-legal-fails", "combos", 3, ("The famous trick, one detail different", "Der berühmte Trick, ein Detail anders"),
@@ -730,7 +732,7 @@ X("t2-comb-legal-fails", "combos", 3, ("The famous trick, one detail different",
   line="e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4", opening=("Italian Game", "Italienische Partie"), act="assessment")
 
 X("t2-comb-three-motifs", "combos", 4, ("Three motifs in a row", "Drei Motive hintereinander"),
-  ("Black to move. Look for the loose bishop on c1 and for a fork at the end. (3 moves)", "Schwarz am Zug. Achte auf den ungedeckten Läufer c1 und auf eine Gabel am Schluss. (3 Züge)"),
+  ("Black to move. Look at the bishop on c1, which only the queen protects, and look for a fork at the end. (3 moves)", "Schwarz am Zug. Achte auf den Läufer c1, den nur die Dame deckt, und auf eine Gabel am Schluss. (3 Züge)"),
   moves("Nxf2 Kxf2 Qxc1 Qxc1 Nxd3+"),
   ("...Nxf2! Kxf2 Qxc1! Qxc1 Nxd3+ and ...Nxc1. First a decoy pulls the king to f2, then the queen is given to bring White's queen to c1, and now the knight forks both. When the smoke clears, Black has two extra pawns and both bishops. If White declines with Rxf2, ...Nxd3 wins material as well. Read such a combination backwards: the fork on d3 is the goal, the sacrifices put the targets in place.",
    "...Sxf2! Kxf2 Dxc1! Dxc1 Sxd3+ und ...Sxc1. Zuerst lockt eine Hinlenkung den König nach f2, dann holt das Damenopfer die weisse Dame nach c1, und jetzt gabelt der Springer beide. Am Ende hat Schwarz zwei Mehrbauern und beide Läufer. Lehnt Weiss mit Txf2 ab, gewinnt ...Sxd3 ebenfalls Material. Lies eine solche Kombination rückwärts: Die Gabel auf d3 ist das Ziel, die Opfer stellen die Ziele an ihren Platz."),
@@ -751,11 +753,11 @@ X("t2-comb-check-knight", "combos", 3, ("Queen and knight again", "Wieder Dame u
   fen="8/6pk/7p/2PQ4/3n4/4q1B1/P6P/5K2 b - - 8 45", prompts=[("The king is on g1. Add the knight.", "Der König steht auf g1. Hol den Springer dazu.")])
 
 X("t2-comb-collect", "combos", 3, ("Checks that collect", "Schachs, die einsammeln"),
-  ("White to move. You are behind in material, and your king is not safe. Use the pinned black queen to collect with check. (3 moves)", "Weiss am Zug. Du hast weniger Material, und dein König steht nicht sicher. Nutze die gefesselte schwarze Dame und sammle mit Schach ein. (3 Züge)"),
+  ("White to move. You are behind in material, and your king is not safe. Force the black queen into a pin and collect with check. (3 moves)", "Weiss am Zug. Du hast weniger Material, und dein König steht nicht sicher. Zwing die schwarze Dame in eine Fesselung und sammle mit Schach ein. (3 Züge)"),
   moves("Qf8+ Qg8 Qxf6+ Qg7 Qd8+"),
   ("Qf8+ Qg8 Qxf6+ Qg7 Qd8+ and next Qxd4+. Each time Black's queen must block on the g-file, and each time she stands pinned in front of her king. White takes a pawn, then the knight, always with check. The simple cxd4 gives Black a free move and the attack. When your king is in danger, keep checking as long as every check brings something.",
    "Df8+ Dg8 Dxf6+ Dg7 Dd8+ und dann Dxd4+. Jedes Mal muss die schwarze Dame auf der g-Linie blocken und steht gefesselt vor ihrem König. Weiss holt einen Bauern und dann den Springer, immer mit Schach. Das einfache cxd4 gibt Schwarz einen freien Zug und den Angriff. Wenn dein König in Gefahr ist, gib Schach, solange jedes Schach etwas einbringt."),
-  [("How can Black answer a check on the back row?", "Wie kann Schwarz ein Schach auf der Grundreihe beantworten?", "Only by blocking with the queen.", "Nur, indem die Dame blockt."), ("What is loose in Black's camp?", "Was hängt im schwarzen Lager?", "The pawn on f6 and the knight on d4.", "Der Bauer f6 und der Springer d4."), ("From which square does the queen see both h8 and d4?", "Von welchem Feld sieht die Dame h8 und d4?", "From d8.", "Von d8.")],
+  [("How can Black answer a check on the back row?", "Wie kann Schwarz ein Schach auf der Grundreihe beantworten?", "Only by blocking with the queen.", "Nur, indem die Dame blockt."), ("What is badly protected in Black's camp?", "Was ist im schwarzen Lager schlecht gedeckt?", "The knight on d4 is loose, and only the queen protects the pawn on f6.", "Der Springer d4 ist ungedeckt, und den Bauern f6 deckt nur die Dame."), ("From which square does the queen see both h8 and d4?", "Von welchem Feld sieht die Dame h8 und d4?", "From d8.", "Von d8.")],
   [("Every move must be a check.", "Jeder Zug muss ein Schach sein.", "f8 f6 d8")],
   ("Series of checks: plan the route so that each one attacks more.", "Schachserie: Plane den Weg so, dass jedes Schach mehr angreift."),
   fen="r1b4k/pp3Q1p/5p2/6q1/3np3/2P5/P5PP/R3N2K w - - 0 25", act="play",
@@ -794,7 +796,8 @@ X("t2-comb-marshall", "combos", 4, ("Marshall's queen", "Marshalls Dame"),
   fen="5rk1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 b - - 1 23", act="game",
   good=[("Qa3", "This wins too: the queen is safe and Black stays a piece ahead. Can you find something that ends the game at once?", "Auch das gewinnt: Die Dame ist sicher, und Schwarz behält eine Mehrfigur. Findest du etwas, das die Partie sofort beendet?"),
         ("Qb2", "This wins too: the queen is safe and Black stays a piece ahead. Can you find something that ends the game at once?", "Auch das gewinnt: Die Dame ist sicher, und Schwarz behält eine Mehrfigur. Findest du etwas, das die Partie sofort beendet?"),
-        ("Qb4", "This wins too: the queen is safe and Black stays a piece ahead. Can you find something that ends the game at once?", "Auch das gewinnt: Die Dame ist sicher, und Schwarz behält eine Mehrfigur. Findest du etwas, das die Partie sofort beendet?")],
+        ("Qb4", "This wins too: the queen is safe and Black stays a piece ahead. Can you find something that ends the game at once?", "Auch das gewinnt: Die Dame ist sicher, und Schwarz behält eine Mehrfigur. Findest du etwas, das die Partie sofort beendet?"),
+        ("Qe3", "This wins too: the queen is safe and Black stays a piece ahead. Can you find something that ends the game at once?", "Auch das gewinnt: Die Dame ist sicher, und Schwarz behält eine Mehrfigur. Findest du etwas, das die Partie sofort beendet?")],
   game={"white": "Stepan Levitsky", "black": "Frank Marshall", "year": 1912, "event": "Breslau"})
 
 # ================= Checkmate patterns =================

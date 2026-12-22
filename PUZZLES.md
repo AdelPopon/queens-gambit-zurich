@@ -39,7 +39,8 @@ solved (not when the solution was shown), exactly as before.
 `catalogue` number, new exercises have `since`, exercises with a changed level have `was`.
 `keepProgress()` in `js/puzzles/path.js` looks once at saved progress with the earlier
 catalogue and notes completed units (`ud`), open units (`op`) and the level of each result
-(`lv`). Raise `CATALOGUE` in `tools/puzzle-gen/load.py` with every batch.
+(`lv`). `cat` and `seen` mark what has been looked at: if a device that still runs an older
+page adds or joins results, the numbers no longer agree and it is looked at again. Raise `CATALOGUE` in `tools/puzzle-gen/load.py` with every batch.
 Test: `tests/e2e/progress-keep.spec.js`.
 
 **Activities** (field `activity`, shown as a tag): position assessment, candidate

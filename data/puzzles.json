@@ -22417,8 +22417,8 @@
      {
       "move": "d2b3",
       "text": {
-       "en": "Useful: the knight hits the bishop on c5. But Black gets time to bring a defender back. What does h7 look like now?",
-       "de": "Nützlich: Der Springer greift den Läufer c5 an. Aber Schwarz bekommt Zeit, einen Verteidiger zurückzuholen. Wie steht es jetzt um h7?"
+       "en": "The knight hits the bishop on c5, but ...Ncxe5 takes a pawn. What does h7 look like now?",
+       "de": "Der Springer greift den Läufer c5 an, aber ...Scxe5 schlägt einen Bauern. Wie steht es jetzt um h7?"
       }
      }
     ],
@@ -32301,8 +32301,8 @@
    "questions": [
     {
      "q": {
-      "en": "Which white pawn is unprotected?",
-      "de": "Welcher weisse Bauer ist ungedeckt?"
+      "en": "Which unprotected pawn can your queen take with check?",
+      "de": "Welchen ungedeckten Bauern kann deine Dame mit Schach schlagen?"
      },
      "a": {
       "en": "The pawn on d4.",
@@ -32428,8 +32428,8 @@
    },
    "feedback": {
     "f8b8": {
-     "en": "The bishop escapes with Bxa6 and White is a piece up.",
-     "de": "Der Läufer entkommt mit Lxa6, und Weiss hat eine Figur mehr."
+     "en": "The bishop escapes with Bxa6, and White is four pawns up.",
+     "de": "Der Läufer entkommt mit Lxa6, und Weiss hat vier Bauern mehr."
     }
    },
    "was": {
@@ -33099,8 +33099,8 @@
       "de": "Wohin kann der weisse König jetzt gehen?"
      },
      "a": {
-      "en": "Only to e2.",
-      "de": "Nur nach e2."
+      "en": "Nowhere: the queen on h2 covers g1 and the second row as far as e2.",
+      "de": "Nirgendwohin: Die Dame h2 deckt g1 und die zweite Reihe bis e2."
      }
     },
     {
@@ -33588,8 +33588,8 @@
     ]
    },
    "explanation": {
-    "en": "Nxd4 is the threat: White captures with the cheapest piece, and from d4 the knight hits c6 and f5. Taking with the rook costs the exchange after ...Bxd4. Black's best answer is ...Qb5: a queen trade takes the sting out of the attack. When several pieces can capture, the cheapest one shows the real threat.",
-    "de": "Sxd4 ist die Drohung: Weiss schlägt mit der billigsten Figur, und von d4 aus trifft der Springer c6 und f5. Schlägt der Turm, kostet das nach ...Lxd4 die Qualität. Am besten antwortet Schwarz mit ...Db5: Ein Damentausch nimmt dem Angriff die Kraft. Wenn mehrere Figuren schlagen können, zeigt die billigste die echte Drohung."
+    "en": "Nxd4 is the threat: White captures with the cheapest piece, and from d4 the knight hits c6 and f5. Taking with the rook costs the exchange after ...Bxd4. Qxf5 is a second threat to keep in mind. Black's best answer is ...Qb5: a queen trade takes the sting out of the attack. When several pieces can capture, the cheapest one shows the real threat.",
+    "de": "Sxd4 ist die Drohung: Weiss schlägt mit der billigsten Figur, und von d4 aus trifft der Springer c6 und f5. Schlägt der Turm, kostet das nach ...Lxd4 die Qualität. Dxf5 ist eine zweite Drohung, die du im Blick behalten musst. Am besten antwortet Schwarz mit ...Db5: Ein Damentausch nimmt dem Angriff die Kraft. Wenn mehrere Figuren schlagen können, zeigt die billigste die echte Drohung."
    },
    "takeaway": {
     "en": "Ask first what the cheapest attacker can take.",
@@ -33887,8 +33887,8 @@
    "skill": "defensive",
    "fen": "r1bqr3/1p1k3p/2pp1pp1/p7/2PbnB2/P2B3P/1PQ2PP1/3R1RK1 w - - 0 19",
    "title": {
-    "en": "A fork is coming",
-    "de": "Eine Gabel kommt"
+    "en": "The strong knight",
+    "de": "Der starke Springer"
    },
    "task": {
     "en": "White to move. The knight on e4 protects Black's whole centre. Find the capture that takes the strength out of the position.",
@@ -33938,7 +33938,7 @@
    },
    "explanation": {
     "en": "Bxe4 removes Black's best piece before ...f5 protects it. The rook on e8 can take back, but the king on d7 stands in the middle, and Qa4+ or a rook on the d-file comes with tempo. Clever sacrifices like c5 are not needed: the direct capture is the strongest defence.",
-    "de": "Lxe4 beseitigt die beste schwarze Figur, bevor ...f5 sie deckt. Der König d7 steht in der Mitte, und Da4+ oder ein Turm auf der d-Linie kommt mit Tempo. Schlaue Opfer wie c5 braucht es nicht: Der direkte Schlagzug ist die stärkste Verteidigung."
+    "de": "Lxe4 beseitigt die beste schwarze Figur, bevor ...f5 sie deckt. Der Turm e8 kann zurückschlagen, aber der König d7 steht in der Mitte, und Da4+ oder ein Turm auf der d-Linie kommt mit Tempo. Schlaue Opfer wie c5 braucht es nicht: Der direkte Schlagzug ist die stärkste Verteidigung."
    },
    "takeaway": {
     "en": "Trade the opponent's best piece before it gets support.",
@@ -34437,14 +34437,14 @@
       "de": "Welche Felder hat dein König noch?"
      },
      "a": {
-      "en": "Only g8 and, without the rook, e8.",
-      "de": "Nur g8 und, ohne den Turm, e8."
+      "en": "None at the moment.",
+      "de": "Im Moment keines."
      }
     },
     {
      "q": {
-      "en": "Which rook move prepares a check on the back rank that cannot be answered?",
-      "de": "Welcher Turmzug bereitet ein Schach auf der Grundreihe vor, das man nicht abwehren kann?"
+      "en": "Which rook move prepares a check on the back rank?",
+      "de": "Welcher Turmzug bereitet ein Schach auf der Grundreihe vor?"
      },
      "a": {
       "en": "The one along the 7th rank to the h-file.",
@@ -34499,15 +34499,15 @@
       },
       "ok": true,
       "why": {
-       "en": "Yes: Rh8 mate follows.",
-       "de": "Ja: Es folgt Th8 matt."
+       "en": "Yes: it threatens Rh8 mate.",
+       "de": "Ja: Es droht Th8 matt."
       }
      }
     ]
    },
    "explanation": {
-    "en": "Rh7 threatens Rh8 mate: the bishop on g6 and the pawn on f6 close every way out. That is why the natural ...b2 is too slow, and Black must play ...e5 to give the king air. In a race, first check whether your opponent needs fewer moves than you.",
-    "de": "Th7 droht Th8 matt: Der Läufer g6 und der Bauer f6 versperren jeden Ausweg. Darum ist das natürliche ...b2 zu langsam, und Schwarz muss mit ...e5 dem König Luft machen. Prüfe im Wettlauf zuerst, ob dein Gegner weniger Züge braucht als du."
+    "en": "Rh7 threatens Rh8 mate, and after ...Kg8 White continues f7+ Kf8 Rh8+. ...e5 opens the 6th row for the rook on d6 and gives counterplay. The natural ...b2 is weaker because of Rf7+ Kg8 Ra7. In a race, first check whether your opponent needs fewer moves than you.",
+    "de": "Th7 droht Th8 matt, und nach ...Kg8 geht Weiss mit f7+ Kf8 Th8+ weiter. ...e5 öffnet dem Turm d6 die 6. Reihe und gibt Gegenspiel. Das natürliche ...b2 ist schwächer wegen Tf7+ Kg8 Ta7. Prüfe im Wettlauf zuerst, ob dein Gegner weniger Züge braucht als du."
    },
    "takeaway": {
     "en": "Before you race, count your opponent's moves to mate.",
@@ -41572,51 +41572,7 @@
       "f7g7",
       "d8b7"
      ]
-    ],
-    "whyBest": {
-     "q": {
-      "en": "After Nd8+: what is the opponent's best defence?",
-      "de": "Nach Sd8+: Was ist die beste Verteidigung des Gegners?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "label": {
-        "en": "Kg7",
-        "de": "Kg7"
-       },
-       "ok": true,
-       "why": {
-        "en": "Yes: it is the toughest defence, and you still win by force.",
-        "de": "Ja: Das ist die zäheste Verteidigung, und du gewinnst trotzdem zwangsläufig."
-       }
-      },
-      {
-       "id": "b",
-       "label": {
-        "en": "Kf8",
-        "de": "Kf8"
-       },
-       "ok": false,
-       "why": {
-        "en": "After Kf8 you win even faster.",
-        "de": "Nach Kf8 gewinnst du noch schneller."
-       }
-      },
-      {
-       "id": "c",
-       "label": {
-        "en": "Kg8",
-        "de": "Kg8"
-       },
-       "ok": false,
-       "why": {
-        "en": "After Kg8 you win even faster.",
-        "de": "Nach Kg8 gewinnst du noch schneller."
-       }
-      }
-     ]
-    }
+    ]
    },
    "explanation": {
     "en": "Nd8+ forks king and rook from the edge of the board. A knight on the rim is usually weak, but a fork needs only two targets. Look at all eight jumps, not only the ones towards the centre.",
@@ -41988,12 +41944,12 @@
     },
     {
      "q": {
-      "en": "Which squares do the bishops on e5 and f4 cover?",
-      "de": "Welche Felder decken die Läufer e5 und f4?"
+      "en": "Which squares does the rook on c2 take from the king?",
+      "de": "Welche Felder nimmt der Turm c2 dem König?"
      },
      "a": {
-      "en": "d2, c1 and, after a capture, the diagonal c3-e1.",
-      "de": "d2, c1 und nach einem Schlagzug die Diagonale c3-e1."
+      "en": "The whole second row and c1.",
+      "de": "Die ganze zweite Reihe und c1."
      }
     }
    ],
@@ -42098,8 +42054,8 @@
     ]
    },
    "explanation": {
-    "en": "...Rb2+! The rook, protected by the bishop, checks the king and attacks the bishop on b5 behind it. After Kc1 Rxb5 the most dangerous attacker is gone, and Black is a piece up. The best defence is often a double attack on the attacker.",
-    "de": "...Tb2+! Der vom Läufer gedeckte Turm gibt Schach und greift gleichzeitig den Läufer b5 an. Nach Kc1 Txb5 ist der gefährlichste Angreifer weg, und Schwarz hat eine Figur mehr. Die beste Verteidigung ist oft ein Doppelangriff auf den Angreifer."
+    "en": "...Rb2+! The rook, protected by the bishop, checks the king and attacks the bishop on b5 behind it. After Kc1 Rxb5 the most dangerous attacker is gone, and Black has bishop and knight for a rook. The best defence is often a double attack on the attacker.",
+    "de": "...Tb2+! Der vom Läufer gedeckte Turm gibt Schach und greift gleichzeitig den Läufer b5 an. Nach Kc1 Txb5 ist der gefährlichste Angreifer weg, und Schwarz hat Läufer und Springer für einen Turm. Die beste Verteidigung ist oft ein Doppelangriff auf den Angreifer."
    },
    "takeaway": {
     "en": "Under attack: look for a check that also hits an attacker.",
@@ -42172,51 +42128,7 @@
       "e4d3",
       "e1e7"
      ]
-    ],
-    "whyBest": {
-     "q": {
-      "en": "After Re1+: what is the opponent's best defence?",
-      "de": "Nach Te1+: Was ist die beste Verteidigung des Gegners?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "label": {
-        "en": "Kd5",
-        "de": "Kd5"
-       },
-       "ok": false,
-       "why": {
-        "en": "After Kd5 you win even faster.",
-        "de": "Nach Kd5 gewinnst du noch schneller."
-       }
-      },
-      {
-       "id": "b",
-       "label": {
-        "en": "Kf3",
-        "de": "Kf3"
-       },
-       "ok": false,
-       "why": {
-        "en": "After Kf3 you win even faster.",
-        "de": "Nach Kf3 gewinnst du noch schneller."
-       }
-      },
-      {
-       "id": "c",
-       "label": {
-        "en": "Kd3",
-        "de": "Kd3"
-       },
-       "ok": true,
-       "why": {
-        "en": "Yes: it is the toughest defence, and you still win by force.",
-        "de": "Ja: Das ist die zäheste Verteidigung, und du gewinnst trotzdem zwangsläufig."
-       }
-      }
-     ]
-    }
+    ]
    },
    "explanation": {
     "en": "Re1+ is a skewer: the king must leave the e-file, and Rxe7 wins the rook. In rook endings kings walk to the centre and forget what stands behind them. Before moving your own king onto a file with your rook, look for this check.",
@@ -42759,7 +42671,7 @@
     "de": "Der stärkste Zug ist kein Schach"
    },
    "task": {
-    "en": "Black to move. Checks do not finish it. Find the quiet capture that creates an unstoppable mate threat.",
+    "en": "Black to move. Checks do not finish it at once. Find the quiet capture that creates an unstoppable mate threat.",
     "de": "Schwarz am Zug. Schachs beenden es nicht sofort. Finde den ruhigen Schlagzug, der ein unabwendbares Matt droht."
    },
    "questions": [
@@ -56583,8 +56495,8 @@
     },
     {
      "q": {
-      "en": "From which squares can a black pawn chase the bishop again?",
-      "de": "Auf welchen Feldern kann ein schwarzer Bauer den Läufer wieder vertreiben?"
+      "en": "On which squares could the b-pawn take or chase the bishop next?",
+      "de": "Auf welchen Feldern könnte der b-Bauer den Läufer als Nächstes schlagen oder vertreiben?"
      },
      "a": {
       "en": "On a4 and b5.",
@@ -56667,12 +56579,12 @@
     }
    },
    "explanation": {
-    "en": "Bd5! No pawn can attack the bishop there at once, it looks at f7, and the pressure on c3 stays. After trades on d2 White is simply a knight ahead. Ba4 also saves the bishop, but ...b5 attacks it again and wins it back, and Bxd7+ gives back the extra piece. Among several safe squares choose the one where the next pawn cannot follow.",
-    "de": "Ld5! Dort kann kein Bauer den Läufer sofort angreifen, er schaut nach f7, und der Druck auf c3 bleibt. Nach dem Tausch auf d2 hat Weiss einfach einen Springer mehr. Auch La4 rettet den Läufer, aber ...b5 greift ihn wieder an und gewinnt ihn zurück, und Lxd7+ gibt die Mehrfigur zurück. Wähle unter mehreren sicheren Feldern das, wohin der nächste Bauer nicht folgen kann."
+    "en": "Bd5! The bishop looks at f7, and the pressure on c3 stays. If ...e6 attacks it, it still has a good retreat on c4. After trades on d2 White is simply a knight ahead. Ba4 also saves the bishop, but ...b5 attacks it again and wins it back, and Bxd7+ gives back the extra piece. Among several safe squares choose the one that leaves a second retreat.",
+    "de": "Ld5! Der Läufer schaut nach f7, und der Druck auf c3 bleibt. Greift ...e6 ihn an, hat er auf c4 noch ein gutes Feld. Nach dem Tausch auf d2 hat Weiss einfach einen Springer mehr. Auch La4 rettet den Läufer, aber ...b5 greift ihn wieder an und gewinnt ihn zurück, und Lxd7+ gibt die Mehrfigur zurück. Wähle unter mehreren sicheren Feldern das, von dem aus es noch einen weiteren Rückzug gibt."
    },
    "takeaway": {
-    "en": "Safe today is not enough: can it be attacked again next move?",
-    "de": "Jetzt sicher genügt nicht: Kann die Figur gleich wieder angegriffen werden?"
+    "en": "Safe now is not enough: if it is attacked again, does it still have a square?",
+    "de": "Jetzt sicher genügt nicht: Hat die Figur noch ein Feld, wenn sie wieder angegriffen wird?"
    },
    "since": 2,
    "activity": "candidates"
@@ -58179,7 +58091,7 @@
    "fen": "r4n1k/pb3pR1/4pB1p/8/8/6P1/5P1P/6K1 w - - 0 1",
    "title": {
     "en": "The windmill",
-    "de": "Die Mühle"
+    "de": "Die Zwickmühle"
    },
    "task": {
     "en": "White to move. Your rook on g7 can leave with check and come back with check, again and again. Tap every black piece or pawn that it can collect on the 7th row.",
@@ -58535,8 +58447,8 @@
     ]
    },
    "explanation": {
-    "en": "exd6! uncovers the rook. If the queen retreats, White takes on e8 or c5. Black's best is to give her for two rooks: ...Qxe1+ Rxe1 Rxe1+ Kh2. On paper that is not much for White, but the pawn on d6 runs, the knight on c5 hangs, and Qf6 threatens mate because of the bishop on h6. When you calculate a discovered attack, also look at what your other pieces do afterwards.",
-    "de": "exd6! öffnet den Turm. Zieht die Dame weg, schlägt Weiss auf e8 oder c5. Am besten gibt Schwarz sie für zwei Türme: ...Dxe1+ Txe1 Txe1+ Kh2. Auf dem Papier ist das wenig für Weiss, aber der Bauer d6 läuft, der Springer c5 hängt, und Df6 droht wegen des Läufers h6 Matt. Schau beim Abzugsangriff auch, was deine übrigen Figuren danach tun."
+    "en": "exd6! uncovers the rook. If the queen retreats, White takes on e8 or pushes d7. Black's best is to give her for two rooks: ...Qxe1+ Rxe1 Rxe1+ Kh2. On paper that is not much for White, but the pawn on d6 runs, the knight on c5 has lost its protection, and Qf6 threatens mate because of the bishop on h6. When you calculate a discovered attack, also look at what your other pieces do afterwards.",
+    "de": "exd6! öffnet den Turm. Zieht die Dame weg, schlägt Weiss auf e8 oder zieht d7. Am besten gibt Schwarz sie für zwei Türme: ...Dxe1+ Txe1 Txe1+ Kh2. Auf dem Papier ist das wenig für Weiss, aber der Bauer d6 läuft, der Springer c5 hat seine Deckung verloren, und Df6 droht wegen des Läufers h6 Matt. Schau beim Abzugsangriff auch, was deine übrigen Figuren danach tun."
    },
    "takeaway": {
     "en": "Count what you get, then look at the position that is left.",
@@ -58922,8 +58834,8 @@
     }
    ],
    "explanation": {
-    "en": "...Nxd4! The knight on e2 protects d4 and also the bishop on c1. If it takes on d4, ...Qxc1+ wins the bishop with check, and the rook on h1 falls next. If White leaves the knight alone, ...Nc2+ comes. Black's queen on c8 looked passive, but she was watching c1 all the time.",
-    "de": "...Sxd4! Der Springer e2 deckt d4 und auch den Läufer c1. Schlägt er auf d4, gewinnt ...Dxc1+ den Läufer mit Schach, und als Nächstes fällt der Turm h1. Lässt Weiss den Springer stehen, folgt ...Sc2+. Die schwarze Dame c8 sah passiv aus, aber sie hatte die ganze Zeit c1 im Blick."
+    "en": "...Nxd4! The knight on e2 protects d4 and also the bishop on c1. If it takes on d4, ...Qxc1+ wins the bishop with check, and the rook on h1 falls next. The knight also attacks the queen on b3. If she moves away, ...Nc2+ can follow. Black's queen on c8 looked passive, but she was watching c1 all the time.",
+    "de": "...Sxd4! Der Springer e2 deckt d4 und auch den Läufer c1. Schlägt er auf d4, gewinnt ...Dxc1+ den Läufer mit Schach, und als Nächstes fällt der Turm h1. Der Springer greift auch die Dame b3 an. Zieht sie weg, kann ...Sc2+ folgen. Die schwarze Dame c8 sah passiv aus, aber sie hatte die ganze Zeit c1 im Blick."
    },
    "takeaway": {
     "en": "Force an overloaded piece to do one of its jobs.",
@@ -59466,8 +59378,8 @@
    "level": 2,
    "fen": "r3r1k1/5ppp/8/1N6/8/8/1R3PPP/6K1 w - - 0 1",
    "title": {
-    "en": "A fork that loses",
-    "de": "Eine Gabel, die verliert"
+    "en": "Fork now?",
+    "de": "Jetzt gabeln?"
    },
    "task": {
     "en": "White to move. Nc7 would attack both rooks. What happens if you play it now?",
@@ -59941,6 +59853,20 @@
        "en": "Playable: you stay a pawn or two ahead. But what if the queen could not leave the g-file at all?",
        "de": "Spielbar: Du behältst einen oder zwei Bauern mehr. Aber was, wenn die Dame die g-Linie gar nicht verlassen könnte?"
       }
+     },
+     {
+      "move": "h6f4",
+      "text": {
+       "en": "This wins too, but it lets her go. What if the queen could not leave the g-file at all?",
+       "de": "Auch das gewinnt, lässt sie aber gehen. Was, wenn die Dame die g-Linie gar nicht verlassen könnte?"
+      }
+     },
+     {
+      "move": "h6e3",
+      "text": {
+       "en": "This wins too, but it lets her go. What if the queen could not leave the g-file at all?",
+       "de": "Auch das gewinnt, lässt sie aber gehen. Was, wenn die Dame die g-Linie gar nicht verlassen könnte?"
+      }
      }
     ]
    },
@@ -60339,7 +60265,7 @@
    "level": 2,
    "fen": "7r/3kb3/1rn1Rp2/2p4p/2N5/5N2/P4PPP/R5K1 w - - 3 24",
    "title": {
-    "en": "Take the piece behind the fork",
+    "en": "Make room for the fork",
     "de": "Schaff Platz für die Gabel"
    },
    "task": {
@@ -60397,8 +60323,8 @@
     }
    ],
    "explanation": {
-    "en": "Rxe7+! The attacked rook takes the bishop with check. After ...Nxe7 or ...Kxe7 the knight captures on b6: with the king on d7 it is even a check. White has two pieces for a rook, and more. If your piece is attacked, compare: retreat, or sell it as dearly as possible?",
-    "de": "Txe7+! Der angegriffene Turm schlägt mit Schach den Läufer. Nach ...Sxe7 oder ...Kxe7 schlägt der Springer auf b6: Steht der König auf d7, sogar mit Schach. Weiss hat zwei Figuren für einen Turm und noch mehr. Wenn deine Figur angegriffen ist, vergleiche: Rückzug, oder sie so teuer wie möglich verkaufen?"
+    "en": "Rxe7+! The attacked rook takes the bishop with check. After ...Nxe7 or ...Kxe7 the knight captures on b6: with the king on d7 it is even a check. White has won a bishop and a rook for one rook. If your piece is attacked, compare: retreat, or sell it as dearly as possible?",
+    "de": "Txe7+! Der angegriffene Turm schlägt mit Schach den Läufer. Nach ...Sxe7 oder ...Kxe7 schlägt der Springer auf b6: Steht der König auf d7, sogar mit Schach. Weiss hat Läufer und Turm für einen Turm gewonnen. Wenn deine Figur angegriffen ist, vergleiche: Rückzug, oder sie so teuer wie möglich verkaufen?"
    },
    "takeaway": {
     "en": "Attacked piece: sell it for the highest price.",
@@ -60538,8 +60464,8 @@
     ]
    },
    "explanation": {
-    "en": "Rxd6! removes the bishop, and the rook is protected by the knight. If ...Rxd6 Nxd6, White has two pieces for a rook; if ...axb5, the rook takes on d8 with check. Moving the rook away would lose the knight. When two of your pieces hang, a capture with one of them often protects the other.",
-    "de": "Txd6! beseitigt den Läufer, und der Springer deckt den Turm. Nach ...Txd6 Sxd6 hat Weiss zwei Figuren für einen Turm; nach ...axb5 schlägt der Turm mit Schach auf d8. Zieht der Turm nur weg, geht der Springer verloren. Hängen zwei deiner Figuren, deckt ein Schlagzug mit der einen oft die andere."
+    "en": "Rxd6! removes the bishop, and the rook is protected by the knight. If ...Rxd6 Nxd6, White has won a bishop; if ...axb5, the rook takes on d8 with check. Moving the rook away would lose the knight. When two of your pieces hang, a capture with one of them often protects the other.",
+    "de": "Txd6! beseitigt den Läufer, und der Springer deckt den Turm. Nach ...Txd6 Sxd6 hat Weiss einen Läufer gewonnen; nach ...axb5 schlägt der Turm mit Schach auf d8. Zieht der Turm nur weg, geht der Springer verloren. Hängen zwei deiner Figuren, deckt ein Schlagzug mit der einen oft die andere."
    },
    "takeaway": {
     "en": "Two pieces hanging: look for a capture that connects them.",
@@ -60832,8 +60758,8 @@
     "e5f7"
    ],
    "opening": {
-    "en": "Blackburne Gambit",
-    "de": "Blackburne-Gambit"
+    "en": "Blackburne Shilling Gambit",
+    "de": "Blackburne-Shilling-Gambit"
    },
    "title": {
     "en": "Greed is punished",
@@ -61044,8 +60970,8 @@
     "de": "Drei Motive hintereinander"
    },
    "task": {
-    "en": "Black to move. Look for the loose bishop on c1 and for a fork at the end. (3 moves)",
-    "de": "Schwarz am Zug. Achte auf den ungedeckten Läufer c1 und auf eine Gabel am Schluss. (3 Züge)"
+    "en": "Black to move. Look at the bishop on c1, which only the queen protects, and look for a fork at the end. (3 moves)",
+    "de": "Schwarz am Zug. Achte auf den Läufer c1, den nur die Dame deckt, und auf eine Gabel am Schluss. (3 Züge)"
    },
    "questions": [
     {
@@ -61220,8 +61146,8 @@
     "de": "Schachs, die einsammeln"
    },
    "task": {
-    "en": "White to move. You are behind in material, and your king is not safe. Use the pinned black queen to collect with check. (3 moves)",
-    "de": "Weiss am Zug. Du hast weniger Material, und dein König steht nicht sicher. Nutze die gefesselte schwarze Dame und sammle mit Schach ein. (3 Züge)"
+    "en": "White to move. You are behind in material, and your king is not safe. Force the black queen into a pin and collect with check. (3 moves)",
+    "de": "Weiss am Zug. Du hast weniger Material, und dein König steht nicht sicher. Zwing die schwarze Dame in eine Fesselung und sammle mit Schach ein. (3 Züge)"
    },
    "questions": [
     {
@@ -61236,12 +61162,12 @@
     },
     {
      "q": {
-      "en": "What is loose in Black's camp?",
-      "de": "Was hängt im schwarzen Lager?"
+      "en": "What is badly protected in Black's camp?",
+      "de": "Was ist im schwarzen Lager schlecht gedeckt?"
      },
      "a": {
-      "en": "The pawn on f6 and the knight on d4.",
-      "de": "Der Bauer f6 und der Springer d4."
+      "en": "The knight on d4 is loose, and only the queen protects the pawn on f6.",
+      "de": "Der Springer d4 ist ungedeckt, und den Bauern f6 deckt nur die Dame."
      }
     },
     {
@@ -61540,6 +61466,13 @@
      },
      {
       "move": "c3b4",
+      "text": {
+       "en": "This wins too: the queen is safe and Black stays a piece ahead. Can you find something that ends the game at once?",
+       "de": "Auch das gewinnt: Die Dame ist sicher, und Schwarz behält eine Mehrfigur. Findest du etwas, das die Partie sofort beendet?"
+      }
+     },
+     {
+      "move": "c3e3",
       "text": {
        "en": "This wins too: the queen is safe and Black stays a piece ahead. Can you find something that ends the game at once?",
        "de": "Auch das gewinnt: Die Dame ist sicher, und Schwarz behält eine Mehrfigur. Findest du etwas, das die Partie sofort beendet?"

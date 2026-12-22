@@ -34,6 +34,9 @@ def apply(puzzles):
         p = by[pid]
         for k in drop: p.pop(k, None)
         p.update(d)
+        # template question of the generator ("After ... you win even faster"): removed from revised exercises
+        why = p["answer"].get("whyBest")
+        if why and any("win even faster" in o.get("why", {}).get("en", "") for o in why["options"]): del p["answer"]["whyBest"]
         if level and level != p["level"]:
             p["was"] = dict(p.get("was", {}), **{"1": p["level"]})
             p["level"] = level
@@ -45,8 +48,8 @@ R("colle-sacrifice-works",
   answer=dict(MOVE("d3h7"), goodMoves=good(
       ("d1e2", "Solid: the queen comes closer. But the h7 pawn has lost its best defender right now. Is there something more forcing?",
        "Solide: Die Dame kommt näher. Aber der Bauer h7 hat gerade seinen besten Verteidiger verloren. Gibt es etwas Zwingenderes?"),
-      ("d2b3", "Useful: the knight hits the bishop on c5. But Black gets time to bring a defender back. What does h7 look like now?",
-       "Nützlich: Der Springer greift den Läufer c5 an. Aber Schwarz bekommt Zeit, einen Verteidiger zurückzuholen. Wie steht es jetzt um h7?")),
+      ("d2b3", "The knight hits the bishop on c5, but ...Ncxe5 takes a pawn. What does h7 look like now?",
+       "Der Springer greift den Läufer c5 an, aber ...Scxe5 schlägt einen Bauern. Wie steht es jetzt um h7?")),
       whyBest=WHY("Why does the sacrifice work here?", "Warum funktioniert das Opfer hier?",
           ("g5", "Nothing black covers g5, so Ng5+ comes with check, and the rook on e1 protects e5.", "Keine schwarze Figur deckt g5, also kommt Sg5+ mit Schach, und der Turm e1 deckt e5.", True),
           ("mate", "It is mate at once.", "Es ist sofort matt.", False, "No: Black can decline with ...Kh8. White then keeps an extra pawn and the attack.", "Nein: Schwarz kann mit ...Kh8 ablehnen. Weiss behält dann einen Mehrbauern und den Angriff."),
@@ -132,8 +135,8 @@ R("lp-opp-766754", ("The pawn that holds everything", "Der Bauer, der alles häl
   [("How many white pieces attack the pawn on d4?", "Wie viele weisse Figuren greifen den Bauern d4 an?", "Three: queen, rook and knight.", "Drei: Dame, Turm und Springer."),
    ("Start with the cheapest attacker. What would the knight attack from d4?", "Beginne mit dem billigsten Angreifer. Was würde der Springer von d4 aus angreifen?", "The pawns on c6 and f5.", "Die Bauern c6 und f5.")],
   [("Compare what White gives and gets with each capture.", "Vergleiche bei jedem Schlagzug, was Weiss gibt und bekommt.", "d4")],
-  ("Nxd4 is the threat: White captures with the cheapest piece, and from d4 the knight hits c6 and f5. Taking with the rook costs the exchange after ...Bxd4. Black's best answer is ...Qb5: a queen trade takes the sting out of the attack. When several pieces can capture, the cheapest one shows the real threat.",
-   "Sxd4 ist die Drohung: Weiss schlägt mit der billigsten Figur, und von d4 aus trifft der Springer c6 und f5. Schlägt der Turm, kostet das nach ...Lxd4 die Qualität. Am besten antwortet Schwarz mit ...Db5: Ein Damentausch nimmt dem Angriff die Kraft. Wenn mehrere Figuren schlagen können, zeigt die billigste die echte Drohung."),
+  ("Nxd4 is the threat: White captures with the cheapest piece, and from d4 the knight hits c6 and f5. Taking with the rook costs the exchange after ...Bxd4. Qxf5 is a second threat to keep in mind. Black's best answer is ...Qb5: a queen trade takes the sting out of the attack. When several pieces can capture, the cheapest one shows the real threat.",
+   "Sxd4 ist die Drohung: Weiss schlägt mit der billigsten Figur, und von d4 aus trifft der Springer c6 und f5. Schlägt der Turm, kostet das nach ...Lxd4 die Qualität. Dxf5 ist eine zweite Drohung, die du im Blick behalten musst. Am besten antwortet Schwarz mit ...Db5: Ein Damentausch nimmt dem Angriff die Kraft. Wenn mehrere Figuren schlagen können, zeigt die billigste die echte Drohung."),
   ("Ask first what the cheapest attacker can take.", "Frag zuerst, was der billigste Angreifer schlagen kann."),
   answer=CHOICE(OPT("a", "Nxd4", "Sxd4", True, "Yes: a pawn is won, and the knight stands beautifully.", "Ja: Ein Bauer ist gewonnen, und der Springer steht wunderbar."),
                 OPT("b", "Rxd4", "Txd4", False, "...Bxd4 takes back: a rook for bishop and pawn.", "...Lxd4 schlägt zurück: ein Turm für Läufer und Bauer."),
@@ -158,15 +161,15 @@ R("lp-opp-a89684", ("A bishop on a busy square", "Ein Läufer auf einem heissen 
   answer=dict(MOVE("e4d3"), goodMoves=good(("e4b7", "Playable: the bishop is safe and takes a pawn. But which retreat also attacks the rook?", "Spielbar: Der Läufer ist sicher und schlägt einen Bauern. Aber welcher Rückzug greift auch den Turm an?"))), drop=("activity",))
 R("lp-opp-867429", ("One move from disaster", "Ein Zug vor der Katastrophe"),
   ("Black to move. Your b-pawn wants to run. But first: what does White threaten?", "Schwarz am Zug. Dein b-Bauer will laufen. Aber zuerst: Was droht Weiss?"),
-  [("Which squares does your king still have?", "Welche Felder hat dein König noch?", "Only g8 and, without the rook, e8.", "Nur g8 und, ohne den Turm, e8."),
-   ("Which rook move prepares a check on the back rank that cannot be answered?", "Welcher Turmzug bereitet ein Schach auf der Grundreihe vor, das man nicht abwehren kann?", "The one along the 7th rank to the h-file.", "Der auf der 7. Reihe zur h-Linie.")],
+  [("Which squares does your king still have?", "Welche Felder hat dein König noch?", "None at the moment.", "Im Moment keines."),
+   ("Which rook move prepares a check on the back rank?", "Welcher Turmzug bereitet ein Schach auf der Grundreihe vor?", "The one along the 7th rank to the h-file.", "Der auf der 7. Reihe zur h-Linie.")],
   [("The pawn on f6 and the bishop on g6 take squares from your king.", "Der Bauer f6 und der Läufer g6 nehmen deinem König Felder.", "f8 h8")],
-  ("Rh7 threatens Rh8 mate: the bishop on g6 and the pawn on f6 close every way out. That is why the natural ...b2 is too slow, and Black must play ...e5 to give the king air. In a race, first check whether your opponent needs fewer moves than you.",
-   "Th7 droht Th8 matt: Der Läufer g6 und der Bauer f6 versperren jeden Ausweg. Darum ist das natürliche ...b2 zu langsam, und Schwarz muss mit ...e5 dem König Luft machen. Prüfe im Wettlauf zuerst, ob dein Gegner weniger Züge braucht als du."),
+  ("Rh7 threatens Rh8 mate, and after ...Kg8 White continues f7+ Kf8 Rh8+. ...e5 opens the 6th row for the rook on d6 and gives counterplay. The natural ...b2 is weaker because of Rf7+ Kg8 Ra7. In a race, first check whether your opponent needs fewer moves than you.",
+   "Th7 droht Th8 matt, und nach ...Kg8 geht Weiss mit f7+ Kf8 Th8+ weiter. ...e5 öffnet dem Turm d6 die 6. Reihe und gibt Gegenspiel. Das natürliche ...b2 ist schwächer wegen Tf7+ Kg8 Ta7. Prüfe im Wettlauf zuerst, ob dein Gegner weniger Züge braucht als du."),
   ("Before you race, count your opponent's moves to mate.", "Bevor du losläufst: Zähle die Züge bis zum Matt deines Gegners."),
   answer=CHOICE(OPT("a", "Rb7", "Tb7", False, "It attacks the pawn, but the king gets time to breathe.", "Das greift den Bauern an, aber der König bekommt Zeit zum Atmen."),
                 OPT("b", "f3", "f3", False, "It guards e4, but threatens nothing yet.", "Das deckt e4, droht aber noch nichts."),
-                OPT("c", "Rh7", "Th7", True, "Yes: Rh8 mate follows.", "Ja: Es folgt Th8 matt.")))
+                OPT("c", "Rh7", "Th7", True, "Yes: it threatens Rh8 mate.", "Ja: Es droht Th8 matt.")))
 
 # ---------------- Active defence ----------------
 R("lp-tac-071ee2", ("First the simple question", "Zuerst die einfache Frage"),
@@ -176,7 +179,7 @@ R("lp-tac-071ee2", ("First the simple question", "Zuerst die einfache Frage"),
   ("...Rxb7 takes the bishop, and material is level again. Moves like ...Rb8 look active, but the bishop then takes on a6 and White's pawns run. The first defensive question is always the simplest: can I just take the piece?",
    "...Txb7 schlägt den Läufer, und das Material ist wieder ausgeglichen. Züge wie ...Tb8 sehen aktiv aus, aber dann schlägt der Läufer auf a6 und die weissen Bauern laufen. Die erste Frage in der Verteidigung ist immer die einfachste: Kann ich die Figur einfach nehmen?"),
   ("First question in defence: can I simply take it?", "Erste Frage in der Verteidigung: Kann ich einfach schlagen?"), level=1,
-  feedback=fb(f8b8=("The bishop escapes with Bxa6 and White is a piece up.", "Der Läufer entkommt mit Lxa6, und Weiss hat eine Figur mehr.")))
+  feedback=fb(f8b8=("The bishop escapes with Bxa6, and White is four pawns up.", "Der Läufer entkommt mit Lxa6, und Weiss hat vier Bauern mehr.")))
 R("lp-tac-a9ac12", ("Which piece takes?", "Womit schlagen?"),
   ("Black to move. Both the queen on d6 and the bishop on e5 can be taken. Only one capture keeps the balance.", "Schwarz am Zug. Die Dame d6 und der Läufer e5 können beide geschlagen werden. Nur ein Schlagzug hält das Gleichgewicht."),
   [("What happens after ...Bxe5? Who takes back?", "Was passiert nach ...Lxe5? Wer schlägt zurück?", "The white queen takes back and stays on the board.", "Die weisse Dame schlägt zurück und bleibt auf dem Brett."),
@@ -209,13 +212,13 @@ R("lp-tac-835184", ("The knight next to your king", "Der Springer neben deinem K
   ("...bxc6 takes the knight and closes the c-file at the same time. A king move only helps White: the knight leaves with a double purpose and Black stays a piece down. A pawn that takes near the king often closes the dangerous line too.",
    "...bxc6 schlägt den Springer und schliesst gleichzeitig die c-Linie. Ein Königszug hilft nur Weiss: Der Springer zieht mit Gewinn weg, und Schwarz bleibt eine Figur im Nachteil. Ein Bauer, der beim König schlägt, schliesst oft auch die gefährliche Linie."),
   ("Take the attacker and close the line.", "Schlag den Angreifer und schliess die Linie."), level=1)
-R("lp-tac-ea55fc", ("A fork is coming", "Eine Gabel kommt"),
+R("lp-tac-ea55fc", ("The strong knight", "Der starke Springer"),
   ("White to move. The knight on e4 protects Black's whole centre. Find the capture that takes the strength out of the position.", "Weiss am Zug. Der Springer e4 stützt das ganze schwarze Zentrum. Finde den Schlagzug, der der Stellung die Kraft nimmt."),
   [("What would Black play if you did nothing?", "Was würde Schwarz spielen, wenn du nichts tust?", "...f5, and the knight stays on e4 for good.", "...f5, und der Springer bleibt für immer auf e4."),
    ("Your bishop on d3 has two tasks. Which one matters now?", "Dein Läufer d3 hat zwei Aufgaben. Welche zählt jetzt?", "Removing the knight.", "Den Springer zu beseitigen.")],
   [("Take before Black supports the knight.", "Schlag, bevor Schwarz den Springer stützt.", "d3 e4")],
   ("Bxe4 removes Black's best piece before ...f5 protects it. The rook on e8 can take back, but the king on d7 stands in the middle, and Qa4+ or a rook on the d-file comes with tempo. Clever sacrifices like c5 are not needed: the direct capture is the strongest defence.",
-   "Lxe4 beseitigt die beste schwarze Figur, bevor ...f5 sie deckt. Der König d7 steht in der Mitte, und Da4+ oder ein Turm auf der d-Linie kommt mit Tempo. Schlaue Opfer wie c5 braucht es nicht: Der direkte Schlagzug ist die stärkste Verteidigung."),
+   "Lxe4 beseitigt die beste schwarze Figur, bevor ...f5 sie deckt. Der Turm e8 kann zurückschlagen, aber der König d7 steht in der Mitte, und Da4+ oder ein Turm auf der d-Linie kommt mit Tempo. Schlaue Opfer wie c5 braucht es nicht: Der direkte Schlagzug ist die stärkste Verteidigung."),
   ("Trade the opponent's best piece before it gets support.", "Tausche die beste Figur des Gegners, bevor sie gestützt wird."), level=2)
 R("lp-tac-dc4e1a", ("Captures everywhere", "Überall Schlagzüge"),
   ("White to move. Rooks and bishops attack each other. Work out which capture must come first.", "Weiss am Zug. Türme und Läufer greifen sich gegenseitig an. Finde heraus, welcher Schlagzug zuerst kommen muss."),
@@ -263,7 +266,7 @@ R("lp-tac-0e3016", ("Two bishops, two diagonals", "Zwei Läufer, zwei Diagonalen
   prompts=P1("Now the king stands on a light square. Which bishop is responsible?", "Jetzt steht der König auf einem hellen Feld. Welcher Läufer ist zuständig?"))
 R("lp-tac-99d74e", ("Queen and bishop at the door", "Dame und Läufer vor der Tür"),
   ("Black to move. White's queen attacks your bishop on f5. Mate in 2.", "Schwarz am Zug. Die weisse Dame greift deinen Läufer f5 an. Matt in 2."),
-  [("Where can the white king go now?", "Wohin kann der weisse König jetzt gehen?", "Only to e2.", "Nur nach e2."), ("Which move gives check and protects the square next to the king?", "Welcher Zug gibt Schach und deckt ein Feld neben dem König?", "The bishop capture on h3 covers g2.", "Das Läuferschlagen auf h3 deckt g2.")],
+  [("Where can the white king go now?", "Wohin kann der weisse König jetzt gehen?", "Nowhere: the queen on h2 covers g1 and the second row as far as e2.", "Nirgendwohin: Die Dame h2 deckt g1 und die zweite Reihe bis e2."), ("Which move gives check and protects the square next to the king?", "Welcher Zug gibt Schach und deckt ein Feld neben dem König?", "The bishop capture on h3 covers g2.", "Das Läuferschlagen auf h3 deckt g2.")],
   [("The attacked bishop can move with check.", "Der angegriffene Läufer kann mit Schach ziehen.", "h3 g2")],
   ("...Bxh3+ Bg2 Qxg2#. The attacked bishop leaves with check and supports the queen on g2. White can only block, and the queen, protected by the bishop, gives mate next to the king. Queen plus a supporter right beside the king: that is the most common mate of all.",
    "...Lxh3+ Lg2 Dxg2#. Der angegriffene Läufer zieht mit Schach weg und stützt die Dame auf g2. Weiss kann nur dazwischenziehen, und die gedeckte Dame setzt neben dem König matt. Dame mit Unterstützung direkt beim König: Das ist das häufigste Matt überhaupt."),
@@ -311,7 +314,7 @@ R("lp-tac-57bd23", ("Bishop and rook share the work", "Läufer und Turm teilen s
   prompts=P1("The king has one square less. Which protected square is next to it?", "Der König hat ein Feld weniger. Welches gedeckte Feld liegt neben ihm?"))
 R("lp-tac-af2a2d", ("Bring the last rook", "Hol den letzten Turm"),
   ("Black to move. White's king sits between your pieces. Mate in 2.", "Schwarz am Zug. Der weisse König steht zwischen deinen Figuren. Matt in 2."),
-  [("Which of your pieces is not attacking yet?", "Welche deiner Figuren greift noch nicht an?", "The rook on a8.", "Der Turm a8."), ("Which squares do the bishops on e5 and f4 cover?", "Welche Felder decken die Läufer e5 und f4?", "d2, c1 and, after a capture, the diagonal c3-e1.", "d2, c1 und nach einem Schlagzug die Diagonale c3-e1.")],
+  [("Which of your pieces is not attacking yet?", "Welche deiner Figuren greift noch nicht an?", "The rook on a8.", "Der Turm a8."), ("Which squares does the rook on c2 take from the king?", "Welche Felder nimmt der Turm c2 dem König?", "The whole second row and c1.", "Die ganze zweite Reihe und c1.")],
   [("Check on the open d-file first.", "Gib zuerst auf der offenen d-Linie Schach.", "d8 c3")],
   ("...Rd8+ Ke1 Bxc3#. The unused rook joins with check and takes the d-file; the bishop then checks along c3-e1, and the rook on c2 covers the second row. Before you look for brilliant moves, ask which piece is not playing yet.",
    "...Td8+ Ke1 Lxc3#. Der unbenutzte Turm kommt mit Schach und nimmt die d-Linie; dann gibt der Läufer auf der Diagonale c3-e1 Schach, und der Turm c2 deckt die zweite Reihe. Bevor du nach glänzenden Zügen suchst, frag dich, welche Figur noch nicht mitspielt."),
@@ -350,7 +353,7 @@ R("lp-tac-543e2b", ("Queen and knight hunt the king", "Dame und Springer jagen d
   ("Choose the capture that keeps the king in the box.", "Wähle den Schlagzug, der den König eingesperrt lässt."), level=3,
   prompts=[T("The king stepped to g1. How does the knight join in?", "Der König ging nach g1. Wie kommt der Springer dazu?"), T("The knight covers h2. Finish!", "Der Springer deckt h2. Setz matt!")])
 R("lp-tac-700acf", ("The strongest move is not a check", "Der stärkste Zug ist kein Schach"),
-  ("Black to move. Checks do not finish it. Find the quiet capture that creates an unstoppable mate threat.", "Schwarz am Zug. Schachs beenden es nicht sofort. Finde den ruhigen Schlagzug, der ein unabwendbares Matt droht."),
+  ("Black to move. Checks do not finish it at once. Find the quiet capture that creates an unstoppable mate threat.", "Schwarz am Zug. Schachs beenden es nicht sofort. Finde den ruhigen Schlagzug, der ein unabwendbares Matt droht."),
   [("Which pawn protects White's king from your queen on the diagonal to h3?", "Welcher Bauer schützt den weissen König auf der Diagonale nach h3 vor deiner Dame?", "The pawn on g2: it protects h3.", "Der Bauer g2: Er deckt h3."), ("If the king takes on g2, which check follows?", "Wenn der König auf g2 schlägt: Welches Schach folgt?", "...Qe2+ and mate on g2.", "...De2+ und Matt auf g2.")],
   [("Take the pawn that protects h3.", "Schlag den Bauern, der h3 deckt.", "g2 h3")],
   ("...Rxg2! threatens ...Qxh3#. If Kxg2, then ...Qe2+ and ...Qg2# with the help of the knight on f4. White has no check of his own, so one quiet move is enough. When the opponent cannot give check, a threat is as strong as a check.",
@@ -385,7 +388,7 @@ R("lp-tac-e5950d", ("Run away with a check", "Flucht mit Schach"),
   ("Attacked by something loose? Take it, best with check.", "Von etwas Ungedecktem angegriffen? Schlag es, am besten mit Schach."))
 R("lp-tac-9db057", ("The queen answers a knight", "Die Dame antwortet dem Springer"),
   ("Black to move. The knight on d7 attacks your queen. Save her and win something. (2 moves)", "Schwarz am Zug. Der Springer d7 greift deine Dame an. Rette sie und gewinne etwas. (2 Züge)"),
-  [("Which white pawn is unprotected?", "Welcher weisse Bauer ist ungedeckt?", "The pawn on d4.", "Der Bauer d4."), ("Which two pieces does the queen attack from d4?", "Welche zwei Figuren greift die Dame von d4 aus an?", "The king on g1 and the rook on a1.", "Den König g1 und den Turm a1.")],
+  [("Which unprotected pawn can your queen take with check?", "Welchen ungedeckten Bauern kann deine Dame mit Schach schlagen?", "The pawn on d4.", "Der Bauer d4."), ("Which two pieces does the queen attack from d4?", "Welche zwei Figuren greift die Dame von d4 aus an?", "The king on g1 and the rook on a1.", "Den König g1 und den Turm a1.")],
   [("Find the square on both diagonals: to g1 and to a1.", "Finde das Feld auf beiden Diagonalen: nach g1 und nach a1.", "d4 g1 a1")],
   ("...Qxd4+! escapes from the knight and forks king and rook along two diagonals. After Kf1 Qxa1+ Black has won a rook. Two problems for you, two for White, but yours are solved with check.",
    "...Dxd4+! entkommt dem Springer und gabelt König und Turm auf zwei Diagonalen. Nach Kf1 Dxa1+ hat Schwarz einen Turm gewonnen. Zwei Probleme für dich, zwei für Weiss, aber deine werden mit Schach gelöst."),
@@ -411,8 +414,8 @@ R("lp-tac-6ef2af", ("Mate is threatened, but it is your move", "Es droht Matt, a
   ("Black to move. White's rooks and bishop are closing in on your king. Find the check that ends the danger. (2 moves)", "Schwarz am Zug. Die weissen Türme und der Läufer umzingeln deinen König. Finde das Schach, das die Gefahr beendet. (2 Züge)"),
   [("What does White threaten?", "Was droht Weiss?", "Rb8+ and mate.", "Tb8+ und Matt."), ("Which two white pieces stand on the b-file?", "Welche zwei weissen Figuren stehen auf der b-Linie?", "The king on b1 and the bishop on b5.", "Der König b1 und der Läufer b5.")],
   [("The bishop on c3 protects a square on the b-file.", "Der Läufer c3 deckt ein Feld auf der b-Linie.", "b2 b5")],
-  ("...Rb2+! The rook, protected by the bishop, checks the king and attacks the bishop on b5 behind it. After Kc1 Rxb5 the most dangerous attacker is gone, and Black is a piece up. The best defence is often a double attack on the attacker.",
-   "...Tb2+! Der vom Läufer gedeckte Turm gibt Schach und greift gleichzeitig den Läufer b5 an. Nach Kc1 Txb5 ist der gefährlichste Angreifer weg, und Schwarz hat eine Figur mehr. Die beste Verteidigung ist oft ein Doppelangriff auf den Angreifer."),
+  ("...Rb2+! The rook, protected by the bishop, checks the king and attacks the bishop on b5 behind it. After Kc1 Rxb5 the most dangerous attacker is gone, and Black has bishop and knight for a rook. The best defence is often a double attack on the attacker.",
+   "...Tb2+! Der vom Läufer gedeckte Turm gibt Schach und greift gleichzeitig den Läufer b5 an. Nach Kc1 Txb5 ist der gefährlichste Angreifer weg, und Schwarz hat Läufer und Springer für einen Turm. Die beste Verteidigung ist oft ein Doppelangriff auf den Angreifer."),
   ("Under attack: look for a check that also hits an attacker.", "Unter Angriff: Such ein Schach, das auch einen Angreifer trifft."), level=3,
   prompts=P1("The king stepped aside. Which attacker can you take?", "Der König ist ausgewichen. Welchen Angreifer kannst du schlagen?"))
 R("lp-tac-4e160e", ("Two pieces attacked: in which order?", "Zwei Figuren angegriffen: in welcher Reihenfolge?"),

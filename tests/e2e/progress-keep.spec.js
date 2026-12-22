@@ -110,6 +110,26 @@ test("two devices joined: a unit finished half here and half there counts as com
   }
 });
 
+test("a second device still runs the page from before: what it joins or adds is looked at again", async ({ page }) => {
+  const unit = OLD.puzzles.filter(p => p.track === "tactics" && p.topic === "safety" && !p.checkpoint && !p.final).map(p => p.id);
+  const pick = ids => Object.fromEntries(ids.map(id => [id, 1]));
+  await open(page, NOW, { done: pick(unit.slice(1)), stats: {}, checks: {}, _t: 9 });
+  const st = await page.evaluate(() => JSON.parse(localStorage.getItem("qgz-pz-path")));
+  expect((await states(page))["tactics/safety/all"]).toBe("progress");
+  // the old page copies the newer record whole (with "cat") and adds results without knowing the marks
+  const old = JSON.parse(JSON.stringify(st));
+  old.done[unit[0]] = 1; old.stats[unit[0]] = { tries: 1, sum: 1, f: 1, v: 1 }; old._t = 99;
+  for (const back of [old, await page.evaluate(([x, y]) => window.QGZSync.merge({ "qgz-pz-path": x }, { "qgz-pz-path": y })["qgz-pz-path"], [st, old])]) {
+    await open(page, NOW, back);
+    const s = await states(page);
+    expect(s["tactics/safety/all"]).toBe("completed");
+    expect(s["tactics/mate/all"]).not.toBe("locked");
+  }
+  // a checkpoint result that only the other device has counts as something new, too
+  const m = await page.evaluate(([x, y]) => window.QGZSync.merge({ "qgz-pz-path": x }, { "qgz-pz-path": y })["qgz-pz-path"], [st, { done: {}, stats: {}, checks: { "tactics/safety": { at: 1 } } }]);
+  expect(m.cat).toBe(0);
+});
+
 test("every new exercise and every changed level is marked for keepProgress", async () => {
   expect(NOW.puzzles.filter(p => p.since > NOW.catalogue)).toEqual([]);
   expect(NOW.puzzles.filter(p => p.checkpoint || p.final).filter(p => p.since || p.was).length).toBe(0);
