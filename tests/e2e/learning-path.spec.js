@@ -52,7 +52,7 @@ for (const lang of ["en", "de"]) {
 
 test("Extra Hard: level 4 exercises show four stars and their own level", async ({ page }) => {
   await page.goto(BASE + PAGES.en + "?mode=path");
-  await page.locator("[data-level]").selectOption("l4");
+  await page.locator('[data-lv="l4"]').click();
   await expect(page.locator(".pzl-unit").first()).toBeVisible();
   await page.locator(".pzl-unit.is-current .pzl-label").click();
   await page.locator(".pzl-drop [data-start]").click();
@@ -97,12 +97,14 @@ test("Review & Practice: weak exercises and new positions on the same topic", as
   const weak = DATA.puzzles.find(p => p.track === "tactics" && p.topic === "fork" && !p.checkpoint);
   const now = Date.now();
   await page.goto(BASE + PAGES.en);
-  await setPath(page, { done: {}, stats: { [weak.id]: { tries: 1, alone: 0, help: 0, shown: 1, box: 0, sum: 0, v: 0, last: now, due: now } } });
+  await setPath(page, { done: {}, track: "principles", stats: { [weak.id]: { tries: 1, alone: 0, help: 0, shown: 1, box: 0, sum: 0, v: 0, last: now, due: now } } });
   await page.goto(BASE + PAGES.en + "?mode=path");
   const btn = page.locator("[data-review]");
+  await expect(btn).toBeDisabled();                     // Review & Practice works on the chosen path: nothing in Principles
+  await page.locator(".pzl-track").nth(2).click();       // Tactics
   await expect(btn).toBeEnabled();
-  await expect(btn).toContainText("recommended");
-  await expect(btn).toContainText("Forks");
+  await expect(btn).toHaveText("Review & Practice");
+  await expect(btn).toHaveAttribute("title", /recommended/);
   await btn.click();
   await expect(page.locator(".pzx-bar .pzl-tomap")).toBeVisible();
   await expect(page.locator(".pz-panel .pz-title")).toHaveText(weak.title.en);
