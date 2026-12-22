@@ -15,7 +15,11 @@
 
    Progress (qgz-pz-path in this browser): exercises solved (by id, so the
    same in EN and DE and for every level), level, path, unit and the last
-   exercise reached. A unit opens when the unit before it is complete. */
+   exercise reached. A unit opens when the unit before it is complete.
+
+   When the catalogue grows (data/puzzles.json "catalogue", exercises with
+   "since", changed levels in "was"), nothing already reached is lost:
+   see keepProgress(). */
 (function (root) {
   "use strict";
   var KEY = "qgz-pz-path";
@@ -118,6 +122,11 @@
 
   /* Level of an exercise in the Learning Path (see the comment at the top) */
   function pathLevel(p) { return "l" + Math.min(Math.max(p.level || 1, 1), 4); }
+  /* Level an exercise had in an earlier catalogue: "was": {"1": 3} = level 3 up to catalogue 1 */
+  function levelAt(p, cat) {
+    var w = p.was || {}, k = Object.keys(w).map(Number).sort(function (a, b) { return a - b; }).filter(function (c) { return cat <= c; })[0];
+    return k ? w[k] : p.level;
+  }
 
   /* Skill of an exercise: its own "skill" field, else from path and topic */
   var TOPIC_SKILL = {
@@ -173,6 +182,7 @@
     this.col = col;
     this.byId = {};
     col.puzzles.forEach(function (p, i) { p._i = i; p._lv = pathLevel(p); self.byId[p.id] = p; });
+    this.keepProgress();
     var tracks = col.tracks.map(function (t) { return t.id; });
     if (tracks.indexOf(this.st.track) < 0) this.st.track = tracks[0];
     // a link to one exercise (?p=...): open it, on "All" so that it is always in the list
@@ -199,6 +209,53 @@
     }
   };
 
+  /* ---------------- The catalogue grows: keep what was reached ----------------
+     st.cat  = catalogue this progress was last looked at with (0 or missing: look again),
+     st.from = catalogue it began with (missing: 1).
+     When the site has a newer catalogue, look at the progress once with every EARLIER one it has
+     lived through, at every level, and write down
+       ud   units that were complete (they stay complete; new exercises show as "+N new exercises"),
+       op   units and final Review & Practice units that were open (they stay open),
+       lv   in each result, the level the exercise had when it was solved (skills do not drop when
+            an exercise gets another level).
+     When two devices are joined (sync.js) and each has solved something the other has not,
+     st.cat is 0 and the joined progress is looked at in the same way. */
+  Path.prototype.keepProgress = function () {
+    var st = this.st, now = this.col.catalogue || 1, self = this;
+    if ((st.cat || 0) >= now) return;
+    if (!(st.last || Object.keys(st.done).length || Object.keys(st.stats).length)) {   // a new player
+      st.cat = st.from = now;
+      return;
+    }
+    Object.keys(st.stats).forEach(function (id) { var p = self.byId[id], r = st.stats[id]; if (p && !r.lv) r.lv = levelAt(p, 1); });
+    for (var c = st.from || 1; c < now; c++) this.keepFrom(c);
+    st.cat = now;
+    this.save();
+  };
+  Path.prototype.keepFrom = function (old) {
+    var self = this, st = this.st, ud = st.ud = st.ud || {}, op = st.op = st.op || {}, at = Date.now();
+    this.col.tracks.forEach(function (tr) {
+      LEVELS.forEach(function (lv) {
+        var prev = true, all = true, n = 0;
+        tr.topics.forEach(function (tp) {
+          var was = self.col.puzzles.filter(function (p) { return p.track === tr.id && p.topic === tp.id && !p.final && (p.since || 1) <= old; });
+          var inLv = function (p) { return lv === "all" || "l" + levelAt(p, old) === lv; };
+          var list = was.filter(function (p) { return !p.checkpoint && inLv(p); });
+          if (!list.length) return;
+          n++;
+          var k = tr.id + "/" + tp.id + "/" + lv, solved = list.filter(function (p) { return st.done[p.id]; }).length;
+          if (solved === list.length && !ud[k]) ud[k] = at;
+          if (prev || solved || ud[k]) op[k] = 1;
+          prev = !!ud[k];
+          var checks = was.filter(function (p) { return p.checkpoint; }), own = checks.filter(inLv);
+          checks = (own.length ? own : checks).slice(0, 3);
+          if (!prev || (checks.length && !st.checks[tr.id + "/" + tp.id] && !checks.every(function (p) { return st.done[p.id]; }))) all = false;
+        });
+        if (n && all) op[tr.id + "/final/" + lv] = 1;
+      });
+    });
+  };
+
   /* ---------------- Data helpers ---------------- */
   Path.prototype.inLevel = function (p, lv) { lv = lv || this.st.level; return lv === "all" || p._lv === lv; };
   Path.prototype.track = function (id) { return this.col.tracks.filter(function (t) { return t.id === id; })[0]; };
@@ -212,7 +269,7 @@
       if (!list.length) return;
       out.push({ id: tp.id, title: tp.title, list: list, check: (lvChecks.length ? lvChecks : checks).slice(0, 3) });
     });
-    var prevDone = true, ud = this.st.ud = this.st.ud || {}, lvk = lv || this.st.level, rec = false;
+    var prevDone = true, ud = this.st.ud = this.st.ud || {}, op = this.st.op || {}, lvk = lv || this.st.level, rec = false;
     out.forEach(function (u, i) {
       u.n = i + 1;
       u.solved = u.list.filter(function (p) { return self.st.done[p.id]; }).length;
@@ -221,7 +278,7 @@
       if (u.solved === u.list.length && !ud[k]) { ud[k] = Date.now(); rec = true; }
       u.complete = u.solved === u.list.length || !!ud[k];
       u.newN = u.complete ? u.list.length - u.solved : 0;
-      u.open = prevDone || u.solved > 0 || (self.st.unit === u.id && self.st.track === trackId);
+      u.open = prevDone || u.solved > 0 || !!op[k] || (self.st.unit === u.id && self.st.track === trackId);
       u.state = u.complete ? "completed" : !u.open ? "locked" : u.solved > 0 ? "progress" : "available";
       u.checkDone = u.check.length && (u.check.every(function (p) { return self.st.done[p.id]; }) || !!self.st.checks[trackId + "/" + u.id]);
       prevDone = u.complete;
@@ -246,6 +303,7 @@
   Path.prototype.finalDone = function (trackId) { var f = (this.st.finals || {})[this.finalKey(trackId)]; return !!(f && f.at); };
   Path.prototype.finalOpen = function (trackId, units) {
     units = units || this.units(trackId);
+    if ((this.st.op || {})[trackId + "/final/" + this.st.level]) return true;   // it was open before the catalogue grew
     return units.length > 0 && units.every(function (u) { return u.complete && (!u.check.length || u.checkDone); });
   };
   /* A new selection each time: exercises already done in this path, new positions and mixed
@@ -605,6 +663,7 @@
     if (!st.tries) st.f = +v.toFixed(2);                   // result of the first try
     st.tries++; st.sum = +(st.sum + v).toFixed(3); st.last = Date.now();
     st.v = +v.toFixed(2);                                  // latest result
+    st.lv = Math.max(st.lv || 0, (this.byId[r.id] || {}).level || 1);   // highest level it was solved at
     if (!r.solved) st.shown++;
     else if (v >= .99) st.alone++;
     else st.help++;
@@ -682,7 +741,7 @@
       var p = self.byId[id], st = self.st.stats[id];
       if (!p || !st.tries) return;
       var mean = st.sum / st.tries, first = st.f != null ? st.f : mean, last = st.v != null ? st.v : mean;
-      ev[skillOf(p)].push({ r: .6 * first + .4 * last, d: Math.min(Math.max(p.level || 1, 1), 4), topic: p.track + "/" + p.topic });
+      ev[skillOf(p)].push({ r: .6 * first + .4 * last, d: Math.min(Math.max(st.lv || p.level || 1, 1), 4), topic: p.track + "/" + p.topic });
     });
     var tr = (this.Z.Store.get("qgz-pz-training", null) || {}).res || {};
     Object.keys(tr).forEach(function (id) {

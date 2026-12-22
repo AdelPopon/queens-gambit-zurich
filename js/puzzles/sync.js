@@ -47,11 +47,18 @@
       Object.keys(s).forEach(function (id) {
         var x = base.stats[id], y = s[id];
         base.stats[id] = !x ? y : (y.tries > x.tries || (y.tries === x.tries && (y.last || 0) > (x.last || 0))) ? y : x;
+        if (x && (x.lv || y.lv)) base.stats[id] = Object.assign({}, base.stats[id], { lv: Math.max(x.lv || 0, y.lv || 0) });
       });
     });
     base.checks = Object.assign({}, a.checks || {});
     Object.keys(b.checks || {}).forEach(function (k) { var x = base.checks[k], y = b.checks[k]; base.checks[k] = !x || (y.at || 0) > (x.at || 0) ? y : x; });
     base.ud = Object.assign({}, b.ud || {}, a.ud || {});   // units once completed stay completed
+    base.op = Object.assign({}, b.op || {}, a.op || {});   // units once open stay open
+    // one copy holds everything the other has solved: it has been looked at (path.js, keepProgress);
+    // otherwise 0 = look again at the joined progress
+    var A = Object.keys(a.done || {}), B = Object.keys(b.done || {}), has = function (x, ids) { return ids.every(function (id) { return (x.done || {})[id]; }); };
+    base.cat = Math.max(has(a, B) ? a.cat || 0 : 0, has(b, A) ? b.cat || 0 : 0);
+    base.from = Math.min(a.from || 1, b.from || 1);
     base.finals = Object.assign({}, a.finals || {});   // final Review & Practice units: the latest result
     Object.keys(b.finals || {}).forEach(function (k) { var x = base.finals[k], y = b.finals[k]; base.finals[k] = !x || (y.at || 0) > (x.at || 0) ? y : x; });
     base._t = Math.max(a._t || 0, b._t || 0);

@@ -21,6 +21,8 @@ Instead of the npm package you can point to any Stockfish:
 | `tracks.py` | paths and topics (titles and intros EN/DE) |
 | `content/` | the exercises, one module per batch; `content/__init__.py` lists the order |
 | `content/c_best.py` | good-but-not-best moves for older exercises |
+| `content/c_rev_tactics.py` | phase 2: corrected and rewritten texts, levels and answers of existing Tactics exercises (applied last) |
+| `content/c_tac_phase2.py` | phase 2: 68 new Tactics exercises (ids `t2-...`) |
 | `build.py` | writes `data/puzzles.json` (`--check` only compares) |
 | `verify.py` | engine check of exercises: alternatives, replies, choice margins |
 | `lab.py` | try candidate positions and moves before writing an exercise |
@@ -35,6 +37,8 @@ Instead of the npm package you can point to any Stockfish:
 2. Write the exercises in a new module, e.g. `content/c_stage2.py`
    (`from h import *`, then `add(...)` calls; see `content/c_stage1.py`), and add
    the module name at the end of `MODULES` in `content/__init__.py`.
+   Raise `CATALOGUE` in `load.py` by one and give each new exercise `"since": <that number>`;
+   a changed level is noted in `"was"`. Without this, players could lose a completed unit.
 3. Check them: `python3 tools/puzzle-gen/verify.py --module c_stage2`.
    Every flag needs a decision: accept the alternative as a line, make it a
    good move, change the position, or note why the line is still right.

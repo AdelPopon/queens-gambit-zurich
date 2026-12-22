@@ -30,9 +30,17 @@ settings, shared), `qgz-pz-training` (difficulty, cycles, current puzzle and mov
 exercise id, so EN/DE and every level share it.
 
 Learning Path levels: All; Easy/Medium = level 1; Medium = level 2; Hard = level 3;
-Extra Hard = level 4 (since 21.12.2026: 499 exercises, 79 / 150 / 170 / 100). A unit
+Extra Hard = level 4 (since phase 2, 22.12.2026: 567 exercises in units and checkpoints,
+91 / 188 / 191 / 97, and 100 in the final Review & Practice units). A unit
 opens when the unit before it is complete; an exercise counts as done when it is
 solved (not when the solution was shown), exactly as before.
+
+**When the catalogue grows**, nothing already reached is lost: `data/puzzles.json` has a
+`catalogue` number, new exercises have `since`, exercises with a changed level have `was`.
+`keepProgress()` in `js/puzzles/path.js` looks once at saved progress with the earlier
+catalogue and notes completed units (`ud`), open units (`op`) and the level of each result
+(`lv`). Raise `CATALOGUE` in `tools/puzzle-gen/load.py` with every batch.
+Test: `tests/e2e/progress-keep.spec.js`.
 
 **Activities** (field `activity`, shown as a tag): position assessment, candidate
 moves, find the plan, find the mistake, opponent's perspective, prophylactic thinking,
