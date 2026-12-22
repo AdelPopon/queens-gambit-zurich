@@ -93,7 +93,7 @@ Harry proposes changes with pull requests; Adela decides.
 - Approved, and unchanged unless Adela asks for it by name: the existing teaching exercises, the Socratic method (questions, then hints, then the solution) and Class Mode. No gamification.
 - New exercises are added beside the existing ones, never in place of them, in English and German, checked with Stockfish (`npm run puzzles:verify -- --module <name>`) and with `npm run test:data`.
 - Exercise ids never change and saved progress is never lost: progress is stored by exercise id.
-- The teaching development follows a roadmap of eight consecutive phases, in its own chat. Its document is written during the first phase. Once it exists, it is the reference for this work: do the phase Adela asks for, do not start the next one, and do not invent the content of a phase that is not written yet.
+- The teaching development follows a roadmap of eight consecutive phases, in its own chat. Its document is `.github/internal-docs/QGZ_Learning_Path_Roadmap.md`, the reference for this work: read it first, do the phase Adela asks for, do not start the next one, and do not invent the content of a phase that is not written yet.
 
 ## Skills
 
