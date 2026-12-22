@@ -125,19 +125,45 @@ test("final Review & Practice: locked until the path is done, then a repeatable 
   expect(DATA.puzzles.some(p => p.track === "principles" && p.title.en === title)).toBe(true);
 });
 
-test("skills: shown from 5 exercises, 'not enough data' before (German)", async ({ page }) => {
-  const tac = DATA.puzzles.filter(p => p.track === "tactics" && p.topic === "fork").slice(0, 5);
-  const stats = Object.fromEntries(tac.map((p, i) => [p.id, { tries: 1, alone: i < 3 ? 1 : 0, help: i < 3 ? 0 : 1, shown: 0, box: 1, sum: i < 3 ? 1 : 0.6, v: 1, last: 1, due: 1 }]));
+test("skills: shown from 8 exercises, rounded to 5%, easy exercises never above 55% (German)", async ({ page }) => {
+  // 8 Easy fork exercises, all solved alone at the first try
+  const tac = DATA.puzzles.filter(p => p.track === "tactics" && p.level === 1 && !p.final).slice(0, 8);
+  const stats = Object.fromEntries(tac.map(p => [p.id, { tries: 1, alone: 1, help: 0, shown: 0, box: 1, sum: 1, v: 1, f: 1, last: 1, due: 1 }]));
   await page.goto(BASE + PAGES.de);
   await setPath(page, { done: {}, stats });
   await page.goto(BASE + PAGES.de + "?mode=path");
-  const rows = page.locator(".pzl-skill");
+  const rows = page.locator(".pzl-dev .pzl-skill");
   await expect(rows).toHaveCount(6);
   await expect(rows.nth(1)).toContainText("Taktisches Gespür");
-  await expect(rows.nth(1).locator(".pzl-skill__v")).toHaveText(/^\d+$/);
-  await expect(rows.nth(0).locator(".pzl-skill__none")).toHaveText("noch zu wenige Daten");
-  // completion is separate from skills
+  const v = Number((await rows.nth(1).locator(".pzl-skill__v").textContent()).replace("%", ""));
+  expect(v % 5).toBe(0);
+  expect(v).toBeLessThanOrEqual(55);
+  await expect(rows.nth(1)).toContainText("8 Aufgaben");
+  await expect(rows.nth(0).locator(".pzl-skill__v")).toHaveText("Zu wenige Daten");
+  // with only 7 exercises: no value yet
+  const seven = Object.fromEntries(Object.entries(stats).slice(0, 7));
+  await setPath(page, { done: {}, stats: seven });
+  await page.reload();
+  await expect(page.locator(".pzl-dev .pzl-skill").nth(1).locator(".pzl-skill__v")).toHaveText("Zu wenige Daten");
+  // completion is separate from skills; training statistics are shown
   await expect(page.locator(".pzl-track").nth(2).locator(".pzl-track__pct")).toHaveText("0%");
+  await expect(page.locator(".pzl-stat")).toHaveCount(4);
+});
+
+test("units completed before stay completed when new exercises are added (+N new exercises)", async ({ page }) => {
+  const centre = DATA.puzzles.filter(p => p.track === "principles" && p.topic === "centre" && !p.checkpoint && !p.final);
+  const done = Object.fromEntries(centre.slice(2).map(p => [p.id, 1]));
+  await page.goto(BASE + PAGES.en);
+  await setPath(page, { done, ud: { "principles/centre/all": 1 } });
+  await page.goto(BASE + PAGES.en + "?mode=path");
+  const u = page.locator('[data-unit="centre"]');
+  await expect(u).toHaveClass(/is-completed/);
+  await expect(u.locator(".pzl-label__new")).toHaveText("+2 new exercises");
+  await expect(page.locator(".pzl-unit").nth(1)).not.toHaveClass(/is-locked/);
+  await u.locator(".pzl-label").click();
+  await page.locator(".pzl-drop [data-start]").click();
+  const title = await page.locator(".pz-panel .pz-title").textContent();
+  expect(centre.slice(0, 2).some(p => p.title.en === title)).toBe(true);
 });
 
 /* ---------------- Supabase sync, with a mocked Supabase ---------------- */

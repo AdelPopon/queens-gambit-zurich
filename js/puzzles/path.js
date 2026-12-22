@@ -43,6 +43,14 @@
       finalDone: "Practice finished", finalRes: "{n} of {t} solved on your own. You can practise again with a new selection at any time.",
       finalReviewN: "Review", finalNewN: "New positions", finalMixN: "Mixed",
       notYet: "not enough data", basedOn: "{n} exercises", skillsLater: "Shown after {k} exercises in an area.",
+      dev: "Your chess development", stats: "Training statistics", time: "Training time", thisWeek: "{t} this week",
+      exDone: "Exercises completed", exSrc: "Puzzles & Learning Path", days: "Active training days", daysN: "{n} days", day1: "1 day",
+      avg: "Average session", min: "{n} min", noTime: "not recorded yet", monthUp: "+{n} this month", monthDown: "−{n} this month", monthSame: "no change this month",
+      notEnough: "Not enough data", exN: "{n} exercises", ex1: "1 exercise", newEx: "+{n} new exercises", newEx1: "+1 new exercise", practiseNew: "Practise new exercises",
+      skillsCalc2: "Every exercise you finish in the Learning Path and every Puzzles puzzle that clearly belongs to an area (checkmate and winning material: tactics; defence: defensive thinking) counts once, however often you repeat it.",
+      skillsCalc3: "What counts: solving alone at the first try, mistakes, hints and shown solutions, and the latest try. Each level has a ceiling (Easy up to 55%, Medium 75%, Hard 90%, Extra Hard 100%), so a high value needs harder exercises.",
+      skillsCalc4: "With few exercises the value stays close to the middle; it becomes more reliable with more exercises and more different topics. Steady results and the same idea solved in different positions count more. Values are rounded to 5%.",
+      skillsWhen2: "A value appears from {k} exercises in an area. The change is compared with the end of last month.",
       sk: { positional: "Positional Understanding", tactical: "Tactical Awareness", strategic: "Strategic Planning", defensive: "Defensive Thinking", opening: "Opening Understanding", endgame: "Endgame Technique" }
     },
     de: {
@@ -66,6 +74,14 @@
       finalDone: "Übung beendet", finalRes: "{n} von {t} selbstständig gelöst. Du kannst jederzeit mit einer neuen Auswahl weiterüben.",
       finalReviewN: "Wiederholung", finalNewN: "Neue Stellungen", finalMixN: "Gemischt",
       notYet: "noch zu wenige Daten", basedOn: "{n} Aufgaben", skillsLater: "Wird nach {k} Aufgaben in einem Bereich angezeigt.",
+      dev: "Deine Schachentwicklung", stats: "Trainingsstatistik", time: "Trainingszeit", thisWeek: "{t} diese Woche",
+      exDone: "Abgeschlossene Aufgaben", exSrc: "Puzzles & Lernpfad", days: "Aktive Trainingstage", daysN: "{n} Tage", day1: "1 Tag",
+      avg: "Durchschnittliche Sitzung", min: "{n} Min.", noTime: "noch nicht erfasst", monthUp: "+{n} diesen Monat", monthDown: "−{n} diesen Monat", monthSame: "unverändert diesen Monat",
+      notEnough: "Zu wenige Daten", exN: "{n} Aufgaben", ex1: "1 Aufgabe", newEx: "+{n} neue Aufgaben", newEx1: "+1 neue Aufgabe", practiseNew: "Neue Aufgaben üben",
+      skillsCalc2: "Jede abgeschlossene Aufgabe im Lernpfad und jedes Puzzle, das eindeutig zu einem Bereich gehört (Matt und Materialgewinn: Taktik; Verteidigung: Verteidigung und Vorbeugung), zählt einmal, egal wie oft du es wiederholst.",
+      skillsCalc3: "Es zählen: allein beim ersten Versuch gelöst, Fehler, Tipps und angezeigte Lösungen sowie der letzte Versuch. Jede Stufe hat eine Obergrenze (Leicht bis 55 %, Mittel 75 %, Schwer 90 %, Extra schwer 100 %), für einen hohen Wert braucht es also schwierigere Aufgaben.",
+      skillsCalc4: "Mit wenigen Aufgaben bleibt der Wert nahe der Mitte; er wird mit mehr Aufgaben und mehr verschiedenen Themen zuverlässiger. Gleichmässige Ergebnisse und dieselbe Idee in verschiedenen Stellungen zählen mehr. Werte sind auf 5 % gerundet.",
+      skillsWhen2: "Ein Wert erscheint ab {k} Aufgaben in einem Bereich. Die Veränderung wird mit dem Ende des letzten Monats verglichen.",
       sk: { positional: "Positionelles Verständnis", tactical: "Taktisches Gespür", strategic: "Strategische Planung", defensive: "Verteidigung und Vorbeugung", opening: "Eröffnungsverständnis", endgame: "Endspieltechnik" }
     }
   };
@@ -196,16 +212,21 @@
       if (!list.length) return;
       out.push({ id: tp.id, title: tp.title, list: list, check: (lvChecks.length ? lvChecks : checks).slice(0, 3) });
     });
-    var prevDone = true;
+    var prevDone = true, ud = this.st.ud = this.st.ud || {}, lvk = lv || this.st.level, rec = false;
     out.forEach(function (u, i) {
       u.n = i + 1;
       u.solved = u.list.filter(function (p) { return self.st.done[p.id]; }).length;
-      u.complete = u.solved === u.list.length;
+      // a unit once completed stays completed when new exercises are added to it
+      var k = trackId + "/" + u.id + "/" + lvk;
+      if (u.solved === u.list.length && !ud[k]) { ud[k] = Date.now(); rec = true; }
+      u.complete = u.solved === u.list.length || !!ud[k];
+      u.newN = u.complete ? u.list.length - u.solved : 0;
       u.open = prevDone || u.solved > 0 || (self.st.unit === u.id && self.st.track === trackId);
       u.state = u.complete ? "completed" : !u.open ? "locked" : u.solved > 0 ? "progress" : "available";
-      u.checkDone = u.check.length && u.check.every(function (p) { return self.st.done[p.id]; });
+      u.checkDone = u.check.length && (u.check.every(function (p) { return self.st.done[p.id]; }) || !!self.st.checks[trackId + "/" + u.id]);
       prevDone = u.complete;
     });
+    if (rec) this.save();
     var cur = out.filter(function (u) { return u.state === "progress" || u.state === "available"; })[0];
     if (cur) cur.current = true;
     return out;
@@ -287,10 +308,11 @@
       '<div class="pzl-headbtns"><button type="button" class="pzl-continue" data-continue></button><button type="button" class="pzl-continue pzl-review" data-review></button></div></header>' +
       '<div class="pzl-body">' +
       '<section class="pzl-mapcard"><div class="pzl-mapmain" data-mapcard></div>' +
+      '<aside class="pzl-side"><div class="pzl-mapprog" data-prog></div>' +
       '<nav class="pzl-nav" aria-label="' + E(t.paths) + '">' +
       '<label class="pzl-level"><span>' + E(t.chooseLevel) + '</span><select data-level>' +
       LEVELS.map(function (k) { return '<option value="' + k + '">' + E(t.levels[k]) + "</option>"; }).join("") +
-      '</select></label><div class="pzl-tracks" data-tracks></div><div class="pzl-skills" data-skills></div></nav>' +
+      '</select></label><div class="pzl-tracks" data-tracks></div><div class="pzl-dev" data-skills></div></nav></aside>' +
       "</section></div>" +
       '<div class="pzl-run" data-run hidden></div>' +
       '<div class="pzl-modal" data-modal hidden></div>' +
@@ -340,8 +362,9 @@
     var tr = this.track(this.st.track), card = this.box.querySelector("[data-mapcard]");
     var units = this.units(tr.id), pr = this.trackProgress(tr.id);
     this.unitsNow = units;
-    var html = '<div class="pzl-maphead"><div><h3 class="pzl-maptitle">' + E(shortTitle(this.tx(tr.title))) + "</h3></div>" +
-      '<div class="pzl-mapprog"><span><strong>' + pr.pct + "%</strong> " + E(t.complete) + '</span><span class="pzl-bar pzl-bar--lg" aria-hidden="true"><span style="width:' + pr.pct + '%"></span></span></div></div>';
+    var html = '<div class="pzl-maphead"><div><h3 class="pzl-maptitle">' + E(shortTitle(this.tx(tr.title))) + "</h3></div></div>";
+    // the path's progress sits right above the side card
+    this.box.querySelector("[data-prog]").innerHTML = '<span><strong>' + pr.pct + "%</strong> " + E(t.complete) + '</span><span class="pzl-bar pzl-bar--lg" aria-hidden="true"><span style="width:' + pr.pct + '%"></span></span>';
     if (!units.length) {
       card.innerHTML = html + '<p class="pzx-loading">' + E(t.empty) + "</p>";
       return;
@@ -353,7 +376,8 @@
         '<img class="pzl-node__pc" alt="" src="' + root.QGZ_PIECES["w" + (UNIT_PIECE[u.id] || "N")] + '">';
       html += '<li class="pzl-unit is-' + u.state + (u.current ? " is-current" : "") + " pzl-unit--" + side + '" data-unit="' + u.id + '">' +
         '<button type="button" class="pzl-node" aria-expanded="false" aria-controls="pzl-drop-' + u.id + '" aria-label="' + E(t.unit + " " + u.n + ": " + self.tx(u.title) + " · " + t.status[u.state]) + '">' + node + "</button>" +
-        '<button type="button" class="pzl-label" tabindex="-1" aria-hidden="true"><span class="pzl-label__n">' + E(t.unit + " " + u.n) + '</span><span class="pzl-label__t">' + E(self.tx(u.title)) + "</span>" +
+        '<button type="button" class="pzl-label" tabindex="-1" aria-hidden="true"><span class="pzl-label__n">' + E(t.unit + " " + u.n) +
+        (u.newN ? ' <span class="pzl-label__new">' + E(u.newN === 1 ? t.newEx1 : fmt(t.newEx, { n: u.newN })) + "</span>" : "") + '</span><span class="pzl-label__t">' + E(self.tx(u.title)) + "</span>" +
         (u.state === "completed" ? ico(I.check, "pzl-label__ico is-ok") : u.current ? ico(I.play, "pzl-label__ico is-play") : "") + "</button>" +
         '<div class="pzl-drop" id="pzl-drop-' + u.id + '" data-drop hidden></div></li>';
       if (u.check.length) {
@@ -434,7 +458,7 @@
     var hasH = u.list.some(function (p) { return (p.hints || []).length; });
     var btn = u.state === "locked" ? '<button type="button" class="pzl-start" disabled>' + ico(I.lock) + "<span>" + E(t.locked) + "</span></button>" +
       '<p class="pzl-locked">' + E(t.lockedTxt) + "</p>" :
-      '<button type="button" class="pzl-start" data-start>' + ico(I.play) + "<span>" + E(u.complete ? t.review : u.solved ? t.cont : t.start) + "</span></button>";
+      '<button type="button" class="pzl-start" data-start>' + ico(I.play) + "<span>" + E(u.newN ? t.practiseNew : u.complete ? t.review : u.solved ? t.cont : t.start) + "</span></button>";
     function row(icon, label, val) { return '<li>' + ico(icon) + "<span>" + E(label) + "</span>" + val + "</li>"; }
     var ok = ico(I.check, "is-ok");
     return '<p class="pzl-up__n"><span class="pzl-up__state is-' + u.state + '">' + E(t.status[u.state]) + "</span></p>" +
@@ -506,7 +530,7 @@
     if (!u) { this.st.level = "all"; units = this.units(trackId); u = units.filter(function (x) { return x.id === unitId; })[0]; }
     if (!u) return this.showMap();
     // start at the exercise asked for, else at the first one not solved yet
-    var start = exId || (this.st.last && this.st.last.unit === unitId && this.st.last.track === trackId && this.st.last.id);
+    var start = exId || (!u.newN && this.st.last && this.st.last.unit === unitId && this.st.last.track === trackId && this.st.last.id);
     if (!start || !u.list.some(function (p) { return p.id === start; })) {
       var open = u.list.filter(function (p) { return !self.st.done[p.id]; })[0];
       start = (open || u.list[0]).id;
@@ -578,6 +602,7 @@
   Path.prototype.record = function (r) {
     var st = this.st.stats[r.id] || { tries: 0, alone: 0, help: 0, shown: 0, box: 0, sum: 0 };
     var v = resultValue(r);
+    if (!st.tries) st.f = +v.toFixed(2);                   // result of the first try
     st.tries++; st.sum = +(st.sum + v).toFixed(3); st.last = Date.now();
     st.v = +v.toFixed(2);                                  // latest result
     if (!r.solved) st.shown++;
@@ -632,50 +657,101 @@
       E(r.list.length ? fmt(t.reviewN, { n: r.list.length }) + (topics.length ? " · " + fmt(t.reviewTopics, { t: topics.slice(0, 3).join(", ") }) : "") : t.reviewNone) + "</span></span>";
   };
 
-  Path.prototype.skillScores = function () {
-    var self = this, acc = {};
-    SKILLS.forEach(function (k) { acc[k] = { w: 0, s: 0, n: 0 }; });
+  /* ---------------- Your chess development: skills ----------------
+     Evidence: every Learning Path exercise tried, and every Puzzles puzzle whose goal clearly belongs
+     to one area (checkmate, win material: tactical awareness; defence: defensive thinking; "best move"
+     is not counted, it can belong to any area). Each exercise counts once, however often it is
+     repeated; repeating only changes its result.
+       result of an exercise  60% first try + 40% latest try (each: 1 alone at the first go, less with
+                              mistakes, hints and guiding questions, 0 with the solution shown)
+       level ceiling          Easy .55, Medium .75, Hard .90, Extra Hard 1.0: easy exercises alone
+                              can never give more than 55%
+       weight                 the level (1-4): harder exercises tell more
+       reliability            weighted mean pulled towards 50% by a prior worth 6 weight units, so a
+                              few exercises never give 80%; the pull fades as exercises add up
+       variety                x .85 with one topic, x .925 with two, x 1 from three topics
+       consistency            x (1 - .3 x standard deviation of the results)
+     Shown from 8 exercises in an area, rounded to 5%. New exercises in the catalogue change nothing:
+     only results count, never the size of the catalogue. */
+  var MIN_SKILL = 8, CAP = [0, .55, .75, .9, 1], PRIOR = .5, PRIOR_W = 6;
+  var PUZ_SKILL = { mate: "tactical", material: "tactical", defence: "defensive" }, PUZ_LEVEL = { easy: 1, medium: 2, hard: 3 };
+  Path.prototype.skillEvidence = function () {
+    var self = this, ev = {};
+    SKILLS.forEach(function (k) { ev[k] = []; });
     Object.keys(this.st.stats).forEach(function (id) {
       var p = self.byId[id], st = self.st.stats[id];
-      if (!p) return;
-      var a = acc[skillOf(p)], w = p.level === 4 ? 2 : p.level === 3 ? 1.5 : p.level === 2 ? 1.2 : 1;
-      a.w += w; a.s += w * (st.sum / st.tries); a.n++;
+      if (!p || !st.tries) return;
+      var mean = st.sum / st.tries, first = st.f != null ? st.f : mean, last = st.v != null ? st.v : mean;
+      ev[skillOf(p)].push({ r: .6 * first + .4 * last, d: Math.min(Math.max(p.level || 1, 1), 4), topic: p.track + "/" + p.topic });
     });
-    return acc;
+    var tr = (this.Z.Store.get("qgz-pz-training", null) || {}).res || {};
+    Object.keys(tr).forEach(function (id) {
+      var r = tr[id], k = PUZ_SKILL[r.g], d = PUZ_LEVEL[r.l];
+      if (!k || !d || !r.n) return;
+      var first = r.f != null ? r.f : r.s / r.n, last = r.v != null ? r.v : first;
+      ev[k].push({ r: .6 * first + .4 * last, d: d, topic: "puzzles/" + r.g });
+    });
+    return ev;
   };
-  var MIN_SKILL = 5;
-  Path.prototype.renderSkills = function () {
-    var t = this.t, E = this.E.bind(this), box = this.box.querySelector("[data-skills]");
-    if (!box) return;
-    var sc = this.skillScores();
-    var any = SKILLS.some(function (k) { return sc[k].n >= MIN_SKILL; });
-    var open = !!this.skillsTipOpen;
-    var head = '<p class="pzl-skills__h"><span>' + E(t.skills) + '</span><button type="button" class="pzl-skills__i" data-skillinfo aria-expanded="' + open + '" aria-label="' + E(t.skillsHow) + '" title="' + E(t.skillsHow) + '">i</button></p>' +
-      '<div class="pzl-skills__tip" data-skilltip role="note"' + (open ? "" : " hidden") + '><strong>' + E(t.skillsHow) + "</strong><p>" + E(t.skillsCalc) + "</p><p>" + E(fmt(t.skillsWhen, { k: MIN_SKILL })) + "</p></div>";
-    var self = this;
-    var bindTip = function () {
-      var b = box.querySelector("[data-skillinfo]"), tip = box.querySelector("[data-skilltip]");
-      b.addEventListener("click", function (e) { e.stopPropagation(); self.skillsTipOpen = tip.hidden; tip.hidden = !tip.hidden; b.setAttribute("aria-expanded", tip.hidden ? "false" : "true"); });
-      if (!self.skillsTipDoc) {
-        self.skillsTipDoc = true;
-        var shut = function () { var tp = self.box.querySelector("[data-skilltip]"), bb = self.box.querySelector("[data-skillinfo]"); if (tp && !tp.hidden) { tp.hidden = true; self.skillsTipOpen = false; if (bb) bb.setAttribute("aria-expanded", "false"); } };
-        document.addEventListener("click", function (e) { var tp = self.box.querySelector("[data-skilltip]"); if (tp && !tp.contains(e.target)) shut(); });
-        document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
+  Path.prototype.skillScores = function () {
+    var ev = this.skillEvidence(), out = {};
+    SKILLS.forEach(function (k) {
+      var items = ev[k], n = items.length, sw = 0, swc = 0, sr = 0, topics = {};
+      items.forEach(function (x) { var c = x.r * CAP[x.d]; sw += x.d; swc += x.d * c; sr += x.r; topics[x.topic] = 1; });
+      var o = { n: n, ok: n >= MIN_SKILL };
+      if (n) {
+        var mean = sr / n, sd = Math.sqrt(items.reduce(function (a, x) { return a + (x.r - mean) * (x.r - mean); }, 0) / n);
+        var t = Object.keys(topics).length, variety = t >= 3 ? 1 : t === 2 ? .925 : .85;
+        var raw = (swc + PRIOR * PRIOR_W) / (sw + PRIOR_W);
+        o.value = Math.max(0, Math.min(100, Math.round(raw * variety * (1 - .3 * sd) * 100 / 5) * 5));
       }
-    };
-    if (!any) {   // nothing to show yet: one short line instead of six empty rows
-      box.innerHTML = head + '<p class="pzl-skills__empty">' + E(fmt(t.skillsLater, { k: MIN_SKILL })) + "</p>";
-      bindTip();
-      return;
+      out[k] = o;
+    });
+    return out;
+  };
+  function fmtTime(min, lang) {
+    var h = Math.floor(min / 60), m = min % 60;
+    return h ? h + "h " + (m < 10 ? "0" : "") + m + "m" : m + (lang === "de" ? " Min." : "m");
+  }
+  Path.prototype.completedCount = function () {
+    var n = Object.keys(this.st.done).length, tr = (this.Z.Store.get("qgz-pz-training", null) || {}).res || {};
+    Object.keys(tr).forEach(function (id) { if (tr[id].n) n++; });
+    return n;
+  };
+  Path.prototype.renderSkills = function () {
+    var t = this.t, E = this.E.bind(this), box = this.box.querySelector("[data-skills]"), self = this;
+    if (!box) return;
+    var A = this.Z.Activity, st = A ? A.stats() : { minutes: 0, week: 0, days: 0, sessions: 0, avg: 0 };
+    var sc = this.skillScores(), snap = {};
+    SKILLS.forEach(function (k) { if (sc[k].ok) snap[k] = sc[k].value; });
+    var prev = A ? A.skillSnapshot(snap) : null;
+    var open = !!this.skillsTipOpen;
+    var stat = function (label, value, sub) { return '<div class="pzl-stat"><span class="pzl-stat__l">' + E(label) + '</span><strong class="pzl-stat__v">' + E(value) + "</strong>" + (sub ? '<span class="pzl-stat__s">' + E(sub) + "</span>" : "") + "</div>"; };
+    var exN = this.completedCount();
+    var html = '<h4 class="pzl-dev__h">' + E(t.dev) + "</h4>" +
+      '<div class="pzl-stats" role="group" aria-label="' + E(t.stats) + '">' +
+      stat(t.time, st.minutes ? fmtTime(st.minutes, this.lang) : "0m", st.minutes ? fmt(t.thisWeek, { t: "+" + fmtTime(st.week, this.lang) }) : t.noTime) +
+      stat(t.exDone, String(exN), t.exSrc) +
+      stat(t.days, st.days === 1 ? t.day1 : fmt(t.daysN, { n: st.days }), "") +
+      stat(t.avg, st.sessions ? fmt(t.min, { n: st.avg }) : "–", "") + "</div>" +
+      '<p class="pzl-skills__h"><span>' + E(t.skills) + '</span><button type="button" class="pzl-skills__i" data-skillinfo aria-expanded="' + open + '" aria-label="' + E(t.skillsHow) + '" title="' + E(t.skillsHow) + '">i</button></p>' +
+      '<div class="pzl-skills__tip" data-skilltip role="note"' + (open ? "" : " hidden") + '><strong>' + E(t.skillsHow) + "</strong><p>" + E(t.skillsCalc2) + "</p><p>" + E(t.skillsCalc3) + "</p><p>" + E(t.skillsCalc4) + "</p><p>" + E(fmt(t.skillsWhen2, { k: MIN_SKILL })) + "</p></div>" +
+      '<div class="pzl-skills">' + SKILLS.map(function (k) {
+        var a = sc[k], cnt = a.n === 1 ? t.ex1 : fmt(t.exN, { n: a.n }), ch = "";
+        if (a.ok && prev && prev[k] != null) { var d = a.value - prev[k]; ch = d > 0 ? fmt(t.monthUp, { n: d }) : d < 0 ? fmt(t.monthDown, { n: -d }) : t.monthSame; }
+        return '<div class="pzl-skill' + (a.ok ? "" : " is-none") + '"><span class="pzl-skill__n">' + E(t.sk[k]) + '</span><span class="pzl-skill__v">' + (a.ok ? a.value + "%" : E(t.notEnough)) + "</span>" +
+          '<span class="pzl-bar pzl-skill__bar" aria-hidden="true"><span style="width:' + (a.ok ? a.value : 0) + '%"></span></span>' +
+          '<span class="pzl-skill__m"><span>' + E(cnt) + "</span>" + (ch ? '<span class="pzl-skill__ch' + (ch.charAt(0) === "+" ? " is-up" : "") + '">' + E(ch) + "</span>" : "") + "</span></div>";
+      }).join("") + "</div>";
+    box.innerHTML = html;
+    var b = box.querySelector("[data-skillinfo]"), tip = box.querySelector("[data-skilltip]");
+    b.addEventListener("click", function (e) { e.stopPropagation(); self.skillsTipOpen = tip.hidden; tip.hidden = !tip.hidden; b.setAttribute("aria-expanded", tip.hidden ? "false" : "true"); });
+    if (!self.skillsTipDoc) {
+      self.skillsTipDoc = true;
+      var shut = function () { var tp = self.box.querySelector("[data-skilltip]"), bb = self.box.querySelector("[data-skillinfo]"); if (tp && !tp.hidden) { tp.hidden = true; self.skillsTipOpen = false; if (bb) bb.setAttribute("aria-expanded", "false"); } };
+      document.addEventListener("click", function (e) { var tp = self.box.querySelector("[data-skilltip]"); if (tp && !tp.contains(e.target)) shut(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
     }
-    box.innerHTML = head +
-      SKILLS.map(function (k) {
-        var a = sc[k], ok = a.n >= MIN_SKILL, pct = ok ? Math.round(100 * a.s / a.w) : 0;
-        return '<div class="pzl-skill"><span class="pzl-skill__n">' + E(t.sk[k]) + '</span>' +
-          (ok ? '<span class="pzl-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span><span class="pzl-skill__v">' + pct + '</span><span class="pzx-vh">' + E(fmt(t.basedOn, { n: a.n })) + "</span>"
-              : '<span class="pzl-skill__none">' + E(t.notYet) + "</span>") + "</div>";
-      }).join("");
-    bindTip();
   };
 
   /* A run that is not a unit: checkpoint or review */
