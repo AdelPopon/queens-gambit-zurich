@@ -1,6 +1,7 @@
 ---
 name: verify
-description: "The gate between \"I changed it\" and \"it is done\": the checks that belong to each kind of change, and when a merge waits for GitHub. Quick lane (texts, small visual touches): a targeted check, then publish. Structural lane (features, teaching content, chess logic, accounts, database, saved progress, forms, prices): the relevant tests green before the merge. Use before a merge and before saying that structural work is done."
+description: "The full set of checks for a complex change, before and after the merge. Only when Adela explicitly asks for this skill; never start it unasked."
+disable-model-invocation: true
 ---
 
 # Verify

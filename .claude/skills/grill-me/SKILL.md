@@ -1,6 +1,7 @@
 ---
 name: grill-me
-description: "Discovery interview for an idea that is not clear yet. Asks one question at a time, each with a recommended answer, until the shape of the feature or change is settled, then sums up what was decided. Use only when Adela says \"grill me\" or asks to be questioned about an idea. Never start it unasked: a request that is merely unclear gets at most one short question."
+description: "Discovery interview for an idea that is not clear yet. Asks one question at a time, each with a recommended answer, until the shape is settled, then sums up what was decided. Only when Adela explicitly asks for this skill; never start it unasked."
+disable-model-invocation: true
 ---
 
 # Grill me

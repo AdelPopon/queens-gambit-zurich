@@ -1,6 +1,7 @@
 ---
 name: brainstorm
-description: "Produces real alternatives before a choice is made, for a feature, a layout, a name, a text or a way out of a problem. Use only when Adela asks for ideas or options, or says \"brainstorm\", \"be creative\", \"what else could this be\". Never start it unasked, and not for executing a request or a decision already made."
+description: "Produces real alternatives before a choice is made, for a feature, a layout, a name, a text or a way out of a problem. Only when Adela explicitly asks for this skill; never start it unasked."
+disable-model-invocation: true
 ---
 
 # Brainstorm

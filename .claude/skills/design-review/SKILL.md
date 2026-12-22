@@ -1,6 +1,7 @@
 ---
 name: design-review
-description: "Looks at the real rendered page, as pictures, at phone, tablet and desktop width, in both themes and both languages, and returns a ranked list of specific design fixes. Use for a new screen or component, a larger visual change, when Adela says something \"looks off\", \"is too crowded\", \"doesn't feel right\", and when asked for a design critique. Not for texts or small visual touches: those need only a look at the changed spot (skill verify)."
+description: "Looks at the real rendered page, as pictures, at phone, tablet and desktop width, in both themes and both languages, and returns a ranked list of specific design fixes. Only when Adela explicitly asks for this skill; never start it unasked."
+disable-model-invocation: true
 ---
 
 # Design review

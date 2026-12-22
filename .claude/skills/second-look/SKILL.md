@@ -1,6 +1,7 @@
 ---
 name: second-look
-description: "An independent review of a finished change by a reviewer that did not write it, before it is merged. Use when Adela asks for it (\"review this\", \"check your own work\"), or once after a large change to accounts, database, saved progress, registration or prices. Not for texts, small visual touches or small fixes: a second reviewer uses extra credits."
+description: "An independent review of a finished change by a reviewer that did not write it, before it is merged. Only when Adela explicitly asks for this skill; never start it unasked."
+disable-model-invocation: true
 ---
 
 # Second look

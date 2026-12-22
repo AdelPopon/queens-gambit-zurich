@@ -1,6 +1,7 @@
 ---
 name: ideal-state
-description: "Writes what \"done\" means for a piece of work as short, checkable claims before anything is built, and keeps the record of what was proven. Use for structural work (see the lanes in CLAUDE.md): a feature, teaching content, chess logic, accounts, database, saved progress, forms, prices; and when Adela asks \"what exactly will you do\", \"write the plan\", \"what does done look like\". Skip it for texts and small visual touches."
+description: "Writes what done means for a piece of work as short, checkable claims before anything is built, and keeps the record of what was proven. Only when Adela explicitly asks for this skill; never start it unasked."
+disable-model-invocation: true
 ---
 
 # Ideal state
