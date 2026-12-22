@@ -545,11 +545,8 @@
     this.cur = { track: trackId, unit: u };
     var run = this.box.querySelector("[data-run]");
     run.hidden = false;
-    run.innerHTML = '<div class="pzl-runbar">' +
-      '<button type="button" class="pzx-back pzl-tomap" data-tomap>' + ico(I.back) + "<span>" + E(t.map) + "</span></button>" +
-      '<div class="pzl-runbar__t"><span>' + E(shortTitle(this.tx(this.track(trackId).title)) + " · " + t.unit + " " + u.n) + "</span><strong>" + E(this.tx(u.title)) + "</strong></div>" +
-      '</div><div class="pzl-player" data-player></div>';
-    run.querySelector("[data-tomap]").addEventListener("click", function () { self.showMap(); });
+    run.innerHTML = '<div class="pzl-player" data-player></div>';
+    this.mapButton();
     this.app = root.QGZPuzzles.mount(run.querySelector("[data-player]"), {
       collection: this.col, lang: this.lang, platform: "path",
       list: u.list.map(function (p) { return p.id; }), startId: start,
@@ -560,6 +557,19 @@
     this.renderDots(start);
     var top = run.getBoundingClientRect().top + root.pageYOffset - 76;
     if (root.pageYOffset > top) root.scrollTo({ top: Math.max(0, top) });
+  };
+
+  /* "Map" sits in the top bar next to "All modes" while an exercise is open (shown by CSS only
+     in the Learning Path with a run open); the bar's mode name is hidden meanwhile */
+  Path.prototype.mapButton = function () {
+    var self = this, bar = this.ctx.platform && this.ctx.platform.bar;
+    if (!bar || bar.querySelector("[data-tomap]")) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "pzx-back pzl-tomap"; b.setAttribute("data-tomap", "");
+    b.innerHTML = ico(I.back) + "<span>" + this.E(this.t.map) + "</span>";
+    b.addEventListener("click", function () { self.showMap(); });
+    var home = bar.querySelector("[data-home]");
+    bar.insertBefore(b, home ? home.nextSibling : bar.firstChild);
   };
 
   Path.prototype.renderDots = function (curId) {
@@ -770,11 +780,8 @@
     this.cur = { mode: mode, list: list, results: {}, unit: { id: mode, list: list, title: null }, track: list[0].track, onEnd: onEnd };
     var run = this.box.querySelector("[data-run]");
     run.hidden = false;
-    run.innerHTML = '<div class="pzl-runbar">' +
-      '<button type="button" class="pzx-back pzl-tomap" data-tomap>' + ico(I.back) + "<span>" + E(t.map) + "</span></button>" +
-      '<div class="pzl-runbar__t"><span>' + E(sub) + "</span><strong>" + E(title) + "</strong></div>" +
-      '</div><div class="pzl-player" data-player></div>';
-    run.querySelector("[data-tomap]").addEventListener("click", function () { self.showMap(); });
+    run.innerHTML = '<div class="pzl-player" data-player></div>';
+    this.mapButton();
     var done = {};
     var ended = false;
     var check = function () {
