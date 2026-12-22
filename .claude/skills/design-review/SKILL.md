@@ -1,11 +1,17 @@
 ---
 name: design-review
-description: "Looks at the real rendered page, as pictures, at phone, tablet and desktop width, in both themes and both languages, and returns a ranked list of specific design fixes. Use for a change a visitor can see before it is called done (a tiny text fix needs one phone picture only), when Adele says something \"looks off\", \"is too crowded\", \"doesn't feel right\", when designing a new screen or component, and when asked for a design critique."
+description: "Looks at the real rendered page, as pictures, at phone, tablet and desktop width, in both themes and both languages, and returns a ranked list of specific design fixes. Use for a new screen or component, a larger visual change, when Adela says something \"looks off\", \"is too crowded\", \"doesn't feel right\", and when asked for a design critique. Not for texts or small visual touches: those need only a look at the changed spot (skill verify)."
 ---
 
 # Design review
 
-Reading CSS tells you what was written, not what a visitor sees. Most "small issues" on this site are things one look at the page would have caught: an overlap at one width, a label that wraps in German, a glow that is too strong in the dark theme. So the rule is simple: **no visible change is done until Claude has looked at pictures of it.**
+Reading CSS tells you what was written, not what a visitor sees. Most "small issues" on this site are things one look at the page would have caught: an overlap at one width, a label that wraps in German, a glow that is too strong in the dark theme. So the rule is simple: **no new or changed layout is done until Claude has looked at it.**
+
+## 0. Limits
+
+- **Only the part being changed is reviewed and fixed.** The existing design is approved. What the list below finds in older parts is at most one line in the report, never a change nobody asked for.
+- **The 44 px rule is for new components.** Existing smaller buttons (for example Account and Settings, 36 px) are approved as they are. The script lists them for information.
+- **Pictures cost credits.** Take the widths, themes and languages the change can reach, not every combination. `--only phone,desktop --theme light` is often enough.
 
 ## 1. Get pictures
 
@@ -17,9 +23,9 @@ This serves the repository like the browser tests do and writes PNG files to `.c
 
 Then **open every picture and look at it**. If the client has its own browser tool, using that on the local preview (`python3 -m http.server 8000`) is just as good. If no browser can run at all, say "not looked at" in the report: never review from the code alone.
 
-For normal and large work, take the same pages **before the first edit** as well (`--out .claude/skills/design-review/out/before`), so that before and after can be compared and nothing else moved. Do not switch branches or stash work to get them.
+For a larger change to an existing screen, take the same pages **before the first edit** as well (`--out .claude/skills/design-review/out/before`), so that before and after can be compared and nothing else moved. Do not switch branches or stash work to get them.
 
-What to cover for a change: every page it touches, in English and German (German words are longer: that is where layouts break), both themes for the puzzle pages, and the states that matter: empty (new visitor, nothing solved), full (much progress), a menu or panel open, an error message, a very long name or title.
+What to cover for a new screen: English and German (German words are longer: that is where layouts break), both themes for the puzzle pages, and the states that matter: empty (new visitor, nothing solved), full (much progress), a menu or panel open, an error message, a very long name or title.
 
 ## 2. Look, in this order
 
@@ -29,7 +35,7 @@ What to cover for a change: every page it touches, in English and German (German
 4. **Overlap and clipping.** Nothing covers anything, nothing is cut off, no text runs out of its box, nothing scrolls sideways. Check the phone picture with the most content.
 5. **Text.** No orphan words on their own line in headings, no label wrapped onto two lines inside a button, German fits.
 6. **Colour and contrast.** Body text against its background at least 4.5:1, large text 3:1; glass surfaces make this easy to miss. A ratio cannot be read off a picture: take the two colours from the computed styles or the CSS variables and calculate, or call it an estimate. Colour is never the only signal (done, wrong, locked also have an icon or a word). The dark theme is checked on its own, not assumed.
-7. **Touch.** On the phone every button and link is at least 44 px high and wide (the script lists the ones that are not), with space between neighbours. The main action is reachable with a thumb.
+7. **Touch.** On the phone every new button and link is at least 44 px high and wide (the script lists the ones that are not), with space between neighbours. The main action is reachable with a thumb.
 8. **States.** Hover, keyboard focus (visible ring), pressed, disabled, loading, empty, error: each one exists and was looked at for new components.
 9. **Consistency.** Does the new part look like it belongs to this site? Same corner radius, same shadows, same button shapes, same words for the same things as the screens around it.
 10. **Calm.** This is a club that wants a nervous beginner to feel welcome. When in doubt, remove: fewer borders, fewer colours, fewer effects.
@@ -59,8 +65,8 @@ Each issue names the element, the problem (a width, an offset, a contrast ratio,
 
 ## 5. When designing something new
 
-Start from the visitor and the one thing they should do on this screen. Offer two or three different layouts as rough pictures before polishing any of them (`brainstorm`), let Adele choose from pictures, then write the claims (`ideal-state`). Polish comes last, in one pass over all widths, not one pull request per pixel.
+Start from the visitor and the one thing they should do on this screen. If Adela gave a mockup or a clear description, follow it. Offer alternatives only when she asks for them. Polish comes last, in one pass over all widths, not one pull request per pixel.
 
 ## 6. After fixes
 
-Take the pictures again and look again. A fix at one width often breaks another. The review is done when the after pictures show the issues gone and nothing new, and the report says so.
+Take the affected pictures again and look once more. A fix at one width often breaks another. The review is done when the after pictures show the issues gone and nothing new, and the report says so.
