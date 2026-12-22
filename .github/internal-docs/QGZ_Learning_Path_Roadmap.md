@@ -17,16 +17,16 @@ pubblico su GitHub: non inserire qui dati riservati.
 |---|---|---|
 | 1 | Analisi del materiale esistente | Completed (22.12.2026) |
 | 2 | Tactics | Completed (22.12.2026) |
-| 3 | Principles and Plans | Pending (attende autorizzazione) |
-| 4 | Openings | Pending |
+| 3 | Principles and Plans | Completed (22.12.2026) |
+| 4 | Openings | Pending (attende autorizzazione) |
 | 5 | Endgames | Pending |
 | 6 | Advanced Insight | Pending |
 | 7 | Review & Practice e Checkpoints | Pending |
 | 8 | Revisione didattica finale | Pending |
 
-Fasi completate: 2/8
+Fasi completate: 3/8
 
-**Prossima attività:** Fase 3, Principles and Plans. Non iniziare senza l'autorizzazione di Adela.
+**Prossima attività:** Fase 4, Openings. Non iniziare senza l'autorizzazione di Adela.
 
 ## 2. Decisioni didattiche approvate (richiesta di Adela, 22.12.2026)
 
@@ -48,14 +48,14 @@ criterio; alternative valide accettate; EN e DE sempre insieme; nessuna modifica
 
 | Categoria | Unità | Checkpoint | Review & Practice | Totale iniziale (22.12.2026) | Dopo espansione |
 |---|---|---|---|---|---|
-| Principles and Plans | 129 | 15 | 25 | 169 | 169 |
+| Principles and Plans | 167 (era 129) | 15 | 25 | 169 | **207** |
 | Openings | 126 | 14 | 25 | 165 | 165 |
 | Tactics | 186 (era 118) | 16 | 25 | 159 | **227** |
 | Endgames | 71 | 10 | 25 | 106 | 106 |
-| **Totale** | **512** (era 444) | **55** | **100** | **599** | **667** |
+| **Totale** | **550** (era 444) | **55** | **100** | **599** | **705** |
 
-Livelli Easy / Medium / Hard / Extra Hard: 111 / 216 / 219 / 121 (prima della Fase 2: 99 / 178 / 198 / 124).
-Origine: 336 scritti a mano (68 nella Fase 2, ID `t2-`), 331 generati da template (ID `lp-` e `lpf-`, esclusi `lp-game-*` e `lp-cmp-*`).
+Livelli Easy / Medium / Hard / Extra Hard: 121 / 240 / 241 / 103 (prima della Fase 2: 99 / 178 / 198 / 124; dopo la Fase 2: 111 / 216 / 219 / 121).
+Origine: 374 scritti a mano (68 nella Fase 2, ID `t2-`; 38 nella Fase 3, ID `p3-`), 331 generati da template (ID `lp-` e `lpf-`, esclusi `lp-game-*` e `lp-cmp-*`).
 
 ## 4. Risultati della Fase 1 (situazione prima della Fase 2)
 
@@ -125,6 +125,23 @@ Origine: 336 scritti a mano (68 nella Fase 2, ID `t2-`), 331 generati da templat
 - I testi generati di checkpoint e Review & Practice di Tactics restano com'erano: Fase 7.
 - Da ogni fase in poi: alzare `CATALOGUE` in `tools/puzzle-gen/load.py`, `since` sui nuovi esercizi, `was` sui livelli cambiati (vedi `PUZZLES.md`).
 
+### Fase 3 (Principles and Plans): cosa è stato fatto
+
+| Unità | Prima | Dopo | Concetti aggiunti |
+|---|---|---|---|
+| `king` | 16 | 24 | scelta dell'arrocco, impedire l'arrocco, arrocco dentro un attacco, case deboli, difensore chiave, gancio per l'assalto di pedoni, attacco vero o solo apparente, re rimasto al centro |
+| `structure` | 11 | 18 | pedone arretrato, isole, con quale pedone riprendere, blocco del passato, catene, complesso di case deboli, pedoni doppiati utili |
+| `sacrifice` | 5 | 11 | restituire materiale, compenso che svanisce, pedone che soffoca, rifiutare le colonne aperte, due sacrifici di qualità |
+| `centre` | 16 | 20 | tensione, controllo con i pezzi, risposta centrale all'attacco laterale, centro aperto e chiuso |
+| `development` | 12 | 16 | torri collegate, eccezione alla regola, sfruttare il ritardo, pedone contro tempi |
+| `plans` | 15 | 18 | percorso del cavallo, stessa struttura e piano diverso, quale cambio aiuta |
+| `activity` | 20 | 22 | settima traversa, cambiare il pezzo peggiore |
+| `prophylaxis` | 21 | 23 | fermare un piano, mossa preparatoria prima della spinta |
+| `conversion` | 13 | 15 | evitare lo stallo, due debolezze e re attivo |
+
+- 71 esercizi generati riscritti con testi specifici per la posizione (69 di Principles, `lp-plan-530b98` e `lp-plan-549571`), 36 livelli rivisti, i sei esercizi con opzioni quasi equivalenti corretti.
+- I testi generati degli altri checkpoint e di Review & Practice restano com'erano: Fase 7.
+
 ### Indicazioni usate per la Fase 2 (Tactics)
 
 Quantità indicative, circa due posizioni per ogni concetto mancante: `safety` 6-8, `mate` 4-6, `fork` 3-5, `lines` 6-8,
@@ -146,9 +163,7 @@ Ordine proposto: errori e testi generici; `safety` e `defence`; `discovered` e `
 
 ## 5. Problemi aperti
 
-**Errori scacchistici:** i quattro trovati nella Fase 1 sono corretti (Fase 2). Restano:
-
-- Opzioni quasi equivalenti (Principles, da rivedere nella Fase 3): `lp-plan-655adc`, `lp-plan-86baaf`, `lp-plan-530b98`, `lp-plan-505982`, `lp-plan-549571`, `lp-plan-ff479a`.
+**Errori scacchistici:** i quattro trovati nella Fase 1 sono corretti (Fase 2); le sei coppie di opzioni quasi equivalenti anche (Fase 3).
 
 **Ripetizioni:** `dev-early-queen` = `dev-meet-the-queen`; `ita-b-ng5` = `king-defend-f7`.
 
@@ -165,3 +180,4 @@ Ordine proposto: errori e testi generici; `safety` e `defence`; `discovered` e `
 |---|---|---|---|
 | 22.12.2026 | 1 | Analisi completa di 31 unità, checkpoint e Review & Practice; controllo con Stockfish; creazione di questo documento. Nessuna modifica a contenuti o piattaforma. | 599 → 599 |
 | 22.12.2026 | 2 | Tactics: 4 errori corretti, 43 esercizi riscritti, 28 livelli rivisti, 68 nuovi esercizi, protezione dei progressi. Decisione: unità sui finali di donna nella Fase 5. | 599 → 667 |
+| 22.12.2026 | 3 | Principles and Plans: 71 esercizi riscritti, 36 livelli rivisti, 6 esercizi ambigui corretti, 38 nuovi esercizi. | 667 → 705 |

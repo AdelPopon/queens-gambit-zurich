@@ -40,7 +40,7 @@ def squares(mode, sq):
 
 
 def X(id, topic, level, title, task, ans, expl, qs, hints, take, fen=None, line=None, act=None, good=None, why=None,
-      fb=None, prompts=None, compare=None, game=None, cont=None, opening=None):
+      fb=None, prompts=None, compare=None, game=None, cont=None, opening=None, track="tactics", since=SINCE):
     b = _pos(fen, line)
     u = lambda san: b.parse_san(san).uci()
     if ans["k"] == "move":
@@ -62,11 +62,11 @@ def X(id, topic, level, title, task, ans, expl, qs, hints, take, fen=None, line=
         c = chess.Board(); L = []
         for t in line.split(): m = c.parse_san(t); L.append(m.uci()); c.push(m)
         ln = " ".join(L)
-    add(id, "tactics", topic, level, T(*title), T(*task), a, T(*expl), questions=[Q(*q) for q in qs],
+    add(id, track, topic, level, T(*title), T(*task), a, T(*expl), questions=[Q(*q) for q in qs],
         hints=[H(*h) for h in hints], fen=fen, line=ln, takeaway=T(*take), opening=T(*opening) if opening else None,
         feedback={u(m): T(en, de) for m, en, de in fb} if fb else None, prompts=[T(*p) for p in prompts] if prompts else None)
     p = P[-1]
-    p["since"] = SINCE
+    p["since"] = since
     if act: p["activity"] = act
     if compare: p["compare"] = {"fen": compare[0], "label": T(compare[1], compare[2])}
     if game: p["game"] = game

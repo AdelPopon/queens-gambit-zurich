@@ -22,7 +22,9 @@ Instead of the npm package you can point to any Stockfish:
 | `content/` | the exercises, one module per batch; `content/__init__.py` lists the order |
 | `content/c_best.py` | good-but-not-best moves for older exercises |
 | `content/c_rev_tactics.py` | phase 2: corrected and rewritten texts, levels and answers of existing Tactics exercises (applied last) |
+| `content/c_rev_principles.py`, `content/c_rev_principles2.py` | phase 3: the same for Principles and Plans |
 | `content/c_tac_phase2.py` | phase 2: 68 new Tactics exercises (ids `t2-...`) |
+| `content/c_prin_phase3.py` | phase 3: 38 new Principles and Plans exercises (ids `p3-...`) |
 | `build.py` | writes `data/puzzles.json` (`--check` only compares) |
 | `verify.py` | engine check of exercises: alternatives, replies, choice margins |
 | `lab.py` | try candidate positions and moves before writing an exercise |

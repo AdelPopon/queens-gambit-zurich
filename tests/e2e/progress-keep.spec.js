@@ -4,10 +4,20 @@
 const { test, expect, BASE, PAGES } = require("./fixtures");
 const fs = require("fs"), path = require("path");
 const NOW = require("../../data/puzzles.json");
-const OLD = JSON.parse(JSON.stringify(NOW));
-delete OLD.catalogue;
-OLD.puzzles = OLD.puzzles.filter(p => (p.since || 1) <= 1);
-OLD.puzzles.forEach(p => { if (p.was && p.was["1"]) p.level = p.was["1"]; delete p.was; });
+/* the catalogue as it was at number c: no newer exercises, and the level each one had then */
+function catalogue(c) {
+  const o = JSON.parse(JSON.stringify(NOW));
+  if (c > 1) o.catalogue = c; else delete o.catalogue;
+  o.puzzles = o.puzzles.filter(p => (p.since || 1) <= c);
+  o.puzzles.forEach(p => {
+    const k = Object.keys(p.was || {}).map(Number).filter(n => n >= c).sort((a, b) => a - b)[0];
+    if (k) p.level = p.was[k];
+    const earlier = Object.fromEntries(Object.entries(p.was || {}).filter(([n]) => n < c));
+    if (Object.keys(earlier).length) p.was = earlier; else delete p.was;
+  });
+  return o;
+}
+const OLD = catalogue(1);
 
 /* the page with one of the two catalogues; the Learning Path object is made reachable for the test */
 async function open(page, col, st) {
@@ -35,7 +45,7 @@ const states = page => page.evaluate(() => {
 });
 const RANK = { locked: 0, available: 1, progress: 2, completed: 3 };
 
-function progress(seed) {
+function progress(seed, OLD) {
   let x = seed; const rnd = () => (x = (x * 16807) % 2147483647) / 2147483647;
   const done = {}, stats = {};
   for (const t of OLD.tracks) {
@@ -50,10 +60,11 @@ function progress(seed) {
   return { done, stats, checks: {}, level: "all" };
 }
 
-test("growing catalogue: no unit is lost or locked again, on any path and level", async ({ page }) => {
+for (let c = 1; c < NOW.catalogue; c++) test(`growing catalogue: no unit is lost or locked again, on any path and level (from catalogue ${c})`, async ({ page }) => {
+  const OLD = catalogue(c);
   const level3 = {}, everything = {};
   OLD.puzzles.forEach(p => { if (p.final) return; everything[p.id] = 1; if (p.level === 3) level3[p.id] = 1; });
-  const cases = [1, 22, 333, 4444].map(progress).concat([{ done: level3, stats: {}, checks: {} }, { done: everything, stats: {}, checks: {} }]);
+  const cases = [1, 22, 333, 4444].map(n => progress(n, OLD)).concat([{ done: level3, stats: {}, checks: {} }, { done: everything, stats: {}, checks: {} }]);
   for (const [i, st] of cases.entries()) {
     await open(page, OLD, st);
     const before = await states(page);
@@ -75,7 +86,7 @@ test("growing catalogue: no unit is lost or locked again, on any path and level"
 });
 
 test("growing catalogue: mastered points stay the same, the programme only grows, a new player starts normally", async ({ page }) => {
-  const st = progress(22);
+  const st = progress(22, OLD);
   const skills = () => page.evaluate(() => { const p = window.__path, s = p.skillScores(), o = {};
     Object.keys(s).forEach(k => { o[k] = { pts: Math.round(s[k].pts * 1e6), n: s[k].n, count: s[k].count }; }); return o; });
   // growth alone (the same levels as today): what was mastered keeps its points, the programme grows
@@ -143,6 +154,8 @@ test("every new exercise and every changed level is marked for keepProgress", as
   expect(NOW.puzzles.filter(p => p.since > NOW.catalogue)).toEqual([]);
   expect(NOW.puzzles.filter(p => p.checkpoint || p.final).filter(p => p.since || p.was).length).toBe(0);
   expect(OLD.puzzles.length).toBe(599);   // the catalogue of 22.12.2026, before phase 2
-  const lv = [0, 0, 0, 0, 0]; OLD.puzzles.filter(p => !p.final).forEach(p => lv[p.level]++);
-  expect(lv.slice(1)).toEqual([79, 150, 170, 100]);
+  const levels = o => { const lv = [0, 0, 0, 0, 0]; o.puzzles.filter(p => !p.final).forEach(p => lv[p.level]++); return lv.slice(1); };
+  expect(levels(OLD)).toEqual([79, 150, 170, 100]);
+  expect(catalogue(2).puzzles.length).toBe(667);   // after phase 2, before phase 3
+  expect(levels(catalogue(2))).toEqual([91, 188, 191, 97]);
 });
