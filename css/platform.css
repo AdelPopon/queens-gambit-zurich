@@ -1300,6 +1300,7 @@ html:not([data-pz-theme="dark"]) .pzl-unit.is-current .pzl-node:hover { box-shad
 .pzl-dev .pzl-skill.is-none .pzl-skill__bar > span { display: none; }
 .pzl-dev .pzl-skill__m { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: .5rem; margin-top: -.1rem; font-size: .72rem; color: var(--x-faint); }
 .pzl-dev .pzl-skill__ch { color: var(--x-muted); }
+.pzl-dev .pzl-skill__ext { grid-column: 1 / -1; font-size: .72rem; color: var(--x-muted); }
 .pzl-dev .pzl-skill__ch.is-up { color: var(--x-done-2); font-weight: 600; }
 html[data-pz-theme="dark"] .pzl-dev .pzl-skill__ch.is-up { color: var(--x-turq); }
 @media (max-width: 899px) {

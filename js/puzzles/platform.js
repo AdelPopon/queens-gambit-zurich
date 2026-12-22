@@ -576,12 +576,18 @@
       return { minutes: all.length, week: week, days: days, sessions: sessions, avg: sessions ? Math.round(all.length / sessions) : 0 };
     },
     /* monthly snapshot of the skills, for the change since last month */
-    skillSnapshot: function (values) {
+    /* Monthly skill snapshot. snap = { v: shown values, m: method, p: points, c: programme size per area }.
+       Returns { prev: last month's snapshot or null, cur: this month's }. With method 2 the first
+       snapshot of a month also keeps c0, the programme size at its start, so a larger programme can be
+       shown during the month. Snapshots of an older method are never compared with newer ones. */
+    skillSnapshot: function (snap) {
       var now = new Date(), k = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2), a = Activity.get();
       var prev = Object.keys(a.sk).filter(function (x) { return x < k; }).sort().pop();
-      var cur = a.sk[k];
-      if (!cur || JSON.stringify(cur.v) !== JSON.stringify(values)) { a.sk[k] = { at: Date.now(), v: values }; Store.set(ACT_KEY, a); }
-      return prev ? a.sk[prev].v : null;
+      var cur = a.sk[k], next = { at: Date.now(), v: snap.v, m: snap.m, p: snap.p, c: snap.c };
+      next.c0 = cur && cur.m === snap.m && cur.c0 ? cur.c0 : snap.c;
+      var same = cur && JSON.stringify([cur.v, cur.m, cur.p, cur.c, cur.c0]) === JSON.stringify([next.v, next.m, next.p, next.c, next.c0]);
+      if (!same) { a.sk[k] = next; Store.set(ACT_KEY, a); cur = next; }
+      return { prev: prev ? a.sk[prev] : null, cur: cur };
     }
   };
   /* The tracker: counts engaged seconds per minute and saves a minute once it has 20 seconds */
