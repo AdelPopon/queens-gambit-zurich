@@ -1324,20 +1324,6 @@ html[data-pz-theme="dark"] .pzl-label__new { color: #5FF6E5; }
 .pzl-dev .pzl-dev__h { margin-top: .5rem; padding-top: .85rem; border-top: 1px solid var(--x-border); }
 .pzl-side > .pzl-mapprog { padding: .25rem 0 0; }
 
-/* Rotate board: Puzzles and Learning Path, bottom right of the board, without changing its size */
-.pzt-boardcol { position: relative; }
-.pzt-rotate { position: absolute; z-index: 2; width: 36px; height: 36px; }
-@media (min-width: 900px) {
-  .pzt-rotate { top: calc(100% + .45rem); right: max(0px, (100% - max(280px, min(680px, 100svh - var(--header-h, 68px) - 7rem))) / 2); }
-}
-@media (max-width: 899px) {   /* first line of the panel right below the board */
-  .pzt-rotate { top: calc(100% + .55rem + .5rem); right: .7rem; }
-  .pzt-status { padding-right: 40px; }
-}
-.pz-boardbar .pz-count { margin-right: auto; }
-.pz-boardbar .pz-rotate { flex: 0 0 auto; margin-block: -4px; }   /* the line keeps its height */
-@media (max-width: 719px) { .pz-boardbar .pz-rotate { margin-block: -5px -11px; } }
-.pz-rotate .pz-icon, .pzt-rotate .pzx-ico { width: 24px; height: 24px; fill: none; stroke-width: 1.7; }
 /* ======================= Learning Path player: navigation above the card, actions under it (22.12) ======================= */
 /* previous | progress (counter and dots) | next, above the exercise card: always in the same place */
 .pz--path .pz-navrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .6rem; }
@@ -1478,3 +1464,19 @@ html[data-pz-theme="dark"] .pzl-lvl__opt[aria-pressed="true"] { color: #6FAEFF; 
   .pzl-mapcard > .pzl-mapmain > .pzl-acts { order: -2; margin-bottom: 0; }
   .pzl-mapcard > .pzl-side { order: -1; }
 }
+
+/* Rotate board: top bar, right after Settings, while a board is open (Puzzles, Learning Path exercises);
+   the three round buttons sit a little to the left of the edge */
+.pzx-rotate { display: none; }
+.pzx[data-view="puzzles"] .pzx-rotate, .pzx[data-view="path"]:has(.pzl.is-running) .pzx-rotate { display: inline-grid; margin-right: .75rem; }
+@media (max-width: 719px) { .pzx[data-view="puzzles"] .pzx-rotate, .pzx[data-view="path"]:has(.pzl.is-running) .pzx-rotate { margin-right: .3rem; } }
+
+/* Coordinates (Puzzles, Learning Path): a little larger and bolder, clear on both squares. Class Mode keeps its own. */
+.pzx .qb__coord { font-size: clamp(.66rem, 1.6vw, .84rem); font-weight: 800; opacity: 1; }
+.pzx .qb__sq--light .qb__coord { color: #3A5490; }
+.pzx .qb__sq--dark .qb__coord { color: #14264F; }
+html[data-pz-theme="dark"] .pzx .qb__sq--dark .qb__coord { color: #FFFFFF; }
+.pzx .qb__coord--rank { top: 3%; left: 4%; }
+.pzx .qb__coord--file { bottom: 2%; right: 4%; }
+/* very narrow phones, exercise open: "All modes" shows its arrow only, so every button stays inside the screen */
+@media (max-width: 350px) { .pzx[data-view="path"]:has(.pzl.is-running) .pzx-bar > [data-home] span { font-size: 0; } }

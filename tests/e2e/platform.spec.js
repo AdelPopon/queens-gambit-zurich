@@ -383,7 +383,7 @@ for (const lang of ["en", "de"]) {
   test(`Rotate board in Puzzles: only the view changes, next puzzle has its own view again (${lang})`, async ({ page }) => {
     await page.goto(BASE + PAGES[lang] + "?mode=puzzles");
     await page.locator(".pzt .qb").waitFor();
-    const rot = page.locator(".pzt-rotate");
+    const rot = page.locator(".pzx-rotate");
     await expect(rot).toHaveAttribute("aria-label", { en: "Rotate board", de: "Brett drehen" }[lang]);
     // second hint: a marked square and an arrow are on the board
     await page.locator('[data-act="hint"]').click();
@@ -417,7 +417,7 @@ for (const lang of ["en", "de"]) {
     await page.locator('[data-unit="centre"] .pzl-node').click();
     await page.locator(".pzl-drop [data-start]").click();
     await page.locator(".pz--path .qb .qb__sq").first().waitFor();
-    const rot = page.locator(".pz--path [data-rotate]");
+    const rot = page.locator(".pzx-rotate");
     await expect(rot).toHaveAttribute("aria-label", { en: "Rotate board", de: "Brett drehen" }[lang]);
     const a = await view(page, ".pz--path"), saved = await page.evaluate(() => localStorage.getItem("qgz-pz-path"));
     const text = await page.locator(".pz--path .pz-panel").innerText();
@@ -441,11 +441,11 @@ test("Rotate board respects White always on bottom; Class Mode keeps only its ow
   await page.goto(BASE + PAGES.en + "?mode=puzzles");
   await page.locator(".pzt .qb").waitFor();
   await page.evaluate(() => QGZPz.Settings.set("whiteBottom", true));
-  await page.locator(".pzt-rotate").click();
+  await page.locator(".pzx-rotate").click();
   expect((await view(page, ".pzt")).first).toBe("h1");
   await page.locator('[data-act="next"]').click();
   expect((await view(page, ".pzt")).first).toBe("a8");
   await page.goto(BASE + PAGES.en + "?mode=class");
   await page.locator('.pz--class [data-act="f"]').waitFor();
-  await expect(page.locator("[data-rotate], .pzt-rotate")).toHaveCount(0);
+  await expect(page.locator("[data-rotate]")).toBeHidden();
 });

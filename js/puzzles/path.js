@@ -947,7 +947,7 @@
       p.start();
       var redraw = function () { if (!box.hidden) p.drawPath(); };
       root.addEventListener("resize", function () { clearTimeout(p._rt); p._rt = setTimeout(redraw, 120); });
-      return { el: box, shown: function () { p.shown(); }, busy: function () { return !!p.cur; } };
+      return { el: box, shown: function () { p.shown(); }, busy: function () { return !!p.cur; }, rotate: function () { if (p.app) p.app.rotateBoard(); } };
     }
   };
 })(window);

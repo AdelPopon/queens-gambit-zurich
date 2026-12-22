@@ -275,8 +275,5 @@
   };
 
   root.QGZBoard = Board;
-  /* Icon of the Rotate board button (Puzzles and Learning Path): a small board between two turning arrows */
-  root.QGZBoard.ROTATE_ICON = '<path d="M3 10.2A9.2 9.2 0 0 1 19.6 6.9"/><path d="M20.2 2.9v4.3h-4.3"/><path d="M21 13.8A9.2 9.2 0 0 1 4.4 17.1"/><path d="M3.8 21.1v-4.3h4.3"/>' +
-    '<path d="M8.4 8.4H12V12H8.4zM12 12h3.6v3.6H12z" fill="currentColor" stroke="none"/><rect x="8.4" y="8.4" width="7.2" height="7.2" rx=".4" stroke-width="1"/>';
   root.QGZBoard.parseFen = parseFen;
 })(window);

@@ -17,7 +17,7 @@
       difficulty: "Difficulty", levels: { all: "All", easy: "Easy", medium: "Medium", hard: "Hard" },
       white: "White to move", black: "Black to move",
       goals: { mate: "Checkmate", material: "Win material", best: "Best move", defence: "Defence" },
-      rotate: "Rotate board", hint: "Hint", solution: "Solution", retry: "Retry", next: "Next puzzle",
+      hint: "Hint", solution: "Solution", retry: "Retry", next: "Next puzzle",
       find: "Find the best move.",
       tasks: { mate: "Find the checkmate.", material: "Find the move that wins material.", best: "Find the best move.", defence: "Find the best defence." },
       explore: "Explore", exFree: "Free analysis", exSf: "Play against Stockfish", exStart: "Start position", exReached: "Reached position",
@@ -45,7 +45,7 @@
       difficulty: "Schwierigkeit", levels: { all: "Alle", easy: "Leicht", medium: "Mittel", hard: "Schwer" },
       white: "Weiss am Zug", black: "Schwarz am Zug",
       goals: { mate: "Schachmatt", material: "Material gewinnen", best: "Bester Zug", defence: "Verteidigung" },
-      rotate: "Brett drehen", hint: "Tipp", solution: "Lösung", retry: "Nochmal", next: "Nächstes Puzzle",
+      hint: "Tipp", solution: "Lösung", retry: "Nochmal", next: "Nächstes Puzzle",
       find: "Finde den besten Zug.",
       tasks: { mate: "Finde das Schachmatt.", material: "Finde den Zug, der Material gewinnt.", best: "Finde den besten Zug.", defence: "Finde die beste Verteidigung." },
       explore: "Erkunden", exFree: "Freie Analyse", exSf: "Gegen Stockfish spielen", exStart: "Startstellung", exReached: "Erreichte Stellung",
@@ -178,8 +178,7 @@
       LEVELS.map(function (k) { return '<option value="' + k + '">' + E(t.levels[k]) + "</option>"; }).join("") + "</select></label>" +
       '<button type="button" class="pzx-iconbtn pzt-flag" data-flag aria-expanded="false" aria-label="' + E(t.report) + '" title="' + E(t.report) + '">' + ico("flag") + "</button>" +
       "</div>" +
-      '<div class="pzt-boardcol"><div class="pzt-board" data-board></div>' +
-      '<button type="button" class="pzx-iconbtn pzt-rotate" data-act="rotate" aria-label="' + E(t.rotate) + '" title="' + E(t.rotate) + '"><svg class="pzx-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + root.QGZBoard.ROTATE_ICON + "</svg></button></div>" +
+      '<div class="pzt-boardcol"><div class="pzt-board" data-board></div></div>' +
       '<div class="pzt-side">' +
       '<div class="pzt-status"><span class="pzt-turn" data-turn></span><span class="pzt-mission" data-mission hidden></span></div>' +
       '<p class="pzt-feedback" data-feedback role="status" aria-live="polite"></p>' +
@@ -465,7 +464,6 @@
     if (a === "share") return this.share();
     if (a === "next") return this.next();
     if (a === "explore") return this.exStart();
-    if (a === "rotate") return this.board.rotate();   // only the view; the next puzzle starts with its own again
     if (a === "retry") {
       var side = this.board.orientation;
       this.load(this.p, null);
@@ -900,6 +898,6 @@
 
   root.QGZTraining = {
     UI: UI,
-    mount: function (box, ctx) { var t = new Training(box, ctx); t.start(); return { el: box, shown: function () { t.shown(); } }; }
+    mount: function (box, ctx) { var t = new Training(box, ctx); t.start(); return { el: box, shown: function () { t.shown(); }, rotate: function () { if (t.board) t.board.rotate(); } }; }
   };
 })(window);

@@ -140,7 +140,7 @@ the page to the home screen.
 
 ## Rotate board
 
-Puzzles and Learning Path have a "Rotate board" button at the bottom right of the board. It turns the view by
+Puzzles and Learning Path have a "Rotate board" button in the top bar, right after Settings. It turns the view by
 180 degrees and changes nothing else (position, answers, results, saved progress). Start again / Retry keeps the
 chosen view; the next exercise starts with its own again (Puzzles: "White always on bottom" is respected).
 Class Mode has its own "Flip board" (key F).
