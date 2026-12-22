@@ -1313,3 +1313,13 @@ html[data-pz-theme="dark"] .pzl-dev .pzl-skill__ch.is-up { color: var(--x-turq);
 html[data-pz-theme="dark"] .pzl-label__new { color: #5FF6E5; }
 .pzl-side { position: static; }
 .pzl-stat__l { min-height: 2.5em; }
+
+/* Side card a little wider (progress bar above follows it), more room under the path title,
+   Skills before "Your chess development" (22.12) */
+.pzl-mapcard { grid-template-columns: minmax(0, 1fr) 360px; }
+@media (max-width: 1100px) { .pzl-mapcard { grid-template-columns: minmax(0, 1fr) 310px; } }
+@media (max-width: 899px) { .pzl-mapcard { grid-template-columns: minmax(0, 1fr); } }
+.pzl-maphead { margin-bottom: 1.6rem; }
+@media (max-width: 899px) { .pzl-maphead { margin-bottom: 1rem; } }
+.pzl-dev .pzl-dev__h { margin-top: .5rem; padding-top: .85rem; border-top: 1px solid var(--x-border); }
+.pzl-side > .pzl-mapprog { padding: .25rem 0 0; }

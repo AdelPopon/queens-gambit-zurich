@@ -728,13 +728,7 @@
     var open = !!this.skillsTipOpen;
     var stat = function (label, value, sub) { return '<div class="pzl-stat"><span class="pzl-stat__l">' + E(label) + '</span><strong class="pzl-stat__v">' + E(value) + "</strong>" + (sub ? '<span class="pzl-stat__s">' + E(sub) + "</span>" : "") + "</div>"; };
     var exN = this.completedCount();
-    var html = '<h4 class="pzl-dev__h">' + E(t.dev) + "</h4>" +
-      '<div class="pzl-stats" role="group" aria-label="' + E(t.stats) + '">' +
-      stat(t.time, st.minutes ? fmtTime(st.minutes, this.lang) : "0m", st.minutes ? fmt(t.thisWeek, { t: "+" + fmtTime(st.week, this.lang) }) : t.noTime) +
-      stat(t.exDone, String(exN), t.exSrc) +
-      stat(t.days, st.days === 1 ? t.day1 : fmt(t.daysN, { n: st.days }), "") +
-      stat(t.avg, st.sessions ? fmt(t.min, { n: st.avg }) : "–", "") + "</div>" +
-      '<p class="pzl-skills__h"><span>' + E(t.skills) + '</span><button type="button" class="pzl-skills__i" data-skillinfo aria-expanded="' + open + '" aria-label="' + E(t.skillsHow) + '" title="' + E(t.skillsHow) + '">i</button></p>' +
+    var html = '<p class="pzl-skills__h"><span>' + E(t.skills) + '</span><button type="button" class="pzl-skills__i" data-skillinfo aria-expanded="' + open + '" aria-label="' + E(t.skillsHow) + '" title="' + E(t.skillsHow) + '">i</button></p>' +
       '<div class="pzl-skills__tip" data-skilltip role="note"' + (open ? "" : " hidden") + '><strong>' + E(t.skillsHow) + "</strong><p>" + E(t.skillsCalc2) + "</p><p>" + E(t.skillsCalc3) + "</p><p>" + E(t.skillsCalc4) + "</p><p>" + E(fmt(t.skillsWhen2, { k: MIN_SKILL })) + "</p></div>" +
       '<div class="pzl-skills">' + SKILLS.map(function (k) {
         var a = sc[k], cnt = a.n === 1 ? t.ex1 : fmt(t.exN, { n: a.n }), ch = "";
@@ -742,7 +736,13 @@
         return '<div class="pzl-skill' + (a.ok ? "" : " is-none") + '"><span class="pzl-skill__n">' + E(t.sk[k]) + '</span><span class="pzl-skill__v">' + (a.ok ? a.value + "%" : E(t.notEnough)) + "</span>" +
           '<span class="pzl-bar pzl-skill__bar" aria-hidden="true"><span style="width:' + (a.ok ? a.value : 0) + '%"></span></span>' +
           '<span class="pzl-skill__m"><span>' + E(cnt) + "</span>" + (ch ? '<span class="pzl-skill__ch' + (ch.charAt(0) === "+" ? " is-up" : "") + '">' + E(ch) + "</span>" : "") + "</span></div>";
-      }).join("") + "</div>";
+      }).join("") + "</div>" +
+      '<h4 class="pzl-dev__h">' + E(t.dev) + "</h4>" +
+      '<div class="pzl-stats" role="group" aria-label="' + E(t.stats) + '">' +
+      stat(t.time, st.minutes ? fmtTime(st.minutes, this.lang) : "0m", st.minutes ? fmt(t.thisWeek, { t: "+" + fmtTime(st.week, this.lang) }) : t.noTime) +
+      stat(t.exDone, String(exN), t.exSrc) +
+      stat(t.days, st.days === 1 ? t.day1 : fmt(t.daysN, { n: st.days }), "") +
+      stat(t.avg, st.sessions ? fmt(t.min, { n: st.avg }) : "–", "") + "</div>";
     box.innerHTML = html;
     var b = box.querySelector("[data-skillinfo]"), tip = box.querySelector("[data-skilltip]");
     b.addEventListener("click", function (e) { e.stopPropagation(); self.skillsTipOpen = tip.hidden; tip.hidden = !tip.hidden; b.setAttribute("aria-expanded", tip.hidden ? "false" : "true"); });
