@@ -32,6 +32,7 @@
       paths: "Paths", complete: "complete", unit: "Unit", exercises: "Exercises", questions: "Guiding questions", hints: "Hints", explanation: "Explanation",
       start: "Start unit", cont: "Continue unit", review: "Review", locked: "Locked", lockedTxt: "Complete the unit before to open this one.",
       contLearning: "Continue learning", startLearning: "Start learning", map: "Map", of: "of",
+      finishUnit: "Finish unit", finishCheck: "Finish checkpoint", finishReview: "Finish review",
       unitDone: "Unit complete!", unitDoneTxt: "Well done: you finished “{u}”.", nextUnit: "Next unit", backMap: "Back to the map",
       pathDone: "You completed every unit of this path at this level.", status: { completed: "Completed", progress: "In progress", available: "Available", locked: "Locked" },
       loading: "Loading exercises…", error: "The exercises could not be loaded. Please reload the page.", empty: "No exercises at this level in this path.",
@@ -63,6 +64,7 @@
       paths: "Pfade", complete: "abgeschlossen", unit: "Einheit", exercises: "Aufgaben", questions: "Leitfragen", hints: "Tipps", explanation: "Erklärung",
       start: "Einheit starten", cont: "Einheit fortsetzen", review: "Wiederholen", locked: "Gesperrt", lockedTxt: "Schliesse zuerst die Einheit davor ab.",
       contLearning: "Weiterlernen", startLearning: "Loslegen", map: "Karte", of: "von",
+      finishUnit: "Einheit abschliessen", finishCheck: "Checkpoint abschliessen", finishReview: "Wiederholung abschliessen",
       unitDone: "Einheit abgeschlossen!", unitDoneTxt: "Gut gemacht: Du hast „{u}“ abgeschlossen.", nextUnit: "Nächste Einheit", backMap: "Zurück zur Karte",
       pathDone: "Du hast alle Einheiten dieses Pfads auf dieser Stufe abgeschlossen.", status: { completed: "Abgeschlossen", progress: "In Arbeit", available: "Offen", locked: "Gesperrt" },
       loading: "Aufgaben werden geladen…", error: "Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.", empty: "Keine Aufgaben auf dieser Stufe in diesem Pfad.",
@@ -193,7 +195,7 @@
       this.st.track = want.track;
       if (want.final) {
         // an exercise of a final Review & Practice unit: open it on its own
-        return this.openRun("final", shortTitle(this.tx(this.track(want.track).title)), this.t.final, [want], function () { self.showMap(); });
+        return this.openRun("final", shortTitle(this.tx(this.track(want.track).title)), this.t.final, [want], function () { return function () { self.showMap(); }; });
       }
       if (want.checkpoint) {
         // a checkpoint exercise: open the checkpoint of its unit, starting there
@@ -342,8 +344,10 @@
       var k = self.finalKey(trackId), prev = self.st.finals[k] || {};
       self.st.finals[k] = { at: Date.now(), n: n, t: total, runs: (prev.runs || 0) + 1 };
       self.save();
-      self.endMessage(t.finalDone, fmt(t.finalRes, { n: n, t: total }), [
-        [t.finalAgain, function () { self.openFinal(trackId); }], [t.backMap, function () { self.selUnit = "final"; self.showMap(); }]]);
+      return function () {
+        self.endMessage(t.finalDone, fmt(t.finalRes, { n: n, t: total }), [
+          [t.finalAgain, function () { self.openFinal(trackId); }], [t.backMap, function () { self.selUnit = "final"; self.showMap(); }]]);
+      };
     });
   };
   Path.prototype.finalInfo = function (trackId, state) {
@@ -602,11 +606,8 @@
     this.cur = { track: trackId, unit: u };
     var run = this.box.querySelector("[data-run]");
     run.hidden = false;
-    run.innerHTML = '<div class="pzl-runbar">' +
-      '<button type="button" class="pzx-back pzl-tomap" data-tomap>' + ico(I.back) + "<span>" + E(t.map) + "</span></button>" +
-      '<div class="pzl-runbar__t"><span>' + E(shortTitle(this.tx(this.track(trackId).title)) + " · " + t.unit + " " + u.n) + "</span><strong>" + E(this.tx(u.title)) + "</strong></div>" +
-      '<div class="pzl-dots" data-dots></div></div><div class="pzl-player" data-player></div>';
-    run.querySelector("[data-tomap]").addEventListener("click", function () { self.showMap(); });
+    run.innerHTML = '<div class="pzl-player" data-player></div>';
+    this.mapButton();
     this.app = root.QGZPuzzles.mount(run.querySelector("[data-player]"), {
       collection: this.col, lang: this.lang, platform: "path",
       list: u.list.map(function (p) { return p.id; }), startId: start,
@@ -619,9 +620,23 @@
     if (root.pageYOffset > top) root.scrollTo({ top: Math.max(0, top) });
   };
 
+  /* "Map" sits in the top bar next to "All modes" while an exercise is open (shown by CSS only
+     in the Learning Path with a run open); the bar's mode name is hidden meanwhile */
+  Path.prototype.mapButton = function () {
+    var self = this, bar = this.ctx.platform && this.ctx.platform.bar;
+    if (!bar || bar.querySelector("[data-tomap]")) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "pzx-back pzl-tomap"; b.setAttribute("data-tomap", "");
+    b.innerHTML = ico(I.back) + "<span>" + this.E(this.t.map) + "</span>";
+    b.addEventListener("click", function () { self.showMap(); });
+    var home = bar.querySelector("[data-home]");
+    bar.insertBefore(b, home ? home.nextSibling : bar.firstChild);
+  };
+
   Path.prototype.renderDots = function (curId) {
-    var self = this, box = this.box.querySelector("[data-dots]");
+    var self = this, box = this.app && this.app.navMid;
     if (!box || !this.cur) return;
+    box.classList.add("pzl-dots");
     var list = this.cur.unit.list, n = list.filter(function (p) { return self.st.done[p.id]; }).length;
     box.innerHTML = '<span class="pzl-dots__n">' + n + " / " + list.length + '</span><span class="pzl-dots__row" aria-hidden="true">' +
       list.map(function (p) { return '<i class="' + (self.st.done[p.id] ? "is-done" : "") + (p.id === curId ? " is-cur" : "") + '"></i>'; }).join("") + "</span>";
@@ -636,7 +651,9 @@
     this.renderDots(this.app && this.app.puzzle ? this.app.puzzle.id : id);
     var list = this.cur.unit.list;
     var complete = list.every(function (p) { return self.st.done[p.id]; });
-    if (complete && !already) this.congratulate();
+    // progress is saved above; the message only comes with "Finish unit", so the board, the solution
+    // and the explanation stay as long as the person wants
+    if (complete && !already && this.app && this.app.setFinish) this.app.setFinish(this.t.finishUnit, function () { self.congratulate(); });
   };
 
   Path.prototype.congratulate = function () {
@@ -825,24 +842,23 @@
     this.cur = { mode: mode, list: list, results: {}, unit: { id: mode, list: list, title: null }, track: list[0].track, onEnd: onEnd };
     var run = this.box.querySelector("[data-run]");
     run.hidden = false;
-    run.innerHTML = '<div class="pzl-runbar">' +
-      '<button type="button" class="pzx-back pzl-tomap" data-tomap>' + ico(I.back) + "<span>" + E(t.map) + "</span></button>" +
-      '<div class="pzl-runbar__t"><span>' + E(sub) + "</span><strong>" + E(title) + "</strong></div>" +
-      '<div class="pzl-dots" data-dots></div></div><div class="pzl-player" data-player></div>';
-    run.querySelector("[data-tomap]").addEventListener("click", function () { self.showMap(); });
+    run.innerHTML = '<div class="pzl-player" data-player></div>';
+    this.mapButton();
     var done = {};
+    var ended = false;
     var check = function () {
-      if (Object.keys(self.cur.results).length >= list.length) {
-        var n = list.filter(function (p) { return self.cur.results[p.id] >= .99; }).length;
-        onEnd(n, list.length);
-      }
+      if (ended || !self.cur || !self.cur.results || Object.keys(self.cur.results).length < list.length) return;
+      ended = true;
+      var n = list.filter(function (p) { return self.cur.results[p.id] >= .99; }).length;
+      var show = onEnd(n, list.length);              // saves the result now
+      if (show && self.app && self.app.setFinish) self.app.setFinish(mode === "check" ? t.finishCheck : t.finishReview, show);
     };
     this.app = root.QGZPuzzles.mount(run.querySelector("[data-player]"), {
       collection: this.col, lang: this.lang, platform: "path",
       list: list.map(function (p) { return p.id; }), startId: list[0].id,
       onChange: function (st) { self.renderDots(st.id); },
       onSolved: function (id) { self.st.done[id] = 1; self.save(); },
-      onResult: function (r) { self.record(r); self.renderDots(r.id); setTimeout(check, 900); }
+      onResult: function (r) { self.record(r); self.renderDots(r.id); check(); }
     });
     this.renderDots(list[0].id);
   };
@@ -852,14 +868,16 @@
     this.openRun("check", this.tx(u.title), t.checkpoint, u.check, function (n, total) {
       self.st.checks[trackId + "/" + u.id] = { n: n, t: total, at: Date.now() };
       self.save();
-      self.endMessage(t.checkDone, fmt(t.checkRes, { n: n, t: total }) + (n < total ? " " + t.checkReview : ""), [
-        [t.checkRetry, function () { self.openCheck(trackId, u); }], [t.backMap, function () { self.showMap(); }]]);
+      return function () {
+        self.endMessage(t.checkDone, fmt(t.checkRes, { n: n, t: total }) + (n < total ? " " + t.checkReview : ""), [
+          [t.checkRetry, function () { self.openCheck(trackId, u); }], [t.backMap, function () { self.showMap(); }]]);
+      };
     });
   };
   Path.prototype.openReview = function () {
     var self = this, t = this.t, r = this.reviewList();
     this.openRun("review", t.review, fmt(t.reviewN, { n: r.list.length }), r.list, function (n, total) {
-      self.endMessage(t.reviewDone, fmt(t.reviewEnd, { n: n, t: total }), [[t.backMap, function () { self.showMap(); }]]);
+      return function () { self.endMessage(t.reviewDone, fmt(t.reviewEnd, { n: n, t: total }), [[t.backMap, function () { self.showMap(); }]]); };
     });
   };
   Path.prototype.endMessage = function (title, text, buttons) {

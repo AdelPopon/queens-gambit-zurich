@@ -404,3 +404,10 @@ html[data-pz-theme="dark"] .pz-activity { color: #5FF6E5; background: rgba(25, 2
 .pz-cont { display: grid; gap: .3rem; font-size: .95rem; }
 .pz-cont p { margin: 0; }
 .pz-stars__off:empty { display: none; }
+
+/* Learning Path, phones: before solving, Explore position (and while exploring: back, undo,
+   reset) sits on its own line under previous / help / next */
+@media (max-width: 719px) {
+  .pz:not(.pz--class) .pz-actions.pz-actions--open { flex-wrap: wrap; row-gap: .4rem; }
+  .pz:not(.pz--class) .pz-actions--open .pz-explore-row { flex: 1 1 100%; order: 3; gap: .25rem; }
+}

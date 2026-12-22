@@ -71,7 +71,7 @@ test("checkpoint: opens after the unit, records the result, retry possible", asy
   const cp = page.locator('[data-check="centre"]');
   await expect(cp).toHaveClass(/is-available/);
   await cp.locator("button").click();
-  await expect(page.locator(".pzl-runbar")).toContainText("Checkpoint");
+  await expect(page.locator(".pzx-bar .pzl-tomap")).toBeVisible();   // an exercise run is open (no title row above the board)
   const checks = unit.filter(p => p.checkpoint);
   for (let i = 0; i < checks.length; i++) {
     await page.locator(".pz-act--help").click();
@@ -79,13 +79,18 @@ test("checkpoint: opens after the unit, records the result, retry possible", asy
     await page.waitForTimeout(400);
     if (i < checks.length - 1) await page.locator(".pz-act--next").click();
   }
-  await expect(page.locator(".pzl-modal__in")).toBeVisible({ timeout: 15000 });
-  await expect(page.locator(".pzl-modal__in")).toContainText("Checkpoint finished");
+  // the result is saved at once; the message only comes with "Finish checkpoint"
+  await expect(page.locator(".pz-act--fin")).toHaveText("Finish checkpoint", { timeout: 15000 });
+  await page.waitForTimeout(1500);
+  await expect(page.locator(".pzl-modal__in")).toBeHidden();
   const st = await store(page, "qgz-pz-path");
   expect(st.checks["principles/centre"].t).toBe(checks.length);
+  await page.locator(".pz-act--fin").click();
+  await expect(page.locator(".pzl-modal__in")).toBeVisible();
+  await expect(page.locator(".pzl-modal__in")).toContainText("Checkpoint finished");
   // the shown solutions are waiting in Review & Practice
   await page.locator(".pzl-modal [data-b='0']").click();
-  await expect(page.locator(".pzl-runbar")).toContainText("Checkpoint");
+  await expect(page.locator(".pzx-bar .pzl-tomap")).toBeVisible();   // an exercise run is open (no title row above the board)
 });
 
 test("Review & Practice: weak exercises and new positions on the same topic", async ({ page }) => {
@@ -99,7 +104,7 @@ test("Review & Practice: weak exercises and new positions on the same topic", as
   await expect(btn).toContainText("recommended");
   await expect(btn).toContainText("Forks");
   await btn.click();
-  await expect(page.locator(".pzl-runbar")).toContainText("Review & Practice");
+  await expect(page.locator(".pzx-bar .pzl-tomap")).toBeVisible();
   await expect(page.locator(".pz-panel .pz-title")).toHaveText(weak.title.en);
   await page.locator(".pz-act--next").click();
   const second = await page.locator(".pz-panel .pz-title").textContent();
@@ -120,7 +125,7 @@ test("final Review & Practice: locked until the path is done, then a repeatable 
   const panel = page.locator(".pzl-drop:visible");
   await expect(panel).toContainText("Start practice");
   await panel.locator("[data-start]").click();
-  await expect(page.locator(".pzl-runbar")).toContainText("Review & Practice");
+  await expect(page.locator(".pzx-bar .pzl-tomap")).toBeVisible();
   const title = await page.locator(".pz-panel .pz-title").textContent();
   expect(DATA.puzzles.some(p => p.track === "principles" && p.title.en === title)).toBe(true);
 });

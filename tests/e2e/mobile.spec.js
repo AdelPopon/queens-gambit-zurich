@@ -113,10 +113,13 @@ for (const lang of ["en", "de"]) {
       expect(s.h, `${sel}: no extra height`).toBeLessThanOrEqual(48);
       if (sel !== ".pz-act--help") expect(s.w, `${sel}: touch width`).toBeGreaterThanOrEqual(44);
     }
-    // the actions stay on one row
+    // previous and next on one row above the card; Ask me a question and Explore position on one row under it
     const prev = await page.locator(".pz-act--prev").boundingBox(), next = await page.locator(".pz-act--next").boundingBox(), help = await page.locator(".pz-act--help").boundingBox();
+    const ex = await page.locator(".pz-act--e").boundingBox(), card = await page.locator(".pz-panel").boundingBox();
     expect(Math.abs(prev.y - next.y)).toBeLessThan(4);
-    expect(Math.abs(prev.y - help.y)).toBeLessThan(4);
+    expect(prev.y + prev.height).toBeLessThanOrEqual(card.y + 1);
+    expect(Math.abs((help.y + help.height / 2) - (ex.y + ex.height / 2))).toBeLessThan(4);
+    expect(help.y).toBeGreaterThanOrEqual(card.y + card.height - 1);
   });
 
   test(`desktop keeps the boxed controls (${lang})`, async ({ page }) => {
@@ -129,28 +132,28 @@ for (const lang of ["en", "de"]) {
   });
 }
 
-// Phones: after solving, previous, start again, Explore position and next share
-// one row; also while exploring (Back to the exercise + undo).
+// Phones (Learning Path): previous and next stay above the card; under it, after solving: start
+// again and Explore position on one row; while exploring: back, undo and reset.
 const { playMove } = require("./fixtures");
 for (const lang of ["en", "de"]) for (const width of [390, 320]) {
-  test(`phone ${width}px: solved actions on one row (${lang})`, async ({ page }) => {
+  test(`phone ${width}px: navigation above the card, actions on one row (${lang})`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await openPuzzle(page, lang, "eg-rule-of-square");
+    const navTop = async () => page.locator(".pz-act--next").evaluate(e => e.getBoundingClientRect().top + window.scrollY);
+    const before = await navTop();
     await playMove(page, "a4a5");
     await expect(page.locator(".pz-act--e")).toBeVisible();
+    expect(Math.abs((await navTop()) - before), "next stays in place").toBeLessThan(2);
     const row = async () => {
       const r = await page.locator(".pz-actions [data-act]").evaluateAll(els => els.map(e => { const b = e.getBoundingClientRect(); return { act: e.dataset.act, x: b.x, y: b.y + b.height / 2, w: b.width }; }));
       const ys = r.map(o => o.y);
       expect(Math.max(...ys) - Math.min(...ys), "one row").toBeLessThan(8);
-      const order = r.slice().sort((a, b) => a.x - b.x).map(o => o.act);
-      expect(order[0]).toBe("prev");
-      expect(order[order.length - 1]).toBe("next");
       r.forEach(o => expect(o.x + o.w).toBeLessThanOrEqual(width));
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-      return order;
+      return r.slice().sort((a, b) => a.x - b.x).map(o => o.act);
     };
-    expect(await row()).toEqual(["prev", "r", "e", "next"]);
+    expect(await row()).toEqual(["r", "e"]);
     await page.locator(".pz-act--e").click();
-    expect(await row()).toEqual(["prev", "r", "ex", "u", "next"]);
+    expect(await row()).toEqual(["ex", "u", "x"]);
   });
 }
