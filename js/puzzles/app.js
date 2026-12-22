@@ -345,11 +345,22 @@
     main.appendChild(wrap);
 
     this.actions = el("div", "pz-actions");
-    main.appendChild(this.actions);
-
     this.panel = el("section", "pz-panel");
     this.panel.setAttribute("aria-live", "polite");
-    main.appendChild(this.panel);
+    if (this.opts.platform === "path") {
+      // Learning Path: previous | progress | next above the exercise card, the actions under it
+      this.navRow = el("div", "pz-navrow");
+      this.navRow.innerHTML = '<span class="pz-navrow__prev"></span><div class="pz-navrow__mid"></div><span class="pz-navrow__next"></span>';
+      this.navMid = this.navRow.querySelector(".pz-navrow__mid");
+      main.appendChild(this.navRow);
+      main.appendChild(this.panel);
+      this.actRow = el("div", "pz-actrow");
+      this.actRow.appendChild(this.actions);
+      main.appendChild(this.actRow);
+    } else {
+      main.appendChild(this.actions);
+      main.appendChild(this.panel);
+    }
     this.root.appendChild(main);
 
     this.board = new root.QGZBoard(this.boardEl, {
@@ -494,6 +505,8 @@
   };
 
   /* ---------------- One exercise ---------------- */
+  /* Learning Path: a "Finish ..." button once a unit, checkpoint or review is complete */
+  App.prototype.setFinish = function (label, fn) { this.finishAct = label ? { label: label, fn: fn } : null; if (this.actions) this.renderActions(); };
   App.prototype.clearTimers = function () { this.timers.forEach(clearTimeout); this.timers = []; };
   App.prototype.later = function (fn, ms) {
     var self = this, id = setTimeout(function () {
@@ -667,6 +680,24 @@
       html += btn("b", "B", this.textOff ? t.showText : t.boardOnly, false);
       if (p.line && p.line.length) html += ibtn("l", "L", "replay", t.replay, false);
       html += '<span class="pz-actions__nav">' + ibtn("prev", "←", "prev", t.prev, false) + ibtn("next", "→", "next", t.next, false) + "</span>";
+    } else if (this.navRow) {
+      // Learning Path: previous and next sit above the card; under it: finish, help, explore
+      var nextCls = this.s.done || this.revealed ? "btn--primary" : "btn--ghost";
+      this.navRow.querySelector(".pz-navrow__prev").innerHTML = ibtn("prev", "", "prev", t.prev, false);
+      this.navRow.querySelector(".pz-navrow__next").innerHTML = ibtn("next", "", "next", t.next, false, nextCls);
+      [].forEach.call(this.navRow.querySelectorAll("[data-act]"), function (b) {
+        b.addEventListener("click", function () { if (b.getAttribute("aria-disabled") !== "true") self.act(b.dataset.act); });
+      });
+      if (this.finishAct) html += btn("fin", "", this.finishAct.label, false, null, "btn--primary pz-act--finishbtn");
+      if (st) {
+        var lb = st.kind === "q" ? (this.qShown ? fmt(t.questionN, st) : t.question) : st.kind === "h" ? fmt(t.hintN, st) : t.solution;
+        html += btn("help", "", lb, !!this.exploring, null, st.kind === "s" ? "btn--ghost" : this.finishAct ? "btn--ghost" : "btn--primary");
+      } else if (!this.exploring) {
+        html += ibtn("r", "", "restart", t.again, false);
+      }
+      html += '<span class="pz-explore-row">' + btn(this.exploring ? "ex" : "e", "", this.exploring ? t.exploreBack : t.explore, !this.exploring && this.timers.length > 0, null, "btn--ghost btn--sm") +
+        (this.exploring ? ibtn("u", "", "undo", t.exploreUndo, !this.exploring.history().length, "btn--ghost btn--sm") +
+          ibtn("x", "", "restart", t.exploreReset, !this.exploring.history().length, "btn--ghost btn--sm") : "") + "</span>";
     } else {
       html += ibtn("prev", "", "prev", t.prev, false);
       if (st) {
@@ -750,6 +781,7 @@
     if (a === "ex") return this.stopExplore();
     if (a === "u") return this.exploreUndo();
     if (a === "x" && !this.classMode) return this.exploreReset();
+    if (a === "fin") { if (this.finishAct) this.finishAct.fn(); return; }
     if (this.exploring && !this.classMode && /^(help|q|a|h|m|s|r)$/.test(a)) return;
     if (a === "help") {
       var st = this.helpStage();
@@ -1241,8 +1273,9 @@
     var row = el("div", "pz-reportrow");
     row.innerHTML = '<button type="button" class="pz-reportlink" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>' + esc(R.link) + "</span></button>" +
       '<div class="pz-reportform" role="dialog" aria-label="' + esc(R.title) + '" hidden></div>';
-    main.insertBefore(row, this.actions.nextSibling);   // right under the actions
     var link = row.querySelector(".pz-reportlink"), box = row.querySelector(".pz-reportform");
+    if (this.actRow) { this.actRow.appendChild(link); main.insertBefore(row, this.actRow.nextSibling); }   // the link at the end of the actions, the form under them
+    else main.insertBefore(row, this.actions.nextSibling);
     function close() { box.hidden = true; box.innerHTML = ""; link.setAttribute("aria-expanded", "false"); }
     link.addEventListener("click", function () {
       if (!box.hidden) return close();

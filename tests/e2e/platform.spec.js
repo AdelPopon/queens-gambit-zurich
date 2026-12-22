@@ -161,6 +161,13 @@ test("Learning Path: locked units, start, solve, progress and unit complete", as
     await page.locator(`.pz .qb__sq[data-sq="${line[i].slice(2, 4)}"]`).click();
     await page.waitForTimeout(800);
   }
+  // no message by itself: the board and the explanation stay; progress is already saved
+  await page.waitForTimeout(1500);
+  await expect(page.locator(".pzl-modal__in")).toBeHidden();
+  const saved = await page.evaluate(id => JSON.parse(localStorage.getItem("qgz-pz-path")).done[id], last.id);
+  expect(saved).toBe(1);
+  await expect(page.locator(".pz-act--fin")).toHaveText("Finish unit");
+  await page.locator(".pz-act--fin").click();
   await expect(page.locator(".pzl-modal__in")).toBeVisible();
   await page.locator(".pzl-modal [data-map]").click();
   await expect(units.first()).toHaveClass(/is-completed/);

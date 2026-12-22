@@ -79,10 +79,15 @@ test("checkpoint: opens after the unit, records the result, retry possible", asy
     await page.waitForTimeout(400);
     if (i < checks.length - 1) await page.locator(".pz-act--next").click();
   }
-  await expect(page.locator(".pzl-modal__in")).toBeVisible({ timeout: 15000 });
-  await expect(page.locator(".pzl-modal__in")).toContainText("Checkpoint finished");
+  // the result is saved at once; the message only comes with "Finish checkpoint"
+  await expect(page.locator(".pz-act--fin")).toHaveText("Finish checkpoint", { timeout: 15000 });
+  await page.waitForTimeout(1500);
+  await expect(page.locator(".pzl-modal__in")).toBeHidden();
   const st = await store(page, "qgz-pz-path");
   expect(st.checks["principles/centre"].t).toBe(checks.length);
+  await page.locator(".pz-act--fin").click();
+  await expect(page.locator(".pzl-modal__in")).toBeVisible();
+  await expect(page.locator(".pzl-modal__in")).toContainText("Checkpoint finished");
   // the shown solutions are waiting in Review & Practice
   await page.locator(".pzl-modal [data-b='0']").click();
   await expect(page.locator(".pzl-runbar")).toContainText("Checkpoint");

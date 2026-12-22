@@ -1338,3 +1338,71 @@ html[data-pz-theme="dark"] .pzl-label__new { color: #5FF6E5; }
 .pz-boardbar .pz-rotate { flex: 0 0 auto; margin-block: -4px; }   /* the line keeps its height */
 @media (max-width: 719px) { .pz-boardbar .pz-rotate { margin-block: -5px -11px; } }
 .pz-rotate .pz-icon, .pzt-rotate .pzx-ico { width: 24px; height: 24px; fill: none; stroke-width: 1.7; }
+/* ======================= Learning Path player: navigation above the card, actions under it (22.12) ======================= */
+/* previous | progress (counter and dots) | next, above the exercise card: always in the same place */
+.pz--path .pz-navrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .6rem; }
+.pz--path .pz-navrow__prev, .pz--path .pz-navrow__next { display: flex; }
+.pz--path .pz-navrow .btn { min-height: 50px; }
+.pz--path .pz-navrow .pz-act--icon { width: 50px; padding: 0; }
+.pz--path .pz-navrow__mid.pzl-dots { justify-content: center; flex-wrap: wrap; gap: .3rem .6rem; min-width: 0; }
+.pz--path .pz-navrow .pzl-dots__row { justify-content: center; max-width: 100%; }
+/* under the card: [Finish] Ask me a question (a little wider) · Explore position · Report a problem (right) */
+.pz--path .pz-actrow { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.pz--path .pz-actrow > .pz-actions { flex: 1 1 auto; display: flex; flex-wrap: nowrap; align-items: center; gap: .5rem; min-width: 0; max-width: none; margin: 0; width: auto; order: 0; }
+.pz--path .pz-actions .pz-act--help { flex: 1.4 1 0; min-width: 0; }
+.pz--path .pz-actions .pz-act--finishbtn { flex: 1.4 1 0; min-width: 0; }
+.pz--path .pz-actions .pz-explore-row { flex: 1 1 0; display: flex; flex-wrap: nowrap; align-items: center; gap: .4rem; min-width: 0; order: 0; }
+.pz--path .pz-explore-row .pz-act--e, .pz--path .pz-explore-row .pz-act--ex { flex: 1 1 auto; min-width: 0; min-height: 50px; font-size: .92rem; }
+.pz--path .pz-explore-row .pz-act--icon { flex: none; }
+.pz--path .pz-actrow > .pz-reportlink { flex: none; margin-left: auto; white-space: nowrap; }
+.pz--path .pz-reportrow { display: block; }
+.pz--path .pz-reportrow:not(:has(.pz-reportform:not([hidden]))) { display: none; }
+@media (min-width: 900px) {
+  .pz--path .pz-main { grid-template-areas: "board nav" "board panel" "board actions" "board report"; grid-template-rows: auto auto auto 1fr; }
+  .pz--path .pz-navrow { grid-area: nav; }
+  .pz--path .pz-actrow { grid-area: actions; align-self: start; }
+  .pz--path .pz-reportrow { grid-area: report; margin-top: 0; }
+}
+/* tablets and phones: board, navigation, card, actions, report form */
+@media (max-width: 899px) {
+  .pz--path .pz-navrow, .pz--path .pz-actrow, .pz--path .pz-reportrow { max-width: 640px; width: 100%; margin-inline: auto; }
+  .pz--path .pz-navrow { order: 1; }
+  .pz--path .pz-panel { order: 2; }
+  .pz--path .pz-actrow { order: 3; }
+  .pz--path .pz-reportrow { order: 4; margin-top: 0; }
+  .pz--path .pz-navrow .pzl-dots__row { display: flex; gap: 4px; }
+  .pz--path .pz-navrow .pzl-dots__row i { width: 8px; height: 8px; }
+}
+@media (max-width: 719px) {
+  .pz--path .pz-navrow .btn { min-height: 44px; }
+  .pz--path .pz-navrow .pz-act--icon { width: 44px; }
+  .pz--path .pz-actrow { flex-wrap: wrap; row-gap: .2rem; column-gap: .4rem; }
+  .pz--path .pz-actrow > .pz-actions { flex: 1 1 100%; gap: .4rem; }
+  .pz--path .pz-actions.pz-actions--open { flex-wrap: nowrap; }
+  .pz--path .pz-actions--open .pz-explore-row { flex: 1 1 0; order: 0; }
+  .pz--path .pz-explore-row .pz-act--e, .pz--path .pz-explore-row .pz-act--ex { min-height: 44px; font-size: .88rem; }
+  .pz--path .pz-actions .pz-act--help, .pz--path .pz-actions .pz-act--finishbtn, .pz--path .pz-explore-row .btn:not(.pz-act--icon) { white-space: normal; line-height: 1.15; text-align: center; }
+}
+/* desktop: a little more room for the card column, labels on one line where they fit */
+@media (min-width: 900px) {
+  .pz--path .pz-main { grid-template-columns: minmax(0, 1fr) minmax(340px, 460px); }
+  .pz.pz--path .pz-actions .btn:not(.pz-act--icon) { padding-inline: .7rem; font-size: .95rem; line-height: 1.15; }
+}
+/* phones: the same light, boxless look as the other puzzle buttons; help and explore side by side */
+@media (max-width: 719px) {
+  .pz.pz--path .pz-navrow .btn { background: transparent; border: 0; box-shadow: none; color: var(--qgz-navy, #101D40); }
+  html[data-pz-theme="dark"] .pz.pz--path .pz-navrow .btn { color: #E8ECF8; }
+  .pz.pz--path .pz-navrow .btn--primary { color: var(--blue, #1F5FD1); }
+  html[data-pz-theme="dark"] .pz.pz--path .pz-navrow .btn--primary { color: #8FB3FF; }
+  .pz.pz--path .pz-navrow .btn:focus-visible { outline: 2px solid var(--blue, #1F5FD1); outline-offset: 2px; }
+  .pz.pz--path:not(.pz--class) .pz-actions, .pz.pz--path:not(.pz--class) .pz-actions.pz-actions--open { flex-wrap: nowrap; }
+  .pz.pz--path:not(.pz--class) .pz-actions .pz-explore-row, .pz.pz--path:not(.pz--class) .pz-actions--open .pz-explore-row { flex: 1 1 0; order: 0; gap: .15rem; }
+}
+/* Explore position keeps its label on one line; Ask me a question takes the rest of the row */
+.pz.pz--path .pz-actions .pz-act--help, .pz.pz--path .pz-actions .pz-act--finishbtn { flex: 1 1 auto; }
+.pz.pz--path .pz-actions .pz-explore-row, .pz.pz--path:not(.pz--class) .pz-actions .pz-explore-row, .pz.pz--path:not(.pz--class) .pz-actions--open .pz-explore-row { flex: 0 0 auto; }
+.pz.pz--path .pz-explore-row .btn:not(.pz-act--icon) { white-space: nowrap; }
+/* Finish unit / checkpoint / review: never squeezed; if the row is full, Report a problem moves under it */
+.pz.pz--path .pz-actions .pz-act--finishbtn { flex: 1 0 auto; white-space: nowrap; }
+.pz--path .pz-actrow { flex-wrap: wrap; row-gap: .3rem; }
+.pz--path .pz-actrow > .pz-actions { flex: 1 1 auto; min-width: min-content; }
