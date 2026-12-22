@@ -6,9 +6,9 @@ Claude Code reads this file at the start of every session in this repository. It
 
 1. What Adela asks in the chat.
 2. The instructions of her Claude project (QGZ Website) and the QGZ Brand skill, for tone, look and languages.
-3. This file, then the skills in `.claude/skills/`.
+3. This file. The skills in `.claude/skills/` count only when Adela has asked for them.
 
-If two of them disagree, the higher one wins, without asking her to settle it. The skills support her way of working. They never add a step she did not ask for when a smaller one is enough.
+If two of them disagree, the higher one wins, without asking her to settle it. Fast, direct work is the default: never add a step she did not ask for when a smaller one is enough.
 
 ## The project
 
@@ -64,23 +64,36 @@ The browser tests cover the puzzle pages only. The home page, the Kids pages and
 
 ## Two lanes
 
-| | Quick | Structural |
-|---|---|---|
-| What | texts, dates, small visual touches (spacing, size, colour, position) | features, teaching content, chess logic, accounts, database, saved progress, forms, prices; also new pages and restructuring |
-| Before the merge | the build, and a check of the changed spot only | the tests that belong to the change, all green, on GitHub too where a check starts |
-| Merge | at once, without waiting for the GitHub checks | only after those checks have finished green |
-| Backup | no | before important or large changes only: a branch `backup/pre-<name>-<date>`, following the project's backup procedure |
-| Skills | usually none | `ideal-state` in short form, `verify`; others only where their own text says so |
+Quick is the default. Structural is the exception, for large or risky work only.
 
-A price or a form is structural even when only one number changes. When a request mixes both lanes, the structural lane applies to the whole pull request, or the quick part goes out first on its own. If a quick change starts a GitHub check, read its result when it ends: red means fix it next.
+| | Quick (default) | Structural |
+|---|---|---|
+| What | everything ordinary: texts, dates, prices, layout, visual changes, fixes, small additions to something that exists | new pages or large features, restructuring, a new form, many exercises at once, and changes to how accounts, the database, saved progress, registration or the chess rules work |
+| Before the merge | the build, and one targeted check of what changed (table below) | the tests that belong to the change, and the GitHub check where one starts, green once |
+| Merge | at once, without waiting for GitHub | when that check is green |
+| Backup | no | before the change: a branch `backup/pre-<name>-<date>`, following the project's backup procedure |
+
+The size and risk of the change decide, not the folder it is in: a small fix in the puzzle code is quick. When in doubt, quick with the matching check, unless saved progress or people's data could be lost: then structural. If a quick change starts a GitHub check, do not wait for it; if it is seen to be red later, fix it next.
+
+Targeted checks take seconds or a few minutes. Run only the row that matches:
+
+| Changed | Check |
+|---|---|
+| text, date | the built page in both languages |
+| look or layout | a look at the changed spot, on the phone and desktop, once |
+| exercises or puzzle data | `npm run test:data` |
+| puzzle code | the one nearest test file, if the browser runs here; otherwise a look at the changed part |
+| prices, registration | the matching offline tests under Commands |
+
+**No repeated rounds.** Start from the current `main`. Bring `main` into the branch again only when GitHub reports a conflict, once, just before the merge. If that only touched generated files or the `?v=` stamp, rebuild and merge: earlier checks still count.
 
 ## Rules of work
 
 1. **A question is not an order.** When Adela asks for an opinion or discusses an idea, answer and change nothing. Work starts when she asks for the change.
-2. **Her request is the approval.** Do what she asked through to the end: branch, commit, push, pull request, merge. No second confirmation, prices and legal text included, and no pull request left open once its checks are green, unless she says not to merge. Ask only when something was not requested, cannot be undone (deleting data or files), would send real registrations or emails, or when a wrong guess would be costly.
+2. **Her request is the approval.** Do what she asked through to the end: branch, commit, push, pull request, merge. No second confirmation, prices and legal text included, and no pull request left open, unless she says not to merge. Ask only when something was not requested, cannot be undone (deleting data or files), would send real registrations or emails, or when a wrong guess would be costly.
 3. **Only what was asked.** No extra redesign, refactoring, options or features. Something else worth fixing is one line in the report, not a change.
-4. **Visual work goes in rounds.** Adela often needs to see a first version before she can say what comes next. Publish it, let her look, then do the next round: several small pull requests in a row are normal. Never ask her to collect or group changes first. Grouping is optional: things that arrive in one message may share a pull request when that is simpler. In the structural lane, run the nearest test file locally first and open the pull request when the work is complete, so the long check (10 to 17 minutes for puzzles) runs once.
-5. **See the fault before fixing it**, and look for the same cause in the places it plausibly reaches (skill `fix-issue`).
+4. **Visual work goes in rounds.** Adela often needs to see a first version before she can say what comes next. Publish it, let her look, then do the next round: several small pull requests in a row are normal. Never ask her to collect or group changes first. Grouping is optional: things that arrive in one message may share a pull request when that is simpler. For structural work, open the pull request when the work is complete, so the long check (10 to 17 minutes for puzzles) runs once.
+5. **See the fault before fixing it**, and look for the same cause in the places it plausibly reaches.
 6. **Prove before saying done, in proportion.** Check what the change touches, once, after the last edit. Do not repeat a check that already passed on the same code. If a needed check could not run, say which one. A failing test is a finding: fix the cause, never loosen the test just to pass.
 7. **Report briefly and honestly**: what changed, what was checked, what was not, what is open. Bad news goes first.
 8. **Know when to stop.** If the same fault has been fixed twice and is still there (a new round of visual changes is not a fault), stop patching, find the cause and tell Adela.
@@ -97,19 +110,15 @@ Harry proposes changes with pull requests; Adela decides.
 
 ## Skills
 
-Skills live in `.claude/skills/`. Claude loads one when the work calls for it; Adela can also name one ("use grill-me on this idea").
+The skills in `.claude/skills/` (`grill-me`, `brainstorm`, `ideal-state`, `fix-issue`, `design-review`, `verify`, `second-look`) are used **only when Adela explicitly asks for them**, by name or by authorising skills for a piece of work. They are meant for complex work, such as "QGZ Learning Path | Educational Development".
 
-| Skill | When |
-|---|---|
-| `grill-me` | only when Adela asks for it |
-| `brainstorm` | only when Adela asks for it |
-| `ideal-state` | structural work: a short list of what done means |
-| `fix-issue` | something is broken or looks wrong |
-| `design-review` | a new screen or component, a larger visual change, or when Adela asks for a critique |
-| `verify` | before a merge: which checks belong to which change |
-| `second-look` | when Adela asks, or for a large change to accounts, database, saved progress, forms or prices |
+- Never start one unasked, whatever its text says. If one would really help, one line suggesting it is enough; go on without it.
+- Her authorisation holds for that piece of work, not for the next one.
+- One skill does not start another. Where a skill names another one she did not ask for, use the checks in this file instead.
+- When she asks for one and the client does not offer it, read its `SKILL.md` and follow it.
+- `shots.js` is only a tool for taking pictures and may be used without the skill.
 
-One skill does not start another by itself, except `verify` before a merge. Ideas are usually weighed and solutions chosen before the work reaches Claude: carry out the request, do not reopen the choice.
+Ideas are usually weighed and solutions chosen before the work reaches Claude: carry out the request, do not reopen the choice.
 
 ## House rules for content
 

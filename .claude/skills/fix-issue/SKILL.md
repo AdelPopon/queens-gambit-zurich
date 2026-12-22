@@ -1,6 +1,7 @@
 ---
 name: fix-issue
-description: "Handles a reported fault the careful way: see it first, find the cause, find the same fault elsewhere, fix it once, add a test, prove it. Use when Adela reports something broken, wrong, ugly or \"a small issue\", when a test fails, or when a fix did not hold. Not for the next round of visual changes: that is normal iterative work."
+description: "Handles a reported fault the careful way: see it first, find the cause, find the same fault elsewhere, fix it once, add a test, prove it. Only when Adela explicitly asks for this skill; never start it unasked."
+disable-model-invocation: true
 ---
 
 # Fix an issue
