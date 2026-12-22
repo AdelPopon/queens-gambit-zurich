@@ -258,27 +258,32 @@
     this.bar.insertBefore(wrap, this.bar.querySelector(".pzx-set"));
     var btn = wrap.querySelector("button"), pop = wrap.querySelector(".pzx-acc__pop");
     btn.addEventListener("click", function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; btn.setAttribute("aria-expanded", pop.hidden ? "false" : "true"); if (!pop.hidden) { self.renderAccount(); fit(); } });
-    // Phones: the panel spans the screen width under the top bar and stays inside
-    // the part of the screen that the keyboard leaves free (visual viewport)
-    var vv = root.visualViewport;
+    // Phones: the panel spans the screen width under the top bar and stays inside the part of the
+    // screen that the keyboard leaves free (visual viewport). It is moved to <body> while it is open
+    // on a phone: inside the sticky top bar (which has a backdrop filter) Safari on iPhone uses the
+    // bar as the panel's frame and cuts it off.
+    var vv = root.visualViewport, phone = function () { return root.matchMedia && root.matchMedia("(max-width: 719px)").matches; };
+    function place() {
+      var onBody = pop.parentNode === document.body, want = phone() && !pop.hidden;
+      if (want && !onBody) document.body.appendChild(pop);
+      else if (!want && onBody) wrap.appendChild(pop);
+      pop.classList.toggle("pzx-acc__pop--sheet", want);
+    }
     function fit() {
+      place();
       if (pop.hidden) return;
-      if (!root.matchMedia || !root.matchMedia("(max-width: 719px)").matches) { pop.style.top = pop.style.maxHeight = pop.style.left = pop.style.right = pop.style.width = ""; return; }
+      if (!phone()) { pop.style.top = pop.style.maxHeight = ""; return; }
       var vTop = vv ? vv.offsetTop : 0, vH = vv ? vv.height : root.innerHeight;
       var top = Math.max(vTop + 8, Math.min(btn.getBoundingClientRect().bottom + 8, vTop + vH - 160));
-      // a parent with a backdrop filter (the sticky bar) becomes the frame of a fixed element
-      var bar = self.bar, cs = root.getComputedStyle(bar), framed = (cs.backdropFilter && cs.backdropFilter !== "none") || (cs.webkitBackdropFilter && cs.webkitBackdropFilter !== "none");
-      var r = framed ? bar.getBoundingClientRect() : { top: 0, left: 0 };
-      pop.style.top = Math.round(top - r.top) + "px";
-      pop.style.left = Math.round(12 - r.left) + "px";
-      pop.style.right = "auto";
-      pop.style.width = Math.round(root.innerWidth - 24) + "px";
+      pop.style.top = Math.round(top) + "px";
       pop.style.maxHeight = Math.max(140, Math.round(vTop + vH - top - 8)) + "px";
     }
+    var obs = root.MutationObserver && new root.MutationObserver(function () { if (pop.hidden) fit(); });
+    if (obs) obs.observe(pop, { attributes: true, attributeFilter: ["hidden"] });
     if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
     root.addEventListener("resize", fit);
     pop.addEventListener("focusin", function () { setTimeout(fit, 300); });
-    document.addEventListener("click", function (e) { if (!pop.hidden && !wrap.contains(e.target)) { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("click", function (e) { if (!pop.hidden && e.target.isConnected && !wrap.contains(e.target) && !pop.contains(e.target)) { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
     this.accPop = pop; this.accDot = wrap.querySelector(".pzx-acc__dot");
     var justIn = false;
     S.on(function (state) {
