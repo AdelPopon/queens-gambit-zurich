@@ -36,6 +36,8 @@
       loading: "Loading exercises…", error: "The exercises could not be loaded. Please reload the page.",
       explore: "Explore position", exploreBack: "Back to the exercise", exploreUndo: "Undo",
       exploring: "Free play: move both colours to try your own ideas.",
+      exploringLP: "Free play from the exercise position: move both colours to test your ideas. These moves do not count.",
+      exploreReset: "Reset position",
       path: "Path", allPaths: "All paths", topic: "Topic", allLevels: "All levels", settings: "Settings", arrows: "Arrows", arrowWidth: "Arrow thickness",
       arrowOpacity: "Arrow transparency", install: "Install app", installIos: "Tap Share, then \u201cAdd to Home Screen\u201d.", installAndroid: "Open the browser menu (\u22ee), then \u201cAdd to Home screen\u201d or \u201cInstall app\u201d.",
       about: "About the puzzles", whyTitle: "One more question", close: "Close",
@@ -65,6 +67,8 @@
       loading: "Aufgaben werden geladen…", error: "Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.",
       explore: "Stellung weiterspielen", exploreBack: "Zurück zur Aufgabe", exploreUndo: "Zug zurück",
       exploring: "Freies Spiel: Ziehe mit beiden Farben und probiere eigene Ideen aus.",
+      exploringLP: "Freies Spiel ab der Aufgabenstellung: Ziehe mit beiden Farben und prüfe deine Ideen. Diese Züge zählen nicht.",
+      exploreReset: "Stellung zurücksetzen",
       path: "Pfad", allPaths: "Alle Pfade", topic: "Thema", allLevels: "Alle Stufen", settings: "Einstellungen", arrows: "Pfeile", arrowWidth: "Pfeildicke",
       arrowOpacity: "Pfeiltransparenz", install: "App installieren", installIos: "Tippe auf Teilen und dann auf \u201eZum Home-Bildschirm\u201c.", installAndroid: "Öffne das Browsermenü (\u22ee) und wähle \u201eZum Startbildschirm hinzufügen\u201c oder \u201eApp installieren\u201c.",
       about: "Über die Aufgaben", whyTitle: "Noch eine Frage", close: "Schliessen",
@@ -491,12 +495,20 @@
 
   /* ---------------- One exercise ---------------- */
   App.prototype.clearTimers = function () { this.timers.forEach(clearTimeout); this.timers = []; };
-  App.prototype.later = function (fn, ms) { this.timers.push(setTimeout(fn, ms)); };
+  App.prototype.later = function (fn, ms) {
+    var self = this, id = setTimeout(function () {
+      self.timers = self.timers.filter(function (x) { return x !== id; });
+      fn();
+      if (!self.timers.length && !self.classMode && self.actions && !self.destroyed) self.renderActions();
+    }, ms);
+    this.timers.push(id);
+  };
 
   App.prototype.load = function (p) {
     this.clearTimers();
-    this.exploring = null;
+    this.exploring = null; this.exploreSaved = null;
     if (this.root) this.root.classList.remove("pz--exploring");
+    if (this.panel) this.panel.inert = false;
     this.puzzle = p;
     this.s = P.start(p);
     this.qShown = 0; this.hShown = 0; this.answersShown = {};
@@ -659,18 +671,20 @@
       html += ibtn("prev", "", "prev", t.prev, false);
       if (st) {
         var label = st.kind === "q" ? (this.qShown ? fmt(t.questionN, st) : t.question) : st.kind === "h" ? fmt(t.hintN, st) : t.solution;
-        html += btn("help", "", label, false, null, st.kind === "s" ? "btn--ghost" : "btn--primary");
+        html += btn("help", "", label, !!this.exploring, null, st.kind === "s" ? "btn--ghost" : "btn--primary");
       } else {
-        html += ibtn("r", "", "restart", t.again, false);
+        if (!this.exploring) html += ibtn("r", "", "restart", t.again, false);   // exploring: Reset position takes its place
       }
       html += ibtn("next", "", "next", t.next, false, this.s.done || this.revealed ? "btn--primary" : "btn--ghost");
-      if (this.s.done) {
-        html += '<span class="pz-explore-row">' + btn(this.exploring ? "ex" : "e", "", this.exploring ? t.exploreBack : t.explore, false, null, "btn--ghost btn--sm") +
-          (this.exploring ? ibtn("u", "", "undo", t.exploreUndo, !this.exploring.history().length, "btn--ghost btn--sm") : "") + "</span>";
-      }
+      // Learning Path: free exploration of the exercise position at any time
+      html += '<span class="pz-explore-row">' + btn(this.exploring ? "ex" : "e", "", this.exploring ? t.exploreBack : t.explore, !this.exploring && this.timers.length > 0, null, "btn--ghost btn--sm") +
+        (this.exploring ? ibtn("u", "", "undo", t.exploreUndo, !this.exploring.history().length, "btn--ghost btn--sm") +
+          ibtn("x", "", "restart", t.exploreReset, !this.exploring.history().length, "btn--ghost btn--sm") : "") + "</span>";
 
     }
     this.actions.innerHTML = html;
+    // before the exercise is solved, Explore position gets its own line on phones
+    this.actions.classList.toggle("pz-actions--open", !this.classMode && !this.s.done);
     [].forEach.call(this.actions.querySelectorAll("[data-act]"), function (b) {
       b.addEventListener("click", function () { if (b.getAttribute("aria-disabled") !== "true") self.act(b.dataset.act); });
     });
@@ -721,6 +735,8 @@
     if (a === "e") return this.startExplore();
     if (a === "ex") return this.stopExplore();
     if (a === "u") return this.exploreUndo();
+    if (a === "x" && !this.classMode) return this.exploreReset();
+    if (this.exploring && !this.classMode && /^(help|q|a|h|m|s|r)$/.test(a)) return;
     if (a === "help") {
       var st = this.helpStage();
       if (!st) return;
@@ -994,26 +1010,61 @@
   };
 
   /* ---------------- Free play after solving ---------------- */
+  /* Learning Path: at any time, from the exercise's starting position (side to move as in the
+     exercise); nothing played here counts and the exercise comes back exactly as it was.
+     Class Mode: after solving, from the reached position (unchanged). */
   App.prototype.startExplore = function () {
-    if (!this.s.done) return;
-    this.clearTimers();
-    this.exploring = new root.Chess(P.fen(this.s));
+    var lp = !this.classMode;
+    if (!lp && !this.s.done) return;
+    if (lp && this.timers.length) return;           // a move is still being shown
+    if (lp) {
+      var marks = {};
+      ["is-hint", "is-last", "is-check", "is-good", "is-bad", "is-target"].forEach(function (c) { marks[c] = []; });
+      var cells = this.board.cells || {};
+      Object.keys(cells).forEach(function (sq) { Object.keys(marks).forEach(function (c) { if (cells[sq].classList.contains(c)) marks[c].push(sq); }); });
+      this.exploreSaved = { feedback: this.feedback, arrows: (this.board.arrowList || []).slice(), marks: marks };
+      this.exploreFrom = this.s.startFen;
+    } else {
+      this.clearTimers();
+      this.exploreSaved = null;
+      this.exploreFrom = P.fen(this.s);
+    }
+    this.unselect();
+    this.exploring = new root.Chess(this.exploreFrom);
     this.root.classList.add("pz--exploring");
+    if (lp) this.panel.inert = true;               // answers and questions wait until "Back to the exercise"
+    this.board.setFen(this.exploreFrom);
     this.board.setArrows([]);
-    this.board.clearMarks("is-hint is-sel is-dot is-cap");
-    this.feedback = { kind: "hint", text: this.t.exploring };
+    this.board.clearMarks("is-hint is-sel is-dot is-cap is-last is-check is-good is-bad is-target");
+    this.feedback = { kind: "hint", text: lp ? this.t.exploringLP : this.t.exploring };
     this.render();
     this.scrollToBoard();
   };
   App.prototype.stopExplore = function () {
     if (!this.exploring) return;
-    this.exploring = null;
+    var saved = this.exploreSaved;
+    this.exploring = null; this.exploreSaved = null;
     this.root.classList.remove("pz--exploring");
+    this.panel.inert = false;
     this.unselect();
     this.board.setFen(P.fen(this.s));
-    this.markLast(P.lastMove(this.s));
-    this.feedback = null;
+    if (saved) {
+      var self = this;
+      this.board.clearMarks("is-last is-check");
+      Object.keys(saved.marks).forEach(function (c) { saved.marks[c].forEach(function (sq) { self.board.mark(sq, c); }); });
+      this.board.setArrows(saved.arrows);
+      this.feedback = saved.feedback;
+    } else {
+      this.markLast(P.lastMove(this.s));
+      this.feedback = null;
+    }
     this.render();
+  };
+  App.prototype.exploreReset = function () {
+    if (!this.exploring) return;
+    this.unselect();
+    this.exploring = new root.Chess(this.exploreFrom);
+    this.afterExplore(null);
   };
   App.prototype.exploreTargets = function (sq) {
     var c = this.exploring, pc = c && c.get(sq);
@@ -1051,7 +1102,7 @@
       for (var r = 0; r < 8; r++) for (var f = 0; f < 8; f++) { var x = b[r][f]; if (x && x.type === "k" && x.color === turn) this.board.mark("abcdefgh"[f] + (8 - r), "is-check"); }
     }
     var self = this, sans = c.history();
-    var text = this.t.exploring + (sans.length ? " " + this.t.moves + ": " + sans.map(function (x) { return self.san(x); }).join(" ") : "");
+    var text = (this.classMode ? this.t.exploring : this.t.exploringLP) + (sans.length ? " " + this.t.moves + ": " + sans.map(function (x) { return self.san(x); }).join(" ") : "");
     this.feedback = { kind: "hint", text: text };
     this.render();
   };

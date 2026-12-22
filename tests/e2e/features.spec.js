@@ -135,16 +135,38 @@ test.describe("after solving: free play and guided sequences", () => {
     await expect(page.locator(".pz-explain")).toBeVisible();
     await page.locator(".pz-act--e").click();
     await expect(page.locator(".pz--exploring")).toHaveCount(1);
+    await expect(page.locator('.pz .qb__sq[data-sq="d1"] img')).toHaveCount(1);   // the exercise's starting position
+    await playMove(page, "d1d5");
     await playMove(page, "e8e7");                       // Black moves too
-    await playMove(page, "d5d7");
-    await expect(page.locator(".pz-feedback")).toContainText("Ke7 Rd7+");
+    await expect(page.locator(".pz-feedback")).toContainText("Rxd5 Ke7");
     await page.locator(".pz-act--u").click();
-    await expect(page.locator(".pz-feedback")).toContainText("Ke7");
-    await expect(page.locator(".pz-feedback")).not.toContainText("Rd7");
+    await expect(page.locator(".pz-feedback")).toContainText("Rxd5");
+    await expect(page.locator(".pz-feedback")).not.toContainText("Ke7");
     await page.keyboard.press("Escape");
     await expect(page.locator(".pz--exploring")).toHaveCount(0);
     await expect(page.locator('.pz .qb__sq[data-sq="d5"] img')).toHaveCount(1);   // back to the final position
     await expect(page.locator('.pz .qb__sq[data-sq="e8"] img')).toHaveCount(1);
+    await expect(page.locator(".pz-explain")).toBeVisible();
+  });
+
+  test("Explore position before solving: start position, Reset, back to the exercise as it was, nothing counted", async ({ page }) => {
+    await openPuzzle(page, "en", "loose-free-piece");
+    await expect(page.locator(".pz-act--e")).toBeVisible();
+    await page.locator(".pz-act--e").click();
+    await playMove(page, "d1d2");                      // a move that is not the solution
+    await playMove(page, "e8e7");
+    await expect(page.locator(".pz-act--help")).toHaveAttribute("aria-disabled", "true");
+    await page.locator(".pz-act--x").click();           // Reset position: still exploring, starting position again
+    await expect(page.locator(".pz--exploring")).toHaveCount(1);
+    await expect(page.locator('.pz .qb__sq[data-sq="d1"] img')).toHaveCount(1);
+    await expect(page.locator('.pz .qb__sq[data-sq="e8"] img')).toHaveCount(1);
+    await page.locator(".pz-act--ex").click();
+    await expect(page.locator(".pz--exploring")).toHaveCount(0);
+    await expect(page.locator(".pz-explain")).toHaveCount(0);   // not solved, no mistake counted
+    const st = await page.evaluate(() => (JSON.parse(localStorage.getItem("qgz-pz-path") || "{}").stats || {})["loose-free-piece"]);
+    expect(st).toBeUndefined();
+    await playMove(page, "d1d5");                       // the exercise still works normally
+    await expect(page.locator(".pz-explain")).toBeVisible();
   });
 
   test("Explore position in class mode with keys E and U (German)", async ({ page }) => {
