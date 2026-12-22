@@ -27032,8 +27032,8 @@
     ]
    },
    "explanation": {
-    "en": "Black's extra pawn is doubled on the g-file, and White has the h-file and a knight that wants to go to e4. That is worth about one pawn, so the chances are equal, but only if Black plays ...Rae8 and offers to trade rooks at once. Almost any other move lets the knight in. Active pieces are real value, but you can reduce them by exchanges.",
-    "de": "Der schwarze Mehrbauer ist auf der g-Linie verdoppelt, und Weiss hat die h-Linie und einen Springer, der nach e4 will. Das ist etwa einen Bauern wert, also sind die Chancen gleich, aber nur, wenn Schwarz sofort mit ...Tae8 den Turmtausch anbietet. Fast jeder andere Zug lässt den Springer herein. Aktive Figuren sind echter Wert, aber du kannst ihn durch Abtausch verkleinern."
+    "en": "Black's extra pawn is doubled on the g-file, and White has the h-file and a knight that wants to go to e4. That is worth about one pawn, so the chances are equal, but only if Black trades rooks on the e-file at once, with ...Rae8 or ...Rxe3. Almost any other move lets the knight in. Active pieces are real value, but you can reduce them by exchanges.",
+    "de": "Der schwarze Mehrbauer ist auf der g-Linie verdoppelt, und Weiss hat die h-Linie und einen Springer, der nach e4 will. Das ist etwa einen Bauern wert, also sind die Chancen gleich, aber nur, wenn Schwarz sofort auf der e-Linie die Türme tauscht, mit ...Tae8 oder ...Txe3. Fast jeder andere Zug lässt den Springer herein. Aktive Figuren sind echter Wert, aber du kannst ihn durch Abtausch verkleinern."
    },
    "takeaway": {
     "en": "Facing active pieces? Offer to trade them.",
@@ -30029,8 +30029,8 @@
     "de": "Der Befreiungszug"
    },
    "task": {
-    "en": "Black to move. You are a pawn down, and your bishop on c8 has no diagonal. Which move changes that?",
-    "de": "Schwarz am Zug. Du hast einen Bauern weniger, und dein Läufer c8 hat keine Diagonale. Welcher Zug ändert das?"
+    "en": "Black to move. You are under pressure, and your bishop on c8 has no diagonal. Which move changes that?",
+    "de": "Schwarz am Zug. Du stehst unter Druck, und dein Läufer c8 hat keine Diagonale. Welcher Zug ändert das?"
    },
    "questions": [
     {
@@ -30199,8 +30199,8 @@
     "de": "Eine Figur weniger, aber der Angriff"
    },
    "task": {
-    "en": "White to move. Black has a piece for pawns. Who stands better, and what decides?",
-    "de": "Weiss am Zug. Schwarz hat eine Figur für Bauern. Wer steht besser, und was entscheidet?"
+    "en": "White to move. Black has a piece for one pawn. Who stands better, and what decides?",
+    "de": "Weiss am Zug. Schwarz hat eine Figur für einen Bauern. Wer steht besser, und was entscheidet?"
    },
    "questions": [
     {
@@ -30254,8 +30254,8 @@
      {
       "id": "e",
       "label": {
-       "en": "Equal: a piece against pawns and attack",
-       "de": "Ausgeglichen: eine Figur gegen Bauern und Angriff"
+       "en": "Equal: a piece against a pawn and attack",
+       "de": "Ausgeglichen: eine Figur gegen einen Bauern und Angriff"
       },
       "ok": false,
       "why": {
@@ -30676,16 +30676,16 @@
       },
       "ok": true,
       "why": {
-       "en": "Right: now it falls.",
-       "de": "Richtig: Jetzt fällt er."
+       "en": "Right: now White must react.",
+       "de": "Richtig: Jetzt muss Weiss reagieren."
       },
       "move": "b8c8"
      }
     ]
    },
    "explanation": {
-    "en": "...Rc8! attacks c5 at the only moment when it is unprotected, and Black wins the pawn back. After ...Kg6 or ...h3 White plays c6, the bishop on b5 protects it, and the bishop on b7 must step back. A passed pawn grows stronger with each step.",
-    "de": "...Tc8! greift c5 im einzigen Moment an, in dem er ungedeckt ist, und Schwarz gewinnt den Bauern zurück. Nach ...Kg6 oder ...h3 spielt Weiss c6, der Läufer b5 deckt ihn, und der Läufer b7 muss weichen. Ein Freibauer wird mit jedem Schritt stärker."
+    "en": "...Rc8! attacks c5 at the only moment when it is unprotected, and White must react. White stays a little better, but the pawn is under control. After ...Kg6 or ...h3 White plays c6, the bishop on b5 protects it, and the bishop on b7 must step back. A passed pawn grows stronger with each step.",
+    "de": "...Tc8! greift c5 im einzigen Moment an, in dem er ungedeckt ist, und Weiss muss reagieren. Weiss steht weiterhin etwas besser, aber der Bauer ist unter Kontrolle. Nach ...Kg6 oder ...h3 spielt Weiss c6, der Läufer b5 deckt ihn, und der Läufer b7 muss weichen. Ein Freibauer wird mit jedem Schritt stärker."
    },
    "takeaway": {
     "en": "Attack a passed pawn before it is protected.",
@@ -30718,8 +30718,8 @@
       "de": "Welche Figuren stehen noch zu Hause?"
      },
      "a": {
-      "en": "The knight on g1 and the rooks.",
-      "de": "Der Springer g1 und die Türme."
+      "en": "The knight on g1, the queen and the rooks.",
+      "de": "Der Springer g1, die Dame und die Türme."
      }
     },
     {
@@ -30769,8 +30769,8 @@
       },
       "ok": false,
       "why": {
-       "en": "Black's pawns and bishop cover f5, and your other pieces wait.",
-       "de": "Der schwarze Bauer und der Läufer decken f5, und deine anderen Figuren warten."
+       "en": "The bishop on e6 covers f5, and your other pieces wait.",
+       "de": "Der Läufer e6 deckt f5, und deine anderen Figuren warten."
       },
       "move": "f3h4"
      },
@@ -31055,8 +31055,8 @@
       },
       "ok": false,
       "why": {
-       "en": "The f3 pawn falls: ...Bxf3 also attacks both rooks.",
-       "de": "Der Bauer f3 fällt: ...Lxf3 greift auch beide Türme an."
+       "en": "The f3 pawn falls: ...Bxf3 also attacks the rook on h1, and the e2 pawn is pinned.",
+       "de": "Der Bauer f3 fällt: ...Lxf3 greift auch den Turm h1 an, und der Bauer e2 ist gefesselt."
       },
       "move": "d2c1"
      },
@@ -31176,8 +31176,8 @@
     ]
    },
    "explanation": {
-    "en": "...Kg6 attacks the rook, and it has no good square: White would have to give the exchange with Rf6+. Nd2! opens the f-file behind the rook and brings the knight towards c4. A piece deep in enemy land needs an exit. Check the way back before you admire how active it is.",
-    "de": "...Kg6 greift den Turm an, und er hat kein gutes Feld: Weiss müsste ihn mit Tf6+ gegen den anderen Turm und einen Bauern hergeben. Sd2! macht hinter dem Turm die f-Linie frei und bringt den Springer Richtung c4. Eine Figur tief im gegnerischen Gebiet braucht einen Ausgang. Prüfe den Rückweg, bevor du dich über ihre Aktivität freust."
+    "en": "...Kg6 attacks the rook, and it has no good square: White would have to trade it with Rf6+ and lose a pawn. Nd2! opens the f-file behind the rook and brings the knight towards c4. A piece deep in enemy land needs an exit. Check the way back before you admire how active it is.",
+    "de": "...Kg6 greift den Turm an, und er hat kein gutes Feld: Weiss müsste ihn mit Tf6+ tauschen und verliert dabei einen Bauern. Sd2! macht hinter dem Turm die f-Linie frei und bringt den Springer Richtung c4. Eine Figur tief im gegnerischen Gebiet braucht einen Ausgang. Prüfe den Rückweg, bevor du dich über ihre Aktivität freust."
    },
    "takeaway": {
     "en": "Active pieces need an exit.",
@@ -38853,8 +38853,8 @@
    "questions": [
     {
      "q": {
-      "en": "Which white pawns does Black attack?",
-      "de": "Welche weissen Bauern greift Schwarz an?"
+      "en": "Which white pawns does the black queen attack?",
+      "de": "Welche weissen Bauern greift die schwarze Dame an?"
      },
      "a": {
       "en": "e3 and g2.",
@@ -39120,8 +39120,8 @@
     }
    },
    "explanation": {
-    "en": "...c6! attacks the knight on b5, which must go back to a3, and supports a later ...d5. Only then does ...Nb6 follow with full value. ...Nb6 at once moves your own piece back and gives White the free move Qb3. With two useful moves, play the forcing one first.",
-    "de": "...c6! greift den Springer b5 an, der nach a3 zurückmuss, und stützt ein späteres ...d5. Erst dann folgt ...Sb6 mit vollem Wert. Sofort ...Sb6 zieht die eigene Figur zurück und schenkt Weiss den Zug Db3. Hast du zwei nützliche Züge, spiel zuerst den zwingenden."
+    "en": "...c6! attacks the knight on b5, which normally goes back to a3, and supports a later ...d5. Only then does ...Nb6 follow with full value. ...Nb6 at once moves your own piece back and gives White the free move Qb3. With two useful moves, play the forcing one first.",
+    "de": "...c6! greift den Springer b5 an, der normalerweise nach a3 zurückgeht, und stützt ein späteres ...d5. Erst dann folgt ...Sb6 mit vollem Wert. Sofort ...Sb6 zieht die eigene Figur zurück und schenkt Weiss den Zug Db3. Hast du zwei nützliche Züge, spiel zuerst den zwingenden."
    },
    "takeaway": {
     "en": "Two good moves? The one that forces a reply comes first.",
@@ -39897,7 +39897,7 @@
    "topic": "activity",
    "level": 3,
    "activity": "assessment",
-   "skill": "positional",
+   "skill": "strategic",
    "fen": "4rr2/pp4bk/2b4p/q1P5/2B1pp1N/2P5/P2Q1PPP/2R2RK1 w - - 1 24",
    "title": {
     "en": "One pawn up and still worse",
@@ -40266,8 +40266,8 @@
     "de": "Rochieren oder den Moment nutzen?"
    },
    "task": {
-    "en": "White to move. You are a pawn up. O-O is safe. But what can your centre do right now?",
-    "de": "Weiss am Zug. Du hast einen Mehrbauern. O-O ist sicher. Aber was kann dein Zentrum jetzt?"
+    "en": "White to move. O-O is safe. But what can your centre do right now?",
+    "de": "Weiss am Zug. O-O ist sicher. Aber was kann dein Zentrum jetzt?"
    },
    "questions": [
     {
@@ -40351,8 +40351,8 @@
       {
        "id": "c",
        "label": {
-        "en": "It wins a second pawn.",
-        "de": "Es gewinnt einen zweiten Bauern."
+        "en": "It wins a pawn.",
+        "de": "Es gewinnt einen Bauern."
        },
        "ok": false,
        "why": {
@@ -40364,8 +40364,8 @@
     }
    },
    "explanation": {
-    "en": "e4! takes the centre and prepares e5, which chases the defender of h7 away from queen and bishop. O-O is good too, but it gives Black time for ...c5 and ...Bb7. When you are ahead and your pieces are ready, do not slow down out of habit: ask whether your opponent can use the extra move better than you.",
-    "de": "e4! nimmt das Zentrum und bereitet e5 vor, das den Verteidiger von h7 vor Dame und Läufer vertreibt. O-O ist auch gut, gibt Schwarz aber Zeit für ...c5 und ...Lb7. Wenn du vorne liegst und deine Figuren bereitstehen, bremse nicht aus Gewohnheit: Frag dich, ob dein Gegner den zusätzlichen Zug besser nutzen kann als du."
+    "en": "e4! takes the centre and prepares e5, which chases the defender of h7 away from queen and bishop. O-O is good too, but it gives Black time for ...c5 and ...Bb7. When you stand better and your pieces are ready, do not slow down out of habit: ask whether your opponent can use the extra move better than you.",
+    "de": "e4! nimmt das Zentrum und bereitet e5 vor, das den Verteidiger von h7 vor Dame und Läufer vertreibt. O-O ist auch gut, gibt Schwarz aber Zeit für ...c5 und ...Lb7. Wenn du besser stehst und deine Figuren bereitstehen, bremse nicht aus Gewohnheit: Frag dich, ob dein Gegner den zusätzlichen Zug besser nutzen kann als du."
    },
    "takeaway": {
     "en": "Before a routine move, ask who profits from the time.",
@@ -40948,8 +40948,8 @@
       "de": "Was ist an der schwarzen Grundreihe schwach?"
      },
      "a": {
-      "en": "Only the rook protects it, and the king has no air.",
-      "de": "Nur der Turm deckt sie, und der König hat keine Luft."
+      "en": "The rook on d8 is its main guard, and the king has no air.",
+      "de": "Der Turm d8 ist ihr wichtigster Wächter, und der König hat keine Luft."
      }
     },
     {
@@ -41033,8 +41033,8 @@
     }
    },
    "explanation": {
-    "en": "Rd1! challenges the only guard of the back row. If the rook leaves the d-file, White's rook owns it, and if ...Rxd1+ Qxd1 White's queen controls it, while the a-pawn is ready to run. Qxf4 wins a pawn, but ...Nd3 attacks the queen and b2. A rook belongs on the open file most of all when the enemy rook is tied down.",
-    "de": "Td1! fordert den einzigen Wächter der Grundreihe heraus. Verlässt der Turm die d-Linie, gehört sie dem weissen Turm, und nach ...Txd1+ Dxd1 beherrscht sie die weisse Dame, während der a-Bauer bereit ist zu laufen. Dxf4 gewinnt einen Bauern, aber ...Sd3 greift Dame und b2 an. Ein Turm gehört vor allem dann auf die offene Linie, wenn der gegnerische Turm gebunden ist."
+    "en": "Rd1! challenges the main guard of the back row. If the rook leaves the d-file, White's rook owns it, and if ...Rxd1+ Qxd1 White's queen controls it, while the a-pawn is ready to run. Qxf4 wins a pawn, but ...Nd3 attacks the queen and b2. A rook belongs on the open file most of all when the enemy rook is tied down.",
+    "de": "Td1! fordert den wichtigsten Wächter der Grundreihe heraus. Verlässt der Turm die d-Linie, gehört sie dem weissen Turm, und nach ...Txd1+ Dxd1 beherrscht sie die weisse Dame, während der a-Bauer bereit ist zu laufen. Dxf4 gewinnt einen Bauern, aber ...Sd3 greift Dame und b2 an. Ein Turm gehört vor allem dann auf die offene Linie, wenn der gegnerische Turm gebunden ist."
    },
    "takeaway": {
     "en": "Attack the piece that must stay where it is.",
@@ -63252,8 +63252,8 @@
    "questions": [
     {
      "q": {
-      "en": "Which square do two white pieces attack?",
-      "de": "Welches Feld greifen zwei weisse Figuren an?"
+      "en": "Which black pawn do two white pieces attack?",
+      "de": "Welchen schwarzen Bauern greifen zwei weisse Figuren an?"
      },
      "a": {
       "en": "f7.",
@@ -63635,7 +63635,7 @@
     ]
    },
    "explanation": {
-    "en": "The pawn on g6 has left the dark squares f6 and h6 without a pawn. The bishop on g7 fills the hole. White's queen on d2 and bishop on e3 want to play Bh6 and trade it. So Black should not give this bishop away lightly, and White is happy about the trade.",
+    "en": "The pawn on g6 no longer protects the dark squares f6 and h6. The bishop on g7 fills the hole. White's queen on d2 and bishop on e3 want to play Bh6 and trade it. So Black should not give this bishop away lightly, and White is happy about the trade.",
     "de": "Der Bauer auf g6 deckt die dunklen Felder f6 und h6 nicht mehr. Der Läufer g7 füllt das Loch. Die weisse Dame d2 und der Läufer e3 wollen mit Lh6 kommen und ihn tauschen. Schwarz sollte diesen Läufer darum nicht leicht hergeben, und Weiss freut sich über den Tausch."
    },
    "takeaway": {
@@ -64413,8 +64413,8 @@
     ]
    },
    "explanation": {
-    "en": "On the 7th row the rook attacks the pawns from the side, where no pawn can protect them, and it keeps the king on the last row. Your own king has air thanks to h3, so a check on d1 is harmless. An open file is not a goal in itself: it is the road to the 7th row.",
-    "de": "Auf der siebten Reihe greift der Turm die Bauern von der Seite an, wo kein Bauer sie decken kann, und hält den König auf der letzten Reihe. Dein eigener König hat dank h3 Luft, darum ist ein Schach auf d1 harmlos. Eine offene Linie ist kein Selbstzweck: Sie ist der Weg zur siebten Reihe."
+    "en": "On the 7th row the rook attacks the pawns from the side, where no pawn can protect them, and Black's rook is tied to their defence. Your own king has air thanks to h3, so a check on d1 is harmless. An open file is not a goal in itself: it is the road to the 7th row.",
+    "de": "Auf der siebten Reihe greift der Turm die Bauern von der Seite an, wo kein Bauer sie decken kann, und bindet den schwarzen Turm an ihre Verteidigung. Dein eigener König hat dank h3 Luft, darum ist ein Schach auf d1 harmlos. Eine offene Linie ist kein Selbstzweck: Sie ist der Weg zur siebten Reihe."
    },
    "takeaway": {
     "en": "Open file, then 7th row: that is the rook's road.",
@@ -64778,7 +64778,7 @@
    "track": "principles",
    "topic": "structure",
    "level": 1,
-   "fen": "r2q1rk1/pp2bppp/2np1n2/4p3/4P3/2N1B3/PPP2PPP/R2Q1RK1 w - - 0 1",
+   "fen": "r2q1rk1/pp2bppp/2np1n2/4p3/4P3/2N1B3/PPP1BPPP/R2Q1RK1 w - - 0 1",
    "title": {
     "en": "The pawn that stayed behind",
     "de": "Der Bauer, der zurückblieb"
@@ -64828,8 +64828,8 @@
     ]
    },
    "explanation": {
-    "en": "The pawn on d6 is backward: the c-pawn is gone, and the e-pawn has already moved past to e5. Pieces must protect it, and White can put a knight on the square in front of it. A backward pawn on an open file is a double gift: a target and a strong square.",
-    "de": "Der Bauer d6 ist rückständig: Der c-Bauer ist weg, und der e-Bauer ist schon nach e5 vorbeigezogen. Figuren müssen ihn decken, und Weiss kann einen Springer auf das Feld davor stellen. Ein rückständiger Bauer auf einer offenen Linie ist ein doppeltes Geschenk: ein Ziel und ein starkes Feld."
+    "en": "The pawn on d6 is backward: the c-pawn is gone, and the e-pawn has already moved past to e5. Pieces must protect it, and White can put a knight on the square in front of it. A backward pawn on a half-open file is a double gift: a target and a strong square.",
+    "de": "Der Bauer d6 ist rückständig: Der c-Bauer ist weg, und der e-Bauer ist schon nach e5 vorbeigezogen. Figuren müssen ihn decken, und Weiss kann einen Springer auf das Feld davor stellen. Ein rückständiger Bauer auf einer halboffenen Linie ist ein doppeltes Geschenk: ein Ziel und ein starkes Feld."
    },
    "takeaway": {
     "en": "Backward pawn: attack it and use the square in front.",
@@ -64842,7 +64842,7 @@
    "track": "principles",
    "topic": "structure",
    "level": 1,
-   "fen": "3r2k1/pp3pp1/4p2p/8/8/2P1P3/P4PPP/3R2K1 w - - 0 1",
+   "fen": "3r4/pp2kpp1/4p2p/8/8/2P1P3/P3KPPP/3R4 w - - 0 1",
    "title": {
     "en": "Count the islands",
     "de": "Zähle die Inseln"
@@ -65432,7 +65432,7 @@
     ]
    },
    "explanation": {
-    "en": "When the g-pawn recaptured on f3, it left an open g-file. After Kh1 and Rg1 the rook looks at g7 together with the bishop on d3, and the f3 pawn takes e4 and g4 from Black's pieces. Doubled pawns are a weakness for the endgame, but the open file next to them is a weapon in the middlegame. So play before the pieces are gone.",
+    "en": "When the g-pawn recaptured on f3, it left an open g-file. After Kh1 and Rg1 the rook and the bishop on d3 both look towards Black's king, and the f3 pawn takes e4 and g4 from Black's pieces. Doubled pawns are a weakness for the endgame, but the open file next to them is a weapon in the middlegame. So play before the pieces are gone.",
     "de": "Als der g-Bauer auf f3 zurückschlug, liess er eine offene g-Linie zurück. Nach Kh1 und Tg1 schaut der Turm zusammen mit dem Läufer d3 zum schwarzen König, und der Bauer f3 nimmt den schwarzen Figuren e4 und g4. Doppelbauern sind eine Schwäche fürs Endspiel, aber die offene Linie daneben ist eine Waffe im Mittelspiel. Spiel also, bevor die Figuren weg sind."
    },
    "takeaway": {
@@ -65929,8 +65929,8 @@
     ]
    },
    "explanation": {
-    "en": "White's compensation is time: open c- and d-files, quick development, pressure on the king. With queens this creates threats. Without them Black calmly finishes development and is a pawn up. If you have sacrificed, avoid trades that take the attack away. If you defend, look for exactly these trades.",
-    "de": "Die Kompensation von Weiss ist Zeit: offene c- und d-Linie, schnelle Entwicklung, Druck auf den König. Mit Damen entstehen daraus Drohungen. Ohne sie entwickelt sich Schwarz in Ruhe und hat einen Bauern mehr. Hast du geopfert, vermeide Abtausch, der den Angriff nimmt. Verteidigst du, such genau diesen Abtausch."
+    "en": "White's compensation is time: the open c-file, space on the d-file, quick development, pressure on the king. With queens this creates threats. Without them Black calmly finishes development and is a pawn up. If you have sacrificed, avoid trades that take the attack away. If you defend, look for exactly these trades.",
+    "de": "Die Kompensation von Weiss ist Zeit: die offene c-Linie, Raum auf der d-Linie, schnelle Entwicklung, Druck auf den König. Mit Damen entstehen daraus Drohungen. Ohne sie entwickelt sich Schwarz in Ruhe und hat einen Bauern mehr. Hast du geopfert, vermeide Abtausch, der den Angriff nimmt. Verteidigst du, such genau diesen Abtausch."
    },
    "takeaway": {
     "en": "Compensation by time: keep the pieces on.",
@@ -65979,8 +65979,8 @@
       "de": "Was muss Schwarz ziehen, damit der Läufer f8 herauskommt?"
      },
      "a": {
-      "en": "The g-pawn, because the e-pawns are stuck.",
-      "de": "Den g-Bauern, weil die e-Bauern feststecken."
+      "en": "The g-pawn, because the e-pawns block each other.",
+      "de": "Den g-Bauern, weil die e-Bauern einander blockieren."
      }
     },
     {

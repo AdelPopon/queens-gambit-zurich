@@ -26,13 +26,13 @@ R("lp-plan-39276f", ("Before the file opens", "Bevor die Linie aufgeht"),
 
 R("lp-plan-8aa418", ("One move, two jobs", "Ein Zug, zwei Aufgaben"),
   ("White to move. Black's pawn on c3 is far advanced. Which move attacks it and helps your king?", "Weiss am Zug. Der schwarze Bauer c3 steht weit vorn. Welcher Zug greift ihn an und hilft deinem König?"),
-  [("Which pieces are still at home?", "Welche Figuren stehen noch zu Hause?", "The knight on g1 and the rooks.", "Der Springer g1 und die Türme."), ("What must happen before you can castle?", "Was muss geschehen, bevor du rochieren kannst?", "The knight must leave g1.", "Der Springer muss g1 verlassen.")],
+  [("Which pieces are still at home?", "Welche Figuren stehen noch zu Hause?", "The knight on g1, the queen and the rooks.", "Der Springer g1, die Dame und die Türme."), ("What must happen before you can castle?", "Was muss geschehen, bevor du rochieren kannst?", "The knight must leave g1.", "Der Springer muss g1 verlassen.")],
   [("Develop towards c3.", "Entwickle in Richtung c3.", "g1 c3")],
   ("Ne2! attacks c3 and prepares castling. Rc1 also attacks the pawn, but then ...Bb4 protects it, and the king stays in the centre. Nh4 moves the developed knight again. If two moves have the same target, take the one that also finishes your development.",
    "Se2! greift c3 an und bereitet die Rochade vor. Auch Tc1 greift den Bauern an, aber dann deckt ihn ...Lb4, und der König bleibt in der Mitte. Sh4 zieht den schon entwickelten Springer noch einmal. Haben zwei Züge dasselbe Ziel, nimm den, der auch deine Entwicklung abschliesst."),
   ("Choose the move that does two jobs.", "Wähle den Zug, der zwei Aufgaben erfüllt."), level=2,
   opts=[("rc1", "Rc1, attacking c3 with the rook", "Tc1, c3 mit dem Turm angreifen", False, "...Bb4 protects the pawn, and your king is still on e1.", "...Lb4 deckt den Bauern, und dein König steht noch auf e1.", "Rc1"),
-        ("nh4", "Nh4, heading for f5", "Sh4 Richtung f5", False, "Black's pawns and bishop cover f5, and your other pieces wait.", "Der schwarze Bauer und der Läufer decken f5, und deine anderen Figuren warten.", "Nh4"),
+        ("nh4", "Nh4, heading for f5", "Sh4 Richtung f5", False, "The bishop on e6 covers f5, and your other pieces wait.", "Der Läufer e6 deckt f5, und deine anderen Figuren warten.", "Nh4"),
         ("ne2", "Ne2, attacking c3 and preparing castling", "Se2, c3 angreifen und die Rochade vorbereiten", True, "Right: both jobs in one move.", "Richtig: beides in einem Zug.", "Ne2")])
 
 R("lp-plan-9ae14a", ("First the king, then the rest", "Zuerst der König, dann der Rest"),
@@ -59,7 +59,7 @@ R("lp-plan-d31fb5", ("Defend by closing", "Verteidigen durch Schliessen"),
 
 R("lp-ass-64d055", ("Passed pawn against active queen", "Freibauer gegen aktive Dame"),
   ("White to move. You have a passed pawn on a5. Black's queen stands on e4. Who is better?", "Weiss am Zug. Du hast einen Freibauern auf a5. Die schwarze Dame steht auf e4. Wer steht besser?"),
-  [("Which white pawns does Black attack?", "Welche weissen Bauern greift Schwarz an?", "e3 and g2.", "e3 und g2."), ("What does your queen do from c5?", "Was macht deine Dame von c5 aus?", "She attacks b5 and e5 and protects e3.", "Sie greift b5 und e5 an und deckt e3.")],
+  [("Which white pawns does the black queen attack?", "Welche weissen Bauern greift die schwarze Dame an?", "e3 and g2.", "e3 und g2."), ("What does your queen do from c5?", "Was macht deine Dame von c5 aus?", "She attacks b5 and e5 and protects e3.", "Sie greift b5 und e5 an und deckt e3.")],
   [("Each side has one big trump.", "Jede Seite hat einen grossen Trumpf.", "a5 e4")],
   ("White's trump is the passed a-pawn, Black's trump is the queen in the centre with pressure on e3 and g2. Qc5! brings your queen back to defend e3 and support the pawn, and the balance is kept. Going after pawns with Qe8 loses e3. When both sides have a trump, use yours without letting theirs grow.",
    "Der Trumpf von Weiss ist der a-Freibauer, der von Schwarz die Dame im Zentrum mit Druck auf e3 und g2. Dc5! holt deine Dame zurück, deckt e3 und stützt den Bauern, und das Gleichgewicht bleibt. Bauernjagd mit De8 verliert e3. Haben beide einen Trumpf, nutze deinen, ohne den anderen wachsen zu lassen."),
@@ -86,7 +86,7 @@ R("lp-mis-179bde", ("The queen in front of her king", "Die Dame vor ihrem König
 
 # ================= Structure =================
 R("lp-plan-2e005e", ("The freeing move", "Der Befreiungszug"),
-  ("Black to move. You are a pawn down, and your bishop on c8 has no diagonal. Which move changes that?", "Schwarz am Zug. Du hast einen Bauern weniger, und dein Läufer c8 hat keine Diagonale. Welcher Zug ändert das?"),
+  ("Black to move. You are under pressure, and your bishop on c8 has no diagonal. Which move changes that?", "Schwarz am Zug. Du stehst unter Druck, und dein Läufer c8 hat keine Diagonale. Welcher Zug ändert das?"),
   [("Which of your pawns shut the bishop in?", "Welche deiner Bauern sperren den Läufer ein?", "c6 and e6.", "c6 und e6."), ("Which white pawn holds the centre?", "Welcher weisse Bauer hält das Zentrum?", "d4.", "d4.")],
   [("Attack d4 with the pawn that blocks the bishop.", "Greif d4 mit dem Bauern an, der den Läufer blockiert.", "c6 d4")],
   ("...c5! attacks d4 and opens the long diagonal, so ...Bb7 becomes strong. Black is still worse, but every piece gets work. ...b5 weakens c6 and c5, and ...Qd5 leaves the bishop asleep. In cramped positions look for the pawn move that frees the worst piece.",
@@ -277,14 +277,14 @@ R("lp-ass-5da49f", ("Active pieces and an extra pawn", "Aktive Figuren und ein M
         ("b", "Black is better: ...Kf7 keeps everything", "Schwarz steht besser: ...Kf7 behält alles", True, "Right: and f4 is the next target.", "Richtig: Und f4 ist das nächste Ziel.")])
 
 R("lp-ass-10a6a8", ("A piece less, but the attack", "Eine Figur weniger, aber der Angriff"),
-  ("White to move. Black has a piece for pawns. Who stands better, and what decides?", "Weiss am Zug. Schwarz hat eine Figur für Bauern. Wer steht besser, und was entscheidet?"),
+  ("White to move. Black has a piece for one pawn. Who stands better, and what decides?", "Weiss am Zug. Schwarz hat eine Figur für einen Bauern. Wer steht besser, und was entscheidet?"),
   [("Which open file leads close to the black king?", "Welche offene Linie führt nahe an den schwarzen König?", "The e-file.", "Die e-Linie."), ("Which white piece is not playing yet?", "Welche weisse Figur spielt noch nicht mit?", "The rook on h1.", "Der Turm h1.")],
   [("Bring the last rook to the open file.", "Bring den letzten Turm auf die offene Linie.", "e1 d8")],
   ("White is better, although Black has the extra piece: the king on d8 has no shelter, and the d6 pawn cuts Black's position in two. Rhe1! takes the e-file, and all white pieces attack. After slow moves Black plays ...Re8, and the advantage is gone. An attack is an advantage with an expiry date: bring everybody at once.",
    "Weiss steht besser, obwohl Schwarz die Mehrfigur hat: Der König d8 hat keinen Schutz, und der Bauer d6 teilt die schwarze Stellung in zwei Hälften. The1! nimmt die e-Linie, und alle weissen Figuren greifen an. Nach langsamen Zügen spielt Schwarz ...Te8, und der Vorteil ist weg. Ein Angriff ist ein Vorteil mit Ablaufdatum: Hol sofort alle Figuren dazu."),
   ("An attack is a short-lived advantage: use it with all pieces.", "Angriff ist ein kurzlebiger Vorteil: Nutze ihn mit allen Figuren."),
   opts=[("w", "White: the black king is open, and Rhe1 comes", "Weiss: Der schwarze König steht offen, und The1 kommt", True, "Right: activity against the king weighs more here.", "Richtig: Aktivität gegen den König wiegt hier mehr."),
-        ("e", "Equal: a piece against pawns and attack", "Ausgeglichen: eine Figur gegen Bauern und Angriff", False, "Only if White plays slowly.", "Nur wenn Weiss langsam spielt."),
+        ("e", "Equal: a piece against a pawn and attack", "Ausgeglichen: eine Figur gegen einen Bauern und Angriff", False, "Only if White plays slowly.", "Nur wenn Weiss langsam spielt."),
         ("b", "Black: a piece is a piece", "Schwarz: Eine Figur ist eine Figur", False, "Black's rooks and king do not work together. Look at the e-file.", "Türme und König von Schwarz arbeiten nicht zusammen. Schau auf die e-Linie.")])
 
 R("lp-ass-58906e", ("Two pawns up, one weak point", "Zwei Bauern mehr, ein wunder Punkt"),
@@ -321,15 +321,15 @@ R("lp-cand-0816e1", ("Shut the bishop out", "Sperr den Läufer aus"),
        ("The pawn cannot be stopped any more.", "Der Bauer ist nicht mehr aufzuhalten.", "White can still stop it. The point is the closed line.", "Weiss kann ihn noch aufhalten. Es geht um die geschlossene Linie."), ("It attacks White's queen.", "Es greift die weisse Dame an.", "No: a pawn on d3 attacks c2 and e2.", "Nein: Ein Bauer auf d3 greift c2 und e2 an.")))
 
 R("lp-cand-c5b587", ("Castle or use the moment?", "Rochieren oder den Moment nutzen?"),
-  ("White to move. You are a pawn up. O-O is safe. But what can your centre do right now?", "Weiss am Zug. Du hast einen Mehrbauern. O-O ist sicher. Aber was kann dein Zentrum jetzt?"),
+  ("White to move. O-O is safe. But what can your centre do right now?", "Weiss am Zug. O-O ist sicher. Aber was kann dein Zentrum jetzt?"),
   [("Which black piece protects h7?", "Welche schwarze Figur deckt h7?", "The knight on f6, besides the king.", "Der Springer f6, neben dem König."), ("How could a pawn chase it?", "Wie könnte ein Bauer ihn vertreiben?", "By reaching e5.", "Indem er e5 erreicht.")],
   [("Prepare the advance to e5.", "Bereite den Vorstoss nach e5 vor.", "f6 h7", "c2h7")],
-  ("e4! takes the centre and prepares e5, which chases the defender of h7 away from queen and bishop. O-O is good too, but it gives Black time for ...c5 and ...Bb7. When you are ahead and your pieces are ready, do not slow down out of habit: ask whether your opponent can use the extra move better than you.",
-   "e4! nimmt das Zentrum und bereitet e5 vor, das den Verteidiger von h7 vor Dame und Läufer vertreibt. O-O ist auch gut, gibt Schwarz aber Zeit für ...c5 und ...Lb7. Wenn du vorne liegst und deine Figuren bereitstehen, bremse nicht aus Gewohnheit: Frag dich, ob dein Gegner den zusätzlichen Zug besser nutzen kann als du."),
+  ("e4! takes the centre and prepares e5, which chases the defender of h7 away from queen and bishop. O-O is good too, but it gives Black time for ...c5 and ...Bb7. When you stand better and your pieces are ready, do not slow down out of habit: ask whether your opponent can use the extra move better than you.",
+   "e4! nimmt das Zentrum und bereitet e5 vor, das den Verteidiger von h7 vor Dame und Läufer vertreibt. O-O ist auch gut, gibt Schwarz aber Zeit für ...c5 und ...Lb7. Wenn du besser stehst und deine Figuren bereitstehen, bremse nicht aus Gewohnheit: Frag dich, ob dein Gegner den zusätzlichen Zug besser nutzen kann als du."),
   ("Before a routine move, ask who profits from the time.", "Frag vor einem Routinezug, wem die Zeit nützt."), level=3,
   good=[("O-O", "Good and safe. But ...c5 and ...Bb7 free Black. Can you create a threat first?", "Gut und sicher. Aber ...c5 und ...Lb7 befreien Schwarz. Kannst du zuerst eine Drohung schaffen?")],
   why=(("Why is e4 better than O-O here?", "Warum ist e4 hier besser als O-O?"), ("It prepares e5 against the defender of h7.", "Es bereitet e5 gegen den Verteidiger von h7 vor."),
-       ("White may not castle.", "Weiss darf nicht rochieren.", "White may, and it is not bad.", "Weiss darf, und es ist nicht schlecht."), ("It wins a second pawn.", "Es gewinnt einen zweiten Bauern.", "Not directly: it gains time and space.", "Nicht direkt: Es gewinnt Zeit und Raum.")))
+       ("White may not castle.", "Weiss darf nicht rochieren.", "White may, and it is not bad.", "Weiss darf, und es ist nicht schlecht."), ("It wins a pawn.", "Es gewinnt einen Bauern.", "Not directly: it gains time and space.", "Nicht direkt: Es gewinnt Zeit und Raum.")))
 
 R("lp-cand-13c1dc", ("Chase the queen first", "Vertreib zuerst die Dame"),
   ("White to move. Your pawn on d6 is strong, but Black's queen sits in your position. a5 or Re3?", "Weiss am Zug. Dein Bauer d6 ist stark, aber die schwarze Dame sitzt in deiner Stellung. a5 oder Te3?"),
