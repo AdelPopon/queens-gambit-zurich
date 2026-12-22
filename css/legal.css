@@ -17,6 +17,7 @@
 .legal__body h2 { font-size: clamp(1.1rem, 1vw + .85rem, 1.35rem); text-transform: none; letter-spacing: -0.01em; line-height: 1.2; margin-top: .9rem; }
 .legal__body h2:first-child { margin-top: 0; }
 .legal__body p { max-width: 65ch; }
+.legal__body ul { max-width: 65ch; padding-left: 1.25rem; list-style: disc; display: grid; gap: .3rem; }
 .legal__body a { color: var(--g-blue, #0070B4); }
 .legal__email { font-weight: 600; user-select: all; overflow-wrap: anywhere; }
 .legal__updated { margin-top: .75rem; font-size: var(--fs-small); color: var(--muted); }
