@@ -15,6 +15,12 @@ EXPLORE = {"centre-first-move", "dev-early-queen", "dev-stop-scholars-mate", "ki
            "flex-centre-queen", "safety-back-rank"}
 
 
+# Raise by one whenever exercises are added to the units or change level, and mark them:
+# "since": N on new exercises, "was": {"N-1": old level} on exercises with a new level.
+# js/puzzles/path.js (keepProgress) uses this so that no completed or open unit is lost.
+CATALOGUE = 2
+
+
 def load():
     """Returns (collection, {module name: [exercise ids]})."""
     owner = {}
@@ -28,5 +34,7 @@ def load():
             p["answer"]["explore"] = True
     import c_best
     c_best.apply(h.P)
+    import c_rev_tactics
+    c_rev_tactics.apply(h.P)
     from tracks import TRACKS
-    return {"version": 2, "tracks": TRACKS, "puzzles": h.P}, owner
+    return {"version": 2, "catalogue": CATALOGUE, "tracks": TRACKS, "puzzles": h.P}, owner

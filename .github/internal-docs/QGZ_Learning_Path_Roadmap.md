@@ -16,17 +16,17 @@ pubblico su GitHub: non inserire qui dati riservati.
 | Fase | Contenuto | Stato |
 |---|---|---|
 | 1 | Analisi del materiale esistente | Completed (22.12.2026) |
-| 2 | Tactics | Pending (attende autorizzazione) |
-| 3 | Principles and Plans | Pending |
+| 2 | Tactics | Completed (22.12.2026) |
+| 3 | Principles and Plans | Pending (attende autorizzazione) |
 | 4 | Openings | Pending |
 | 5 | Endgames | Pending |
 | 6 | Advanced Insight | Pending |
 | 7 | Review & Practice e Checkpoints | Pending |
 | 8 | Revisione didattica finale | Pending |
 
-Fasi completate: 1/8
+Fasi completate: 2/8
 
-**Prossima attività:** Fase 2, Tactics. Non iniziare senza l'autorizzazione di Adela.
+**Prossima attività:** Fase 3, Principles and Plans. Non iniziare senza l'autorizzazione di Adela.
 
 ## 2. Decisioni didattiche approvate (richiesta di Adela, 22.12.2026)
 
@@ -35,6 +35,8 @@ Fasi completate: 1/8
 - Nessuna quantità uniforme di esercizi o di tipologie: decide il bisogno didattico. Ogni esercizio ha una finalità identificabile.
 - Domande, hint e spiegazioni specifici per la posizione; niente testi da template.
 - Advanced Insight: note brevi, facoltative, distinguibili, solo dove c'è un'eccezione significativa.
+- Testi generici ed errori degli esercizi esistenti: si correggono categoria per categoria, mantenendo gli ID (approvato con la Fase 2).
+- **Finali di donna: nuova unità dedicata, da creare nella Fase 5** (approvato il 22.12.2026; non ancora realizzata).
 - Una fase alla volta, con riepilogo «Development Status / Next Step» e autorizzazione prima della successiva.
 
 **Requisiti permanenti:** ID persistenti; account, progressi e statistiche preservati; niente nuovi blocchi di unità o
@@ -46,16 +48,16 @@ criterio; alternative valide accettate; EN e DE sempre insieme; nessuna modifica
 
 | Categoria | Unità | Checkpoint | Review & Practice | Totale iniziale (22.12.2026) | Dopo espansione |
 |---|---|---|---|---|---|
-| Principles and Plans | 129 | 15 | 25 | 169 | |
-| Openings | 126 | 14 | 25 | 165 | |
-| Tactics | 118 | 16 | 25 | 159 | |
-| Endgames | 71 | 10 | 25 | 106 | |
-| **Totale** | **444** | **55** | **100** | **599** | |
+| Principles and Plans | 129 | 15 | 25 | 169 | 169 |
+| Openings | 126 | 14 | 25 | 165 | 165 |
+| Tactics | 186 (era 118) | 16 | 25 | 159 | **227** |
+| Endgames | 71 | 10 | 25 | 106 | 106 |
+| **Totale** | **512** (era 444) | **55** | **100** | **599** | **667** |
 
-Livelli Easy / Medium / Hard / Extra Hard: 99 / 178 / 198 / 124.
-Origine: 268 scritti a mano, 331 generati da template (ID `lp-` e `lpf-`, esclusi `lp-game-*` e `lp-cmp-*`).
+Livelli Easy / Medium / Hard / Extra Hard: 111 / 216 / 219 / 121 (prima della Fase 2: 99 / 178 / 198 / 124).
+Origine: 336 scritti a mano (68 nella Fase 2, ID `t2-`), 331 generati da template (ID `lp-` e `lpf-`, esclusi `lp-game-*` e `lp-cmp-*`).
 
-## 4. Risultati della Fase 1
+## 4. Risultati della Fase 1 (situazione prima della Fase 2)
 
 - Il problema principale è la qualità dei testi generati: 10 titoli, 19 regole finali e 68 domande diverse per 331 esercizi; il motivo tattico o il piano non viene spiegato.
 - Difficoltà assegnata per tipologia: tutti i 63 Candidate Moves sono Extra Hard, tutti i 52 Find the Plan sono Hard.
@@ -104,7 +106,26 @@ Origine: 268 scritti a mano, 331 generati da template (ID `lp-` e `lpf-`, esclus
 | `technique` | 22 | Media | metodo dei matti elementari, due debolezze, risorse difensive |
 | finali di donna | 0 | Alta | tema assente |
 
-### Indicazioni per la Fase 2 (Tactics)
+### Fase 2 (Tactics): cosa è stato fatto
+
+| Unità | Prima | Dopo | Concetti aggiunti |
+|---|---|---|---|
+| `safety` | 15 | 22 | conteggio con valori, difensore inchiodato, ultima mossa, minaccia vera o falsa, donna in trappola, due pezzi attaccati |
+| `defence` | 16 | 27 | interposizione attiva, re che difende, mossa intermedia, scacco perpetuo, stallo, restituire materiale, chiudere la linea |
+| `discovered` | 8 | 17 | preparare e disinnescare la batteria, scoperta senza scacco, scacco doppio, mulinello, quando funziona e quando no |
+| `deflection` | 5 | 13 | riconoscere il sovraccarico, interferenza, liberazione, adescamento, quando il guardiano può andarsene |
+| `fork` | 19 | 25 | torre e donna, forchetta che perde, due difese contro la forchetta |
+| `lines` | 14 | 22 | inchiodatura assoluta e relativa, pressione, schiodarsi in due modi, raggi X |
+| `removal` | 8 | 12 | scacciare il difensore, catture collegate, sacrificio di qualità |
+| `combos` | 6 | 16 | partire dal quadro finale, mossa preparatoria e mossa quieta, tre motivi, combinazione che fallisce |
+| `mate` | 27 | 32 | spalline, Boden, minaccia quieta, matto o solo scacco, difendersi da un matto |
+
+- 43 esercizi generati riscritti con testi specifici per la posizione; 28 esercizi con livello nuovo; 4 errori scacchistici corretti (anche uno in Openings, `colle-sacrifice-works`).
+- Nei 68 nuovi esercizi il Nero è al tratto 32 volte. 4 posizioni da partite storiche (Anderssen 1851, Morphy 1858, Marshall 1912, Adams 1920).
+- I testi generati di checkpoint e Review & Practice di Tactics restano com'erano: Fase 7.
+- Da ogni fase in poi: alzare `CATALOGUE` in `tools/puzzle-gen/load.py`, `since` sui nuovi esercizi, `was` sui livelli cambiati (vedi `PUZZLES.md`).
+
+### Indicazioni usate per la Fase 2 (Tactics)
 
 Quantità indicative, circa due posizioni per ogni concetto mancante: `safety` 6-8, `mate` 4-6, `fork` 3-5, `lines` 6-8,
 `discovered` 8-10, `defence` 10-12, `combos` 10-12, `deflection` 7-9, `removal` 4-6 (in tutto circa 58-76).
@@ -125,27 +146,22 @@ Ordine proposto: errori e testi generici; `safety` e `defence`; `discovered` e `
 
 ## 5. Problemi aperti
 
-**Errori scacchistici (verificati con Stockfish 16):**
+**Errori scacchistici:** i quattro trovati nella Fase 1 sono corretti (Fase 2). Restano:
 
-- `colle-sacrifice-works`: Bxh7+ non è la mossa migliore (12...Kxh7 13.Ng5+ Kg6, circa -0,4); b4 e Re1 circa +0,9.
-- `combo-trade-then-fork`: nella seconda linea, dopo 1.Nf6+ Kf8, Nxd7+ porta solo alla parità; vince Rxd7.
-- `pin-rook` e `pin-bishop`: il pezzo inchiodato è indifeso, quindi Rxe5+ e Bxc6+ vincono subito ma non sono accettate.
-- Opzioni quasi equivalenti: `lp-plan-655adc`, `lp-plan-86baaf`, `lp-plan-530b98`, `lp-plan-505982`, `lp-plan-549571`, `lp-plan-ff479a`.
+- Opzioni quasi equivalenti (Principles, da rivedere nella Fase 3): `lp-plan-655adc`, `lp-plan-86baaf`, `lp-plan-530b98`, `lp-plan-505982`, `lp-plan-549571`, `lp-plan-ff479a`.
 
 **Ripetizioni:** `dev-early-queen` = `dev-meet-the-queen`; `ita-b-ng5` = `king-defend-f7`.
 
 **Vincoli tecnici:**
 
-- Aggiungere esercizi a un'unità completata è sicuro. Una nuova unità può invece bloccare quella successiva non iniziata e richiudere il Review & Practice finale: prima proteggere questo caso in `js/puzzles/path.js` (`units()`, `finalOpen()`).
-- Lo stato «completata» (`ud`) si salva solo quando la mappa si apre con quel livello. Prima di pubblicare la Fase 2, verificare il caso di chi ha completato un'unità prima del 22.12.2026 e non ha più riaperto la mappa.
+- Conservazione dei progressi quando il catalogo cresce: risolta nella Fase 2 (`keepProgress()` in `js/puzzles/path.js`, unione fra dispositivi in `js/puzzles/sync.js`, test `tests/e2e/progress-keep.spec.js`). Vale anche per una nuova unità, come i finali di donna.
+- La percentuale di un percorso scende quando si aggiungono esercizi, perché conta tutti gli esercizi. Le unità completate restano completate, con «+N new exercises».
 
-**Decisioni in attesa di Adela:**
-
-1. Correggere gli errori e riscrivere i testi generici degli esercizi esistenti, mantenendo gli ID (proposta: sì, categoria per categoria, dalla Fase 2).
-2. Finali di donna: nuova unità nella Fase 5 (proposta) oppure dentro `technique`.
+**Decisioni in attesa di Adela:** nessuna.
 
 ## 6. Registro delle attività
 
 | Data | Fase | Attività | Esercizi prima → dopo |
 |---|---|---|---|
 | 22.12.2026 | 1 | Analisi completa di 31 unità, checkpoint e Review & Practice; controllo con Stockfish; creazione di questo documento. Nessuna modifica a contenuti o piattaforma. | 599 → 599 |
+| 22.12.2026 | 2 | Tactics: 4 errori corretti, 43 esercizi riscritti, 28 livelli rivisti, 68 nuovi esercizi, protezione dei progressi. Decisione: unità sui finali di donna nella Fase 5. | 599 → 667 |
