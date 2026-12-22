@@ -24,7 +24,7 @@ for (const lang of ["en", "de"]) {
         const unit = page.locator(".pzl-label__t", { hasText: n });
         await expect(unit, `${track}: ${n}`).toHaveCount(1);
         await unit.click();
-        const count = Number((await page.locator(".pzl-unitpanel .pzl-up__list li b").first().textContent()).trim().split("/").pop());
+        const count = Number((await page.locator(".pzl-drop:visible .pzl-up__list li b").first().textContent()).trim().split("/").pop());
         expect(count, `${n} has at least 5 exercises`).toBeGreaterThanOrEqual(5);
       }
     }
@@ -45,7 +45,7 @@ for (const [lang, names] of [["en", ["Colle System", "Grand Prix Attack"]], ["de
     await page.locator(".pzl-track").nth(1).click();
     for (const name of names) {
       await page.locator(".pzl-label__t", { hasText: name }).click();
-      const n = Number((await page.locator(".pzl-unitpanel .pzl-up__list li b").first().textContent()).trim().split("/").pop());
+      const n = Number((await page.locator(".pzl-drop:visible .pzl-up__list li b").first().textContent()).trim().split("/").pop());
       expect(n).toBeGreaterThanOrEqual(15);
     }
     // an exercise of the unit opens through an old link too

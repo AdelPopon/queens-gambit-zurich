@@ -150,7 +150,8 @@ test("Learning Path: locked units, start, solve, progress and unit complete", as
   await page.reload();
   await expect(units.first()).toHaveClass(/is-progress/);
   await expect(page.locator(".pzl-track").first().locator(".pzl-track__pct")).not.toHaveText("0%");
-  await page.locator(".pzl-unitpanel [data-start]").click();
+  await page.locator(".pzl-unit.is-current .pzl-label").click();
+  await page.locator(".pzl-drop [data-start]").click();
   await expect(page.locator(".pzl-runbar")).toBeVisible();
   await expect(page.locator(".pz-panel .pz-title")).toHaveText(last.title.en);
   // solve it with the original player (first line of the answer)
