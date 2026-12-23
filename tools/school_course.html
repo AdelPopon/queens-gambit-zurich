@@ -20,6 +20,18 @@
         <p class="scr-loading" data-scr-loading>Loading the schools…</p>
 
         <form class="reg-form kreg-form" data-scr-form novalidate hidden>
+          <!-- Progress: the two steps of the registration -->
+          <ol class="scr-progress" aria-label="Registration steps">
+            <li class="scr-progress__step is-current" data-scr-progress="1" aria-current="step">
+              <span class="scr-progress__dot" aria-hidden="true"><span class="scr-progress__n">1</span><svg class="scr-progress__ok" viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="scr-progress__text"><span class="scr-progress__kicker">Step 1</span><span class="scr-progress__label">Your details</span></span>
+            </li>
+            <li class="scr-progress__step" data-scr-progress="2">
+              <span class="scr-progress__dot" aria-hidden="true"><span class="scr-progress__n">2</span></span>
+              <span class="scr-progress__text"><span class="scr-progress__kicker">Step 2</span><span class="scr-progress__label">Course details &amp; booking</span></span>
+            </li>
+          </ol>
+
           <!-- Step 1: who and which school -->
           <div class="scr-stage" data-scr-stage="1">
             <fieldset class="kreg-step">
@@ -70,7 +82,10 @@
               <input id="scr-website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
 
-            <button class="btn btn--primary reg-form__submit kreg-form__submit" type="button" data-scr-next>Continue</button>
+            <div class="scr-next">
+              <button class="btn btn--primary reg-form__submit kreg-form__submit" type="button" data-scr-next>Next: Course details &amp; booking</button>
+              <p class="scr-next__hint">Review the course schedule, prices and booking options before confirming your registration.</p>
+            </div>
             <p class="reg-form__note"><span aria-hidden="true">*</span> Required field</p>
           </div>
 
@@ -79,9 +94,9 @@
             <div class="scr-course" data-scr-course tabindex="-1">
               <p class="scr-course__kicker">Your course</p>
               <h2 class="scr-course__school" data-scr-course-school></h2>
-              <details class="scr-cal">
+              <details class="scr-cal" open>
                 <summary>Course info</summary>
-                <p class="scr-info" data-scr-info></p>
+                <ul class="scr-facts" data-scr-facts></ul>
                 <p class="scr-dates__title">Lesson dates</p>
                 <ul class="scr-dates__list" data-scr-dates></ul>
               </details>
@@ -206,7 +221,11 @@
           <span data-msg="phone">Please enter a phone number we can reach you on.</span>
           <span data-msg="plan">Please choose a booking.</span>
           <span data-msg="terms">Please accept the course conditions and the Privacy Policy to register.</span>
-          <span data-msg="courseInfo">{day}, {time}, taught in English, for beginners and advanced players.</span>
+          <span data-msg="timeRange">{from}–{to}</span>
+          <span data-msg="dateRange">{from} to {to}</span>
+          <span data-msg="factLanguage">Taught in English</span>
+          <span data-msg="factLevel">For beginners and advanced players</span>
+          <span data-msg="stepDone">completed</span>
           <span data-msg="years">{n} years</span>
           <span data-msg="recap">{children} · {parent} · {email} · {phone}</span>
           <span data-msg="next5Hint">5 lessons · {from} to {to}</span>

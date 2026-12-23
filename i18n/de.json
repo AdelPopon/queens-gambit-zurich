@@ -638,6 +638,17 @@
     "{kids} · {w} lessons · the whole semester": "{kids} · {w} Lektionen · ganzes Semester",
     "{kids} · {w} lessons · block {b}": "{kids} · {w} Lektionen · Block {b}",
     "Only {n} lessons are left this semester, so they are booked together.": "In diesem Semester bleiben nur noch {n} Lektionen, sie werden zusammen gebucht.",
-    "{day}, {time}, taught in English, for beginners and advanced players.": "{day}, {time}, auf Englisch, für Anfänger und Fortgeschrittene."
+    "Registration steps": "Schritte der Anmeldung",
+    "Step 1": "Schritt 1",
+    "Step 2": "Schritt 2",
+    "Your details": "Ihre Angaben",
+    "Course details &amp; booking": "Kursdetails &amp; Buchung",
+    "Next: Course details &amp; booking": "Weiter: Kursdetails &amp; Buchung",
+    "Review the course schedule, prices and booking options before confirming your registration.": "Auf der nächsten Seite sehen Sie Kurszeiten, Preise und Buchungsoptionen, bevor Sie die Anmeldung bestätigen.",
+    "{from}–{to}": "{from} bis {to} Uhr",
+    "{from} to {to}": "{from} bis {to}",
+    "Taught in English": "Unterricht auf Englisch",
+    "For beginners and advanced players": "Für Anfänger und Fortgeschrittene",
+    "completed": "abgeschlossen"
   }
 }

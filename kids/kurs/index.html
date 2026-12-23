@@ -26,18 +26,18 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<link rel="preload" href="/assets/fonts/archivo-black-latin-400-normal.woff2?v=20261222-1730" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/fonts.css?v=20261222-1730">
-<link rel="stylesheet" href="/css/site.css?v=20261222-1730">
-<link rel="stylesheet" href="/css/glass.css?v=20261222-1730">
-<link rel="stylesheet" href="/css/atmosphere.css?v=20261222-1730">
-<link rel="stylesheet" href="/css/features.css?v=20261222-1730">
-<link rel="stylesheet" href="/css/board.css?v=20261222-1730">
-<link rel="stylesheet" href="/css/type.css?v=20261222-1730">
-<link rel="stylesheet" href="/css/interaction.css?v=20261222-1730">
-<link rel="stylesheet" href="/css/kids-registration.css?v=20261222-1730">
-<link rel="stylesheet" href="/css/kids-schools.css?v=20261222-1730">
-<link rel="stylesheet" href="/css/school-course.css?v=20261222-1730">
+<link rel="preload" href="/assets/fonts/archivo-black-latin-400-normal.woff2?v=20261223-1400" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css?v=20261223-1400">
+<link rel="stylesheet" href="/css/site.css?v=20261223-1400">
+<link rel="stylesheet" href="/css/glass.css?v=20261223-1400">
+<link rel="stylesheet" href="/css/atmosphere.css?v=20261223-1400">
+<link rel="stylesheet" href="/css/features.css?v=20261223-1400">
+<link rel="stylesheet" href="/css/board.css?v=20261223-1400">
+<link rel="stylesheet" href="/css/type.css?v=20261223-1400">
+<link rel="stylesheet" href="/css/interaction.css?v=20261223-1400">
+<link rel="stylesheet" href="/css/kids-registration.css?v=20261223-1400">
+<link rel="stylesheet" href="/css/kids-schools.css?v=20261223-1400">
+<link rel="stylesheet" href="/css/school-course.css?v=20261223-1400">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 </head>
@@ -119,6 +119,18 @@
         <p class="scr-loading" data-scr-loading>Schulen werden geladen …</p>
 
         <form class="reg-form kreg-form" data-scr-form novalidate hidden>
+          <!-- Progress: the two steps of the registration -->
+          <ol class="scr-progress" aria-label="Schritte der Anmeldung">
+            <li class="scr-progress__step is-current" data-scr-progress="1" aria-current="step">
+              <span class="scr-progress__dot" aria-hidden="true"><span class="scr-progress__n">1</span><svg class="scr-progress__ok" viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="scr-progress__text"><span class="scr-progress__kicker">Schritt 1</span><span class="scr-progress__label">Ihre Angaben</span></span>
+            </li>
+            <li class="scr-progress__step" data-scr-progress="2">
+              <span class="scr-progress__dot" aria-hidden="true"><span class="scr-progress__n">2</span></span>
+              <span class="scr-progress__text"><span class="scr-progress__kicker">Schritt 2</span><span class="scr-progress__label">Kursdetails &amp; Buchung</span></span>
+            </li>
+          </ol>
+
           <!-- Step 1: who and which school -->
           <div class="scr-stage" data-scr-stage="1">
             <fieldset class="kreg-step">
@@ -169,7 +181,10 @@
               <input id="scr-website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
 
-            <button class="btn btn--primary reg-form__submit kreg-form__submit" type="button" data-scr-next>Weiter</button>
+            <div class="scr-next">
+              <button class="btn btn--primary reg-form__submit kreg-form__submit" type="button" data-scr-next>Weiter: Kursdetails &amp; Buchung</button>
+              <p class="scr-next__hint">Auf der nächsten Seite sehen Sie Kurszeiten, Preise und Buchungsoptionen, bevor Sie die Anmeldung bestätigen.</p>
+            </div>
             <p class="reg-form__note"><span aria-hidden="true">*</span> Pflichtfeld</p>
           </div>
 
@@ -178,9 +193,9 @@
             <div class="scr-course" data-scr-course tabindex="-1">
               <p class="scr-course__kicker">Ihr Kurs</p>
               <h2 class="scr-course__school" data-scr-course-school></h2>
-              <details class="scr-cal">
+              <details class="scr-cal" open>
                 <summary>Kursinfos</summary>
-                <p class="scr-info" data-scr-info></p>
+                <ul class="scr-facts" data-scr-facts></ul>
                 <p class="scr-dates__title">Lektionsdaten</p>
                 <ul class="scr-dates__list" data-scr-dates></ul>
               </details>
@@ -305,7 +320,11 @@
           <span data-msg="phone">Bitte geben Sie eine Telefonnummer an, unter der wir Sie erreichen.</span>
           <span data-msg="plan">Bitte wählen Sie eine Buchung.</span>
           <span data-msg="terms">Bitte akzeptieren Sie die Kursbedingungen und die Datenschutzerklärung, um sich anzumelden.</span>
-          <span data-msg="courseInfo">{day}, {time}, auf Englisch, für Anfänger und Fortgeschrittene.</span>
+          <span data-msg="timeRange">{from} bis {to} Uhr</span>
+          <span data-msg="dateRange">{from} bis {to}</span>
+          <span data-msg="factLanguage">Unterricht auf Englisch</span>
+          <span data-msg="factLevel">Für Anfänger und Fortgeschrittene</span>
+          <span data-msg="stepDone">abgeschlossen</span>
           <span data-msg="years">{n} Jahre</span>
           <span data-msg="recap">{children} · {parent} · {email} · {phone}</span>
           <span data-msg="next5Hint">5 Lektionen · {from} bis {to}</span>
@@ -406,16 +425,16 @@
 
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
 
-<script src="/data/config.js?v=20261222-1730"></script>
-<script src="/js/i18n.js?v=20261222-1730"></script>
-<script src="/data/events.js?v=20261222-1730"></script>
-<script src="/js/event-schema.js?v=20261222-1730"></script>
-<script src="/js/site.js?v=20261222-1730"></script>
-<script src="/js/puzzles/pieces.js?v=20261222-1730"></script>
-<script src="/js/puzzles/board.js?v=20261222-1730"></script>
-<script src="/js/hero-board.js?v=20261222-1730"></script>
-<script src="/js/newsletter.js?v=20261222-1730"></script>
-<script src="/js/kids-parents.js?v=20261222-1730"></script>
-<script src="/js/school-course.js?v=20261222-1730"></script>
+<script src="/data/config.js?v=20261223-1400"></script>
+<script src="/js/i18n.js?v=20261223-1400"></script>
+<script src="/data/events.js?v=20261223-1400"></script>
+<script src="/js/event-schema.js?v=20261223-1400"></script>
+<script src="/js/site.js?v=20261223-1400"></script>
+<script src="/js/puzzles/pieces.js?v=20261223-1400"></script>
+<script src="/js/puzzles/board.js?v=20261223-1400"></script>
+<script src="/js/hero-board.js?v=20261223-1400"></script>
+<script src="/js/newsletter.js?v=20261223-1400"></script>
+<script src="/js/kids-parents.js?v=20261223-1400"></script>
+<script src="/js/school-course.js?v=20261223-1400"></script>
 </body>
 </html>

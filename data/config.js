@@ -75,7 +75,10 @@ window.QGZ_CONFIG = {
     // schools and their dates still come from the Sheet). Keep the ids and
     // names in step with the Courses tab.
     schools: [
-      { id: "rssz", school: "Rudolf Steiner Schule Zürich" },
+      // place, grades: extra lines in "Course info" for that school (optional)
+      { id: "rssz", school: "Rudolf Steiner Schule Zürich",
+        place: { en: "Grade 4 classroom, 3rd floor, Haus 37", de: "Klassenzimmer der 4. Klasse, 3. Stock, Haus 37" },
+        grades: { en: "For pupils in grades 1 to 6", de: "Für Schülerinnen und Schüler der 1. bis 6. Klasse" } },
       { id: "serendipity-zollikon", school: "Serendipity Montessori School – Zollikon" },
       { id: "serendipity-horgen", school: "Trinity Montessori School – Horgen" }
     ]
