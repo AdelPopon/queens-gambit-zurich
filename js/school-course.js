@@ -202,10 +202,9 @@
   function renderDates() {
     var list = $("[data-scr-dates]"), booked = plan() ? lessonsFor(plan()) : course.lessons;
     list.innerHTML = "";
-    course.lessons.forEach(function (d) {
+    booked.forEach(function (d) {                // only the dates of the chosen booking
       var li = document.createElement("li");
       li.textContent = dShort(d);
-      if (booked.indexOf(d) < 0) li.className = "is-off";
       list.appendChild(li);
     });
   }
