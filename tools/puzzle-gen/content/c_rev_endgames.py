@@ -16,7 +16,7 @@ def apply(puzzles):
 
 # ================= Pawn endgames =================
 R("lp-ass-5c12d6", ("Who is first?", "Wer ist zuerst?"),
-  ("Black to move. Both sides have a runner. White has an extra pawn. Who stands better?", "Schwarz am Zug. Beide Seiten haben einen Läuferbauern. Weiss hat einen Bauern mehr. Wer steht besser?"),
+  ("Black to move. Both sides have a passed pawn. White has an extra pawn. Who stands better?", "Schwarz am Zug. Beide Seiten haben einen Freibauern. Weiss hat einen Bauern mehr. Wer steht besser?"),
   [("How many moves does each runner need to promote?", "Wie viele Züge braucht jeder Bauer bis zur Umwandlung?", "Both need two: g3 and d6.", "Beide zwei: g3 und d6."), ("Whose king helps the pawns?", "Wessen König hilft den Bauern?", "Black's. White's king is far away.", "Der schwarze. Der weisse steht weit weg.")],
   [("Count, and remember whose move it is.", "Zähle, und denk daran, wer am Zug ist.", "g3 d6 h3")],
   ("Black is better. Both pawns need two moves, but Black moves first, and after ...g2 d7 g1=Q d8=Q the black queen, the king and the f-pawn work together, while White's king stands alone. Counting pawns gives the wrong answer here. In a race count moves, and then look at the position after both sides have promoted.",
@@ -37,19 +37,19 @@ R("lp-tac-504dd7", ("Which pawn is the dangerous one?", "Welcher Bauer ist der g
 
 R("lp-tac-dfb713", ("Take, or be taken", "Schlagen oder geschlagen werden"),
   ("White to move. The pawns on h4 and g5 look at each other. What happens if you wait?", "Weiss am Zug. Die Bauern h4 und g5 schauen sich an. Was passiert, wenn du wartest?"),
-  [("Which passed pawn does Black get after ...gxh4?", "Welchen Freibauern bekommt Schwarz nach ...gxh4?", "The h-pawn, far from your king.", "Den h-Bauern, weit weg von deinem König."), ("Which one do you get if you take first?", "Welchen bekommst du, wenn du zuerst schlägst?", "The g-pawn.", "Den g-Bauern.")],
+  [("Which dangerous pawn does Black get after ...gxh4?", "Welchen gefährlichen Bauern bekommt Schwarz nach ...gxh4?", "The h-pawn, far from your king.", "Den h-Bauern, weit weg von deinem König."), ("Which one do you get if you take first?", "Welchen bekommst du, wenn du zuerst schlägst?", "The g-pawn.", "Den g-Bauern.")],
   [("The capture decides who gets the outside passed pawn.", "Das Schlagen entscheidet, wer den entfernten Freibauern bekommt.", "g5 h4")],
-  ("hxg5! and the outside passed pawn is yours: Black's king must go after it, and your king takes e5. If you play g4 or a king move, ...gxh4 turns everything round, and Black wins. One tempo decides who has the runner. When pawns face each other in a pawn endgame, always check the capture first.",
-   "hxg5! und der entfernte Freibauer gehört dir: Der schwarze König muss ihm nachlaufen, und dein König nimmt e5. Spielst du g4 oder einen Königszug, dreht ...gxh4 alles um, und Schwarz gewinnt. Ein einziges Tempo entscheidet, wer den Läufer hat. Stehen sich Bauern im Bauernendspiel gegenüber, prüfe immer zuerst das Schlagen."),
+  ("hxg5! and the outside passed pawn is yours: Black's king must go after it, and your king takes e5. If you play g4 or a king move, ...gxh4 turns everything round, and Black wins. One tempo decides who has the dangerous pawn. When pawns face each other in a pawn endgame, always check the capture first.",
+   "hxg5! und der entfernte Freibauer gehört dir: Der schwarze König muss ihm nachlaufen, und dein König nimmt e5. Spielst du g4 oder einen Königszug, dreht ...gxh4 alles um, und Schwarz gewinnt. Ein einziges Tempo entscheidet, wer den gefährlichen Bauern hat. Stehen sich Bauern im Bauernendspiel gegenüber, prüfe immer zuerst das Schlagen."),
   ("The outside passed pawn drags the king away.", "Der entfernte Freibauer lockt den König weg."), level=2,
   fb=[("g4", "It looks solid, but ...gxh4 follows, and the h-pawn runs.", "Das sieht solide aus, aber es folgt ...gxh4, und der h-Bauer läuft.")])
 
 R("lp-mis-6c26b9", ("The king went the wrong way", "Der König ging in die falsche Richtung"),
-  ("Black to move. White's king has just stepped to c3. Which pawn can it no longer catch?", "Schwarz am Zug. Der weisse König ist gerade nach c3 gegangen. Welchen Bauern kann er nicht mehr einholen?"),
-  [("Draw the square of the f-pawn. Is the white king inside?", "Zeichne das Quadrat des f-Bauern. Steht der weisse König darin?", "Only just, and after the next step no longer.", "Nur knapp, und nach dem nächsten Schritt nicht mehr."), ("What does your own king do for the pawn?", "Was tut dein eigener König für den Bauern?", "It controls g2 and keeps White's king away.", "Er kontrolliert g2 und hält den weissen König fern.")],
+  ("Black to move. White's king has just stepped to c3. Which pawn can it no longer stop?", "Schwarz am Zug. Der weisse König ist gerade nach c3 gegangen. Welchen Bauern kann er nicht mehr aufhalten?"),
+  [("Draw the square of the f-pawn. Is the white king inside?", "Zeichne das Quadrat des f-Bauern. Steht der weisse König darin?", "Yes, but Black's king guards the last squares.", "Ja, aber der schwarze König bewacht die letzten Felder."), ("What does your own king do for the pawn?", "Was tut dein eigener König für den Bauern?", "It controls g2 and keeps White's king away.", "Er kontrolliert g2 und hält den weissen König fern.")],
   [("The pawn furthest forward runs first.", "Der vorderste Bauer läuft zuerst.", "f4", "f4f1")],
-  ("...f3! and the pawn needs only two more moves, supported by the king on h3. White's d-pawn needs four. ...g4 wins too, but more slowly, and ...Kh2 even lets White promote in time. White's king should have gone towards the pawns with Ke2. If your king has to choose between attack and defence, count first.",
-   "...f3! und der Bauer braucht nur noch zwei Züge, gestützt vom König h3. Der weisse d-Bauer braucht vier. ...g4 gewinnt auch, aber langsamer, und ...Kh2 lässt Weiss sogar rechtzeitig umwandeln. Der weisse König hätte mit Ke2 zu den Bauern gehen sollen. Muss dein König zwischen Angriff und Verteidigung wählen, zähle zuerst."),
+  ("...f3! and the pawn needs only two more moves, supported by the king on h3. White's d-pawn needs four. ...g4 wins too, but more slowly, and ...Kh2 even lets White promote in time. White's king can still come near, for example Kd2 f2 Ke2, but then ...Kg2 pushes the pawn through. A runner with its king beside it cannot be stopped by the other king alone.",
+   "...f3! und der Bauer braucht nur noch zwei Züge, gestützt vom König h3. Der weisse d-Bauer braucht vier. ...g4 gewinnt auch, aber langsamer, und ...Kh2 lässt Weiss sogar rechtzeitig umwandeln. Der weisse König kommt noch in die Nähe, zum Beispiel Kd2 f2 Ke2, aber dann bringt ...Kg2 den Bauern durch. Ein Freibauer mit seinem König daneben ist vom anderen König allein nicht aufzuhalten."),
   ("Push the pawn that has the shortest way.", "Stoss den Bauern mit dem kürzesten Weg."), level=2,
   good=[("g4", "It wins as well, but which pawn is already closer to the last row?", "Das gewinnt auch, aber welcher Bauer ist der letzten Reihe schon näher?")],
   fb=[("Kh2", "Your king loses a move, and White's d-pawn promotes in time.", "Dein König verliert einen Zug, und der weisse d-Bauer wandelt rechtzeitig um.")])
@@ -66,8 +66,8 @@ R("lp-ass-ea1d72", ("Two pawns, but where?", "Zwei Bauern, aber wo?"),
         ("e", "Equal: rook endgames are always drawn", "Ausgeglichen: Turmendspiele sind immer remis", False, "Many are, with one pawn less on one wing. Here it is two.", "Viele schon, mit einem Bauern weniger auf einem Flügel. Hier sind es zwei."),
         ("b", "Black: the active king decides", "Schwarz: Der aktive König entscheidet", False, "It attacks one pawn, but White's rook takes one in return.", "Er greift einen Bauern an, aber der weisse Turm nimmt dafür einen anderen.")])
 
-R("lp-plan-d6cccb", ("Stop the runner first", "Zuerst den Läufer stoppen"),
-  ("Black to move. White's pawns on e6 and f5 are dangerous, and you are worse. What must your king do?", "Schwarz am Zug. Die weissen Bauern e6 und f5 sind gefährlich, und du stehst schlechter. Was muss dein König tun?"),
+R("lp-plan-d6cccb", ("Stop the runner first", "Zuerst den Freibauern stoppen"),
+  ("Black to move. White's pawns on e6 and f5 are dangerous, and you are worse. Which move makes it hardest for White?", "Schwarz am Zug. Die weissen Bauern e6 und f5 sind gefährlich, und du stehst schlechter. Welcher Zug macht es Weiss am schwersten?"),
   [("Which square must you control?", "Welches Feld musst du kontrollieren?", "e7, in front of the passed pawn.", "e7, vor dem Freibauern."), ("Which piece is the best blocker?", "Welche Figur ist der beste Blockierer?", "The king, because the rook should stay active.", "Der König, denn der Turm soll aktiv bleiben.")],
   [("Bring the king in front of the pawn.", "Bring den König vor den Bauern.", "e6 e7")],
   ("...Kf8 brings the king in front of the e-pawn, and the rook stays free for checks. White is still winning, but has to work for it. After ...Re1 the check on b8 drives your king to h7, far from the pawn. ...h5+ gives a pawn for nothing. Even in a bad position there is a best move: the one that asks the most questions.",
@@ -78,8 +78,8 @@ R("lp-plan-d6cccb", ("Stop the runner first", "Zuerst den Läufer stoppen"),
         ("h5", "...h5+, a check", "...h5+, ein Schach", False, "Kxh5 simply wins a pawn, and White's king comes closer.", "Kxh5 gewinnt einfach einen Bauern, und der weisse König kommt näher.", "h5+")])
 
 R("lp-plan-a4534c", ("First the threat, then the rule", "Zuerst die Drohung, dann die Regel"),
-  ("Black to move. White's rook on a7 holds your king on the last row. Which moves defend in time?", "Schwarz am Zug. Der weisse Turm a7 hält deinen König auf der letzten Reihe fest. Welche Züge verteidigen rechtzeitig?"),
-  [("What does White's rook threaten on the b-file?", "Was droht der weisse Turm auf der b-Linie?", "Rb8, and that is mate.", "Tb8, und das ist matt."), ("Which rows must your rooks watch?", "Welche Reihen müssen deine Türme bewachen?", "The 7th and the 8th.", "Die siebte und die achte.")],
+  ("Black to move. Your rook on e3 is attacked, and the rook on a7 holds your king on the last row. Which moves defend in time?", "Schwarz am Zug. Dein Turm e3 ist angegriffen, und der Turm a7 hält deinen König auf der letzten Reihe fest. Welche Züge verteidigen rechtzeitig?"),
+  [("Your rook on e3 is attacked. What happens on b8 if it leaves the e-file?", "Dein Turm e3 ist angegriffen. Was passiert auf b8, wenn er die e-Linie verlässt?", "Rb8 is mate: no rook can come back to e8.", "Tb8 ist matt: Kein Turm kommt mehr nach e8 zurück."), ("Which rows must your rooks watch?", "Welche Reihen müssen deine Türme bewachen?", "The 7th and the 8th.", "Die siebte und die achte.")],
   [("One rook has to come home.", "Ein Turm muss nach Hause.", "e7 e8")],
   ("...Re7 challenges the rook on the 7th row at once, and ...Re8 guards the last row; both hold. ...Ra3 follows the rule that rooks belong behind passed pawns, but the threat comes first: Rb8 is mate. A rule tells you where a piece stands well in general. What the opponent threatens tells you what matters now.",
    "...Te7 stellt den Turm auf der siebten Reihe sofort zur Rede, und ...Te8 bewacht die letzte Reihe; beides hält. ...Ta3 folgt der Regel, dass Türme hinter Freibauern gehören, aber die Drohung geht vor: Tb8 ist matt. Eine Regel sagt dir, wo eine Figur im Allgemeinen gut steht. Was der Gegner droht, sagt dir, was jetzt zählt."),
@@ -120,7 +120,7 @@ R("lp-plan-aed7bd", ("The king joins the rooks", "Der König hilft den Türmen")
         ("rf4", "...Rf4+, a check from the front", "...Tf4+, ein Schach von vorn", False, "Ke3 attacks your rook and the pawn.", "Ke3 greift deinen Turm und den Bauern an.", "Rf4+")])
 
 R("lp-plan-094687", ("Forward out of danger", "Vorwärts aus der Gefahr"),
-  ("Black to move. You are two pawns down, and your king stands at the edge. Where is it safer and more useful?", "Schwarz am Zug. Du hast zwei Bauern weniger, und dein König steht am Rand. Wo steht er sicherer und nützlicher?"),
+  ("Black to move. You are two pawns down, and White threatens to tighten the net. Which move gives you real chances?", "Schwarz am Zug. Du hast zwei Bauern weniger, und Weiss droht, das Netz zuzuziehen. Welcher Zug gibt dir echte Chancen?"),
   [("Which white pawn can your king attack?", "Welchen weissen Bauern kann dein König angreifen?", "The one on f4.", "Den auf f4."), ("What happens at the edge after Rg6?", "Was passiert am Rand nach Tg6?", "The king is cut off, and Kf3 and Rg5 threaten a net.", "Der König ist abgeschnitten, und Kf3 und Tg5 drohen ein Netz.")],
   [("The edge is dangerous for a king.", "Der Rand ist für einen König gefährlich.", "f4 h4")],
   ("...Kg4! attacks f4, protects h5 and escapes from the edge. White is only a little better, although two pawns up. After ...c5 Rg6 the king is shut in, and White wins easily. In rook endgames an active king often saves half a point: going forward can be safer than staying at home.",
@@ -135,8 +135,9 @@ R("lp-cand-fe392e", ("Which black pawn is the key?", "Welcher schwarze Bauer ist
   [("How many moves does the a-pawn need?", "Wie viele Züge braucht der a-Bauer?", "Four, and your rook can go behind it.", "Vier, und dein Turm kann dahinter gehen."), ("What do you get if you take h5?", "Was bekommst du, wenn du h5 schlägst?", "A passed pawn of your own.", "Einen eigenen Freibauern.")],
   [("Every tempo counts for your h-pawn.", "Jedes Tempo zählt für deinen h-Bauern.", "h5 h4", "f4g5 g5h5")],
   ("Kg5! wins h5 and gives White a runner on the h-file. After ...a4 Kxh5 White is in time, and the rook goes behind the a-pawn with Ra8. Rb8+ first drives Black's king closer to its pawn and costs a move. When you are behind in material, create your own passed pawn: it turns defence into a race.",
-   "Kg5! gewinnt h5 und gibt Weiss einen Läufer auf der h-Linie. Nach ...a4 Kxh5 kommt Weiss rechtzeitig, und der Turm geht mit Ta8 hinter den a-Bauern. Zuerst Tb8+ treibt den schwarzen König näher zu seinem Bauern und kostet einen Zug. Hast du weniger Material, schaff dir einen eigenen Freibauern: Er macht aus Verteidigung einen Wettlauf."),
+   "Kg5! gewinnt h5 und gibt Weiss einen Freibauern auf der h-Linie. Nach ...a4 Kxh5 kommt Weiss rechtzeitig, und der Turm geht mit Ta8 hinter den a-Bauern. Zuerst Tb8+ treibt den schwarzen König näher zu seinem Bauern und kostet einen Zug. Hast du weniger Material, schaff dir einen eigenen Freibauern: Er macht aus Verteidigung einen Wettlauf."),
   ("Behind in material? Make your own runner.", "Weniger Material? Schaff dir einen eigenen Freibauern."), level=3,
+  fb=[("Kxf5", "A pawn, but the wrong one: ...Rc4 attacks your last pawn, and the a-pawn runs.", "Ein Bauer, aber der falsche: ...Tc4 greift deinen letzten Bauern an, und der a-Bauer läuft.")],
   good=[("Rb8+", "The rook gets active, but the king moves closer to its pawn. What can your own king win?", "Der Turm wird aktiv, aber der König kommt seinem Bauern näher. Was kann dein eigener König gewinnen?")],
   why=(("Why is Kg5 better than the check on b8?", "Warum ist Kg5 besser als das Schach auf b8?"), ("The h-pawn starts to run one move earlier.", "Der h-Bauer läuft einen Zug früher los."),
        ("The check loses the rook.", "Das Schach verliert den Turm.", "No: it only helps Black's king.", "Nein: Es hilft nur dem schwarzen König."), ("Kg5 stops the a-pawn.", "Kg5 stoppt den a-Bauern.", "No: it starts a counter-attack.", "Nein: Es beginnt einen Gegenangriff.")))
@@ -159,13 +160,14 @@ R("lp-mis-dc8a30", ("Both pawns promote", "Beide Bauern wandeln um"),
   ("e7! a1=Q Rxa1 Rxa1 e8=Q, and White has a queen against a rook. Ra4+ also keeps the win, but asks for more care. Black's mistake was to put the rook where it takes back on a1 but no longer watches the e-file. In a race calculate to the very end: who has what when the dust has settled?",
    "e7! a1=D Txa1 Txa1 e8=D, und Weiss hat eine Dame gegen einen Turm. Auch Ta4+ hält den Gewinn fest, verlangt aber mehr Genauigkeit. Der schwarze Fehler war, den Turm dorthin zu stellen, wo er auf a1 zurückschlägt, aber die e-Linie nicht mehr bewacht. Rechne in einem Wettlauf bis ganz zum Schluss: Wer hat was, wenn sich der Staub gelegt hat?"),
   ("Calculate the race until both pawns have promoted.", "Rechne den Wettlauf, bis beide Bauern umgewandelt haben."), level=3,
-  good=[("Ra4+", "It wins, too, but there is a direct way. What if you let Black promote?", "Das gewinnt auch, aber es geht direkter. Was, wenn du Schwarz umwandeln lässt?")])
+  good=[("Ra4+", "It wins, too, but there is a direct way. What if you let Black promote?", "Das gewinnt auch, aber es geht direkter. Was, wenn du Schwarz umwandeln lässt?"),
+        ("g3+", "It leads to the same race. Do you need the check first?", "Das führt zum gleichen Wettlauf. Brauchst du das Schach zuerst?")])
 
 R("lp-mis-1c8a72", ("Checked, but where to?", "Im Schach, aber wohin?"),
   ("White to move. The rook gives check. Only one king move keeps the extra pawn safe. Look at g4.", "Weiss am Zug. Der Turm gibt Schach. Nur ein Königszug hält den Mehrbauern fest. Schau auf g4."),
   [("Which of your pawns needs the king?", "Welcher deiner Bauern braucht den König?", "The one on g4.", "Der auf g4."), ("What does Black do after Kf4?", "Was macht Schwarz nach Kf4?", "...Rf1+, and the checks never end.", "...Tf1+, und die Schachs hören nicht auf.")],
   [("Stay next to g4 and avoid the next check.", "Bleib neben g4 und weiche dem nächsten Schach aus.", "g4 f3")],
-  ("Kf3! protects g4, and after ...Rf1+ the king steps to e2 with gain of time against the rook. Then Rxf6+ wins. On f4 the king is checked back to g3 and h-file squares until g4 falls, and Kd5 leaves the pawns to Black's king. In rook endgames the best shelter from checks is often closer to the checking rook.",
+  ("Kf3! protects g4, and after ...Rf1+ the king steps to e2 with gain of time against the rook. Then Rxf6+ wins. On f4 the king is driven back to g3 by checks until g4 falls, and Kd5 leaves the pawns to Black's king. In rook endgames the best shelter from checks is often closer to the checking rook.",
    "Kf3! deckt g4, und nach ...Tf1+ geht der König mit Tempo gegen den Turm nach e2. Dann gewinnt Txf6+. Auf f4 wird der König mit Schachs nach g3 und weiter getrieben, bis g4 fällt, und Kd5 überlässt die Bauern dem schwarzen König. Im Turmendspiel ist der beste Schutz vor Schachs oft näher beim schachgebenden Turm."),
   ("Walk towards the checking rook.", "Geh auf den schachgebenden Turm zu."), level=3,
   fb=[("Kf4", "...Rf1+ and ...Rg1+ follow, and the g-pawn falls.", "Es folgen ...Tf1+ und ...Tg1+, und der g-Bauer fällt."), ("Kd5", "Now ...Kg5 blocks and attacks your pawns.", "Jetzt blockiert ...Kg5 deine Bauern und greift sie an.")])
@@ -242,8 +244,8 @@ R("lp-tac-915a36", ("The attacked knight attacks", "Der angegriffene Springer gr
   ("Black to move. White's king attacks your knight. Move it to a square where it wins something.", "Schwarz am Zug. Der weisse König greift deinen Springer an. Zieh ihn auf ein Feld, wo er etwas gewinnt."),
   [("Which white pawn is far from its king?", "Welcher weisse Bauer ist weit vom König weg?", "The one on h4.", "Der auf h4."), ("Can White's bishop protect it?", "Kann der weisse Läufer ihn decken?", "No: it moves on light squares, h4 is dark.", "Nein: Er zieht auf hellen Feldern, h4 ist dunkel.")],
   [("Look at the h-file.", "Schau auf die h-Linie.", "h4 g6")],
-  ("...Ng6! attacks h4, and the bishop can never protect a pawn on a dark square. After Bf3 Nxh4 Bxh5 Black has a passed pawn, an active king and White's weak pawn on a4. The checks on d5 give White's king time. A bishop guards only half of the board: put your targets on the other half.",
-   "...Sg6! greift h4 an, und der Läufer kann einen Bauern auf einem dunklen Feld nie decken. Nach Lf3 Sxh4 Lxh5 hat Schwarz einen Freibauern, einen aktiven König und den schwachen weissen Bauern a4 als Ziel. Das Schach auf d5 gibt dem weissen König Zeit. Ein Läufer bewacht nur das halbe Brett: Such deine Ziele auf der anderen Hälfte."),
+  ("...Ng6! attacks h4, and the bishop can never protect a pawn on a dark square. After Bf3 Nxh4 Bxh5 Black has an extra pawn, an active king and White's weak pawn on a4 as a target. The check on d5 gives White's king time. A bishop guards only half of the board: put your targets on the other half.",
+   "...Sg6! greift h4 an, und der Läufer kann einen Bauern auf einem dunklen Feld nie decken. Nach Lf3 Sxh4 Lxh5 hat Schwarz einen Mehrbauern, einen aktiven König und den schwachen weissen Bauern a4 als Ziel. Das Schach auf d5 gibt dem weissen König Zeit. Ein Läufer bewacht nur das halbe Brett: Such deine Ziele auf der anderen Hälfte."),
   ("Attack on the colour the bishop cannot reach.", "Greif auf der Farbe an, die der Läufer nicht erreicht."), level=2,
   fb=[("Nd5+", "A check, but the knight does not win anything there. Which pawn can nobody protect?", "Ein Schach, aber dort gewinnt der Springer nichts. Welchen Bauern kann niemand decken?")])
 
@@ -262,26 +264,27 @@ R("lp-tac-5ad37a", ("Pawn or knight?", "Bauer oder Springer?"),
   ("Black to move. You are in check, and the pawn on f7 is about to promote. What do you take?", "Schwarz am Zug. Du stehst im Schach, und der Bauer f7 wandelt gleich um. Was schlägst du?"),
   [("Which white piece gives check?", "Welche weisse Figur gibt Schach?", "The knight on e6.", "Der Springer e6."), ("What happens if you attack the knight instead?", "Was passiert, wenn du stattdessen den Springer angreifst?", "The pawn promotes.", "Der Bauer wandelt um.")],
   [("Remove the bigger danger.", "Beseitige die grössere Gefahr.", "f7")],
-  ("...Kxf7! removes the pawn, and the knight goes on living. After ...Kf6 f8=Q+ you take the knight, but White has a queen. Then Black holds the draw with knight and b-pawn, because White has only two pawns left. Out of two targets take the one that becomes stronger with every move.",
-   "...Kxf7! beseitigt den Bauern, und der Springer bleibt am Leben. Nach ...Kf6 f8=D+ schlägst du zwar den Springer, aber Weiss hat eine Dame. Danach hält Schwarz mit Springer und b-Bauer remis, weil Weiss nur noch zwei Bauern hat. Nimm von zwei Zielen das, das mit jedem Zug stärker wird."),
+  ("...Kxf7! removes the pawn, and the knight goes on living. After ...Kf6 f8=Q+ you take the knight, but White has a queen. After ...Kxf7, however, Black holds the draw with knight and b-pawn, because White has only two pawns left. Out of two targets take the one that becomes stronger with every move.",
+   "...Kxf7! beseitigt den Bauern, und der Springer bleibt am Leben. Nach ...Kf6 f8=D+ schlägst du zwar den Springer, aber Weiss hat eine Dame. Nach ...Kxf7 dagegen hält Schwarz mit Springer und b-Bauer remis, weil Weiss nur noch zwei Bauern hat. Nimm von zwei Zielen das, das mit jedem Zug stärker wird."),
   ("Take the target that grows.", "Nimm das Ziel, das wächst."), level=1,
   fb=[("Kf6", "You attack the knight, but f8=Q+ comes first.", "Du greifst den Springer an, aber zuerst kommt f8=D+.")])
 
-R("lp-mis-6fa668", ("What did the pawn leave behind?", "Was hat der Bauer zurückgelassen?"),
-  ("White to move. Black's pawn has just gone from g5 to g4. Which pawn has lost its protection?", "Weiss am Zug. Der schwarze Bauer ist gerade von g5 nach g4 gegangen. Welcher Bauer hat seinen Schutz verloren?"),
+R("lp-mis-6fa668", ("The forgotten neighbour", "Der vergessene Nachbar"),
+  ("White to move. Black has just pushed a pawn from g5 to g4. Which black pawn has no protection?", "Weiss am Zug. Schwarz hat gerade einen Bauern von g5 nach g4 gezogen. Welcher schwarze Bauer hat keinen Schutz?"),
   [("Which pawns can your knight reach?", "Welche Bauern erreicht dein Springer?", "The one on h6.", "Den auf h6."), ("What does the knight attack from there?", "Was greift der Springer von dort an?", "The other pawn on g4.", "Den anderen Bauern auf g4.")],
-  [("Look behind the pawn that moved.", "Schau hinter den Bauern, der gezogen hat.", "h6 g4")],
-  ("Nxh6! wins a pawn and attacks the next one. White keeps bishop and knight against a knight, and Black's last pawn becomes weak. Quiet moves like Be4 allow ...h5, and the pawns protect each other again. Every pawn move gives up squares and duties: look at what stood under its protection.",
-   "Sxh6! gewinnt einen Bauern und greift gleich den nächsten an. Weiss behält Läufer und Springer gegen einen Springer, und der letzte schwarze Bauer wird schwach. Ruhige Züge wie Le4 erlauben ...h5, und die Bauern decken sich wieder. Jeder Bauernzug gibt Felder und Aufgaben auf: Schau, was unter seinem Schutz stand."),
-  ("After a pawn move look at what it no longer guards.", "Schau nach einem Bauernzug, was er nicht mehr bewacht."), level=1)
+  [("Look at the pawn that stayed behind.", "Schau auf den Bauern, der zurückgeblieben ist.", "h6 g4")],
+  ("Nxh6! wins a pawn and attacks the next one. White keeps bishop and knight against a knight, and Black's last pawn becomes weak. Quiet moves like Be4 allow ...h5, and the pawns protect each other again. Black pushed the pawn and forgot what was weak already. After every move of your opponent look for unprotected pieces and pawns.",
+   "Sxh6! gewinnt einen Bauern und greift gleich den nächsten an. Weiss behält Läufer und Springer gegen einen Springer, und der letzte schwarze Bauer wird schwach. Ruhige Züge wie Le4 erlauben ...h5, und die Bauern decken sich wieder. Schwarz ist mit dem Bauern vorgegangen und hat vergessen, was schon schwach war. Such nach jedem Zug des Gegners nach ungedeckten Figuren und Bauern."),
+  ("After every move: what is unprotected?", "Nach jedem Zug: Was ist ungedeckt?"), level=1)
 
 R("lp-mis-02f2b2", ("Can you afford to take?", "Kannst du dir das Schlagen leisten?"),
   ("White to move. Black's king has gone to h7, and e6 is unprotected. But Black has a pawn on c3. Is there time to take?", "Weiss am Zug. Der schwarze König ist nach h7 gegangen, und e6 ist ungedeckt. Aber Schwarz hat einen Bauern auf c3. Ist Zeit zum Schlagen?"),
   [("Which square must Black's pawn pass?", "Über welches Feld muss der schwarze Bauer?", "c2 and then c1.", "c2 und dann c1."), ("Which of your pieces watches c1?", "Welche deiner Figuren bewacht c1?", "The bishop on e3.", "Der Läufer e3.")],
   [("Check the promotion square first.", "Prüfe zuerst das Umwandlungsfeld.", "c1 e6", "e3c1")],
-  ("Kxe6! is safe, because the bishop on e3 controls c1. Now White has a passed e-pawn with the king beside it, and h6 ties Black's king down. f4 or Bg5 give Black time to bring the king back. Before you take in an endgame, check the opponent's passed pawn. If one piece can hold it from afar, your king is free.",
-   "Kxe6! ist sicher, weil der Läufer e3 das Feld c1 kontrolliert. Jetzt hat Weiss einen freien e-Bauern mit dem König daneben, und h6 bindet den schwarzen König. f4 oder Lg5 geben Schwarz Zeit, den König zurückzubringen. Prüfe vor dem Schlagen im Endspiel den gegnerischen Freibauern. Hält ihn eine Figur aus der Ferne auf, ist dein König frei."),
-  ("A bishop stops a pawn from far away and frees your king.", "Ein Läufer stoppt einen Bauern von weitem und macht deinen König frei."), level=2)
+  ("Kxe6! is safe, because the bishop on e3 controls c1. Now White has a passed e-pawn with the king beside it, and h6 ties Black's king down. f4 wins, too, because the e-pawn gets a helper. Bg5 is slower and lets Black's king come back. Before you take in an endgame, check the opponent's passed pawn. If one piece can hold it from afar, your king is free.",
+   "Kxe6! ist sicher, weil der Läufer e3 das Feld c1 kontrolliert. Jetzt hat Weiss einen freien e-Bauern mit dem König daneben, und h6 bindet den schwarzen König. Auch f4 gewinnt, weil der e-Bauer einen Helfer bekommt. Lg5 ist langsamer und lässt den schwarzen König zurückkommen. Prüfe vor dem Schlagen im Endspiel den gegnerischen Freibauern. Hält ihn eine Figur aus der Ferne auf, ist dein König frei."),
+  ("A bishop stops a pawn from far away and frees your king.", "Ein Läufer stoppt einen Bauern von weitem und macht deinen König frei."), level=2,
+  good=[("f4", "It wins as well. But is there a pawn you can simply take?", "Das gewinnt auch. Aber gibt es einen Bauern, den du einfach schlagen kannst?")])
 
 # ================= Technique =================
 R("lp-ass-70de85", ("Pawns close to the goal", "Bauern kurz vor dem Ziel"),
@@ -296,22 +299,22 @@ R("lp-ass-70de85", ("Pawns close to the goal", "Bauern kurz vor dem Ziel"),
         ("b", "Black: more pawns, and one of them on d2", "Schwarz: mehr Bauern, und einer steht auf d2", True, "Right: two white pieces must watch it.", "Richtig: Zwei weisse Figuren müssen ihn bewachen.")])
 
 R("lp-plan-bfed87", ("Hold the first row", "Halte die erste Reihe"),
-  ("White to move. Your knight and your rook are attacked, and Black's queen wants to check on b1. Which move answers most of that?", "Weiss am Zug. Dein Springer und dein Turm sind angegriffen, und die schwarze Dame will auf b1 Schach geben. Welcher Zug beantwortet am meisten davon?"),
+  ("White to move. Black's pawns are close to your king, and the queen wants to check on b1. Which move defends best?", "Weiss am Zug. Die schwarzen Bauern stehen nahe bei deinem König, und die Dame will auf b1 Schach geben. Welcher Zug verteidigt am besten?"),
   [("Which row is weak?", "Welche Reihe ist schwach?", "Your first row, around the king.", "Deine erste Reihe, um den König."), ("Which piece can protect it and attack e3?", "Welche Figur kann sie schützen und e3 angreifen?", "The knight from f1.", "Der Springer von f1.")],
   [("A retreat can cover the king.", "Ein Rückzug kann den König decken.", "f1 e3")],
-  ("Nf1! saves the knight, shields the king and attacks e3. White holds, although Black's queen can still give checks. Kf1 or Ra1 allow ...d3, and Black's pawns join the attack. In sharp endgames with a queen against pieces the first duty is to protect your king. The attack on the pawns comes after.",
-   "Sf1! rettet den Springer, schirmt den König ab und greift e3 an. Weiss hält sich, auch wenn die schwarze Dame noch Schachs geben kann. Kf1 oder Ta1 erlauben ...d3, und die schwarzen Bauern greifen mit an. In scharfen Endspielen mit einer Dame gegen Figuren kommt zuerst der Schutz deines Königs. Der Angriff auf die Bauern folgt danach."),
+  ("Nf1! shields the king and attacks e3. White holds, although Black's queen can still give checks. Kf1 or Ra1 allow ...d3, and Black's pawns join the attack. In sharp endgames with a queen against pieces the first duty is to protect your king. The attack on the pawns comes after.",
+   "Sf1! schirmt den König ab und greift e3 an. Weiss hält sich, auch wenn die schwarze Dame noch Schachs geben kann. Kf1 oder Ta1 erlauben ...d3, und die schwarzen Bauern greifen mit an. In scharfen Endspielen mit einer Dame gegen Figuren kommt zuerst der Schutz deines Königs. Der Angriff auf die Bauern folgt danach."),
   ("Against a queen: first protect your king.", "Gegen eine Dame: Schütz zuerst deinen König."),
-  opts=[("kf1", "Kf1, stepping aside", "Kf1, zur Seite gehen", False, "The knight on g3 is lost, or ...d3 opens the way for Black's pawns.", "Der Springer g3 geht verloren, oder ...d3 macht den schwarzen Bauern den Weg frei.", "Kf1"),
-        ("nf1", "Nf1, back to protect the king", "Sf1, zurück zum Schutz des Königs", True, "Right: one move with three jobs.", "Richtig: ein Zug mit drei Aufgaben.", "Nf1"),
-        ("ra1", "Ra1, protecting the first row", "Ta1, die erste Reihe decken", False, "Now the knight hangs, and ...d3 comes.", "Jetzt hängt der Springer, und ...d3 kommt.", "Ra1")])
+  opts=[("kf1", "Kf1, stepping aside", "Kf1, zur Seite gehen", False, "...d3 comes, and Black's pawns and queen break through together.", "...d3 kommt, und die schwarzen Bauern und die Dame brechen zusammen durch.", "Kf1"),
+        ("nf1", "Nf1, back to protect the king", "Sf1, zurück zum Schutz des Königs", True, "Right: one move with two jobs.", "Richtig: ein Zug mit zwei Aufgaben.", "Nf1"),
+        ("ra1", "Ra1, protecting the first row", "Ta1, die erste Reihe decken", False, "It guards the row, but ...d3 comes, and nothing attacks Black's pawns.", "Das deckt die Reihe, aber ...d3 kommt, und nichts greift die schwarzen Bauern an.", "Ra1")])
 
 R("lp-plan-25a5b0", ("Close the bishop's door", "Schliess dem Läufer die Tür"),
   ("White to move. Black's bishop wants to go to d3 and f1, close to your king. How do you stop it?", "Weiss am Zug. Der schwarze Läufer will nach d3 und f1, nahe an deinen König. Wie verhinderst du das?"),
   [("Which square does the bishop need first?", "Welches Feld braucht der Läufer zuerst?", "d3.", "d3."), ("Which file controls it?", "Welche Linie kontrolliert es?", "The d-file.", "Die d-Linie.")],
   [("Put the rook on the right file.", "Stell den Turm auf die richtige Linie.", "d3 f1", "d7d3")],
-  ("Rd7! takes the square d3 from the bishop. White is still worse, because the pawn on f3 is strong, but there is no quick attack. After a4 or Ra5 the bishop reaches f1 by way of d3, and White's king is in danger. When you are worse, find your opponent's best plan and make it difficult.",
-   "Td7! nimmt dem Läufer das Feld d3. Weiss steht weiterhin schlechter, weil der Bauer f3 stark ist, aber es gibt keinen schnellen Angriff. Nach a4 oder Ta5 kommt der Läufer über d3 nach f1, und der weisse König ist in Gefahr. Stehst du schlechter, finde den besten Plan des Gegners und erschwere ihn."),
+  ("Rd7! takes the square d3 from the bishop. White is still worse, because Black has a bishop for a pawn, but there is no quick attack. After a4 or Ra5 the bishop reaches f1 by way of d3, and White's king is in danger. When you are worse, find your opponent's best plan and make it difficult.",
+   "Td7! nimmt dem Läufer das Feld d3. Weiss steht weiterhin schlechter, weil Schwarz einen Läufer für einen Bauern hat, aber es gibt keinen schnellen Angriff. Nach a4 oder Ta5 kommt der Läufer über d3 nach f1, und der weisse König ist in Gefahr. Stehst du schlechter, finde den besten Plan des Gegners und erschwere ihn."),
   ("Worse? Make the opponent's best plan difficult.", "Schlechter? Erschwere den besten Plan des Gegners."),
   opts=[("rd7", "Rd7, guarding d3", "Td7, d3 bewachen", True, "Right: the bishop's road is closed.", "Richtig: Der Weg des Läufers ist versperrt.", "Rd7"),
         ("ra5", "Ra5, active on the 5th row", "Ta5, aktiv auf der fünften Reihe", False, "...Bd3 comes, and the bishop reaches f1.", "...Ld3 kommt, und der Läufer erreicht f1.", "Ra5"),
@@ -319,32 +322,32 @@ R("lp-plan-25a5b0", ("Close the bishop's door", "Schliess dem Läufer die Tür")
 
 R("lp-plan-fc33eb", ("Which rook square stops the pawn?", "Welches Turmfeld stoppt den Bauern?"),
   ("Black to move. White wants to play Bg7 and run with the h-pawn. How does your rook get back in time?", "Schwarz am Zug. Weiss will Lg7 spielen und mit dem h-Bauern laufen. Wie kommt dein Turm rechtzeitig zurück?"),
-  [("Which file must your rook reach?", "Welche Linie muss dein Turm erreichen?", "The h-file.", "Die h-Linie."), ("Which row is free for that?", "Welche Reihe ist dafür frei?", "The 5th.", "Die fünfte.")],
-  [("Go across the 5th row.", "Geh über die fünfte Reihe.", "h5 h6", "b5h5")],
-  ("...Rb5! prepares ...Rh5, and White's plan with Bg7 comes too late. ...d5 blocks this road with your own pawn, and after Bg7 the h-pawn runs. ...Rb1 aims at the h-file, too, but Bg7 e5 Kg6 follows, and White is faster. Before you push a passed pawn, make sure your pieces can still stop the other one.",
-   "...Tb5! bereitet ...Th5 vor, und der weisse Plan mit Lg7 kommt zu spät. ...d5 versperrt diesen Weg mit dem eigenen Bauern, und nach Lg7 läuft der h-Bauer. Auch ...Tb1 zielt auf die h-Linie, aber es folgt Lg7 e5 Kg6, und Weiss ist schneller. Bevor du einen Freibauern vorstösst, prüfe, ob deine Figuren den anderen noch stoppen können."),
+  [("Which side of the board needs your rook?", "Welche Seite des Bretts braucht deinen Turm?", "The kingside, near the h-pawn.", "Der Königsflügel, beim h-Bauern."), ("Which row leads there?", "Welche Reihe führt dorthin?", "The 5th, as long as no pawn stands on it.", "Die fünfte, solange kein Bauer darauf steht.")],
+  [("Go across the 5th row.", "Geh über die fünfte Reihe.", "f5 h6", "b5h5")],
+  ("...Rb5! keeps the 5th row open. If White plays Bg7, ...Kf7! follows, and the check Rf3+ is answered by ...Rf5: Black holds. ...d5 blocks this road with your own pawn, and after Bg7 the h-pawn runs. ...Rb1 aims at the h-file, too, but Bg7 e5 Kg6 follows, and White is faster. Before you push a passed pawn, make sure your pieces can still stop the other one.",
+   "...Tb5! hält die fünfte Reihe offen. Spielt Weiss Lg7, folgt ...Kf7!, und auf das Schach Tf3+ antwortet ...Tf5: Schwarz hält sich. ...d5 versperrt diesen Weg mit dem eigenen Bauern, und nach Lg7 läuft der h-Bauer. Auch ...Tb1 zielt auf die h-Linie, aber es folgt Lg7 e5 Kg6, und Weiss ist schneller. Bevor du einen Freibauern vorstösst, prüfe, ob deine Figuren den anderen noch stoppen können."),
   ("Keep the road open for your rook.", "Halte deinem Turm den Weg frei."),
   opts=[("d5", "...d5, running with the pawn", "...d5, mit dem Bauern laufen", False, "It closes the 5th row for your rook. Bg7 follows.", "Das schliesst die fünfte Reihe für deinen Turm. Es folgt Lg7.", "d5"),
-        ("rb5", "...Rb5, on the way to the h-file", "...Tb5, unterwegs zur h-Linie", True, "Right: the rook arrives in time.", "Richtig: Der Turm kommt rechtzeitig.", "Rb5"),
+        ("rb5", "...Rb5, ready for the kingside", "...Tb5, bereit für den Königsflügel", True, "Right: from here it reaches f5 or h5 when needed.", "Richtig: Von hier erreicht er bei Bedarf f5 oder h5.", "Rb5"),
         ("rb1", "...Rb1, behind the pawn", "...Tb1, hinter den Bauern", False, "One move too slow: Bg7 and Kg6 support the pawn.", "Einen Zug zu langsam: Lg7 und Kg6 stützen den Bauern.", "Rb1")])
 
 R("lp-plan-6a8867", ("The knight finds the best road", "Der Springer findet den besten Weg"),
   ("White to move. Black's rook attacks your knight. From which square does it threaten the most next move?", "Weiss am Zug. Der schwarze Turm greift deinen Springer an. Von welchem Feld droht er im nächsten Zug am meisten?"),
   [("Which square attacks f5 and b3 at once?", "Welches Feld greift f5 und b3 zugleich an?", "d4.", "d4."), ("Which knight moves lead there?", "Welche Springerzüge führen dorthin?", "The one over c6.", "Der über c6.")],
   [("Think two knight moves ahead.", "Denk zwei Springerzüge voraus.", "d4 f5 b3")],
-  ("Nc6! and the next stop is d4, where the knight attacks the rook on f5 and the dangerous pawn on b3. White is a little worse but fights on. After Nc4 or Nf7 the knight stands safe but far from its targets, and Black's king comes out with ...Ke7. Knights are slow, so plan their journey: ask where you want to be in two moves.",
-   "Sc6! und die nächste Station ist d4, wo der Springer den Turm f5 und den gefährlichen Bauern b3 angreift. Weiss steht etwas schlechter, kämpft aber weiter. Auf c4 oder f7 steht der Springer zwar sicher, aber weit weg von seinen Zielen, und der schwarze König kommt mit ...Ke7 heraus. Springer sind langsam, also plane ihre Reise: Frag, wo du in zwei Zügen sein willst."),
+  ("Nc6! threatens mate on b8, and the next stop is d4, where the knight attacks the rook on f5 and the dangerous pawn on b3. White is a little worse but fights on. After Nc4 or Nf7 the knight stands safe but far from its targets, and Black's king comes out with ...Ke7. Knights are slow, so plan their journey: ask where you want to be in two moves.",
+   "Sc6! droht matt auf b8, und die nächste Station ist d4, wo der Springer den Turm f5 und den gefährlichen Bauern b3 angreift. Weiss steht etwas schlechter, kämpft aber weiter. Auf c4 oder f7 steht der Springer zwar sicher, aber weit weg von seinen Zielen, und der schwarze König kommt mit ...Ke7 heraus. Springer sind langsam, also plane ihre Reise: Frag, wo du in zwei Zügen sein willst."),
   ("Plan a knight two moves ahead.", "Plane einen Springer zwei Züge voraus."),
   opts=[("nc4", "Nc4, protecting b2", "Sc4, b2 decken", False, "Solid, but the knight attacks nothing. ...Ke7 follows.", "Solide, aber der Springer greift nichts an. Es folgt ...Ke7.", "Nc4"),
         ("nf7", "Nf7, attacking near the king", "Sf7, in Königsnähe angreifen", False, "The knight is alone there, and ...Ke7 comes.", "Der Springer ist dort allein, und ...Ke7 kommt.", "Nf7"),
         ("nc6", "Nc6, on the way to d4", "Sc6, unterwegs nach d4", True, "Right: d4 is the dream square.", "Richtig: d4 ist das Traumfeld.", "Nc6")])
 
-R("lp-plan-5e7620", ("Get behind the runner", "Hinter den Läufer"),
+R("lp-plan-5e7620", ("Get behind the runner", "Hinter den Freibauern"),
   ("White to move. Black's king attacks your rook, and the b-pawn wants to run. Where does the rook belong?", "Weiss am Zug. Der schwarze König greift deinen Turm an, und der b-Bauer will laufen. Wohin gehört der Turm?"),
   [("From which side does a rook stop a passed pawn best?", "Von welcher Seite stoppt ein Turm einen Freibauern am besten?", "From behind.", "Von hinten."), ("Which file is that?", "Welche Linie ist das?", "The b-file.", "Die b-Linie.")],
   [("Behind the pawn, not in front of it.", "Hinter den Bauern, nicht davor.", "b4", "b6b4")],
-  ("Rb6! goes behind the pawn: when it moves forward, the rook's line gets longer. White is still worse, but the pawn does not run through. After Rc4 or Rc5 the answer ...b3 comes with gain of time, because your bishop on e3 is pinned along the 3rd row. Rooks belong behind passed pawns, your own and those of your opponent.",
-   "Tb6! geht hinter den Bauern: Zieht er vorwärts, wird die Linie des Turms länger. Weiss steht weiterhin schlechter, aber der Bauer läuft nicht durch. Nach Tc4 oder Tc5 kommt ...b3 mit Zeitgewinn, weil dein Läufer e3 auf der dritten Reihe gefesselt ist. Türme gehören hinter Freibauern, hinter die eigenen und die gegnerischen."),
+  ("Rb6! goes behind the pawn: when it moves forward, the rook's line gets longer. White is still worse, but the pawn does not run through. After Rc4 or Rc5 the answer ...b3 runs, supported by the bishop on g7, and b2 comes next. Rooks belong behind passed pawns, your own and those of your opponent.",
+   "Tb6! geht hinter den Bauern: Zieht er vorwärts, wird die Linie des Turms länger. Weiss steht weiterhin schlechter, aber der Bauer läuft nicht durch. Nach Tc4 oder Tc5 läuft ...b3, vom Läufer g7 gestützt, und als Nächstes kommt b2. Türme gehören hinter Freibauern, hinter die eigenen und die gegnerischen."),
   ("Rooks belong behind passed pawns.", "Türme gehören hinter Freibauern."), level=2,
   opts=[("rc5", "Rc5, active on the 5th row", "Tc5, aktiv auf der fünften Reihe", False, "...b3 runs at once.", "...b3 läuft sofort los.", "Rc5"),
         ("rc4", "Rc4, attacking the pawn from the side", "Tc4, den Bauern von der Seite angreifen", False, "...b3, and the pawn has escaped.", "...b3, und der Bauer ist entkommen.", "Rc4"),
@@ -381,7 +384,7 @@ R("lp-mis-353c62", ("The bishop that cannot take", "Der Läufer, der nicht schla
   ("A pinned piece is a poor protector.", "Eine gefesselte Figur ist ein schlechter Beschützer."), level=2)
 
 R("lp-mis-bcdb79", ("Free, but check once more", "Gratis, aber prüfe noch einmal"),
-  ("White to move. Black's rook has gone to f3, next to your bishop's diagonal. Can you take it, or does Black promote?", "Weiss am Zug. Der schwarze Turm ist nach f3 gegangen, auf die Diagonale deines Läufers. Kannst du ihn schlagen, oder wandelt Schwarz um?"),
+  ("White to move. Black's rook has gone to f3, onto your bishop's diagonal. Can you take it, or does Black promote?", "Weiss am Zug. Der schwarze Turm ist nach f3 gegangen, auf die Diagonale deines Läufers. Kannst du ihn schlagen, oder wandelt Schwarz um?"),
   [("Who watches d1 if the bishop leaves?", "Wer bewacht d1, wenn der Läufer weggeht?", "The rook on a1, and the bishop from f3.", "Der Turm a1 und der Läufer von f3 aus."), ("What does your a-pawn do meanwhile?", "Was macht dein a-Bauer inzwischen?", "It is two steps from promotion.", "Er ist zwei Schritte vor der Umwandlung.")],
   [("The diagonal f3-d1 stays yours.", "Die Diagonale f3-d1 bleibt deine.", "f3 d1", "d1f3 a1d1")],
   ("Bxf3! wins a rook, and nothing goes wrong: from f3 the bishop still sees d1, and the rook does, too. If Black takes back, a7 decides. When something seems free, one short check is enough: what did my piece hold before, and who holds it now?",
@@ -399,16 +402,16 @@ R("lp-cand-5ab4e5", ("Run or collect?", "Laufen oder einsammeln?"),
   why=(("Why is ...h2 better than ...Qxa4?", "Warum ist ...h2 besser als ...Dxa4?"), ("The passed pawn stays and ties down White's pieces.", "Der Freibauer bleibt und bindet die weissen Figuren."),
        ("...h2 promotes by force.", "...h2 wandelt zwangsläufig um.", "No: White can stop it, but at a price.", "Nein: Weiss kann ihn stoppen, aber zu einem Preis."), ("...Qxa4 loses the queen.", "...Dxa4 verliert die Dame.", "No: it loses the h-pawn.", "Nein: Es verliert den h-Bauern.")))
 
-R("lp-cand-d0ce9a", ("Save the pawn or give a check?", "Bauer retten oder Schach geben?"),
+R("lp-cand-d0ce9a", ("One step or a check?", "Ein Schritt oder ein Schach?"),
   ("Black to move. White's rook on a6 attacks your passed pawn. ...Bd2+ is a check. What helps the pawn most?", "Schwarz am Zug. Der weisse Turm a6 greift deinen Freibauern an. ...Ld2+ ist ein Schach. Was hilft dem Bauern am meisten?"),
-  [("Which of your pieces can protect the pawn one step further?", "Welche deiner Figuren kann den Bauern einen Schritt weiter decken?", "The bishop on b4 covers a3.", "Der Läufer b4 deckt a3."), ("What happens after the check and Kg3?", "Was passiert nach dem Schach und Kg3?", "The pawn on a4 is alone.", "Der Bauer a4 ist allein.")],
+  [("Which of your pieces can protect the pawn one step further?", "Welche deiner Figuren kann den Bauern einen Schritt weiter decken?", "The bishop on b4 covers a3.", "Der Läufer b4 deckt a3."), ("Who protects the a-pawn if the bishop leaves?", "Wer deckt den a-Bauern, wenn der Läufer weggeht?", "Only the rook on d4, along the 4th row. It is tied down then.", "Nur der Turm d4, entlang der vierten Reihe. Er ist dann gebunden.")],
   [("The bishop already guards the next square.", "Der Läufer bewacht schon das nächste Feld.", "a4 a3", "b4a3")],
-  ("...a3! moves the pawn to a protected square and one step closer to promotion. After ...Bd2+ Kg3 the bishop no longer helps, and Rxa4 comes. A check feels strong because the opponent must answer, but the answer often improves the king. Ask what is left when the check is over.",
-   "...a3! zieht den Bauern auf ein gedecktes Feld und einen Schritt näher zur Umwandlung. Nach ...Ld2+ Kg3 hilft der Läufer nicht mehr, und Txa4 kommt. Ein Schach fühlt sich stark an, weil der Gegner antworten muss, aber die Antwort verbessert oft seinen König. Frag, was bleibt, wenn das Schach vorbei ist."),
+  ("...a3! brings the pawn one step closer to promotion, and the bishop protects it there. So the rook on d4 is free. After ...Bd2+ Kg3 the pawn still stands on a4, and the rook has to guard it. That is playable, but nothing has moved forward. A check feels strong because the opponent must answer, but the answer often improves the king. Ask what is left when the check is over.",
+   "...a3! bringt den Bauern einen Schritt näher zur Umwandlung, und der Läufer deckt ihn dort. So ist der Turm d4 frei. Nach ...Ld2+ Kg3 steht der Bauer immer noch auf a4, und der Turm muss ihn bewachen. Das ist spielbar, aber nichts ist vorangekommen. Ein Schach fühlt sich stark an, weil der Gegner antworten muss, aber die Antwort verbessert oft seinen König. Frag, was bleibt, wenn das Schach vorbei ist."),
   ("What is left after the check?", "Was bleibt nach dem Schach?"), level=2,
-  good=[("Bd2+", "A check, but then nobody protects the a-pawn. Which move saves it?", "Ein Schach, aber dann deckt niemand den a-Bauern. Welcher Zug rettet ihn?")],
-  why=(("Why is ...a3 better than the check?", "Warum ist ...a3 besser als das Schach?"), ("On a3 the bishop protects the pawn.", "Auf a3 deckt der Läufer den Bauern."),
-       ("The check loses the bishop.", "Das Schach verliert den Läufer.", "No: it loses the pawn.", "Nein: Es verliert den Bauern."), ("...a3 attacks a rook.", "...a3 greift einen Turm an.", "No: it runs to safety.", "Nein: Er läuft in Sicherheit.")))
+  good=[("Bd2+", "Playable, but the pawn stays where it is, and your rook must guard it. Which move brings it forward?", "Spielbar, aber der Bauer bleibt stehen, und dein Turm muss ihn bewachen. Welcher Zug bringt ihn voran?")],
+  why=(("Why is ...a3 better than the check?", "Warum ist ...a3 besser als das Schach?"), ("The pawn gains a step, and the bishop protects it, so the rook is free.", "Der Bauer gewinnt einen Schritt, und der Läufer deckt ihn, also ist der Turm frei."),
+       ("The check loses the bishop.", "Das Schach verliert den Läufer.", "No: it only gains nothing.", "Nein: Es bringt nur nichts ein."), ("...a3 attacks a rook.", "...a3 greift einen Turm an.", "No: it runs towards promotion.", "Nein: Er läuft Richtung Umwandlung.")))
 
 R("lp-mis-b79742", ("The king stops the pawn", "Der König stoppt den Bauern"),
   ("White to move. Black's pawn has reached h2 and wants to promote. Which calm move solves it without scattering your pieces?", "Weiss am Zug. Der schwarze Bauer hat h2 erreicht und will umwandeln. Welcher ruhige Zug löst das, ohne deine Figuren zu zerstreuen?"),
@@ -436,9 +439,9 @@ R("lp-mis-08b376", ("The calm centre of the board", "Die ruhige Mitte"),
 
 R("lp-mis-e917b4", ("The right order", "Die richtige Reihenfolge"),
   ("White to move. You can take a rook on c4 or a knight on f5. Do both, but in the right order.", "Weiss am Zug. Du kannst auf c4 einen Turm oder auf f5 einen Springer schlagen. Tu beides, aber in der richtigen Reihenfolge."),
-  [("Which capture comes with check?", "Welches Schlagen kommt mit Schach?", "The one on f5.", "Das auf f5."), ("What happens to your bishop if you take the rook first?", "Was passiert mit deinem Läufer, wenn du zuerst den Turm nimmst?", "The knight gets away.", "Der Springer kommt davon.")],
+  [("Which capture comes with check?", "Welches Schlagen kommt mit Schach?", "The one on f5.", "Das auf f5."), ("What does Black's knight do if you take the rook first?", "Was macht der schwarze Springer, wenn du zuerst den Turm nimmst?", "Its king comes to protect it.", "Sein König kommt und deckt ihn.")],
   [("Begin with the forcing move.", "Beginne mit dem zwingenden Zug.", "f5 c4", "g4d7")],
-  ("Bxf5+! comes with check, and Black must move the king. Then dxc4 takes the rook, too, and White is a piece up. After dxc4 at once ...Ke6 protects the knight, and only one piece is won for one: the ending is hard to win. When two captures are possible, begin with the one that gives your opponent no choice.",
+  ("Bxf5+! comes with check, and Black must move the king. Then dxc4 takes the rook, too, and White is a piece up. After dxc4 at once ...Ke6 protects the knight, and the ending is hard to win. When two captures are possible, begin with the one that gives your opponent no choice.",
    "Lxf5+! kommt mit Schach, und Schwarz muss den König ziehen. Danach nimmt dxc4 auch den Turm, und Weiss hat eine Figur mehr. Nach sofortigem dxc4 deckt ...Ke6 den Springer, und das Endspiel ist kaum noch zu gewinnen. Sind zwei Schlagzüge möglich, beginne mit dem, der dem Gegner keine Wahl lässt."),
   ("Two captures: the one with check first.", "Zwei Schlagzüge: zuerst der mit Schach."), level=2,
   fb=[("dxc4", "A rook, but now ...Ke6 protects the knight. Which capture comes with check?", "Ein Turm, aber jetzt deckt ...Ke6 den Springer. Welches Schlagen kommt mit Schach?")])
@@ -449,4 +452,7 @@ R("lp-mis-de5012", ("A sacrifice against the queen", "Ein Opfer gegen die Dame")
   [("Attack the queen on a protected square.", "Greif die Dame auf einem gedeckten Feld an.", "c5 c6", "g1c5")],
   ("Rc6! attacks the queen. If she takes, Bxc6 Nxc6 Qc5+ follows, and White's queen is stronger than Black's scattered pieces. If she leaves, the knight on d4 falls. The square c6 only looks safe for Black: the bishop on d5 covers it. A protected piece may attack even the queen.",
    "Tc6! greift die Dame an. Schlägt sie, folgt Lxc6 Sxc6 Dc5+, und die weisse Dame ist stärker als die verstreuten schwarzen Figuren. Geht sie weg, fällt der Springer d4. Das Feld c6 sieht nur sicher aus für Schwarz: Der Läufer d5 deckt es. Eine gedeckte Figur darf sogar die Dame angreifen."),
-  ("Attack the queen with a protected piece.", "Greif die Dame mit einer gedeckten Figur an."))
+  ("Attack the queen with a protected piece.", "Greif die Dame mit einer gedeckten Figur an."),
+  good=[("Qf2", "Strong, too: the queen gets active. Can a rook hit Black's queen at once?", "Auch stark: Die Dame wird aktiv. Kann ein Turm die schwarze Dame sofort angreifen?"),
+        ("Qh2", "Strong, too: the queen gets active. Can a rook hit Black's queen at once?", "Auch stark: Die Dame wird aktiv. Kann ein Turm die schwarze Dame sofort angreifen?"),
+        ("Bxf7", "It wins a piece and is good. But the bishop on d5 has an even stronger job.", "Das gewinnt eine Figur und ist gut. Aber der Läufer d5 hat eine noch stärkere Aufgabe.")])

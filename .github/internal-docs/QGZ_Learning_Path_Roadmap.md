@@ -19,14 +19,14 @@ pubblico su GitHub: non inserire qui dati riservati.
 | 2 | Tactics | Completed (22.12.2026) |
 | 3 | Principles and Plans | Completed (22.12.2026) |
 | 4 | Openings | Completed (23.12.2026) |
-| 5 | Endgames | Pending (attende autorizzazione) |
-| 6 | Advanced Insight | Pending |
+| 5 | Endgames | Completed (23.12.2026) |
+| 6 | Advanced Insight | Pending (attende autorizzazione) |
 | 7 | Review & Practice e Checkpoints | Pending |
 | 8 | Revisione didattica finale | Pending |
 
-Fasi completate: 4/8
+Fasi completate: 5/8
 
-**Prossima attività:** Fase 5, Endgames (con la nuova unità sui finali di donna). Non iniziare senza l'autorizzazione di Adela.
+**Prossima attività:** Fase 6, Advanced Insight (note brevi e facoltative, solo dove c'è un'eccezione significativa). Non iniziare senza l'autorizzazione di Adela.
 
 ## 2. Decisioni didattiche approvate (richiesta di Adela, 22.12.2026)
 
@@ -36,7 +36,7 @@ Fasi completate: 4/8
 - Domande, hint e spiegazioni specifici per la posizione; niente testi da template.
 - Advanced Insight: note brevi, facoltative, distinguibili, solo dove c'è un'eccezione significativa.
 - Testi generici ed errori degli esercizi esistenti: si correggono categoria per categoria, mantenendo gli ID (approvato con la Fase 2).
-- **Finali di donna: nuova unità dedicata, da creare nella Fase 5** (approvato il 22.12.2026; non ancora realizzata).
+- **Finali di donna: nuova unità dedicata** (approvato il 22.12.2026; realizzata nella Fase 5 come `queen-endings`).
 - Una fase alla volta, con riepilogo «Development Status / Next Step» e autorizzazione prima della successiva.
 
 **Requisiti permanenti:** ID persistenti; account, progressi e statistiche preservati; niente nuovi blocchi di unità o
@@ -51,11 +51,11 @@ criterio; alternative valide accettate; EN e DE sempre insieme; nessuna modifica
 | Principles and Plans | 167 (era 129) | 15 | 25 | 169 | **207** |
 | Openings | 185 (era 126) | 14 | 25 | 165 | **224** |
 | Tactics | 186 (era 118) | 16 | 25 | 159 | **227** |
-| Endgames | 71 | 10 | 25 | 106 | 106 |
-| **Totale** | **609** (era 444) | **55** | **100** | **599** | **764** |
+| Endgames | 115 (era 71) | 12 (era 10) | 25 | 106 | **152** |
+| **Totale** | **653** (era 444) | **57** | **100** | **599** | **810** |
 
-Livelli Easy / Medium / Hard / Extra Hard: 130 / 272 / 270 / 92 (prima della Fase 2: 99 / 178 / 198 / 124; dopo la Fase 2: 111 / 216 / 219 / 121; dopo la Fase 3: 121 / 240 / 241 / 103).
-Origine: 433 scritti a mano (68 nella Fase 2, ID `t2-`; 38 nella Fase 3, ID `p3-`; 59 nella Fase 4, ID `o4-`), 331 generati da template (ID `lp-` e `lpf-`, esclusi `lp-game-*` e `lp-cmp-*`).
+Livelli Easy / Medium / Hard / Extra Hard: 141 / 299 / 295 / 75 (prima della Fase 2: 99 / 178 / 198 / 124; dopo la Fase 2: 111 / 216 / 219 / 121; dopo la Fase 3: 121 / 240 / 241 / 103; dopo la Fase 4: 130 / 272 / 270 / 92).
+Origine: 479 scritti a mano (68 nella Fase 2, ID `t2-`; 38 nella Fase 3, ID `p3-`; 59 nella Fase 4, ID `o4-`; 46 nella Fase 5, ID `e5-`), 331 generati da template (ID `lp-` e `lpf-`, esclusi `lp-game-*` e `lp-cmp-*`).
 
 ## 4. Risultati della Fase 1 (situazione prima della Fase 2)
 
@@ -157,6 +157,22 @@ Origine: 433 scritti a mano (68 nella Fase 2, ID `t2-`; 38 nella Fase 3, ID `p3-
 - 26 esercizi generati riscritti con testi specifici per la posizione, 14 livelli rivisti. `lp-opp-5f92b1`, `lp-opp-ef039f`, `lp-opp-eb7368` ora chiedono la risposta alla minaccia, `lp-cand-101757` accetta due mosse equivalenti.
 - I testi generati dei checkpoint e di Review & Practice restano com'erano: Fase 7.
 
+### Fase 5 (Endgames): cosa è stato fatto
+
+| Unità | Prima | Dopo | Concetti aggiunti |
+|---|---|---|---|
+| `opposition` | 5 | 13 | re attivo, zugzwang reciproco (trébuchet) e come arrivarci, opposizione a distanza (attacco e difesa) e diagonale, spallata (Schlage-Ahues 1921), triangolazione (Fahrni-Alapin 1912) |
+| `pawn-endings` | 9 | 18 | passato lontano e protetto, pedoni separati, pedone di torre, mossa di riserva, prima il re, perdere bene un pedone, corsa con controllo della promozione, sottopromozione |
+| `rook-endings` | 20 | 28 | taglio del re, lato corto e lato lungo, Vancura, pedone in a6 o a7, settima traversa, torre attiva, pedoni su un solo lato, marcia del re |
+| `minor-endings` | 15 | 20 | cavallo dominato, alfiere cattivo, alfieri di colore diverso, cavallo che ferma il pedone, pezzo per l'ultimo pedone |
+| `queen-endings` (nuova) | 0 | 10 + 2 checkpoint | donna contro pedone in settima (metodo, eccezioni a, c, f, h, re vicino), promozione con scacco, riparo del re, sostenere il passato, scacco perpetuo |
+| `technique` | 22 | 26 | quali pezzi cambiare, calcolare prima del cambio, mossa d'attesa, stallo come difesa |
+
+- 44 esercizi generati riscritti con testi specifici per la posizione, 31 livelli rivisti. `lp-plan-a4534c` e `lp-cand-ad8133` accettano due mosse equivalenti, `lp-plan-d6cccb` ha una soluzione corretta.
+- Revisione indipendente (Skill `second-look`): Fase 4, 85 esercizi, nessuna soluzione sbagliata, 14 rilievi corretti; Fase 5, 92 esercizi, nessuna soluzione sbagliata, 29 rilievi e le note minori corretti (affermazioni imprecise nei testi, mosse valide in più ora accettate, un quasi doppione sostituito).
+- Le due coppie di doppioni sono risolte: `dev-meet-the-queen` e `king-defend-f7` hanno una nuova posizione, con ID, unità e livello invariati.
+- I testi generati dei checkpoint e di Review & Practice restano com'erano: Fase 7.
+
 ### Indicazioni usate per la Fase 2 (Tactics)
 
 Quantità indicative, circa due posizioni per ogni concetto mancante: `safety` 6-8, `mate` 4-6, `fork` 3-5, `lines` 6-8,
@@ -180,11 +196,11 @@ Ordine proposto: errori e testi generici; `safety` e `defence`; `discovered` e `
 
 **Errori scacchistici:** i quattro trovati nella Fase 1 sono corretti (Fase 2); le sei coppie di opzioni quasi equivalenti anche (Fase 3).
 
-**Ripetizioni:** `dev-early-queen` = `dev-meet-the-queen`; `ita-b-ng5` = `king-defend-f7`.
+**Ripetizioni:** le due coppie trovate nella Fase 1 sono risolte (Fase 5).
 
 **Vincoli tecnici:**
 
-- Conservazione dei progressi quando il catalogo cresce: risolta nella Fase 2 (`keepProgress()` in `js/puzzles/path.js`, unione fra dispositivi in `js/puzzles/sync.js`, test `tests/e2e/progress-keep.spec.js`). Vale anche per una nuova unità, come i finali di donna.
+- Conservazione dei progressi quando il catalogo cresce: risolta nella Fase 2 (`keepProgress()` in `js/puzzles/path.js`, unione fra dispositivi in `js/puzzles/sync.js`, test `tests/e2e/progress-keep.spec.js`). Vale anche per una nuova unità, come i finali di donna (verificato nella Fase 5).
 - La percentuale di un percorso scende quando si aggiungono esercizi, perché conta tutti gli esercizi. Le unità completate restano completate, con «+N new exercises».
 
 **Decisioni in attesa di Adela:** nessuna.
@@ -197,3 +213,4 @@ Ordine proposto: errori e testi generici; `safety` e `defence`; `discovered` e `
 | 22.12.2026 | 2 | Tactics: 4 errori corretti, 43 esercizi riscritti, 28 livelli rivisti, 68 nuovi esercizi, protezione dei progressi. Decisione: unità sui finali di donna nella Fase 5. | 599 → 667 |
 | 22.12.2026 | 3 | Principles and Plans: 71 esercizi riscritti, 36 livelli rivisti, 6 esercizi ambigui corretti, 38 nuovi esercizi. | 667 → 705 |
 | 23.12.2026 | 4 | Openings: 26 esercizi riscritti, 14 livelli rivisti, 59 nuovi esercizi (piani e strutture dopo le prime mosse, aperture insolite). | 705 → 764 |
+| 23.12.2026 | 5 | Endgames: 44 esercizi riscritti, 31 livelli rivisti, 46 nuovi esercizi, nuova unità sui finali di donna con checkpoint, 2 doppioni sostituiti. Revisione indipendente delle Fasi 4 e 5, rilievi corretti. | 764 → 810 |

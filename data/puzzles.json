@@ -17961,51 +17961,53 @@
    "line": [
     "e2e4",
     "e7e5",
-    "g1f3"
+    "g1f3",
+    "b8c6",
+    "d2d4"
    ],
    "opening": {
-    "en": "King's Knight Opening",
-    "de": "Königsspringerspiel"
+    "en": "Scotch Game",
+    "de": "Schottische Partie"
    },
    "title": {
     "en": "The pawn beside the king",
     "de": "Der Bauer neben dem König"
    },
    "task": {
-    "en": "You are Black. White attacks your e5 pawn. Three moves protect it. Which one weakens your king?",
-    "de": "Du spielst Schwarz. Weiss greift deinen Bauern e5 an. Drei Züge decken ihn. Welcher schwächt deinen König?"
+    "en": "You are Black. White attacks your e5 pawn a second time. Which of these answers weakens your king?",
+    "de": "Du spielst Schwarz. Weiss greift deinen Bauern e5 ein zweites Mal an. Welche dieser Antworten schwächt deinen König?"
    },
    "questions": [
     {
      "q": {
-      "en": "Which line to your king opens when the f-pawn moves?",
-      "de": "Welche Linie zu deinem König öffnet sich, wenn der f-Bauer zieht?"
+      "en": "Which diagonal to your king's side opens when the f-pawn leaves f7?",
+      "de": "Welche Diagonale zu deinem Königsflügel öffnet sich, wenn der f-Bauer f7 verlässt?"
      },
      "a": {
-      "en": "The diagonal from h5 to e8.",
-      "de": "Die Diagonale von h5 nach e8."
+      "en": "The one from c4 to g8.",
+      "de": "Die von c4 nach g8."
      }
     },
     {
      "q": {
-      "en": "Which white piece can use it quickly?",
-      "de": "Welche weisse Figur kann sie schnell nutzen?"
+      "en": "Which white piece can use it?",
+      "de": "Welche weisse Figur kann sie nutzen?"
      },
      "a": {
-      "en": "The queen from d1.",
-      "de": "Die Dame von d1."
+      "en": "The bishop from f1.",
+      "de": "Der Läufer von f1."
      }
     }
    ],
    "hints": [
     {
      "text": {
-      "en": "Imagine the white queen on h5 after each move.",
-      "de": "Stell dir nach jedem Zug die weisse Dame auf h5 vor."
+      "en": "Imagine the white bishop on c4 after each move.",
+      "de": "Stell dir nach jedem Zug den weissen Läufer auf c4 vor."
      },
      "squares": [
-      "h5",
-      "e8"
+      "c4",
+      "g8"
      ]
     }
    ],
@@ -18013,17 +18015,17 @@
     "type": "choice",
     "options": [
      {
-      "id": "nc6",
+      "id": "exd4",
       "label": {
-       "en": "...Nc6",
-       "de": "...Sc6"
+       "en": "...exd4",
+       "de": "...exd4"
       },
       "ok": false,
       "why": {
-       "en": "No: a healthy move. It protects and develops.",
-       "de": "Nein: ein gesunder Zug. Er deckt und entwickelt."
+       "en": "No: the best answer. The tension is gone, and your king stays covered.",
+       "de": "Nein: die beste Antwort. Die Spannung ist weg, und dein König bleibt gedeckt."
       },
-      "move": "b8c6"
+      "move": "e5d4"
      },
      {
       "id": "d6",
@@ -18033,8 +18035,8 @@
       },
       "ok": false,
       "why": {
-       "en": "No: solid. It protects and lets the bishop from c8 out.",
-       "de": "Nein: solide. Er deckt und lässt den Läufer von c8 heraus."
+       "en": "No: a little passive, but the king's shelter stays whole.",
+       "de": "Nein: etwas passiv, aber der Schutz des Königs bleibt ganz."
       },
       "move": "d7d6"
      },
@@ -18046,16 +18048,16 @@
       },
       "ok": true,
       "why": {
-       "en": "Yes: it opens the diagonal h5-e8 to your king and takes the best square from the knight on g8.",
-       "de": "Ja: Er öffnet die Diagonale h5-e8 zu deinem König und nimmt dem Springer g8 das beste Feld."
+       "en": "Yes: it opens lines to your own king and takes the best square from the knight on g8.",
+       "de": "Ja: Er öffnet Linien zu deinem eigenen König und nimmt dem Springer g8 das beste Feld."
       },
       "move": "f7f6"
      }
     ]
    },
    "explanation": {
-    "en": "The f-pawn is the only guard of the diagonal h5-e8 and of the square e6. After ...f6? White can even give a knight: Nxe5 fxe5 Qh5+, and after ...g6 Qxe5+ hits king and rook. The other two moves protect e5 without touching the king's shelter. Before castling move the f-pawn only with a very good reason.",
-    "de": "Der f-Bauer ist der einzige Wächter der Diagonale h5-e8 und des Feldes e6. Nach ...f6? kann Weiss sogar einen Springer geben: Sxe5 fxe5 Dh5+, und nach ...g6 trifft Dxe5+ König und Turm. Die anderen zwei Züge decken e5, ohne den Schutz des Königs anzurühren. Zieh den f-Bauern vor der Rochade nur mit sehr gutem Grund."
+    "en": "...f6 protects e5, but the pawn is missing next to the king afterwards. After dxe5 fxe5 Bc4 White's bishop looks along the open diagonal to g8, and Black cannot castle short. Before castling move the f-pawn only with a very good reason: there is nearly always another way.",
+    "de": "...f6 deckt e5, aber danach fehlt der Bauer neben dem König. Nach dxe5 fxe5 Lc4 schaut der weisse Läufer über die offene Diagonale nach g8, und Schwarz kann nicht kurz rochieren. Zieh den f-Bauern vor der Rochade nur mit sehr gutem Grund: Fast immer gibt es einen anderen Weg."
    },
    "takeaway": {
     "en": "Before castling leave the f-pawn alone.",
@@ -27855,8 +27857,8 @@
     "de": "Wer ist zuerst?"
    },
    "task": {
-    "en": "Black to move. Both sides have a runner. White has an extra pawn. Who stands better?",
-    "de": "Schwarz am Zug. Beide Seiten haben einen Läuferbauern. Weiss hat einen Bauern mehr. Wer steht besser?"
+    "en": "Black to move. Both sides have a passed pawn. White has an extra pawn. Who stands better?",
+    "de": "Schwarz am Zug. Beide Seiten haben einen Freibauern. Weiss hat einen Bauern mehr. Wer steht besser?"
    },
    "questions": [
     {
@@ -35134,11 +35136,11 @@
    "fen": "6k1/p5p1/4P2p/1R3P2/6KP/8/8/5r2 b - - 0 48",
    "title": {
     "en": "Stop the runner first",
-    "de": "Zuerst den Läufer stoppen"
+    "de": "Zuerst den Freibauern stoppen"
    },
    "task": {
-    "en": "Black to move. White's pawns on e6 and f5 are dangerous, and you are worse. What must your king do?",
-    "de": "Schwarz am Zug. Die weissen Bauern e6 und f5 sind gefährlich, und du stehst schlechter. Was muss dein König tun?"
+    "en": "Black to move. White's pawns on e6 and f5 are dangerous, and you are worse. Which move makes it hardest for White?",
+    "de": "Schwarz am Zug. Die weissen Bauern e6 und f5 sind gefährlich, und du stehst schlechter. Welcher Zug macht es Weiss am schwersten?"
    },
    "questions": [
     {
@@ -35315,8 +35317,8 @@
     "de": "Halte die erste Reihe"
    },
    "task": {
-    "en": "White to move. Your knight and your rook are attacked, and Black's queen wants to check on b1. Which move answers most of that?",
-    "de": "Weiss am Zug. Dein Springer und dein Turm sind angegriffen, und die schwarze Dame will auf b1 Schach geben. Welcher Zug beantwortet am meisten davon?"
+    "en": "White to move. Black's pawns are close to your king, and the queen wants to check on b1. Which move defends best?",
+    "de": "Weiss am Zug. Die schwarzen Bauern stehen nahe bei deinem König, und die Dame will auf b1 Schach geben. Welcher Zug verteidigt am besten?"
    },
    "questions": [
     {
@@ -35363,8 +35365,8 @@
       },
       "ok": false,
       "why": {
-       "en": "The knight on g3 is lost, or ...d3 opens the way for Black's pawns.",
-       "de": "Der Springer g3 geht verloren, oder ...d3 macht den schwarzen Bauern den Weg frei."
+       "en": "...d3 comes, and Black's pawns and queen break through together.",
+       "de": "...d3 kommt, und die schwarzen Bauern und die Dame brechen zusammen durch."
       },
       "move": "e1f1"
      },
@@ -35376,8 +35378,8 @@
       },
       "ok": true,
       "why": {
-       "en": "Right: one move with three jobs.",
-       "de": "Richtig: ein Zug mit drei Aufgaben."
+       "en": "Right: one move with two jobs.",
+       "de": "Richtig: ein Zug mit zwei Aufgaben."
       },
       "move": "g3f1"
      },
@@ -35389,16 +35391,16 @@
       },
       "ok": false,
       "why": {
-       "en": "Now the knight hangs, and ...d3 comes.",
-       "de": "Jetzt hängt der Springer, und ...d3 kommt."
+       "en": "It guards the row, but ...d3 comes, and nothing attacks Black's pawns.",
+       "de": "Das deckt die Reihe, aber ...d3 kommt, und nichts greift die schwarzen Bauern an."
       },
       "move": "a2a1"
      }
     ]
    },
    "explanation": {
-    "en": "Nf1! saves the knight, shields the king and attacks e3. White holds, although Black's queen can still give checks. Kf1 or Ra1 allow ...d3, and Black's pawns join the attack. In sharp endgames with a queen against pieces the first duty is to protect your king. The attack on the pawns comes after.",
-    "de": "Sf1! rettet den Springer, schirmt den König ab und greift e3 an. Weiss hält sich, auch wenn die schwarze Dame noch Schachs geben kann. Kf1 oder Ta1 erlauben ...d3, und die schwarzen Bauern greifen mit an. In scharfen Endspielen mit einer Dame gegen Figuren kommt zuerst der Schutz deines Königs. Der Angriff auf die Bauern folgt danach."
+    "en": "Nf1! shields the king and attacks e3. White holds, although Black's queen can still give checks. Kf1 or Ra1 allow ...d3, and Black's pawns join the attack. In sharp endgames with a queen against pieces the first duty is to protect your king. The attack on the pawns comes after.",
+    "de": "Sf1! schirmt den König ab und greift e3 an. Weiss hält sich, auch wenn die schwarze Dame noch Schachs geben kann. Kf1 oder Ta1 erlauben ...d3, und die schwarzen Bauern greifen mit an. In scharfen Endspielen mit einer Dame gegen Figuren kommt zuerst der Schutz deines Königs. Der Angriff auf die Bauern folgt danach."
    },
    "takeaway": {
     "en": "Against a queen: first protect your king.",
@@ -35493,18 +35495,18 @@
     "de": "Zuerst die Drohung, dann die Regel"
    },
    "task": {
-    "en": "Black to move. White's rook on a7 holds your king on the last row. Which moves defend in time?",
-    "de": "Schwarz am Zug. Der weisse Turm a7 hält deinen König auf der letzten Reihe fest. Welche Züge verteidigen rechtzeitig?"
+    "en": "Black to move. Your rook on e3 is attacked, and the rook on a7 holds your king on the last row. Which moves defend in time?",
+    "de": "Schwarz am Zug. Dein Turm e3 ist angegriffen, und der Turm a7 hält deinen König auf der letzten Reihe fest. Welche Züge verteidigen rechtzeitig?"
    },
    "questions": [
     {
      "q": {
-      "en": "What does White's rook threaten on the b-file?",
-      "de": "Was droht der weisse Turm auf der b-Linie?"
+      "en": "Your rook on e3 is attacked. What happens on b8 if it leaves the e-file?",
+      "de": "Dein Turm e3 ist angegriffen. Was passiert auf b8, wenn er die e-Linie verlässt?"
      },
      "a": {
-      "en": "Rb8, and that is mate.",
-      "de": "Tb8, und das ist matt."
+      "en": "Rb8 is mate: no rook can come back to e8.",
+      "de": "Tb8 ist matt: Kein Turm kommt mehr nach e8 zurück."
      }
     },
     {
@@ -35773,8 +35775,8 @@
     ]
    },
    "explanation": {
-    "en": "Rd7! takes the square d3 from the bishop. White is still worse, because the pawn on f3 is strong, but there is no quick attack. After a4 or Ra5 the bishop reaches f1 by way of d3, and White's king is in danger. When you are worse, find your opponent's best plan and make it difficult.",
-    "de": "Td7! nimmt dem Läufer das Feld d3. Weiss steht weiterhin schlechter, weil der Bauer f3 stark ist, aber es gibt keinen schnellen Angriff. Nach a4 oder Ta5 kommt der Läufer über d3 nach f1, und der weisse König ist in Gefahr. Stehst du schlechter, finde den besten Plan des Gegners und erschwere ihn."
+    "en": "Rd7! takes the square d3 from the bishop. White is still worse, because Black has a bishop for a pawn, but there is no quick attack. After a4 or Ra5 the bishop reaches f1 by way of d3, and White's king is in danger. When you are worse, find your opponent's best plan and make it difficult.",
+    "de": "Td7! nimmt dem Läufer das Feld d3. Weiss steht weiterhin schlechter, weil Schwarz einen Läufer für einen Bauern hat, aber es gibt keinen schnellen Angriff. Nach a4 oder Ta5 kommt der Läufer über d3 nach f1, und der weisse König ist in Gefahr. Stehst du schlechter, finde den besten Plan des Gegners und erschwere ihn."
    },
    "takeaway": {
     "en": "Worse? Make the opponent's best plan difficult.",
@@ -35799,8 +35801,8 @@
    "questions": [
     {
      "q": {
-      "en": "Which passed pawn does Black get after ...gxh4?",
-      "de": "Welchen Freibauern bekommt Schwarz nach ...gxh4?"
+      "en": "Which dangerous pawn does Black get after ...gxh4?",
+      "de": "Welchen gefährlichen Bauern bekommt Schwarz nach ...gxh4?"
      },
      "a": {
       "en": "The h-pawn, far from your king.",
@@ -35839,8 +35841,8 @@
     ]
    },
    "explanation": {
-    "en": "hxg5! and the outside passed pawn is yours: Black's king must go after it, and your king takes e5. If you play g4 or a king move, ...gxh4 turns everything round, and Black wins. One tempo decides who has the runner. When pawns face each other in a pawn endgame, always check the capture first.",
-    "de": "hxg5! und der entfernte Freibauer gehört dir: Der schwarze König muss ihm nachlaufen, und dein König nimmt e5. Spielst du g4 oder einen Königszug, dreht ...gxh4 alles um, und Schwarz gewinnt. Ein einziges Tempo entscheidet, wer den Läufer hat. Stehen sich Bauern im Bauernendspiel gegenüber, prüfe immer zuerst das Schlagen."
+    "en": "hxg5! and the outside passed pawn is yours: Black's king must go after it, and your king takes e5. If you play g4 or a king move, ...gxh4 turns everything round, and Black wins. One tempo decides who has the dangerous pawn. When pawns face each other in a pawn endgame, always check the capture first.",
+    "de": "hxg5! und der entfernte Freibauer gehört dir: Der schwarze König muss ihm nachlaufen, und dein König nimmt e5. Spielst du g4 oder einen Königszug, dreht ...gxh4 alles um, und Schwarz gewinnt. Ein einziges Tempo entscheidet, wer den gefährlichen Bauern hat. Stehen sich Bauern im Bauernendspiel gegenüber, prüfe immer zuerst das Schlagen."
    },
    "takeaway": {
     "en": "The outside passed pawn drags the king away.",
@@ -36043,22 +36045,22 @@
    "questions": [
     {
      "q": {
-      "en": "Which file must your rook reach?",
-      "de": "Welche Linie muss dein Turm erreichen?"
+      "en": "Which side of the board needs your rook?",
+      "de": "Welche Seite des Bretts braucht deinen Turm?"
      },
      "a": {
-      "en": "The h-file.",
-      "de": "Die h-Linie."
+      "en": "The kingside, near the h-pawn.",
+      "de": "Der Königsflügel, beim h-Bauern."
      }
     },
     {
      "q": {
-      "en": "Which row is free for that?",
-      "de": "Welche Reihe ist dafür frei?"
+      "en": "Which row leads there?",
+      "de": "Welche Reihe führt dorthin?"
      },
      "a": {
-      "en": "The 5th.",
-      "de": "Die fünfte."
+      "en": "The 5th, as long as no pawn stands on it.",
+      "de": "Die fünfte, solange kein Bauer darauf steht."
      }
     }
    ],
@@ -36069,7 +36071,7 @@
       "de": "Geh über die fünfte Reihe."
      },
      "squares": [
-      "h5",
+      "f5",
       "h6"
      ],
      "arrows": [
@@ -36096,13 +36098,13 @@
      {
       "id": "rb5",
       "label": {
-       "en": "...Rb5, on the way to the h-file",
-       "de": "...Tb5, unterwegs zur h-Linie"
+       "en": "...Rb5, ready for the kingside",
+       "de": "...Tb5, bereit für den Königsflügel"
       },
       "ok": true,
       "why": {
-       "en": "Right: the rook arrives in time.",
-       "de": "Richtig: Der Turm kommt rechtzeitig."
+       "en": "Right: from here it reaches f5 or h5 when needed.",
+       "de": "Richtig: Von hier erreicht er bei Bedarf f5 oder h5."
       },
       "move": "b8b5"
      },
@@ -36122,8 +36124,8 @@
     ]
    },
    "explanation": {
-    "en": "...Rb5! prepares ...Rh5, and White's plan with Bg7 comes too late. ...d5 blocks this road with your own pawn, and after Bg7 the h-pawn runs. ...Rb1 aims at the h-file, too, but Bg7 e5 Kg6 follows, and White is faster. Before you push a passed pawn, make sure your pieces can still stop the other one.",
-    "de": "...Tb5! bereitet ...Th5 vor, und der weisse Plan mit Lg7 kommt zu spät. ...d5 versperrt diesen Weg mit dem eigenen Bauern, und nach Lg7 läuft der h-Bauer. Auch ...Tb1 zielt auf die h-Linie, aber es folgt Lg7 e5 Kg6, und Weiss ist schneller. Bevor du einen Freibauern vorstösst, prüfe, ob deine Figuren den anderen noch stoppen können."
+    "en": "...Rb5! keeps the 5th row open. If White plays Bg7, ...Kf7! follows, and the check Rf3+ is answered by ...Rf5: Black holds. ...d5 blocks this road with your own pawn, and after Bg7 the h-pawn runs. ...Rb1 aims at the h-file, too, but Bg7 e5 Kg6 follows, and White is faster. Before you push a passed pawn, make sure your pieces can still stop the other one.",
+    "de": "...Tb5! hält die fünfte Reihe offen. Spielt Weiss Lg7, folgt ...Kf7!, und auf das Schach Tf3+ antwortet ...Tf5: Schwarz hält sich. ...d5 versperrt diesen Weg mit dem eigenen Bauern, und nach Lg7 läuft der h-Bauer. Auch ...Tb1 zielt auf die h-Linie, aber es folgt Lg7 e5 Kg6, und Weiss ist schneller. Bevor du einen Freibauern vorstösst, prüfe, ob deine Figuren den anderen noch stoppen können."
    },
    "takeaway": {
     "en": "Keep the road open for your rook.",
@@ -36534,8 +36536,8 @@
     ]
    },
    "explanation": {
-    "en": "...Ng6! attacks h4, and the bishop can never protect a pawn on a dark square. After Bf3 Nxh4 Bxh5 Black has a passed pawn, an active king and White's weak pawn on a4. The checks on d5 give White's king time. A bishop guards only half of the board: put your targets on the other half.",
-    "de": "...Sg6! greift h4 an, und der Läufer kann einen Bauern auf einem dunklen Feld nie decken. Nach Lf3 Sxh4 Lxh5 hat Schwarz einen Freibauern, einen aktiven König und den schwachen weissen Bauern a4 als Ziel. Das Schach auf d5 gibt dem weissen König Zeit. Ein Läufer bewacht nur das halbe Brett: Such deine Ziele auf der anderen Hälfte."
+    "en": "...Ng6! attacks h4, and the bishop can never protect a pawn on a dark square. After Bf3 Nxh4 Bxh5 Black has an extra pawn, an active king and White's weak pawn on a4 as a target. The check on d5 gives White's king time. A bishop guards only half of the board: put your targets on the other half.",
+    "de": "...Sg6! greift h4 an, und der Läufer kann einen Bauern auf einem dunklen Feld nie decken. Nach Lf3 Sxh4 Lxh5 hat Schwarz einen Mehrbauern, einen aktiven König und den schwachen weissen Bauern a4 als Ziel. Das Schach auf d5 gibt dem weissen König Zeit. Ein Läufer bewacht nur das halbe Brett: Such deine Ziele auf der anderen Hälfte."
    },
    "takeaway": {
     "en": "Attack on the colour the bishop cannot reach.",
@@ -36944,8 +36946,8 @@
     ]
    },
    "explanation": {
-    "en": "Nc6! and the next stop is d4, where the knight attacks the rook on f5 and the dangerous pawn on b3. White is a little worse but fights on. After Nc4 or Nf7 the knight stands safe but far from its targets, and Black's king comes out with ...Ke7. Knights are slow, so plan their journey: ask where you want to be in two moves.",
-    "de": "Sc6! und die nächste Station ist d4, wo der Springer den Turm f5 und den gefährlichen Bauern b3 angreift. Weiss steht etwas schlechter, kämpft aber weiter. Auf c4 oder f7 steht der Springer zwar sicher, aber weit weg von seinen Zielen, und der schwarze König kommt mit ...Ke7 heraus. Springer sind langsam, also plane ihre Reise: Frag, wo du in zwei Zügen sein willst."
+    "en": "Nc6! threatens mate on b8, and the next stop is d4, where the knight attacks the rook on f5 and the dangerous pawn on b3. White is a little worse but fights on. After Nc4 or Nf7 the knight stands safe but far from its targets, and Black's king comes out with ...Ke7. Knights are slow, so plan their journey: ask where you want to be in two moves.",
+    "de": "Sc6! droht matt auf b8, und die nächste Station ist d4, wo der Springer den Turm f5 und den gefährlichen Bauern b3 angreift. Weiss steht etwas schlechter, kämpft aber weiter. Auf c4 oder f7 steht der Springer zwar sicher, aber weit weg von seinen Zielen, und der schwarze König kommt mit ...Ke7 heraus. Springer sind langsam, also plane ihre Reise: Frag, wo du in zwei Zügen sein willst."
    },
    "takeaway": {
     "en": "Plan a knight two moves ahead.",
@@ -36965,8 +36967,8 @@
     "de": "Vorwärts aus der Gefahr"
    },
    "task": {
-    "en": "Black to move. You are two pawns down, and your king stands at the edge. Where is it safer and more useful?",
-    "de": "Schwarz am Zug. Du hast zwei Bauern weniger, und dein König steht am Rand. Wo steht er sicherer und nützlicher?"
+    "en": "Black to move. You are two pawns down, and White threatens to tighten the net. Which move gives you real chances?",
+    "de": "Schwarz am Zug. Du hast zwei Bauern weniger, und Weiss droht, das Netz zuzuziehen. Welcher Zug gibt dir echte Chancen?"
    },
    "questions": [
     {
@@ -37112,8 +37114,8 @@
     ]
    },
    "explanation": {
-    "en": "...Kxf7! removes the pawn, and the knight goes on living. After ...Kf6 f8=Q+ you take the knight, but White has a queen. Then Black holds the draw with knight and b-pawn, because White has only two pawns left. Out of two targets take the one that becomes stronger with every move.",
-    "de": "...Kxf7! beseitigt den Bauern, und der Springer bleibt am Leben. Nach ...Kf6 f8=D+ schlägst du zwar den Springer, aber Weiss hat eine Dame. Danach hält Schwarz mit Springer und b-Bauer remis, weil Weiss nur noch zwei Bauern hat. Nimm von zwei Zielen das, das mit jedem Zug stärker wird."
+    "en": "...Kxf7! removes the pawn, and the knight goes on living. After ...Kf6 f8=Q+ you take the knight, but White has a queen. After ...Kxf7, however, Black holds the draw with knight and b-pawn, because White has only two pawns left. Out of two targets take the one that becomes stronger with every move.",
+    "de": "...Kxf7! beseitigt den Bauern, und der Springer bleibt am Leben. Nach ...Kf6 f8=D+ schlägst du zwar den Springer, aber Weiss hat eine Dame. Nach ...Kxf7 dagegen hält Schwarz mit Springer und b-Bauer remis, weil Weiss nur noch zwei Bauern hat. Nimm von zwei Zielen das, das mit jedem Zug stärker wird."
    },
    "takeaway": {
     "en": "Take the target that grows.",
@@ -37139,7 +37141,7 @@
    "fen": "8/3k1pb1/2R3p1/6P1/1p5P/r3BK2/5P2/8 w - - 15 56",
    "title": {
     "en": "Get behind the runner",
-    "de": "Hinter den Läufer"
+    "de": "Hinter den Freibauern"
    },
    "task": {
     "en": "White to move. Black's king attacks your rook, and the b-pawn wants to run. Where does the rook belong?",
@@ -37226,8 +37228,8 @@
     ]
    },
    "explanation": {
-    "en": "Rb6! goes behind the pawn: when it moves forward, the rook's line gets longer. White is still worse, but the pawn does not run through. After Rc4 or Rc5 the answer ...b3 comes with gain of time, because your bishop on e3 is pinned along the 3rd row. Rooks belong behind passed pawns, your own and those of your opponent.",
-    "de": "Tb6! geht hinter den Bauern: Zieht er vorwärts, wird die Linie des Turms länger. Weiss steht weiterhin schlechter, aber der Bauer läuft nicht durch. Nach Tc4 oder Tc5 kommt ...b3 mit Zeitgewinn, weil dein Läufer e3 auf der dritten Reihe gefesselt ist. Türme gehören hinter Freibauern, hinter die eigenen und die gegnerischen."
+    "en": "Rb6! goes behind the pawn: when it moves forward, the rook's line gets longer. White is still worse, but the pawn does not run through. After Rc4 or Rc5 the answer ...b3 runs, supported by the bishop on g7, and b2 comes next. Rooks belong behind passed pawns, your own and those of your opponent.",
+    "de": "Tb6! geht hinter den Bauern: Zieht er vorwärts, wird die Linie des Turms länger. Weiss steht weiterhin schlechter, aber der Bauer läuft nicht durch. Nach Tc4 oder Tc5 läuft ...b3, vom Läufer g7 gestützt, und als Nächstes kommt b2. Türme gehören hinter Freibauern, hinter die eigenen und die gegnerischen."
    },
    "takeaway": {
     "en": "Rooks belong behind passed pawns.",
@@ -44128,8 +44130,8 @@
     "de": "Der König ging in die falsche Richtung"
    },
    "task": {
-    "en": "Black to move. White's king has just stepped to c3. Which pawn can it no longer catch?",
-    "de": "Schwarz am Zug. Der weisse König ist gerade nach c3 gegangen. Welchen Bauern kann er nicht mehr einholen?"
+    "en": "Black to move. White's king has just stepped to c3. Which pawn can it no longer stop?",
+    "de": "Schwarz am Zug. Der weisse König ist gerade nach c3 gegangen. Welchen Bauern kann er nicht mehr aufhalten?"
    },
    "questions": [
     {
@@ -44138,8 +44140,8 @@
       "de": "Zeichne das Quadrat des f-Bauern. Steht der weisse König darin?"
      },
      "a": {
-      "en": "Only just, and after the next step no longer.",
-      "de": "Nur knapp, und nach dem nächsten Schritt nicht mehr."
+      "en": "Yes, but Black's king guards the last squares.",
+      "de": "Ja, aber der schwarze König bewacht die letzten Felder."
      }
     },
     {
@@ -44185,8 +44187,8 @@
     ]
    },
    "explanation": {
-    "en": "...f3! and the pawn needs only two more moves, supported by the king on h3. White's d-pawn needs four. ...g4 wins too, but more slowly, and ...Kh2 even lets White promote in time. White's king should have gone towards the pawns with Ke2. If your king has to choose between attack and defence, count first.",
-    "de": "...f3! und der Bauer braucht nur noch zwei Züge, gestützt vom König h3. Der weisse d-Bauer braucht vier. ...g4 gewinnt auch, aber langsamer, und ...Kh2 lässt Weiss sogar rechtzeitig umwandeln. Der weisse König hätte mit Ke2 zu den Bauern gehen sollen. Muss dein König zwischen Angriff und Verteidigung wählen, zähle zuerst."
+    "en": "...f3! and the pawn needs only two more moves, supported by the king on h3. White's d-pawn needs four. ...g4 wins too, but more slowly, and ...Kh2 even lets White promote in time. White's king can still come near, for example Kd2 f2 Ke2, but then ...Kg2 pushes the pawn through. A runner with its king beside it cannot be stopped by the other king alone.",
+    "de": "...f3! und der Bauer braucht nur noch zwei Züge, gestützt vom König h3. Der weisse d-Bauer braucht vier. ...g4 gewinnt auch, aber langsamer, und ...Kh2 lässt Weiss sogar rechtzeitig umwandeln. Der weisse König kommt noch in die Nähe, zum Beispiel Kd2 f2 Ke2, aber dann bringt ...Kg2 den Bauern durch. Ein Freibauer mit seinem König daneben ist vom anderen König allein nicht aufzuhalten."
    },
    "takeaway": {
     "en": "Push the pawn that has the shortest way.",
@@ -44315,11 +44317,17 @@
    },
    "explanation": {
     "en": "Kg5! wins h5 and gives White a runner on the h-file. After ...a4 Kxh5 White is in time, and the rook goes behind the a-pawn with Ra8. Rb8+ first drives Black's king closer to its pawn and costs a move. When you are behind in material, create your own passed pawn: it turns defence into a race.",
-    "de": "Kg5! gewinnt h5 und gibt Weiss einen Läufer auf der h-Linie. Nach ...a4 Kxh5 kommt Weiss rechtzeitig, und der Turm geht mit Ta8 hinter den a-Bauern. Zuerst Tb8+ treibt den schwarzen König näher zu seinem Bauern und kostet einen Zug. Hast du weniger Material, schaff dir einen eigenen Freibauern: Er macht aus Verteidigung einen Wettlauf."
+    "de": "Kg5! gewinnt h5 und gibt Weiss einen Freibauern auf der h-Linie. Nach ...a4 Kxh5 kommt Weiss rechtzeitig, und der Turm geht mit Ta8 hinter den a-Bauern. Zuerst Tb8+ treibt den schwarzen König näher zu seinem Bauern und kostet einen Zug. Hast du weniger Material, schaff dir einen eigenen Freibauern: Er macht aus Verteidigung einen Wettlauf."
    },
    "takeaway": {
     "en": "Behind in material? Make your own runner.",
     "de": "Weniger Material? Schaff dir einen eigenen Freibauern."
+   },
+   "feedback": {
+    "f4f5": {
+     "en": "A pawn, but the wrong one: ...Rc4 attacks your last pawn, and the a-pawn runs.",
+     "de": "Ein Bauer, aber der falsche: ...Tc4 greift deinen letzten Bauern an, und der a-Bauer läuft."
+    }
    },
    "was": {
     "4": 4
@@ -44334,12 +44342,12 @@
    "skill": "endgame",
    "fen": "8/8/5k1p/5N2/5np1/8/2B2P2/5K2 w - - 0 44",
    "title": {
-    "en": "What did the pawn leave behind?",
-    "de": "Was hat der Bauer zurückgelassen?"
+    "en": "The forgotten neighbour",
+    "de": "Der vergessene Nachbar"
    },
    "task": {
-    "en": "White to move. Black's pawn has just gone from g5 to g4. Which pawn has lost its protection?",
-    "de": "Weiss am Zug. Der schwarze Bauer ist gerade von g5 nach g4 gegangen. Welcher Bauer hat seinen Schutz verloren?"
+    "en": "White to move. Black has just pushed a pawn from g5 to g4. Which black pawn has no protection?",
+    "de": "Weiss am Zug. Schwarz hat gerade einen Bauern von g5 nach g4 gezogen. Welcher schwarze Bauer hat keinen Schutz?"
    },
    "questions": [
     {
@@ -44366,8 +44374,8 @@
    "hints": [
     {
      "text": {
-      "en": "Look behind the pawn that moved.",
-      "de": "Schau hinter den Bauern, der gezogen hat."
+      "en": "Look at the pawn that stayed behind.",
+      "de": "Schau auf den Bauern, der zurückgeblieben ist."
      },
      "squares": [
       "h6",
@@ -44384,12 +44392,12 @@
     ]
    },
    "explanation": {
-    "en": "Nxh6! wins a pawn and attacks the next one. White keeps bishop and knight against a knight, and Black's last pawn becomes weak. Quiet moves like Be4 allow ...h5, and the pawns protect each other again. Every pawn move gives up squares and duties: look at what stood under its protection.",
-    "de": "Sxh6! gewinnt einen Bauern und greift gleich den nächsten an. Weiss behält Läufer und Springer gegen einen Springer, und der letzte schwarze Bauer wird schwach. Ruhige Züge wie Le4 erlauben ...h5, und die Bauern decken sich wieder. Jeder Bauernzug gibt Felder und Aufgaben auf: Schau, was unter seinem Schutz stand."
+    "en": "Nxh6! wins a pawn and attacks the next one. White keeps bishop and knight against a knight, and Black's last pawn becomes weak. Quiet moves like Be4 allow ...h5, and the pawns protect each other again. Black pushed the pawn and forgot what was weak already. After every move of your opponent look for unprotected pieces and pawns.",
+    "de": "Sxh6! gewinnt einen Bauern und greift gleich den nächsten an. Weiss behält Läufer und Springer gegen einen Springer, und der letzte schwarze Bauer wird schwach. Ruhige Züge wie Le4 erlauben ...h5, und die Bauern decken sich wieder. Schwarz ist mit dem Bauern vorgegangen und hat vergessen, was schon schwach war. Such nach jedem Zug des Gegners nach ungedeckten Figuren und Bauern."
    },
    "takeaway": {
-    "en": "After a pawn move look at what it no longer guards.",
-    "de": "Schau nach einem Bauernzug, was er nicht mehr bewacht."
+    "en": "After every move: what is unprotected?",
+    "de": "Nach jedem Zug: Was ist ungedeckt?"
    },
    "was": {
     "4": 4
@@ -44692,11 +44700,20 @@
      [
       "e5e6"
      ]
+    ],
+    "goodMoves": [
+     {
+      "move": "f3f4",
+      "text": {
+       "en": "It wins as well. But is there a pawn you can simply take?",
+       "de": "Das gewinnt auch. Aber gibt es einen Bauern, den du einfach schlagen kannst?"
+      }
+     }
     ]
    },
    "explanation": {
-    "en": "Kxe6! is safe, because the bishop on e3 controls c1. Now White has a passed e-pawn with the king beside it, and h6 ties Black's king down. f4 or Bg5 give Black time to bring the king back. Before you take in an endgame, check the opponent's passed pawn. If one piece can hold it from afar, your king is free.",
-    "de": "Kxe6! ist sicher, weil der Läufer e3 das Feld c1 kontrolliert. Jetzt hat Weiss einen freien e-Bauern mit dem König daneben, und h6 bindet den schwarzen König. f4 oder Lg5 geben Schwarz Zeit, den König zurückzubringen. Prüfe vor dem Schlagen im Endspiel den gegnerischen Freibauern. Hält ihn eine Figur aus der Ferne auf, ist dein König frei."
+    "en": "Kxe6! is safe, because the bishop on e3 controls c1. Now White has a passed e-pawn with the king beside it, and h6 ties Black's king down. f4 wins, too, because the e-pawn gets a helper. Bg5 is slower and lets Black's king come back. Before you take in an endgame, check the opponent's passed pawn. If one piece can hold it from afar, your king is free.",
+    "de": "Kxe6! ist sicher, weil der Läufer e3 das Feld c1 kontrolliert. Jetzt hat Weiss einen freien e-Bauern mit dem König daneben, und h6 bindet den schwarzen König. Auch f4 gewinnt, weil der e-Bauer einen Helfer bekommt. Lg5 ist langsamer und lässt den schwarzen König zurückkommen. Prüfe vor dem Schlagen im Endspiel den gegnerischen Freibauern. Hält ihn eine Figur aus der Ferne auf, ist dein König frei."
    },
    "takeaway": {
     "en": "A bishop stops a pawn from far away and frees your king.",
@@ -44880,6 +44897,13 @@
        "en": "It wins, too, but there is a direct way. What if you let Black promote?",
        "de": "Das gewinnt auch, aber es geht direkter. Was, wenn du Schwarz umwandeln lässt?"
       }
+     },
+     {
+      "move": "g2g3",
+      "text": {
+       "en": "It leads to the same race. Do you need the check first?",
+       "de": "Das führt zum gleichen Wettlauf. Brauchst du das Schach zuerst?"
+      }
      }
     ]
    },
@@ -45027,7 +45051,7 @@
     ]
    },
    "explanation": {
-    "en": "Kf3! protects g4, and after ...Rf1+ the king steps to e2 with gain of time against the rook. Then Rxf6+ wins. On f4 the king is checked back to g3 and h-file squares until g4 falls, and Kd5 leaves the pawns to Black's king. In rook endgames the best shelter from checks is often closer to the checking rook.",
+    "en": "Kf3! protects g4, and after ...Rf1+ the king steps to e2 with gain of time against the rook. Then Rxf6+ wins. On f4 the king is driven back to g3 by checks until g4 falls, and Kd5 leaves the pawns to Black's king. In rook endgames the best shelter from checks is often closer to the checking rook.",
     "de": "Kf3! deckt g4, und nach ...Tf1+ geht der König mit Tempo gegen den Turm nach e2. Dann gewinnt Txf6+. Auf f4 wird der König mit Schachs nach g3 und weiter getrieben, bis g4 fällt, und Kd5 überlässt die Bauern dem schwarzen König. Im Turmendspiel ist der beste Schutz vor Schachs oft näher beim schachgebenden Turm."
    },
    "takeaway": {
@@ -45061,7 +45085,7 @@
     "de": "Gratis, aber prüfe noch einmal"
    },
    "task": {
-    "en": "White to move. Black's rook has gone to f3, next to your bishop's diagonal. Can you take it, or does Black promote?",
+    "en": "White to move. Black's rook has gone to f3, onto your bishop's diagonal. Can you take it, or does Black promote?",
     "de": "Weiss am Zug. Der schwarze Turm ist nach f3 gegangen, auf die Diagonale deines Läufers. Kannst du ihn schlagen, oder wandelt Schwarz um?"
    },
    "questions": [
@@ -45491,8 +45515,8 @@
    "skill": "endgame",
    "fen": "2R5/8/R2p1kp1/7p/pb1rPK1P/5P2/8/8 b - - 6 64",
    "title": {
-    "en": "Save the pawn or give a check?",
-    "de": "Bauer retten oder Schach geben?"
+    "en": "One step or a check?",
+    "de": "Ein Schritt oder ein Schach?"
    },
    "task": {
     "en": "Black to move. White's rook on a6 attacks your passed pawn. ...Bd2+ is a check. What helps the pawn most?",
@@ -45511,12 +45535,12 @@
     },
     {
      "q": {
-      "en": "What happens after the check and Kg3?",
-      "de": "Was passiert nach dem Schach und Kg3?"
+      "en": "Who protects the a-pawn if the bishop leaves?",
+      "de": "Wer deckt den a-Bauern, wenn der Läufer weggeht?"
      },
      "a": {
-      "en": "The pawn on a4 is alone.",
-      "de": "Der Bauer a4 ist allein."
+      "en": "Only the rook on d4, along the 4th row. It is tied down then.",
+      "de": "Nur der Turm d4, entlang der vierten Reihe. Er ist dann gebunden."
      }
     }
    ],
@@ -45546,8 +45570,8 @@
      {
       "move": "b4d2",
       "text": {
-       "en": "A check, but then nobody protects the a-pawn. Which move saves it?",
-       "de": "Ein Schach, aber dann deckt niemand den a-Bauern. Welcher Zug rettet ihn?"
+       "en": "Playable, but the pawn stays where it is, and your rook must guard it. Which move brings it forward?",
+       "de": "Spielbar, aber der Bauer bleibt stehen, und dein Turm muss ihn bewachen. Welcher Zug bringt ihn voran?"
       }
      }
     ],
@@ -45560,8 +45584,8 @@
       {
        "id": "a",
        "label": {
-        "en": "On a3 the bishop protects the pawn.",
-        "de": "Auf a3 deckt der Läufer den Bauern."
+        "en": "The pawn gains a step, and the bishop protects it, so the rook is free.",
+        "de": "Der Bauer gewinnt einen Schritt, und der Läufer deckt ihn, also ist der Turm frei."
        },
        "ok": true
       },
@@ -45573,8 +45597,8 @@
        },
        "ok": false,
        "why": {
-        "en": "No: it loses the pawn.",
-        "de": "Nein: Es verliert den Bauern."
+        "en": "No: it only gains nothing.",
+        "de": "Nein: Es bringt nur nichts ein."
        }
       },
       {
@@ -45585,16 +45609,16 @@
        },
        "ok": false,
        "why": {
-        "en": "No: it runs to safety.",
-        "de": "Nein: Er läuft in Sicherheit."
+        "en": "No: it runs towards promotion.",
+        "de": "Nein: Er läuft Richtung Umwandlung."
        }
       }
      ]
     }
    },
    "explanation": {
-    "en": "...a3! moves the pawn to a protected square and one step closer to promotion. After ...Bd2+ Kg3 the bishop no longer helps, and Rxa4 comes. A check feels strong because the opponent must answer, but the answer often improves the king. Ask what is left when the check is over.",
-    "de": "...a3! zieht den Bauern auf ein gedecktes Feld und einen Schritt näher zur Umwandlung. Nach ...Ld2+ Kg3 hilft der Läufer nicht mehr, und Txa4 kommt. Ein Schach fühlt sich stark an, weil der Gegner antworten muss, aber die Antwort verbessert oft seinen König. Frag, was bleibt, wenn das Schach vorbei ist."
+    "en": "...a3! brings the pawn one step closer to promotion, and the bishop protects it there. So the rook on d4 is free. After ...Bd2+ Kg3 the pawn still stands on a4, and the rook has to guard it. That is playable, but nothing has moved forward. A check feels strong because the opponent must answer, but the answer often improves the king. Ask what is left when the check is over.",
+    "de": "...a3! bringt den Bauern einen Schritt näher zur Umwandlung, und der Läufer deckt ihn dort. So ist der Turm d4 frei. Nach ...Ld2+ Kg3 steht der Bauer immer noch auf a4, und der Turm muss ihn bewachen. Das ist spielbar, aber nichts ist vorangekommen. Ein Schach fühlt sich stark an, weil der Gegner antworten muss, aber die Antwort verbessert oft seinen König. Frag, was bleibt, wenn das Schach vorbei ist."
    },
    "takeaway": {
     "en": "What is left after the check?",
@@ -45926,12 +45950,12 @@
     },
     {
      "q": {
-      "en": "What happens to your bishop if you take the rook first?",
-      "de": "Was passiert mit deinem Läufer, wenn du zuerst den Turm nimmst?"
+      "en": "What does Black's knight do if you take the rook first?",
+      "de": "Was macht der schwarze Springer, wenn du zuerst den Turm nimmst?"
      },
      "a": {
-      "en": "The knight gets away.",
-      "de": "Der Springer kommt davon."
+      "en": "Its king comes to protect it.",
+      "de": "Sein König kommt und deckt ihn."
      }
     }
    ],
@@ -45959,7 +45983,7 @@
     ]
    },
    "explanation": {
-    "en": "Bxf5+! comes with check, and Black must move the king. Then dxc4 takes the rook, too, and White is a piece up. After dxc4 at once ...Ke6 protects the knight, and only one piece is won for one: the ending is hard to win. When two captures are possible, begin with the one that gives your opponent no choice.",
+    "en": "Bxf5+! comes with check, and Black must move the king. Then dxc4 takes the rook, too, and White is a piece up. After dxc4 at once ...Ke6 protects the knight, and the ending is hard to win. When two captures are possible, begin with the one that gives your opponent no choice.",
     "de": "Lxf5+! kommt mit Schach, und Schwarz muss den König ziehen. Danach nimmt dxc4 auch den Turm, und Weiss hat eine Figur mehr. Nach sofortigem dxc4 deckt ...Ke6 den Springer, und das Endspiel ist kaum noch zu gewinnen. Sind zwei Schlagzüge möglich, beginne mit dem, der dem Gegner keine Wahl lässt."
    },
    "takeaway": {
@@ -46035,6 +46059,29 @@
      [
       "g6c6"
      ]
+    ],
+    "goodMoves": [
+     {
+      "move": "g1f2",
+      "text": {
+       "en": "Strong, too: the queen gets active. Can a rook hit Black's queen at once?",
+       "de": "Auch stark: Die Dame wird aktiv. Kann ein Turm die schwarze Dame sofort angreifen?"
+      }
+     },
+     {
+      "move": "g1h2",
+      "text": {
+       "en": "Strong, too: the queen gets active. Can a rook hit Black's queen at once?",
+       "de": "Auch stark: Die Dame wird aktiv. Kann ein Turm die schwarze Dame sofort angreifen?"
+      }
+     },
+     {
+      "move": "d5f7",
+      "text": {
+       "en": "It wins a piece and is good. But the bishop on d5 has an even stronger job.",
+       "de": "Das gewinnt eine Figur und ist gut. Aber der Läufer d5 hat eine noch stärkere Aufgabe."
+      }
+     }
     ]
    },
    "explanation": {
@@ -74357,8 +74404,8 @@
       "de": "Auf welche Felder darf der weisse König und deckt trotzdem e4?"
      },
      "a": {
-      "en": "None: Black's king covers them, or they are too far away.",
-      "de": "Auf keines: Der schwarze König deckt sie, oder sie sind zu weit weg."
+      "en": "None: Black's king and pawn cover them, or they are too far away.",
+      "de": "Auf keines: König und Bauer von Schwarz decken sie, oder sie sind zu weit weg."
      }
     },
     {
@@ -74760,8 +74807,8 @@
       "de": "Wie viele Züge braucht dein König nach a7?"
      },
      "a": {
-      "en": "Five, also with a detour over the 5th row.",
-      "de": "Fünf, auch mit einem Umweg über die fünfte Reihe."
+      "en": "Four, also with a detour over the 5th row.",
+      "de": "Vier, auch mit einem Umweg über die fünfte Reihe."
      }
     },
     {
@@ -75055,8 +75102,8 @@
     "de": "Welcher König ist frei?"
    },
    "task": {
-    "en": "White to move. The pawns are equal in number. White's d-pawn is protected by its neighbour. What does that change?",
-    "de": "Weiss am Zug. Die Zahl der Bauern ist gleich. Der weisse d-Bauer ist von seinem Nachbarn gedeckt. Was ändert das?"
+    "en": "White to move. White's passed pawn on d5 is protected by its neighbour. What does that change for the two kings?",
+    "de": "Weiss am Zug. Der weisse Freibauer d5 ist von seinem Nachbarn gedeckt. Was ändert das für die beiden Könige?"
    },
    "questions": [
     {
@@ -75146,51 +75193,50 @@
    "activity": "assessment"
   },
   {
-   "id": "e5-pawn-candidate",
+   "id": "e5-pawn-split",
    "track": "endgames",
    "topic": "pawn-endings",
    "level": 2,
-   "fen": "6k1/1p3ppp/p7/8/8/8/PPP2PPP/6K1 w - - 0 1",
+   "fen": "8/8/P1kP4/8/8/8/8/7K b - - 0 1",
    "title": {
-    "en": "Which pawn goes first?",
-    "de": "Welcher Bauer geht zuerst?"
+    "en": "Two against one king",
+    "de": "Zwei gegen einen König"
    },
    "task": {
-    "en": "White to move. You have three pawns against two on the queenside. Which pawn should lead when you make a passed pawn?",
-    "de": "Weiss am Zug. Du hast am Damenflügel drei Bauern gegen zwei. Welcher Bauer soll vorangehen, wenn du einen Freibauern bildest?"
+    "en": "Black to move. White's king is far away, and Black's king stands between two passed pawns. Can it stop them?",
+    "de": "Schwarz am Zug. Der weisse König ist weit weg, und der schwarze König steht zwischen zwei Freibauern. Kann er sie aufhalten?"
    },
    "questions": [
     {
      "q": {
-      "en": "Which of your pawns has no black pawn on its file?",
-      "de": "Welcher deiner Bauern hat keinen schwarzen Bauern auf seiner Linie?"
+      "en": "How many moves does the a-pawn need after ...Kxd6?",
+      "de": "Wie viele Züge braucht der a-Bauer nach ...Kxd6?"
      },
      "a": {
-      "en": "The one on c2.",
-      "de": "Der auf c2."
+      "en": "Two: a7 and a8.",
+      "de": "Zwei: a7 und a8."
      }
     },
     {
      "q": {
-      "en": "What should the other two do?",
-      "de": "Was sollen die anderen beiden tun?"
+      "en": "Does the king on d6 reach b7 in time?",
+      "de": "Erreicht der König von d6 aus rechtzeitig b7?"
      },
      "a": {
-      "en": "Support it.",
-      "de": "Ihn stützen."
+      "en": "No.",
+      "de": "Nein."
      }
     }
    ],
    "hints": [
     {
      "text": {
-      "en": "Look down each file.",
-      "de": "Schau jede Linie hinunter."
+      "en": "Play both captures to the end in your head.",
+      "de": "Spiel beide Schlagzüge im Kopf zu Ende."
      },
      "squares": [
       "a6",
-      "b7",
-      "c2"
+      "d6"
      ]
     }
    ],
@@ -75198,53 +75244,53 @@
     "type": "choice",
     "options": [
      {
-      "id": "a",
+      "id": "both",
       "label": {
-       "en": "The a-pawn, because it is on the edge",
-       "de": "Der a-Bauer, weil er am Rand steht"
+       "en": "Yes: it takes one pawn and then catches the other",
+       "de": "Ja: Er schlägt einen Bauern und holt dann den anderen ein"
       },
       "ok": false,
       "why": {
-       "en": "It would soon be blocked by the pawn on a6.",
-       "de": "Er würde bald vom Bauern a6 blockiert."
+       "en": "Count: after the capture the other pawn needs only two moves.",
+       "de": "Zähle: Nach dem Schlagen braucht der andere Bauer nur zwei Züge."
       }
      },
      {
-      "id": "b",
+      "id": "no",
       "label": {
-       "en": "The b-pawn, because it is in the middle of the three",
-       "de": "Der b-Bauer, weil er in der Mitte der drei steht"
-      },
-      "ok": false,
-      "why": {
-       "en": "Then one black pawn can hold back two of yours: after b4 and ...b5 a4 and c4 get harder.",
-       "de": "Dann hält ein schwarzer Bauer zwei von dir auf: Nach b4 und ...b5 werden a4 und c4 schwieriger."
-      }
-     },
-     {
-      "id": "c",
-      "label": {
-       "en": "The c-pawn, because no black pawn stands in front of it",
-       "de": "Der c-Bauer, weil kein schwarzer Bauer vor ihm steht"
+       "en": "No: whichever pawn it takes, the other one runs",
+       "de": "Nein: Welchen Bauern er auch schlägt, der andere läuft"
       },
       "ok": true,
       "why": {
-       "en": "Right: it is the candidate.",
-       "de": "Richtig: Er ist der Kandidat."
+       "en": "Right: they protect each other without touching.",
+       "de": "Richtig: Sie schützen sich, ohne sich zu berühren."
+      }
+     },
+     {
+      "id": "wait",
+      "label": {
+       "en": "Yes, if it does not take and waits between them",
+       "de": "Ja, wenn er nicht schlägt und dazwischen wartet"
+      },
+      "ok": false,
+      "why": {
+       "en": "Black must move. After ...Kb6 d7 or ...Kd7 a7 a pawn goes through.",
+       "de": "Schwarz muss ziehen. Nach ...Kb6 d7 oder ...Kd7 a7 kommt ein Bauer durch."
       }
      }
     ]
    },
    "explanation": {
-    "en": "The c-pawn has no opponent on its file: it is the candidate and goes first. The a- and b-pawns follow and support it, for example c4, b4 and c5. If the wrong pawn goes first, one black pawn can stop two white ones, and the majority is worth nothing. An old rule says: the pawn without an opponent leads.",
-    "de": "Der c-Bauer hat keinen Gegenspieler auf seiner Linie: Er ist der Kandidat und geht zuerst. a- und b-Bauer folgen und stützen ihn, zum Beispiel c4, b4 und c5. Geht der falsche Bauer zuerst, kann ein schwarzer Bauer zwei weisse aufhalten, und die Mehrheit ist nichts wert. Eine alte Regel sagt: Der Bauer ohne Gegenspieler geht voran."
+    "en": "...Kxd6 a7 lets the a-pawn promote, and if the king goes to the a-pawn with ...Kb6, d7 follows. Two passed pawns on the 6th row with two files between them beat a lone king without any help. With only one file between them the king would still be in time: it takes one pawn and catches the other. So count the steps that remain, and bring your own king only when the pawns need it.",
+    "de": "Nach ...Kxd6 a7 wandelt der a-Bauer um, und geht der König mit ...Kb6 zum a-Bauern, folgt d7. Zwei Freibauern auf der sechsten Reihe mit zwei Linien dazwischen schlagen einen einzelnen König ohne jede Hilfe. Mit nur einer Linie dazwischen käme der König noch rechtzeitig: Er schlägt einen Bauern und holt den anderen ein. Zähle also die Schritte, die noch fehlen, und hol deinen eigenen König nur, wenn die Bauern ihn brauchen."
    },
    "takeaway": {
-    "en": "The pawn without an opponent goes first.",
-    "de": "Der Bauer ohne Gegenspieler geht zuerst."
+    "en": "6th row, two files between them: the pawns beat a lone king.",
+    "de": "Sechste Reihe, zwei Linien dazwischen: Die Bauern schlagen den König allein."
    },
    "since": 5,
-   "activity": "plan"
+   "activity": "assessment"
   },
   {
    "id": "e5-pawn-long-diagonal",
@@ -75316,8 +75362,8 @@
     }
    ],
    "explanation": {
-    "en": "After a6 h3 a7 h2 a8=Q Black is only one step from promotion, but the new queen on a8 controls h1 along the long diagonal. Black's pawn cannot get through. If the kings lose even one move first, the race is lost. When both sides promote almost together, look which square the first queen controls.",
-    "de": "Nach a6 h3 a7 h2 a8=D ist Schwarz nur einen Schritt vor der Umwandlung, aber die neue Dame auf a8 kontrolliert über die lange Diagonale h1. Der schwarze Bauer kommt nicht durch. Verliert dein König vorher auch nur einen Zug, ist der Wettlauf verloren. Wandeln beide fast gleichzeitig um, schau, welches Feld die erste Dame kontrolliert."
+    "en": "After a6 h3 a7 h2 a8=Q Black is only one step from promotion, but the new queen on a8 controls h1 along the long diagonal. Black's pawn cannot get through. If your king makes even one move first, the race is lost. When both sides promote almost together, look which square the first queen controls.",
+    "de": "Nach a6 h3 a7 h2 a8=D ist Schwarz nur einen Schritt vor der Umwandlung, aber die neue Dame auf a8 kontrolliert über die lange Diagonale h1. Der schwarze Bauer kommt nicht durch. Macht dein König vorher auch nur einen Zug, ist der Wettlauf verloren. Wandeln beide fast gleichzeitig um, schau, welches Feld die erste Dame kontrolliert."
    },
    "takeaway": {
     "en": "In a race look at what the first queen controls.",
@@ -75521,8 +75567,8 @@
       "de": "Welche Bauern können noch ziehen?"
      },
      "a": {
-      "en": "Only yours on g2.",
-      "de": "Nur deiner auf g2."
+      "en": "Yours on g2, and Black's on g6, but ...g5 loses a pawn.",
+      "de": "Deiner auf g2 und der schwarze auf g6, aber ...g5 verliert einen Bauern."
      }
     },
     {
@@ -75593,8 +75639,8 @@
     ]
    },
    "explanation": {
-    "en": "After g3 every black move loses something: ...Ke6 Kc4 opens the way to d5, and ...Kc6 Kc4 does the same. All pawns are blocked, only g3 was left as a free move. That is why such spare moves are kept for the right moment. Before you play the last pawn move in a blocked position, check who will be in zugzwang.",
-    "de": "Nach g3 verliert jeder schwarze Zug etwas: ...Ke6 Kc4 öffnet den Weg nach d5, und ...Kc6 Kc4 ebenso. Alle Bauern sind blockiert, nur g3 war als freier Zug übrig. Darum hebt man solche Reservezüge für den richtigen Moment auf. Prüfe vor dem letzten Bauernzug in einer blockierten Stellung, wer in Zugzwang kommt."
+    "en": "After g3 every black move loses something: ...Ke6 Kc4 lets White's king forward, ...Kc6 Kc4 does the same, and ...g5 fxg5 gives up a pawn. White had one harmless waiting move left, Black has none. That is why such spare moves are kept for the right moment. Before you play the last pawn move in a blocked position, check who will be in zugzwang.",
+    "de": "Nach g3 verliert jeder schwarze Zug etwas: ...Ke6 Kc4 lässt den weissen König vor, ...Kc6 Kc4 ebenso, und ...g5 fxg5 kostet einen Bauern. Weiss hatte noch einen harmlosen Wartezug übrig, Schwarz hat keinen. Darum hebt man solche Reservezüge für den richtigen Moment auf. Prüfe vor dem letzten Bauernzug in einer blockierten Stellung, wer in Zugzwang kommt."
    },
    "takeaway": {
     "en": "Save a spare pawn move for the zugzwang.",
@@ -75706,8 +75752,8 @@
       "de": "Welche Felder erreicht der König h7 jetzt?"
      },
      "a": {
-      "en": "h6, h8 and g8 are not all covered yet.",
-      "de": "h6, h8 und g8 sind noch nicht alle gedeckt."
+      "en": "h6 and h8. The pawn covers g8, your king g7.",
+      "de": "h6 und h8. Der Bauer deckt g8, dein König g7."
      }
     },
     {
@@ -75863,8 +75909,8 @@
     "de": "Bewachen oder Gegenangriff?"
    },
    "task": {
-    "en": "Black to move. White's rook attacks a5. You can guard the pawn or let it go. Which plan is better?",
-    "de": "Schwarz am Zug. Der weisse Turm greift a5 an. Du kannst den Bauern bewachen oder hergeben. Welcher Plan ist besser?"
+    "en": "Black to move. White's rook attacks a5. You can guard the pawn or let it go. Which plan is easier to play?",
+    "de": "Schwarz am Zug. Der weisse Turm greift a5 an. Du kannst den Bauern bewachen oder hergeben. Welcher Plan ist leichter zu spielen?"
    },
    "questions": [
     {
@@ -75943,8 +75989,8 @@
     ]
    },
    "explanation": {
-    "en": "After ...Re2+ and ...Ra2 Black's rook stands behind the a-pawn and White's king has no peace. White is a pawn up, but cannot make progress easily. A rook on a6 would hold the pawn, but it would be a prisoner. In rook endgames activity is often worth a pawn, on both sides of the board.",
-    "de": "Nach ...Te2+ und ...Ta2 steht der schwarze Turm hinter dem a-Bauern, und der weisse König hat keine Ruhe. Weiss hat einen Mehrbauern, kommt aber nicht leicht voran. Ein Turm auf a6 würde den Bauern halten, aber er wäre ein Gefangener. Im Turmendspiel ist Aktivität oft einen Bauern wert, für beide Seiten."
+    "en": "After ...Re2+ and ...Ra2 Black's rook stands behind the a-pawn and White's king has no peace. White is a pawn up, but cannot make progress easily. A rook on a6 holds the pawn for now, but it is a prisoner there. In rook endgames activity is often worth a pawn, for both sides.",
+    "de": "Nach ...Te2+ und ...Ta2 steht der schwarze Turm hinter dem a-Bauern, und der weisse König hat keine Ruhe. Weiss hat einen Mehrbauern, kommt aber nicht leicht voran. Ein Turm auf a6 hält den Bauern vorerst, ist dort aber ein Gefangener. Im Turmendspiel ist Aktivität oft einen Bauern wert, für beide Seiten."
    },
    "takeaway": {
     "en": "An active rook is worth a pawn.",
@@ -76293,8 +76339,8 @@
      {
       "id": "kf8",
       "label": {
-       "en": "Kf8, to the short side",
-       "de": "Kf8, auf die kurze Seite"
+       "en": "...Kf8, to the short side",
+       "de": "...Kf8, auf die kurze Seite"
       },
       "ok": true,
       "why": {
@@ -76306,8 +76352,8 @@
      {
       "id": "kd8",
       "label": {
-       "en": "Kd8, to the long side",
-       "de": "Kd8, auf die lange Seite"
+       "en": "...Kd8, to the long side",
+       "de": "...Kd8, auf die lange Seite"
       },
       "ok": false,
       "why": {
@@ -76319,8 +76365,8 @@
      {
       "id": "re1",
       "label": {
-       "en": "Re1, attacking the pawn from behind",
-       "de": "Te1, den Bauern von hinten angreifen"
+       "en": "...Re1, attacking the pawn from behind",
+       "de": "...Te1, den Bauern von hinten angreifen"
       },
       "ok": false,
       "why": {
@@ -76413,8 +76459,8 @@
       },
       "ok": false,
       "why": {
-       "en": "Your rook is the good one here, and Black's rook is bad. Keep it that way.",
-       "de": "Dein Turm ist hier der gute und der schwarze der schlechte. Lass es dabei."
+       "en": "To offer it, your rook must leave the a-file, and then ...Rxa6 takes the pawn.",
+       "de": "Dafür muss dein Turm die a-Linie verlassen, und dann schlägt ...Txa6 den Bauern."
       }
      },
      {
@@ -76537,7 +76583,7 @@
     ]
    },
    "explanation": {
-    "en": "From f6 the rook attacks a6 and ties White's rook to a8. When White's king comes to b5 to protect the pawn, checks from the side begin: ...Rf5+, and it finds no shelter. If White plays a7, the rook goes behind the pawn to the a-file. Black's king waits on g7 and h7, out of reach of Rg8+ tricks. This set-up is called the Vancura defence.",
+    "en": "From f6 the rook attacks a6 and ties White's rook to a8. When White's king comes to b5 to protect the pawn, checks from the side begin: ...Rf5+, and it finds no shelter. If White plays a7, the rook goes behind the pawn to the a-file. Black's king waits on g7 and h7. This set-up is called the Vancura defence.",
     "de": "Von f6 greift der Turm a6 an und bindet den weissen Turm an a8. Kommt der weisse König nach b5, um den Bauern zu decken, beginnen die Schachs von der Seite: ...Tf5+, und er findet keinen Schutz. Spielt Weiss a7, geht der Turm auf die a-Linie hinter den Bauern. Der schwarze König wartet auf g7 und h7. Dieser Aufbau heisst Vancura-Verteidigung."
    },
    "takeaway": {
@@ -77228,8 +77274,8 @@
       },
       "ok": true,
       "why": {
-       "en": "Good: a possible check on e1 only sends the king to g2.",
-       "de": "Gut: Ein mögliches Schach auf e1 schickt den König nur nach g2."
+       "en": "Good: your queen guards e1, so no check comes there.",
+       "de": "Gut: Deine Dame bewacht e1, dort kommt also kein Schach."
       },
       "move": "g2g1"
      }
@@ -77585,7 +77631,7 @@
    "hints": [
     {
      "text": {
-      "en": "Do not protect the pawn in front of it.",
+      "en": "Do not stay with the pawn just to hold it.",
       "de": "Bleib nicht beim Bauern stehen, um ihn zu halten."
      },
      "squares": [
@@ -77842,8 +77888,8 @@
     "de": "Im Rückstand, aber nicht verloren"
    },
    "task": {
-    "en": "White to move. Black has a queen, a rook and more pawns. How do you save the game? (2 moves)",
-    "de": "Weiss am Zug. Schwarz hat Dame, Turm und mehr Bauern. Wie rettest du die Partie? (2 Züge)"
+    "en": "White to move. Black has an extra rook. How do you save the game? (2 moves)",
+    "de": "Weiss am Zug. Schwarz hat einen Turm mehr. Wie rettest du die Partie? (2 Züge)"
    },
    "questions": [
     {
@@ -78020,8 +78066,8 @@
     },
     {
      "q": {
-      "en": "Which check forces Black's queen to come between?",
-      "de": "Welches Schach zwingt die schwarze Dame dazwischen?"
+      "en": "Which check also guards f2?",
+      "de": "Welches Schach deckt gleichzeitig f2?"
      },
      "a": {
       "en": "One on the long diagonal.",
@@ -78060,8 +78106,8 @@
      {
       "id": "qd4",
       "label": {
-       "en": "Qd4+: force the queens off first",
-       "de": "Dd4+: zuerst den Damentausch erzwingen"
+       "en": "Qd4+: check first, and guard f2",
+       "de": "Dd4+: zuerst Schach geben und f2 decken"
       },
       "ok": true,
       "why": {
@@ -78086,8 +78132,8 @@
     ]
    },
    "explanation": {
-    "en": "Qd4+! takes the checks away before the pawn moves. After ...Qf6 White trades queens and promotes. b8=Q? allows ...Qxf2+ Kh1 Qf1+ Kh2 Qf2+ with perpetual check, although White has two queens. In queen endgames the opponent's last weapon is the perpetual check. Take it away first.",
-    "de": "Dd4+! nimmt die Schachs weg, bevor der Bauer zieht. Nach ...Df6 tauscht Weiss die Damen und wandelt um. b8=D? erlaubt ...Dxf2+ Kh1 Df1+ Kh2 Df2+ mit Dauerschach, obwohl Weiss zwei Damen hat. Die letzte Waffe des Gegners im Damenendspiel ist das Dauerschach. Nimm sie ihm zuerst weg."
+    "en": "Qd4+! takes the checks away before the pawn moves. From d4 the queen also guards f2. After ...Qf6 White trades queens and promotes, after a king move b8=Q follows at once. b8=Q? allows ...Qxf2+ Kh1 Qf1+ Kh2 Qf2+ with perpetual check, although White has two queens. In queen endgames the opponent's last weapon is the perpetual check. Take it away first.",
+    "de": "Dd4+! nimmt die Schachs weg, bevor der Bauer zieht. Von d4 deckt die Dame auch f2. Nach ...Df6 tauscht Weiss die Damen und wandelt um, nach einem Königszug folgt sofort b8=D. b8=D? erlaubt ...Dxf2+ Kh1 Df1+ Kh2 Df2+ mit Dauerschach, obwohl Weiss zwei Damen hat. Die letzte Waffe des Gegners im Damenendspiel ist das Dauerschach. Nimm sie ihm zuerst weg."
    },
    "takeaway": {
     "en": "Before you promote, stop the perpetual check.",
