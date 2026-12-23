@@ -24,11 +24,12 @@
           <ol class="scr-progress" aria-label="Registration steps">
             <li class="scr-progress__step is-current" data-scr-progress="1" aria-current="step">
               <span class="scr-progress__dot" aria-hidden="true"><span class="scr-progress__n">1</span><svg class="scr-progress__ok" viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span class="scr-progress__text"><span class="scr-progress__kicker">Step 1</span><span class="scr-progress__label">Your details</span></span>
+              <span class="scr-progress__label">Your details</span>
             </li>
+            <li class="scr-progress__line" aria-hidden="true"></li>
             <li class="scr-progress__step" data-scr-progress="2">
               <span class="scr-progress__dot" aria-hidden="true"><span class="scr-progress__n">2</span></span>
-              <span class="scr-progress__text"><span class="scr-progress__kicker">Step 2</span><span class="scr-progress__label">Course details &amp; booking</span></span>
+              <span class="scr-progress__label">Course details &amp; booking</span>
             </li>
           </ol>
 
@@ -96,7 +97,7 @@
               <h2 class="scr-course__school" data-scr-course-school></h2>
               <details class="scr-cal" open>
                 <summary>Course info</summary>
-                <ul class="scr-facts" data-scr-facts></ul>
+                <p class="scr-info" data-scr-facts></p>
                 <p class="scr-dates__title">Lesson dates</p>
                 <ul class="scr-dates__list" data-scr-dates></ul>
               </details>
@@ -222,7 +223,7 @@
           <span data-msg="plan">Please choose a booking.</span>
           <span data-msg="terms">Please accept the course conditions and the Privacy Policy to register.</span>
           <span data-msg="timeRange">{from}–{to}</span>
-          <span data-msg="dateRange">{from} to {to}</span>
+          <span data-msg="dateRange">from {from} to {to}</span>
           <span data-msg="factLanguage">Taught in English</span>
           <span data-msg="factLevel">For beginners and advanced players</span>
           <span data-msg="stepDone">completed</span>
