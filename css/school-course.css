@@ -127,46 +127,32 @@
 .scr-more__text { margin: 0; color: var(--muted); }
 .scr-more__text a { overflow-wrap: anywhere; }
 
-/* Progress bar: Step 1 Your details · Step 2 Course details & booking */
-.scr-progress {
-  list-style: none; margin: 0 0 .2rem; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem;
-  counter-reset: none;
-}
-.scr-progress__step {
-  position: relative; display: flex; align-items: center; gap: .65rem; min-width: 0;
-  padding: .7rem .9rem; border-radius: 14px; border: 1px solid rgba(57, 73, 171, .14);
-  background: rgba(255, 255, 255, .6); color: var(--muted);
-}
+/* Progress bar: (1) Your details ——— (2) Course details & booking */
+.scr-progress { list-style: none; margin: 0 0 .2rem; padding: 0 0 1.1rem; display: flex; align-items: center; gap: .75rem; border-bottom: 1px solid rgba(57, 73, 171, .12); }
+.scr-progress__step { display: flex; align-items: center; gap: .6rem; min-width: 0; color: var(--muted); }
 .scr-progress__dot {
-  display: inline-grid; place-items: center; flex: none; width: 1.85rem; height: 1.85rem; border-radius: 50%;
-  border: 2px solid rgba(57, 73, 171, .3); color: #3949AB; font-size: .9rem; font-weight: 700; background: #fff;
+  display: inline-grid; place-items: center; flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+  border: 2px solid rgba(57, 73, 171, .3); background: #fff; color: #3949AB; font-size: .95rem; font-weight: 700;
 }
 .scr-progress__ok { display: none; }
-.scr-progress__text { display: grid; min-width: 0; line-height: 1.25; }
-.scr-progress__kicker { font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-.scr-progress__label { font-size: .95rem; font-weight: 600; overflow-wrap: anywhere; }
-.scr-progress__step.is-current { background: #EAF3FF; border-color: rgba(0, 112, 180, .35); color: var(--ink, #1B2340); }
-.scr-progress__step.is-current .scr-progress__dot { background: var(--g-blue, #2541C4); border-color: var(--g-blue, #2541C4); color: #fff; }
-.scr-progress__step.is-current .scr-progress__kicker { color: #0070B4; }
-.scr-progress__step.is-done { color: var(--ink, #1B2340); }
-.scr-progress__step.is-done .scr-progress__dot { background: #E3F4EA; border-color: #2E8B57; color: #2E8B57; }
+.scr-progress__label { font-size: 1rem; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+.scr-progress__line { flex: 0 1 4.5rem; min-width: 1.2rem; height: 3px; border-radius: 2px; background: rgba(57, 73, 171, .2); }
+.scr-progress__step.is-current, .scr-progress__step.is-done { color: var(--ink, #1B2340); }
+.scr-progress__step.is-current .scr-progress__dot,
+.scr-progress__step.is-done .scr-progress__dot { background: #2F6BB0; border-color: #2F6BB0; color: #fff; }
 .scr-progress__step.is-done .scr-progress__n { display: none; }
 .scr-progress__step.is-done .scr-progress__ok { display: block; }
+.scr-progress__step.is-done + .scr-progress__line { background: #2F6BB0; }
 .scr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 479px) {
-  .scr-progress { gap: .4rem; }
-  .scr-progress__step { padding: .55rem .6rem; gap: .45rem; }
-  .scr-progress__dot { width: 1.6rem; height: 1.6rem; font-size: .8rem; }
+  .scr-progress { gap: .45rem; }
+  .scr-progress__step { gap: .4rem; }
+  .scr-progress__dot { width: 1.8rem; height: 1.8rem; font-size: .85rem; }
   .scr-progress__label { font-size: .85rem; }
-  .scr-progress__kicker { font-size: .7rem; }
+  .scr-progress__line { flex-basis: 1.5rem; }
 }
 
 /* Step 1: next button and what comes after it */
 .scr-next { display: grid; gap: .55rem; justify-items: start; }
 .scr-next__hint { margin: 0; color: var(--muted); font-size: var(--fs-small, .9rem); max-width: 38rem; }
 @media (max-width: 479px) { .scr-next { justify-items: stretch; } }
-
-/* Course info: one fact per line with a small icon */
-.scr-facts { list-style: none; margin: .7rem 0 0; padding: 0; display: grid; gap: .5rem; }
-.scr-facts__item { display: flex; gap: .6rem; align-items: flex-start; line-height: 1.45; }
-.scr-facts__icon { flex: none; margin-top: .05rem; color: #0070B4; }
