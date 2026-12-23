@@ -1558,3 +1558,28 @@ html[data-pz-theme="dark"] .pzx .qb__sq--dark .qb__coord { color: #FFFFFF; }
   /* room for the bar under the last content of the page */
   body:has(.pzx[data-view="path"] .pzl:not(.is-running)) { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* ======================= Learning Path: tools right under the board (23.12) ======================= */
+/* start again · Explore position · replay · Report a problem (right). Under the card stay only help and Finish. */
+.pz--path .pz-under { gap: .4rem; margin-top: .45rem; }
+.pz--path .pz-under > .pz-tools { flex: 0 1 auto; flex-wrap: nowrap; width: auto; max-width: none; min-width: 0; margin: 0; gap: .4rem; order: 0; }
+.pz--path .pz-under > .pz-boardbar { flex: 0 0 auto; margin: 0; }
+.pz--path .pz-under > .pz-boardbar:empty { display: none; }
+.pz.pz--path .pz-tools .btn { min-height: 40px; }
+.pz.pz--path .pz-tools .pz-act--icon { width: 40px; min-width: 40px; padding: 0; }
+.pz.pz--path .pz-tools .btn:not(.pz-act--icon) { font-size: .88rem; padding-inline: .9rem; }
+/* the label of Report a problem shows when it fits on the row; otherwise only the flag */
+.pz--path .pz-reportslot { flex: 1 1 28px; min-width: 28px; display: flex; justify-content: flex-end; }
+.pz--path .pz-reportslot .pz-reportlink { flex-wrap: wrap; justify-content: flex-end; align-content: flex-start; height: 40px; max-width: 100%; padding: 0 .1rem; column-gap: .35rem; row-gap: 0; line-height: 40px; overflow: hidden; }
+.pz--path .pz-reportslot .pz-reportlink svg { width: 17px; height: 40px; }
+.pz--path .pz-reportslot .pz-reportlink span { white-space: nowrap; }
+.pz--path .pz-reportrow { margin: .5rem 0 0; max-width: none; }
+.pz--path .pz-actrow:not(:has(.btn)) { display: none; }
+@media (max-width: 719px) {
+  .pz--path .pz-under { gap: .1rem; margin-top: .2rem; }
+  .pz--path .pz-under > .pz-tools { gap: 0; }
+  .pz.pz--path .pz-tools .btn { min-height: 44px; }
+  .pz.pz--path .pz-tools .pz-act--icon { width: 44px; min-width: 44px; }
+  .pz.pz--path .pz-tools .btn:not(.pz-act--icon) { padding-inline: .35rem; }
+}
+@media (max-width: 359px) { .pz.pz--path .pz-tools .btn:not(.pz-act--icon) { white-space: normal; } .pz.pz--path .pz-tools .pz-explore-row { flex: 0 1 auto; } }
