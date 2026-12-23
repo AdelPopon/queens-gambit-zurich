@@ -184,3 +184,5 @@
 .scr-more strong { color: var(--g-ink); font-weight: 600; }
 .scr-more a { overflow-wrap: anywhere; }
 .scr-summary__rows .scr-summary__sub dt { padding-left: .9rem; }
+/* "Sibling" starts where "Block 1" starts: border + padding + radio + gap of the options above */
+.scr-siblings__row { padding-left: calc(1px + 1rem + 1rem + .7rem); }
