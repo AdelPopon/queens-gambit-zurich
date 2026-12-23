@@ -20,7 +20,7 @@
       hint: "Hint", solution: "Solution", retry: "Retry", next: "Next puzzle",
       find: "Find the best move.",
       tasks: { mate: "Find the checkmate.", material: "Find the move that wins material.", best: "Find the best move.", defence: "Find the best defence." },
-      explore: "Explore", exFree: "Free analysis", exSf: "Play against Stockfish", exStart: "Start position", exReached: "Reached position",
+      explore: "Explore", exFree: "Free analysis", exSf: "Play against Stockfish", exSide: "Stockfish plays", exW: "White", exB: "Black", exBoth: "Both", exPause: "Pause", exGo: "Continue", exPaused: "Paused.", exWatch: "Stockfish plays both sides.", exStart: "Start position", exReached: "Reached position",
       exUndo: "Undo", exRedo: "Redo", exEval: "Evaluation", exBack: "Back to puzzle", exLoading: "Stockfish is loading…",
       exThinking: "Stockfish is thinking…", exYour: "Your move.", exFreeTip: "Move the pieces of both sides freely.", exNoEngine: "Stockfish could not be started in this browser.",
       exMate: "Mate in ", exOver: "Game over.",
@@ -61,7 +61,7 @@
       hint: "Tipp", solution: "Lösung", retry: "Nochmal", next: "Nächstes Puzzle",
       find: "Finde den besten Zug.",
       tasks: { mate: "Finde das Schachmatt.", material: "Finde den Zug, der Material gewinnt.", best: "Finde den besten Zug.", defence: "Finde die beste Verteidigung." },
-      explore: "Erkunden", exFree: "Freie Analyse", exSf: "Gegen Stockfish spielen", exStart: "Startstellung", exReached: "Erreichte Stellung",
+      explore: "Erkunden", exFree: "Freie Analyse", exSf: "Gegen Stockfish spielen", exSide: "Stockfish spielt", exW: "Weiss", exB: "Schwarz", exBoth: "Beide", exPause: "Pause", exGo: "Weiter", exPaused: "Pausiert.", exWatch: "Stockfish spielt beide Seiten.", exStart: "Startstellung", exReached: "Erreichte Stellung",
       exUndo: "Zurück", exRedo: "Vor", exEval: "Bewertung", exBack: "Zurück zum Puzzle", exLoading: "Stockfish wird geladen…",
       exThinking: "Stockfish denkt nach…", exYour: "Du bist am Zug.", exFreeTip: "Ziehe die Figuren beider Seiten frei.", exNoEngine: "Stockfish konnte in diesem Browser nicht gestartet werden.",
       exMate: "Matt in ", exOver: "Partie beendet.",
@@ -225,6 +225,11 @@
       '<div class="pzt-mini pzt-ex__mode" role="radiogroup" aria-label="' + E(t.explore) + '">' +
       '<button type="button" role="radio" data-exmode="free" aria-checked="true">' + E(t.exFree) + "</button>" +
       '<button type="button" role="radio" data-exmode="sf" aria-checked="false">' + E(t.exSf) + "</button></div>" +
+      '<div class="pzt-ex__side" data-exsiderow hidden><span>' + E(t.exSide) + '</span><div class="pzt-mini" role="radiogroup" aria-label="' + E(t.exSide) + '">' +
+      '<button type="button" role="radio" data-exside="w" aria-checked="false">' + E(t.exW) + "</button>" +
+      '<button type="button" role="radio" data-exside="b" aria-checked="false">' + E(t.exB) + "</button>" +
+      '<button type="button" role="radio" data-exside="both" aria-checked="false">' + E(t.exBoth) + "</button></div>" +
+      '<button type="button" class="pzx-linkbtn pzt-ex__pause" data-ex-act="pause" hidden>' + E(t.exPause) + "</button></div>" +
       '<p class="pzt-ex__eval" data-exeval hidden></p>' +
       '<div class="pzt-ex__bar">' +
       '<button type="button" class="pzx-iconbtn" data-ex-act="start" title="' + E(t.exStart) + '" aria-label="' + E(t.exStart) + '">' + ico("start") + "</button>" +
@@ -262,6 +267,9 @@
     });
     [].forEach.call(this.box.querySelectorAll("[data-ex-act]"), function (b) {
       b.addEventListener("click", function () { self.exAct(b.dataset.exAct); });
+    });
+    [].forEach.call(this.box.querySelectorAll("[data-exside]"), function (b) {
+      b.addEventListener("click", function () { self.exSide(b.dataset.exside); });
     });
     [].forEach.call(this.box.querySelectorAll("[data-exmode]"), function (b) {
       b.addEventListener("click", function () { self.exMode(b.dataset.exmode); });
@@ -799,7 +807,7 @@
     this.clearTimers();
     this.unselect();
     var reached = this.chess.fen();
-    this.ex = { startFen: this.p.fen, reachedFen: reached, base: reached, line: [], pos: 0, mode: "free", eval: false, chess: new root.Chess(reached) };
+    this.ex = { startFen: this.p.fen, reachedFen: reached, base: reached, line: [], pos: 0, mode: "free", eval: false, chess: new root.Chess(reached), sf: this.player === "w" ? "b" : "w", paused: false };
     this.box.querySelector("[data-ex-evalsw]").checked = false;
     this.root.classList.add("is-exploring");
     this.box.querySelector(".pzt-actions").hidden = true;
@@ -828,9 +836,29 @@
     this.exModeUi();
     this.exShow();
   };
+  /* which colour Stockfish plays: "w", "b" or "both" (it then plays on by itself, with Pause) */
+  Training.prototype.exSide = function (side) {
+    var e = this.ex;
+    if (!e || e.sf === side) return;
+    engine.cancel();
+    this.exBusy = false;
+    e.sf = side; e.paused = false;
+    this.unselect();
+    this.exModeUi();
+    this.exShow();
+  };
+  Training.prototype.exEngineTurn = function () {
+    var e = this.ex;
+    return !!e && e.mode === "sf" && (e.sf === "both" || e.chess.turn() === e.sf);
+  };
   Training.prototype.exModeUi = function () {
-    var m = this.ex.mode;
+    var e = this.ex, m = e.mode;
     [].forEach.call(this.box.querySelectorAll("[data-exmode]"), function (b) { b.setAttribute("aria-checked", b.dataset.exmode === m ? "true" : "false"); });
+    this.box.querySelector("[data-exsiderow]").hidden = m !== "sf";
+    [].forEach.call(this.box.querySelectorAll("[data-exside]"), function (b) { b.setAttribute("aria-checked", b.dataset.exside === e.sf ? "true" : "false"); });
+    var pb = this.box.querySelector(".pzt-ex__pause");
+    pb.hidden = !(m === "sf" && e.sf === "both");
+    pb.textContent = e.paused ? this.t.exGo : this.t.exPause;
   };
   /* rebuild the position from base + line[0..pos] */
   Training.prototype.exReplay = function () {
@@ -851,15 +879,16 @@
     this.box.querySelector('[data-ex-act="undo"]').disabled = e.pos === 0;
     this.box.querySelector('[data-ex-act="redo"]').disabled = e.pos >= e.line.length;
     if (e.chess.isGameOver()) this.feedback(t.exOver, "");
-    else if (e.mode === "sf") this.feedback(e.chess.turn() === this.player ? t.exYour : t.exThinking, "");
+    else if (e.mode === "sf") this.feedback(e.sf === "both" ? (e.paused ? t.exPaused : t.exWatch) : this.exEngineTurn() ? t.exThinking : t.exYour, "");
     else this.feedback(t.exFreeTip, "");
+    this.exModeUi();
     this.exAnalyse();
-    if (e.mode === "sf" && e.chess.turn() !== this.player && !e.chess.isGameOver()) this.exEngineMove();
+    if (this.exEngineTurn() && !e.paused && !e.chess.isGameOver()) this.exEngineMove();
   };
   Training.prototype.exMine = function (sq) {
     var e = this.ex, pc = e && e.chess.get(sq);
     if (!pc || pc.color !== e.chess.turn()) return false;
-    return e.mode === "free" || (pc.color === this.player && !this.exBusy);
+    return e.mode === "free" || (e.sf !== "both" && pc.color !== e.sf && !this.exBusy);
   };
   Training.prototype.exMove = function (uci, fromEngine) {
     var e = this.ex;
@@ -880,10 +909,12 @@
     if (a === "back") return this.exStop();
     engine.cancel();
     this.exBusy = false;
+    if (a === "pause") { e.paused = !e.paused; return this.exShow(); }
+    if (e.sf === "both" && a !== "pause") e.paused = true;   // stepping through a game Stockfish plays alone: it waits
     if (a === "start" || a === "reached") { e.base = a === "start" ? e.startFen : e.reachedFen; e.line = []; e.pos = 0; }
     else if (a === "undo" && e.pos > 0) {
       e.pos--;
-      if (e.mode === "sf") { this.exReplay(); if (e.pos > 0 && e.chess.turn() !== this.player) e.pos--; }   // back to your own move
+      if (e.mode === "sf" && e.sf !== "both") { this.exReplay(); if (e.pos > 0 && e.chess.turn() === e.sf) e.pos--; }   // back to your own move
     }
     else if (a === "redo" && e.pos < e.line.length) e.pos++;
     this.exReplay();
@@ -907,7 +938,7 @@
     var fen = e.chess.fen(), white = e.chess.turn() === "w";
     if (e.chess.isCheckmate()) { out.textContent = white ? "0-1" : "1-0"; return; }
     if (e.chess.isGameOver()) { out.textContent = "½-½"; return; }
-    if (e.mode === "sf" && e.chess.turn() !== this.player) return;   // the engine's own search shows the score
+    if (this.exEngineTurn() && !e.paused) return;   // the engine's own search shows the score
     out.textContent = "…";
     engine.run(fen, "go depth 14", function (res) {
       if (self.ex !== e || e.chess.fen() !== fen) return;

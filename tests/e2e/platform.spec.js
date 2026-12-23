@@ -347,6 +347,50 @@ test("Puzzles: the mission stays off when it was switched off", async ({ page })
   await expect(page.locator(".pzt-feedback")).toHaveText("Find the best move.");
 });
 
+test("Puzzles: Explore, Stockfish plays the chosen colour or both (EN, DE)", async ({ page }) => {
+  for (const lang of ["en", "de"]) {
+    const T = lang === "en" ? { your: "Your move.", watch: "Stockfish plays both sides.", paused: "Paused.", pause: "Pause", go: "Continue" }
+      : { your: "Du bist am Zug.", watch: "Stockfish spielt beide Seiten.", paused: "Pausiert.", pause: "Pause", go: "Weiter" };
+    // qp-022013c8: Black wins material; after the solution White is to move
+    await page.goto(BASE + PAGES[lang] + "?mode=puzzles&puzzle=qp-022013c8");
+    await page.locator(".pzt .qb").waitFor();
+    await page.locator('[data-act="solution"]').click();
+    await expect(page.locator(".pzt")).toHaveClass(/is-done/, { timeout: 20000 });
+    await page.locator('[data-act="explore"]').click();
+    await expect(page.locator("[data-exsiderow]")).toBeHidden();
+    await page.locator('[data-exmode="sf"]').click();
+    await expect(page.locator("[data-exsiderow]")).toBeVisible();
+    // by default Stockfish plays the other colour (White here): it moves, then it is your move
+    await expect(page.locator('[data-exside="w"]')).toHaveAttribute("aria-checked", "true");
+    await expect(page.locator(".pzt-feedback")).toHaveText(T.your, { timeout: 30000 });
+    const board = () => page.locator(".pzt .qb").innerHTML();
+    // Stockfish takes over your colour (Black, to move now): it plays your move
+    const b1 = await board();
+    await page.locator('[data-exside="b"]').click();
+    await expect(page.locator('[data-exside="b"]')).toHaveAttribute("aria-checked", "true");
+    await expect.poll(board, { timeout: 30000 }).not.toBe(b1);
+    await expect(page.locator(".pzt-feedback")).toHaveText(T.your, { timeout: 30000 });
+    // both sides: the game goes on by itself, Pause stops it
+    await expect(page.locator(".pzt-ex__pause")).toBeHidden();
+    await page.locator('[data-exside="both"]').click();
+    await expect(page.locator(".pzt-feedback")).toHaveText(T.watch);
+    await expect(page.locator(".pzt-ex__pause")).toHaveText(T.pause);
+    const b2 = await board();
+    await expect.poll(board, { timeout: 30000 }).not.toBe(b2);
+    await page.locator(".pzt-ex__pause").click();
+    await expect(page.locator(".pzt-feedback")).toHaveText(T.paused);
+    await expect(page.locator(".pzt-ex__pause")).toHaveText(T.go);
+    await page.waitForTimeout(1500);
+    const b3 = await board();
+    await page.waitForTimeout(2000);
+    expect(await board()).toBe(b3);
+    await page.locator(".pzt-ex__pause").click();
+    await expect(page.locator(".pzt-feedback")).toHaveText(T.watch);
+    await page.locator('[data-ex-act="back"]').click();
+    await expect(page.locator(".pzt")).not.toHaveClass(/is-exploring/);
+  }
+});
+
 test("Puzzles: Explore after solving (free analysis, undo/redo, start position, back)", async ({ page }) => {
   await page.goto(BASE + PAGES.en + "?mode=puzzles");
   await page.locator(".pzt .qb").waitFor();
