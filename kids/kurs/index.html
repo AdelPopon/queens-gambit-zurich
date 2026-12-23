@@ -108,9 +108,7 @@
   <section class="section kreg ksp scr" id="top-of-page" aria-labelledby="kreg-title" data-scr>
     <div class="container kreg__inner">
       <header class="kreg__head">
-        <p class="eyebrow">Kids Chess · Kurse an der Schule</p>
-        <h1 class="kreg__title" id="kreg-title">Schachkurse an der Schule</h1>
-        <p class="kreg__lead">Wöchentliche Schachlektionen mit QGZ Kids an der Schule Ihres Kindes, auf Englisch. Melden Sie Ihr Kind in zwei Schritten an.</p>
+        <h1 class="eyebrow scr-eyebrow" id="kreg-title">Kids Chess · Kurse an der Schule</h1>
       </header>
 
       <div class="kreg__panel" data-scr-panel>
@@ -201,11 +199,6 @@
               </details>
             </div>
 
-            <div class="scr-recap">
-              <p class="scr-recap__text" data-scr-recap></p>
-              <button type="button" class="scr-recap__edit" data-scr-back>Angaben ändern</button>
-            </div>
-
             <div class="ksp-calc scr-calc">
               <div class="ksp-inputs">
                 <fieldset class="ksp-field kpp-pay scr-pay" aria-describedby="scr-plan-error">
@@ -230,28 +223,23 @@
                 </fieldset>
 
                 <div class="ksp-field scr-siblings">
-                  <p class="scr-siblings__title"><svg class="ksp-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2M13.8 14.3c.8-.6 1.7-.9 2.7-.9 2.3 0 4 1.5 4.5 4.6"/></svg>Geschwister</p>
-                  <p class="ksp-field__hint">Geschwister erhalten 5 % Rabatt, auch wenn sie später angemeldet werden.</p>
+                  <div class="scr-siblings__row">
+                    <p class="scr-siblings__title">Geschwister <small class="scr-badge">−5%</small></p>
+                    <button type="button" class="btn btn--ghost scr-add" data-scr-add>+ Geschwister hinzufügen</button>
+                  </div>
                   <div class="scr-children" data-scr-more-children></div>
-                  <button type="button" class="btn btn--ghost scr-add" data-scr-add>+ Weiteres Kind hinzufügen</button>
                 </div>
               </div>
 
-              <div class="ksp-result" data-scr-result aria-live="polite">
-                <p class="ksp-result__label">Total</p>
-                <p class="ksp-result__main" data-scr-total></p>
-                <p class="ksp-result__summary" data-scr-summary-line></p>
-                <dl class="ksp-breakdown kpp-children" data-scr-lines></dl>
-                <div class="kpp-saving" data-scr-saving hidden>
-                  <div><span>Voller Preis ohne Rabatte</span><s data-scr-full></s></div>
-                  <div><span>Sie sparen</span><strong data-scr-saved></strong></div>
+              <div class="ksp-result scr-summary" data-scr-result aria-live="polite">
+                <p class="scr-summary__title">Buchungsübersicht</p>
+                <div class="scr-summary__who">
+                  <p class="scr-recap__text" data-scr-recap></p>
+                  <button type="button" class="scr-recap__edit" data-scr-back>Angaben ändern</button>
                 </div>
-                <aside class="scr-more">
-                  <div>
-                    <p class="scr-more__title">Weitere Kurse je nach Nachfrage</p>
-                    <p class="scr-more__text">Bei genügend Interesse eröffnen wir einen weiteren Kurs an einem anderen Tag. Schreiben Sie uns: <a href="mailto:kids@queensgambitzurich.ch">kids@queensgambitzurich.ch</a></p>
-                  </div>
-                </aside>
+                <p class="scr-summary__plan" data-scr-summary-line></p>
+                <dl class="ksp-breakdown scr-summary__rows" data-scr-lines></dl>
+                <p class="scr-more"><strong>Weitere Kurse je nach Nachfrage.</strong> Bei genügend Interesse eröffnen wir einen weiteren Kurs an einem anderen Tag. Schreiben Sie uns: <a href="mailto:kids@queensgambitzurich.ch">kids@queensgambitzurich.ch</a></p>
               </div>
             </div>
 
@@ -332,11 +320,15 @@
           <span data-msg="fewLeft">In diesem Semester bleiben nur noch {n} Lektionen, sie werden zusammen gebucht.</span>
           <span data-msg="kids1">1 Kind</span>
           <span data-msg="kidsN">{k} Kinder</span>
-          <span data-msg="summaryNext5">{kids} · {w} Lektionen · die nächsten 5 Lektionen</span>
-          <span data-msg="summaryYear">{kids} · {w} Lektionen · ganzes Semester</span>
-          <span data-msg="summaryBlock">{kids} · {w} Lektionen · Block {b}</span>
-          <span data-msg="perLesson">{price} pro Lektion × {w}</span>
           <span data-msg="siblingN">{name} (Geschwister −5 %)</span>
+          <span data-msg="summaryPlan">{plan} · {kids} · {w} Lektionen</span>
+          <span data-msg="planNext5">Nächste 5 Lektionen</span>
+          <span data-msg="planBlock">Block {b}</span>
+          <span data-msg="planYear">Ganzes Semester</span>
+          <span data-msg="rowPrice">Preis pro Lektion</span>
+          <span data-msg="rowLessons">Anzahl Lektionen</span>
+          <span data-msg="rowTotal">Total</span>
+          <span data-msg="yearOff">(−10%)</span>
           <span data-msg="noPrice">Der Preis folgt mit der Rechnung.</span>
           <span data-msg="doneTitle">Anmeldung erhalten</span>
           <span data-msg="done">Vielen Dank. {children} {isAre} angemeldet. Wir haben eine Bestätigung an {email} gesendet. Die Rechnung erhalten Sie in den nächsten Tagen per E-Mail. Falls die Bestätigung nicht innert weniger Minuten eintrifft, prüfen Sie bitte Ihren Spam-Ordner.</span>

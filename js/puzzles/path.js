@@ -57,6 +57,7 @@
       skillsCalc4: "So the bars grow slowly with the whole programme. 100% means every exercise of the area solved right at the first try; values are rounded down, so 100% never appears early. New exercises make the programme larger: what you have mastered stays, and the extension is shown under the bar.",
       skillsWhen2: "A value appears from {k} exercises in at least two topics and is provisional below {f}. The change this month counts what you have added since the end of last month.",
       provisional: "provisional", progExt: "Programme: +{n} new exercises", progExt1: "Programme: +1 new exercise",
+      tabs: { learn: "Learn", stats: "Stats", more: "More" }, tabsNav: "Learning Path sections", category: "Category",
       sk: { positional: "Positional Understanding", tactical: "Tactical Awareness", strategic: "Strategic Planning", defensive: "Defensive Thinking", opening: "Opening Understanding", endgame: "Endgame Technique" }
     },
     de: {
@@ -90,6 +91,7 @@
       skillsCalc4: "So wachsen die Balken langsam mit dem ganzen Programm. 100 % heisst: jede Aufgabe des Bereichs beim ersten Versuch richtig gelöst. Werte werden abgerundet, 100 % erscheint also nie zu früh. Neue Aufgaben machen das Programm grösser: Was du beherrschst, bleibt, und die Erweiterung wird unter dem Balken angezeigt.",
       skillsWhen2: "Ein Wert erscheint ab {k} Aufgaben in mindestens zwei Themen und ist unter {f} vorläufig. Die Veränderung diesen Monat zählt, was seit Ende des letzten Monats dazugekommen ist.",
       provisional: "vorläufig", progExt: "Programm: +{n} neue Aufgaben", progExt1: "Programm: +1 neue Aufgabe",
+      tabs: { learn: "Lernen", stats: "Statistik", more: "Mehr" }, tabsNav: "Bereiche des Lernpfads", category: "Kategorie",
       sk: { positional: "Positionelles Verständnis", tactical: "Taktisches Gespür", strategic: "Strategische Planung", defensive: "Verteidigung und Vorbeugung", opening: "Eröffnungsverständnis", endgame: "Endspieltechnik" }
     }
   };
@@ -101,6 +103,14 @@
     tactics: '<path d="M4 4l10.5 10.5M14.5 14.5l2 2-2 2-2-2M20 4 9.5 14.5M9.5 14.5l-2 2 2 2 2-2M4 4h4M4 4v4M20 4h-4M20 4v4"/>',
     endgames: '<path d="M7 20h10M8 17h8l-.8-6H8.8L8 17ZM8.5 11V8h7v3M7.5 8V4.5h2V6h1.6V4.5h1.8V6h1.6V4.5h2V8"/>'
   };
+  /* Phones: bottom navigation (Learn, Stats, More) and the category picker (23.12) */
+  var TAB_ICON = {
+    learn: '<path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+    stats: '<path d="M6 20v-6M12 20V10M18 20V4"/>',
+    more: '<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>'
+  };
+  var CHEVRON = '<path d="m6 9 6 6 6-6"/>';
+  function phone() { return !!(root.matchMedia && root.matchMedia("(max-width: 719px)").matches); }
   /* A chess piece for each unit (pieces from js/puzzles/pieces.js) */
   var UNIT_PIECE = {
     centre: "P", development: "N", king: "K", activity: "N", plans: "B", structure: "P", prophylaxis: "R", sacrifice: "B", conversion: "Q",
@@ -206,7 +216,7 @@
     var self = this, mark = {};
     this.closeRun();
     this.pend = mark;                                      // closeRun (e.g. back to the map) cancels it
-    this.rootEl.classList.add("is-running");
+    this.running();
     var run = this.box.querySelector("[data-run]");
     run.hidden = false;
     run.innerHTML = '<p class="pzx-loading">' + this.E(this.t.loading) + "</p>";
@@ -439,14 +449,19 @@
       '<section class="pzl-mapcard" aria-label="' + E(t.title) + '"><div class="pzl-mapmain">' +
       '<div class="pzl-acts"><button type="button" class="pzl-act pzl-act--go" data-continue></button><button type="button" class="pzl-act pzl-act--review" data-review></button></div>' +
       '<div data-mapcard></div></div>' +
+      '<div class="pzl-more" data-more></div>' +
       '<aside class="pzl-side"><div class="pzl-mapprog" data-prog></div>' +
       '<nav class="pzl-nav" aria-label="' + E(t.paths) + '">' +
       '<div class="pzl-lvl"><input type="range" class="pzl-lvl__range" min="0" max="' + (LEVELS.length - 1) + '" step="1" value="0" data-level aria-label="' + E(t.chooseLevel) + '">' +
       '<div class="pzl-lvl__labels">' + LEVELS.map(function (k) { return '<button type="button" class="pzl-lvl__opt" data-lv="' + k + '" aria-pressed="false">' + E(t.levels[k]) + "</button>"; }).join("") + "</div></div>" +
+      '<button type="button" class="pzl-pick" data-pick aria-expanded="false" aria-label="' + E(t.category) + '"></button>' +
       '<div class="pzl-tracks" data-tracks></div><div class="pzl-dev" data-skills></div></nav></aside>' +
       "</section></div>" +
       '<div class="pzl-run" data-run hidden></div>' +
       '<div class="pzl-modal" data-modal hidden></div>' +
+      '<nav class="pzl-tabs" aria-label="' + E(t.tabsNav) + '">' + ["learn", "stats", "more"].map(function (k) {
+        return '<button type="button" class="pzl-tab" data-tab-btn="' + k + '" aria-current="false">' + ico(TAB_ICON[k], "pzl-tab__ico") + '<span>' + E(t.tabs[k]) + "</span></button>";
+      }).join("") + "</nav>" +
       "</div>";
     this.rootEl = this.box.querySelector(".pzl");
     // difficulty: slider with five steps (Mixed, Easy, Medium, Hard, Extra Hard); labels clickable
@@ -457,6 +472,48 @@
     [].forEach.call(this.box.querySelectorAll("[data-lv]"), function (b) { b.addEventListener("click", function () { setLevel(b.dataset.lv); }); });
     this.box.querySelector("[data-continue]").addEventListener("click", function () { self.continueLearning(); });
     this.box.querySelector("[data-review]").addEventListener("click", function () { self.openReview(); });
+    // phones: category picker and bottom navigation
+    var pick = this.box.querySelector("[data-pick]");
+    pick.addEventListener("click", function () {
+      var open = !self.rootEl.classList.contains("is-picking");
+      self.rootEl.classList.toggle("is-picking", open);
+      pick.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    [].forEach.call(this.box.querySelectorAll("[data-tab-btn]"), function (b) {
+      b.addEventListener("click", function () {
+        self.setTab(b.dataset.tabBtn);
+        var top = self.box.getBoundingClientRect().top + root.pageYOffset - 76;
+        if (root.pageYOffset > top) root.scrollTo({ top: Math.max(0, top) });
+      });
+    });
+    this.setTab(this.tab || "learn", true);
+    if (!this.tabWatch && root.matchMedia) {
+      this.tabWatch = true;
+      var mq = root.matchMedia("(max-width: 719px)"), back = function () { if (!mq.matches && self.tab !== "learn") self.setTab("learn"); };
+      if (mq.addEventListener) mq.addEventListener("change", back); else if (mq.addListener) mq.addListener(back);
+    }
+  };
+
+  /* Phones: Learn (the path), Stats (skills and development), More (account and settings).
+     On larger screens nothing changes: the attribute is only read by the phone layout. */
+  Path.prototype.setTab = function (k, quiet) {
+    var P = this.ctx.platform, el = this.rootEl;
+    if (!el) return;
+    if (k === "more" && !phone()) k = "learn";
+    if (this.tab === "more" && k !== "more" && P && P.inlinePanels) P.inlinePanels(null);
+    this.tab = k;
+    el.setAttribute("data-tab", k);
+    el.classList.remove("is-picking");
+    var pick = this.box.querySelector("[data-pick]");
+    if (pick) pick.setAttribute("aria-expanded", "false");
+    [].forEach.call(this.box.querySelectorAll("[data-tab-btn]"), function (b) { b.setAttribute("aria-current", b.dataset.tabBtn === k ? "page" : "false"); });
+    if (k === "more" && P && P.inlinePanels) P.inlinePanels(this.box.querySelector("[data-more]"));
+    if (k === "learn" && !quiet && this.col && !el.classList.contains("is-running")) this.drawPath();
+  };
+  /* An exercise opens: back to Learn (the bottom bar is hidden while an exercise runs) */
+  Path.prototype.running = function () {
+    if (this.tab && this.tab !== "learn") this.setTab("learn", true);
+    this.rootEl.classList.add("is-running");
   };
 
   Path.prototype.showLevel = function (k) {
@@ -494,9 +551,19 @@
         '<span class="pzl-bar" aria-hidden="true"><span style="width:' + pr.pct + '%"></span></span>' +
         '<span class="pzl-track__pct">' + pr.pct + "%</span>" +
         '<span class="pzx-vh">' + E(fmt(t.solvedN, pr)) + "</span>";
-      b.addEventListener("click", function () { self.st.track = tr.id; self.save(); self.renderTracks(); self.renderMap(); self.renderContinue(); self.renderReview(); });
+      b.addEventListener("click", function () {
+        self.st.track = tr.id; self.save();
+        self.rootEl.classList.remove("is-picking");
+        self.renderTracks(); self.renderMap(); self.renderContinue(); self.renderReview();
+      });
       box.appendChild(b);
     });
+    var pick = this.box.querySelector("[data-pick]"), cur = this.track(this.st.track) || this.col.tracks[0];
+    if (pick && cur) {
+      pick.innerHTML = ico(TRACK_ICON[cur.id] || TRACK_ICON.principles, "pzl-pick__ico") +
+        '<span class="pzl-pick__name">' + E(shortTitle(this.tx(cur.title))) + "</span>" + ico(CHEVRON, "pzl-pick__chev");
+      pick.setAttribute("aria-expanded", this.rootEl.classList.contains("is-picking") ? "true" : "false");
+    }
   };
   function shortTitle(s) { return s.split(/[:,]/)[0]; }
 
@@ -673,7 +740,7 @@
     }
     this.save();
     this.closeRun();
-    this.rootEl.classList.add("is-running");
+    this.running();
     this.cur = { track: trackId, unit: u };
     var run = this.box.querySelector("[data-run]");
     run.hidden = false;
@@ -943,7 +1010,7 @@
     list = list.map(function (p) { return self.byId[p.id]; }).filter(Boolean);
     if (!list.length) return this.showMap();
     this.closeRun();
-    this.rootEl.classList.add("is-running");
+    this.running();
     this.cur = { mode: mode, list: list, results: {}, unit: { id: mode, list: list, title: null }, track: list[0].track, onEnd: onEnd };
     var run = this.box.querySelector("[data-run]");
     run.hidden = false;
@@ -1004,7 +1071,7 @@
     if (run) { run.hidden = true; run.innerHTML = ""; }
   };
 
-  Path.prototype.shown = function () { if (!this.cur && !this.pend && this.rootEl) this.drawPath(); };
+  Path.prototype.shown = function () { if (this.tab === "more") this.setTab("learn", true); if (!this.cur && !this.pend && this.rootEl) this.drawPath(); };
 
   /* Settings menu of the top bar (Learning Path): Board settings and Interaction.
      Same shared settings as the Puzzles mode, saved and synced the same way. */
