@@ -294,6 +294,19 @@ test("Puzzles: the mission stays off when it was switched off", async ({ page })
 test("Puzzles: Explore after solving (free analysis, undo/redo, start position, back)", async ({ page }) => {
   await page.goto(BASE + PAGES.en + "?mode=puzzles");
   await page.locator(".pzt .qb").waitFor();
+  // the puzzle is drawn at random: after a mate there is no move left to explore, so take the next one
+  const over = () => page.evaluate(([list, key]) => {
+    const p = list[JSON.parse(localStorage.getItem(key)).current.id], c = new Chess(p.fen);
+    p.moves.forEach(u => c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }));
+    if (!c.isGameOver()) c.move(c.moves()[0]);
+    return c.isGameOver();
+  }, [byId, "qgz-pz-training"]);
+  for (let k = 0; k < 40 && await over(); k++) {
+    const old = (await store(page, "qgz-pz-training")).current.id;
+    await page.locator('[data-act="next"]').click();
+    await expect.poll(async () => (await store(page, "qgz-pz-training")).current.id).not.toBe(old);
+  }
+  expect(await over()).toBe(false);
   await expect(page.locator('[data-act="explore"]')).toBeHidden();
   await page.locator('[data-act="solution"]').click();
   await expect(page.locator(".pzt")).toHaveClass(/is-done/, { timeout: 20000 });
