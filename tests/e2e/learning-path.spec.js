@@ -6,11 +6,11 @@ const byId = Object.fromEntries(DATA.puzzles.map(p => [p.id, p]));
 const store = (page, k) => page.evaluate(key => JSON.parse(localStorage.getItem(key)), k);
 const setPath = (page, v) => page.evaluate(val => localStorage.setItem("qgz-pz-path", JSON.stringify(val)), v);
 
-test("collection: 764 exercises, the agreed levels, checkpoints in every topic, 25 final exercises per path", async () => {
+test("collection: 810 exercises, the agreed levels, checkpoints in every topic, 25 final exercises per path", async () => {
   const lv = [0, 0, 0, 0, 0], fl = [0, 0, 0, 0, 0];
   DATA.puzzles.forEach(p => (p.final ? fl : lv)[p.level]++);
-  expect(DATA.puzzles.length).toBe(764);
-  expect(lv.slice(1)).toEqual([110, 244, 242, 68]);
+  expect(DATA.puzzles.length).toBe(810);
+  expect(lv.slice(1)).toEqual([121, 271, 267, 51]);
   expect(fl.slice(1)).toEqual([20, 28, 28, 24]);
   for (const t of DATA.tracks) {
     const f = DATA.puzzles.filter(p => p.track === t.id && p.final);

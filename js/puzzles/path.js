@@ -106,7 +106,7 @@
     centre: "P", development: "N", king: "K", activity: "N", plans: "B", structure: "P", prophylaxis: "R", sacrifice: "B", conversion: "Q",
     italian: "B", "queens-gambit": "Q", sicilian: "P", "french-caro": "P", london: "B", colle: "N", "grand-prix": "R", flexibility: "N",
     safety: "R", mate: "K", fork: "N", lines: "B", discovered: "B", defence: "R", combos: "Q", deflection: "R", removal: "N",
-    opposition: "K", "pawn-endings": "P", "rook-endings": "R", "minor-endings": "B", technique: "K"
+    opposition: "K", "pawn-endings": "P", "rook-endings": "R", "minor-endings": "B", "queen-endings": "Q", technique: "K"
   };
   var I = {
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',

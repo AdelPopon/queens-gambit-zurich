@@ -15,6 +15,8 @@ function catalogue(c) {
     const earlier = Object.fromEntries(Object.entries(p.was || {}).filter(([n]) => n < c));
     if (Object.keys(earlier).length) p.was = earlier; else delete p.was;
   });
+  // a unit that came later (Queen endgames, phase 5) did not exist yet
+  o.tracks.forEach(t => { t.topics = t.topics.filter(tp => o.puzzles.some(p => p.track === t.id && p.topic === tp.id)); });
   return o;
 }
 const OLD = catalogue(1);
@@ -155,7 +157,10 @@ test("a second device still runs the page from before: what it joins or adds is 
 
 test("every new exercise and every changed level is marked for keepProgress", async () => {
   expect(NOW.puzzles.filter(p => p.since > NOW.catalogue)).toEqual([]);
-  expect(NOW.puzzles.filter(p => p.checkpoint || p.final).filter(p => p.since || p.was).length).toBe(0);
+  // checkpoints and final units do not change; only a new unit brings its own checkpoint
+  const added = NOW.puzzles.filter(p => p.checkpoint || p.final).filter(p => p.since || p.was);
+  expect(added.map(p => p.id)).toEqual(["e5-cp-queen-defence", "e5-cp-queen-order"]);
+  added.forEach(p => expect(NOW.puzzles.filter(q => q.topic === p.topic && !q.since)).toEqual([]));
   expect(OLD.puzzles.length).toBe(599);   // the catalogue of 22.12.2026, before phase 2
   const levels = o => { const lv = [0, 0, 0, 0, 0]; o.puzzles.filter(p => !p.final).forEach(p => lv[p.level]++); return lv.slice(1); };
   expect(levels(OLD)).toEqual([79, 150, 170, 100]);
@@ -163,4 +168,6 @@ test("every new exercise and every changed level is marked for keepProgress", as
   expect(levels(catalogue(2))).toEqual([91, 188, 191, 97]);
   expect(catalogue(3).puzzles.length).toBe(705);   // after phase 3, before phase 4
   expect(levels(catalogue(3))).toEqual([101, 212, 213, 79]);
+  expect(catalogue(4).puzzles.length).toBe(764);   // after phase 4, before phase 5
+  expect(levels(catalogue(4))).toEqual([110, 244, 242, 68]);
 });

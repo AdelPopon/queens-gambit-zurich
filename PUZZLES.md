@@ -30,8 +30,8 @@ settings, shared), `qgz-pz-training` (difficulty, cycles, current puzzle and mov
 exercise id, so EN/DE and every level share it.
 
 Learning Path levels: All; Easy/Medium = level 1; Medium = level 2; Hard = level 3;
-Extra Hard = level 4 (since phase 4, 23.12.2026: 664 exercises in units and checkpoints,
-110 / 244 / 242 / 68, and 100 in the final Review & Practice units). A unit
+Extra Hard = level 4 (since phase 5, 23.12.2026: 710 exercises in units and checkpoints,
+121 / 271 / 267 / 51, and 100 in the final Review & Practice units). A unit
 opens when the unit before it is complete; an exercise counts as done when it is
 solved (not when the solution was shown), exactly as before.
 
