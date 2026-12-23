@@ -256,6 +256,13 @@ html[data-pz-theme="dark"] .pzt-mission--defence { color: #A9B5FF; background: r
 .pzt-feedback.is-ok { color: var(--x-ok); }
 .pzt-feedback.is-bad { color: var(--x-bad); }
 .pzt-feedback.is-hint { color: var(--x-hint); }
+/* optional explanation of a wrong move (Puzzles) */
+.pzt-fbrow { display: flex; align-items: flex-start; gap: .5rem; }
+.pzt-fbrow .pzt-feedback { flex: 1 1 auto; min-width: 0; }
+.pzt-why { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; margin-top: -.05rem; border-radius: 50%; border: 1.5px solid currentColor; background: transparent; color: var(--x-bad); font: 700 .85rem/1 inherit; cursor: pointer; display: inline-grid; place-items: center; padding: 0; }
+.pzt-why[aria-expanded="true"] { background: var(--x-bad); color: #fff; border-color: var(--x-bad); }
+.pzt-why:focus-visible { outline: 2px solid var(--x-turq, #2bd4c4); outline-offset: 2px; }
+.pzt-whybox { margin: 0; padding: .55rem .7rem; border-radius: 10px; font-size: .88rem; line-height: 1.45; color: var(--x-text, inherit); background: color-mix(in srgb, var(--x-bad) 9%, transparent); border: 1px solid color-mix(in srgb, var(--x-bad) 28%, transparent); }
 .pzt-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .5rem; }
 .pzt-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 46px; padding: .4rem .6rem; cursor: pointer;
