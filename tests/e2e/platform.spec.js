@@ -86,6 +86,48 @@ test("Puzzles: solve, wrong move, hint, solution, retry, next, state kept", asyn
   expect((await store(page, "qgz-pz-training")).current.played).toEqual([]);
 });
 
+test("Puzzles: optional explanation of a wrong move (Stockfish), counted as help (EN, DE)", async ({ page }) => {
+  for (const lang of ["en", "de"]) {
+    await page.goto(BASE + PAGES[lang] + "?mode=puzzles");
+    await page.evaluate(() => localStorage.removeItem("qgz-pz-training"));
+    await page.reload();
+    await page.locator(".pzt .qb").waitFor();
+    const st0 = await store(page, "qgz-pz-training"), p0 = byId[st0.current.id];
+    await expect(page.locator("[data-why]")).toBeHidden();
+    const wrong = await page.evaluate(([fen, right]) => {
+      const c = new Chess(fen);
+      return c.moves({ verbose: true }).map(m => m.from + m.to).find(u => u !== right.slice(0, 4) && !(() => { const d = new Chess(fen); d.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: "q" }); return d.isCheckmate(); })());
+    }, [p0.fen, p0.moves[0]]);
+    await page.locator(`.pzt .qb__sq[data-sq="${wrong.slice(0, 2)}"]`).click();
+    await page.locator(`.pzt .qb__sq[data-sq="${wrong.slice(2, 4)}"]`).click();
+    await expect(page.locator(".pzt-feedback")).toHaveClass(/is-bad/);
+    // the "?" appears, the explanation only after a click; nothing is counted before
+    await expect(page.locator("[data-why]")).toBeVisible();
+    await expect(page.locator("[data-whybox]")).toBeHidden();
+    expect((await store(page, "qgz-pz-training")).current.explained || 0).toBe(0);
+    await page.locator("[data-why]").click();
+    const box = page.locator("[data-whybox]");
+    await expect(box).toBeVisible();
+    await expect(box).not.toHaveText(/…$/, { timeout: 30000 });
+    const txt = await box.textContent();
+    expect(txt.length).toBeGreaterThan(20);
+    expect(txt).toMatch(lang === "en" ? /opponent|Evaluation|mate/ : /Gegner|Bewertung|Matt/);
+    // the solution is never named
+    const san = await page.evaluate(([fen, u]) => { const c = new Chess(fen); return c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }).san; }, [p0.fen, p0.moves[0]]);
+    expect(txt.includes(" " + san + " ") || txt.includes(" " + san + ".")).toBe(false);
+    expect((await store(page, "qgz-pz-training")).current.explained).toBe(1);
+    // closing and opening it again does not count twice; solving still works
+    await page.locator("[data-why]").click();
+    await expect(box).toBeHidden();
+    await page.locator("[data-why]").click();
+    expect((await store(page, "qgz-pz-training")).current.explained).toBe(1);
+    await solveCurrent(page);
+    await expect(page.locator(".pzt")).toHaveClass(/is-done/);
+    const r = (await store(page, "qgz-pz-training")).res[p0.id];
+    expect(r.qf).toBe(.25);   // 1 − 0.5 (mistake) − 0.25 (explanation)
+  }
+});
+
 test("Puzzles: difficulty filter, no repeat within a cycle, new cycle afterwards", async ({ page }) => {
   await page.goto(BASE + PAGES.en + "?mode=puzzles");
   await page.locator(".pzt .qb").waitFor();

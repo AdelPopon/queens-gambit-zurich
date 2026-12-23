@@ -31,7 +31,15 @@
       boardSettings: "Board settings", interaction: "Interaction",
       share: "Share this puzzle", shareText: "Can you solve this chess puzzle?", copied: "Link copied", copyFail: "Copy this link:",
       right: "Correct! Keep going.", solved: "Solved!", solvedFirst: "Solved at the first try!",
-      wrong: "Not the right move. Try again.", shown: "Here is the solution.", hintTxt: "Look at the highlighted piece.",
+      wrong: "Not the right move. Try again.",
+      why: "Why is this move wrong?", whyLoading: "Stockfish is looking at your move…", whyNo: "Stockfish could not be started in this browser.",
+      whyMate: "Your opponent answers {m} and it is checkmate.", whyMateIn: "Your opponent answers {m} and then has a forced mate in {n}.",
+      whyTakes: "Your opponent answers {m} and takes your {p}.", whyCheck: "Your opponent answers {m} with check.", whyReply: "Best answer for your opponent: {m}.",
+      whyNoMate: "After your move there is no longer a mate in {k}.", whySlower: "Your move also mates, but only in {n} moves: there is a faster mate.",
+      whyEval: "Evaluation for you after your move: {a}; with the best move: {b}.",
+      whyLost: "Now you are worse.", whyWorse: "Your position gets much worse.", whyEqual: "The advantage is gone: the position is about equal.", whyLess: "You keep an advantage, but a much smaller one.",
+      whyClose: "Stockfish rates your move almost as well as the solution. If you think this puzzle is wrong, please report it.",
+      whyDraw: "After your move the game is a draw (stalemate or no more mating material).", mateIn: "mate in {n}", pieces: { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen" }, shown: "Here is the solution.", hintTxt: "Look at the highlighted piece.",
       hint2: "The arrow shows the move.", settings: "Settings", close: "Close", loading: "Loading puzzles…",
       error: "The puzzles could not be loaded. Please reload the page.", board: "Chessboard",
       s: {
@@ -59,7 +67,15 @@
       boardSettings: "Brett", interaction: "Bedienung",
       share: "Dieses Puzzle teilen", shareText: "Kannst du dieses Schachpuzzle lösen?", copied: "Link kopiert", copyFail: "Kopiere diesen Link:",
       right: "Richtig! Weiter so.", solved: "Gelöst!", solvedFirst: "Beim ersten Versuch gelöst!",
-      wrong: "Nicht der richtige Zug. Versuch es noch einmal.", shown: "Hier ist die Lösung.", hintTxt: "Schau dir die markierte Figur an.",
+      wrong: "Nicht der richtige Zug. Versuch es noch einmal.",
+      why: "Warum ist dieser Zug falsch?", whyLoading: "Stockfish schaut sich deinen Zug an…", whyNo: "Stockfish konnte in diesem Browser nicht gestartet werden.",
+      whyMate: "Dein Gegner antwortet {m}, und das ist Matt.", whyMateIn: "Dein Gegner antwortet {m} und hat danach ein erzwungenes Matt in {n}.",
+      whyTakes: "Dein Gegner antwortet {m} und schlägt {p}.", whyCheck: "Dein Gegner antwortet {m} mit Schach.", whyReply: "Beste Antwort deines Gegners: {m}.",
+      whyNoMate: "Nach deinem Zug gibt es kein Matt in {k} mehr.", whySlower: "Dein Zug setzt auch matt, aber erst in {n} Zügen: Es gibt ein schnelleres Matt.",
+      whyEval: "Bewertung für dich nach deinem Zug: {a}; mit dem besten Zug: {b}.",
+      whyLost: "Jetzt stehst du schlechter.", whyWorse: "Deine Stellung wird viel schlechter.", whyEqual: "Der Vorteil ist weg: Die Stellung ist etwa ausgeglichen.", whyLess: "Du behältst einen Vorteil, aber einen viel kleineren.",
+      whyClose: "Stockfish bewertet deinen Zug fast so gut wie die Lösung. Wenn du denkst, dass dieses Puzzle falsch ist, melde es bitte.",
+      whyDraw: "Nach deinem Zug ist die Partie remis (Patt oder kein Mattmaterial mehr).", mateIn: "Matt in {n}", pieces: { p: "deinen Bauern", n: "deinen Springer", b: "deinen Läufer", r: "deinen Turm", q: "deine Dame" }, shown: "Hier ist die Lösung.", hintTxt: "Schau dir die markierte Figur an.",
       hint2: "Der Pfeil zeigt den Zug.", settings: "Einstellungen", close: "Schliessen", loading: "Puzzles werden geladen…",
       error: "Die Puzzles konnten nicht geladen werden. Bitte lade die Seite neu.", board: "Schachbrett",
       s: {
@@ -181,7 +197,9 @@
       '<div class="pzt-boardcol"><div class="pzt-board" data-board></div></div>' +
       '<div class="pzt-side">' +
       '<div class="pzt-status"><span class="pzt-turn" data-turn></span><span class="pzt-mission" data-mission hidden></span></div>' +
-      '<p class="pzt-feedback" data-feedback role="status" aria-live="polite"></p>' +
+      '<div class="pzt-fbrow"><p class="pzt-feedback" data-feedback role="status" aria-live="polite"></p>' +
+      '<button type="button" class="pzt-why" data-why aria-expanded="false" aria-label="' + E(t.why) + '" title="' + E(t.why) + '" hidden>?</button></div>' +
+      '<p class="pzt-whybox" data-whybox role="note" aria-live="polite" hidden></p>' +
       '<div class="pzt-actions">' +
       '<button type="button" class="pzt-btn" data-act="hint">' + ico("hint") + "<span>" + E(t.hint) + "</span></button>" +
       '<button type="button" class="pzt-btn" data-act="solution">' + ico("solution") + "<span>" + E(t.solution) + "</span></button>" +
@@ -215,6 +233,9 @@
     this.root = this.box.querySelector(".pzt");
     this.boardEl = this.box.querySelector("[data-board]");
     this.fb = this.box.querySelector("[data-feedback]");
+    this.whyBtn = this.box.querySelector("[data-why]");
+    this.whyBox = this.box.querySelector("[data-whybox]");
+    this.whyBtn.addEventListener("click", function () { self.explain(); });
     this.board = new root.QGZBoard(this.boardEl, {
       lang: this.lang, label: t.board,
       onSquare: function (sq) { self.onSquare(sq); },
@@ -360,6 +381,7 @@
       this.ps.played = saved.played.slice();
       this.ps.done = !!saved.done; this.ps.shown = !!saved.shown; this.ps.recorded = !!saved.done;
       this.ps.mistakes = saved.mistakes || 0;
+      this.ps.explained = saved.explained || 0;
       this.ps.tries = (saved.tries || []).slice(0, 30);
     }
     this.redraw();
@@ -457,6 +479,10 @@
   Training.prototype.feedback = function (text, kind) {
     this.fb.textContent = text || "";
     this.fb.className = "pzt-feedback" + (kind ? " is-" + kind : "");
+    // any new message closes the explanation of the last wrong move
+    this.wrongAt = null; this.whyTok = (this.whyTok || 0) + 1;
+    this.whyBtn.hidden = true; this.whyBtn.setAttribute("aria-expanded", "false");
+    this.whyBox.hidden = true; this.whyBox.textContent = "";
   };
 
   Training.prototype.act = function (a) {
@@ -548,6 +574,8 @@
       this.board.flash(uci.slice(2, 4), "is-bad", 650);
       if (this.s.sound) tone("bad");
       this.feedback(this.t.wrong, "bad");
+      this.wrongAt = { fen: this.chess.fen(), uci: uci };   // for the optional explanation ("?")
+      this.whyBtn.hidden = false;
       this.store();
       return;
     }
@@ -570,9 +598,11 @@
   Training.prototype.recordResult = function () {
     if (this.ps.recorded || !this.p || this.shared) return;
     this.ps.recorded = true;
-    var ps = this.ps, v = ps.shown ? 0 : Math.max(.3, 1 - .15 * Math.min(ps.mistakes, 3) - .1 * Math.min(ps.hints, 3));
-    // quality for the skills (same scale as the Learning Path): 1 − 0.5 per mistake − 0.25 per hint, 0 with the solution
-    var q = ps.shown ? 0 : Math.max(0, 1 - .5 * ps.mistakes - .25 * ps.hints);
+    // an explanation of a wrong move ("?") is help, like a hint
+    var ps = this.ps, help = (ps.hints || 0) + (ps.explained || 0);
+    var v = ps.shown ? 0 : Math.max(.3, 1 - .15 * Math.min(ps.mistakes, 3) - .1 * Math.min(help, 3));
+    // quality for the skills (same scale as the Learning Path): 1 − 0.5 per mistake − 0.25 per hint or explanation, 0 with the solution
+    var q = ps.shown ? 0 : Math.max(0, 1 - .5 * ps.mistakes - .25 * help);
     var r = this.st.res[this.p.id] || { n: 0, s: 0 };
     if (!r.n) { r.f = +v.toFixed(2); r.qf = +q.toFixed(3); }
     r.ql = +q.toFixed(3);
@@ -589,6 +619,90 @@
     this.feedback(this.ps.mistakes || this.ps.hints ? this.t.solved : this.t.solvedFirst, "ok");
     this.renderStatus();
     this.store();
+  };
+
+  /* ---------------- Why is this move wrong? (optional, after a wrong move) ----------------
+     Stockfish looks at the position after the wrong move (the opponent's best answer and the score)
+     and at the position before it (the score of the best move). Only what the search shows is said:
+     the opponent's answer and what it does (mate, capture, check), whether a forced mate is gone or
+     slower, and the two scores. The solution is never named. Opening it counts as help. */
+  var WHY_GO = "go depth 14 movetime 2500";
+  Training.prototype.explain = function () {
+    var self = this, w = this.wrongAt, t = this.t;
+    if (!w || this.ps.done) return;
+    if (!this.whyBox.hidden) { this.whyBox.hidden = true; this.whyBtn.setAttribute("aria-expanded", "false"); return; }
+    this.whyBtn.setAttribute("aria-expanded", "true");
+    this.whyBox.hidden = false;
+    if (!w.counted) { w.counted = true; this.ps.explained = (this.ps.explained || 0) + 1; this.store(); }
+    if (w.text) { this.whyBox.textContent = w.text; return; }
+    this.whyBox.textContent = t.whyLoading;
+    var tok = this.whyTok, c = new root.Chess(w.fen), mv = c.move({ from: w.uci.slice(0, 2), to: w.uci.slice(2, 4), promotion: w.uci[4] || "q" });
+    var after = c.fen();
+    var cur = function () { return self.whyTok === tok && self.wrongAt === w; };
+    if (c.isGameOver()) return this.whyShow(w, { fen: after, gameOver: true }, null);   // stalemate: nothing to search
+    engine.run(after, WHY_GO, function (a) {
+      if (!cur()) return;
+      if (a.error) { self.whyBox.textContent = t.whyNo; return; }
+      var b0 = self.whyCache && self.whyCache[w.fen];
+      a.fen = after;
+      if (b0) return self.whyShow(w, a, b0);
+      engine.run(w.fen, WHY_GO, function (b) {
+        if (b.error) { if (cur()) self.whyBox.textContent = t.whyNo; return; }
+        self.whyCache = self.whyCache || {}; self.whyCache[w.fen] = b;
+        if (cur()) self.whyShow(w, a, b);
+      });
+    });
+  };
+  /* scores from the player's side: after = the search after the wrong move (opponent to move), best = before it */
+  function whyScore(res, flip) {
+    if (!res) return null;
+    if (res.mate != null) return { mate: flip ? -res.mate : res.mate };
+    return res.cp == null ? null : { cp: flip ? -res.cp : res.cp };
+  }
+  function whyNum(s) { return s.mate != null ? (s.mate > 0 ? 1e5 - s.mate : -1e5 - s.mate) : s.cp; }
+  Training.prototype.whyFmt = function (s) {
+    if (s.mate != null) return fmtT(this.t.mateIn, { n: Math.abs(s.mate) });
+    var v = Math.round(s.cp / 10) / 10;
+    return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
+  };
+  function fmtT(str, o) { return str.replace(/\{(\w+)\}/g, function (_, k) { return o[k] != null ? o[k] : ""; }); }
+  Training.prototype.whyText = function (a, b, goal) {
+    var t = this.t, out = [];
+    if (a && a.gameOver) return t.whyDraw;
+    var after = whyScore(a, true), best = whyScore(b, false);
+    // 1. the opponent's best answer and what it does
+    if (a && a.best) {
+      var c = new root.Chess(a.fen), r = null;
+      try { r = c.move({ from: a.best.slice(0, 2), to: a.best.slice(2, 4), promotion: a.best[4] || "q" }); } catch (e) { r = null; }
+      if (r) {
+        var m = this.lang === "de" ? r.san.replace(/[QRBN]/g, function (x) { return { Q: "D", R: "T", B: "L", N: "S" }[x]; }) : r.san;
+        if (c.isCheckmate()) out.push(fmtT(t.whyMate, { m: m }));
+        else if (after && after.mate != null && after.mate < 0) out.push(fmtT(t.whyMateIn, { m: m, n: -after.mate - 1 || 1 }));
+        else if (r.captured) out.push(fmtT(t.whyTakes, { m: m, p: t.pieces[r.captured] }));
+        else if (c.inCheck()) out.push(fmtT(t.whyCheck, { m: m }));
+        else out.push(fmtT(t.whyReply, { m: m }));
+      }
+    }
+    if (!after || !best) return out.join(" ");
+    var na = whyNum(after), nb = whyNum(best);
+    // 2. a forced mate that is gone or slower (counted from the move just played); only the mate
+    //    the search found is named, never "no mate at all", which a short search cannot prove
+    var mateGoal = best.mate != null && best.mate > 0;
+    if (mateGoal) {
+      if (after.mate != null && after.mate > 0) { out.push(fmtT(t.whySlower, { n: after.mate + 1 })); return out.join(" "); }
+      out.push(fmtT(t.whyNoMate, { k: best.mate }));
+    } else if (nb - na < 50) { out.push(t.whyClose); return out.join(" "); }
+    // 3. the scores, and what they mean (a mate against you was already said in 1.)
+    if (after.mate != null && after.mate < 0) return out.join(" ");
+    out.push(fmtT(t.whyEval, { a: this.whyFmt(after), b: this.whyFmt(best) }));
+    if (na <= -150) out.push(nb <= -150 ? t.whyWorse : t.whyLost);
+    else if (na < 100) { if (nb >= 150) out.push(t.whyEqual); }
+    else if (!mateGoal && nb - na >= 150) out.push(t.whyLess);
+    return out.join(" ");
+  };
+  Training.prototype.whyShow = function (w, a, b) {
+    w.text = this.whyText(a, b, this.p.goal) || this.t.whyNo;
+    this.whyBox.textContent = w.text;
   };
 
   /* ---------------- Explore (after solving): free analysis or a game against Stockfish ---------------- */
