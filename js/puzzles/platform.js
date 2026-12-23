@@ -294,7 +294,7 @@
       self.accDot.hidden = !S.session();
       if (state === "in") justIn = true;
       if (!pop.hidden) self.renderAccount();
-      if (state === "synced" && justIn) { justIn = false; self.refreshViews(); }
+      if (state === "synced" && justIn) { justIn = false; if (S.changed) self.refreshViews(); }
       if (state === "synced" && self.afterSync) self.afterSync();
     });
     this.accDot.hidden = !S.session();
@@ -302,7 +302,7 @@
     S.fromUrl().then(function (r) {
       if (r === "handed") { self.handed = true; pop.hidden = false; btn.setAttribute("aria-expanded", "true"); self.renderAccount(); fit(); return false; }
       return S.sync();
-    }).then(function (ok) { if (ok) self.refreshViews(); });
+    }).then(function (ok) { if (ok && S.changed) self.refreshViews(); });
     // a sign-in link was asked here and not opened yet: keep waiting for it
     if (S.waiting()) S.waitHandoff();
   };
@@ -626,7 +626,9 @@
     startTracker(pf);
     // Offline support for the installed app (scope: this page's folder)
     if ("serviceWorker" in root.navigator && root.location.protocol === "https:" && /\/$/.test(root.location.pathname)) {
-      root.navigator.serviceWorker.register("sw.js").catch(function () { /* offline support unavailable */ });
+      // after the page has loaded, so that filling the offline copy never slows it down
+      var reg = function () { root.navigator.serviceWorker.register("sw.js").catch(function () { /* offline support unavailable */ }); };
+      if (document.readyState === "complete") reg(); else root.addEventListener("load", reg);
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", auto); else auto();

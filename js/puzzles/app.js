@@ -182,7 +182,7 @@
     var self = this;
     if (this.opts.collection) return this.init(this.opts.collection);
     this.host.innerHTML = '<p class="pz-empty">' + esc(this.t.loading) + "</p>";
-    fetch(this.opts.url || "/data/puzzles.json", { cache: "no-cache" })
+    fetch(this.opts.url || "/data/puzzles.json", /[?&]v=/.test(this.opts.url || "") ? {} : { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (col) { self.init(col); })
       .catch(function () { self.host.innerHTML = '<p class="pz-empty">' + esc(self.t.error) + "</p>"; });

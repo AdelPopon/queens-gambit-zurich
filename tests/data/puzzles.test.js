@@ -18,6 +18,20 @@ test("collection passes the shared validator (positions, lines, mates, answers, 
   assert.deepEqual(P.validateCollection(col), []);
 });
 
+test("light index of the Learning Path map matches the exercises (python3 tools/build.py)", () => {
+  const ix = JSON.parse(fs.readFileSync(path.join(ROOT, "data/puzzles-index.json"), "utf8"));
+  assert.equal(ix.catalogue, col.catalogue);
+  assert.deepEqual(ix.tracks, col.tracks);
+  const keep = ["id", "track", "topic", "level", "skill", "checkpoint", "final", "since", "was"];
+  assert.deepEqual(ix.puzzles, col.puzzles.map(p => {
+    const q = {};
+    keep.forEach(k => { if (p[k] !== undefined) q[k] = p[k]; });
+    if ((p.questions || []).length) q.hasQ = 1;
+    if ((p.hints || []).length) q.hasH = 1;
+    return q;
+  }));
+});
+
 test("collection basics", () => {
   assert.equal(col.version, 2);
   assert.ok(col.puzzles.length >= 256, "at least 256 exercises");
@@ -148,7 +162,7 @@ test("web app files: manifests, icons, service worker precache", () => {
     m.icons.forEach(i => assert.ok(fs.existsSync(path.join(ROOT, i.src)), `icon ${i.src} exists`));
     const sw = fs.readFileSync(path.join(ROOT, slug, "sw.js"), "utf8");
     const list = JSON.parse(sw.match(/PRECACHE = (\[[\s\S]*?\]);/)[1]);
-    assert.ok(list.includes("/data/puzzles.json"));
+    ["puzzles", "puzzles-index", "training-puzzles"].forEach(n => assert.ok(list.some(u => u.startsWith(`/data/${n}.json?v=`)), n));
     list.forEach(u => {
       const f = path.join(ROOT, u.split("?")[0], u.endsWith("/") ? "index.html" : "");
       assert.ok(fs.existsSync(f), `precached ${u} exists`);

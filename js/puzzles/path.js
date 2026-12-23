@@ -172,16 +172,69 @@
   Path.prototype.tx = function (o) { return root.QGZPuzzle.text(o, this.lang); };
   Path.prototype.E = function (s) { return this.Z.esc(s); };
 
-  Path.prototype.start = function () {
-    var self = this;
-    this.box.innerHTML = '<p class="pzx-loading">' + this.E(this.t.loading) + "</p>";
-    fetch(this.Z.dataUrl(), { cache: "no-cache" })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (col) { self.init(col); })
-      .catch(function (e) { if (root.console) console.warn(e); self.box.innerHTML = '<p class="pzx-loading">' + self.E(self.t.error) + "</p>"; });
+  /* ---------------- Loading ----------------
+     The map needs only a light index of the exercises (data/puzzles-index.json, made by
+     tools/build.py: id, path, topic, level and marks). It is shown at once; the complete exercises
+     (data/puzzles.json, large) follow in the background and are filled into the same objects.
+     Both stay in memory, so a view rebuilt after a sync does not load anything again. */
+  var shared = { col: null, full: false, loading: null, classics: null };
+  var IDX = ["track", "topic", "level", "skill", "checkpoint", "final", "since"];
+  function getJson(url) { return fetch(url, /[?&]v=/.test(url) ? {} : { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function sameIndex(a, b) {
+    return (a.catalogue || 1) === (b.catalogue || 1) && a.puzzles.length === b.puzzles.length && a.puzzles.every(function (p, i) {
+      var q = b.puzzles[i];
+      return p.id === q.id && IDX.every(function (k) { return p[k] === q[k]; }) && JSON.stringify(p.was) === JSON.stringify(q.was);
+    });
+  }
+  function loadFull() {
+    if (shared.full) return Promise.resolve(shared.col);
+    if (!shared.loading) shared.loading = getJson(root.QGZPz.dataUrl()).then(function (col) {
+      if (shared.col && sameIndex(shared.col, col)) {
+        shared.col.puzzles.forEach(function (p, i) { Object.assign(p, col.puzzles[i]); });
+        shared.col.tracks = col.tracks;
+      } else shared.col = col;                             // no index, or a different one: the exercises decide
+      shared.full = true;
+      return shared.col;
+    }).catch(function (e) { shared.loading = null; throw e; });
+    return shared.loading;
+  }
+  Path.prototype.fail = function (e) { if (root.console) console.warn(e); this.box.innerHTML = '<p class="pzx-loading">' + this.E(this.t.error) + "</p>"; };
+  /* The complete exercises are here: go on (true). Otherwise show "loading" in the place of the
+     exercise, call again() when they have arrived, and return false. */
+  Path.prototype.ready = function (again) {
+    if (shared.full && this.col === shared.col) return true;
+    var self = this, mark = {};
+    this.closeRun();
+    this.pend = mark;                                      // closeRun (e.g. back to the map) cancels it
+    this.rootEl.classList.add("is-running");
+    var run = this.box.querySelector("[data-run]");
+    run.hidden = false;
+    run.innerHTML = '<p class="pzx-loading">' + this.E(this.t.loading) + "</p>";
+    this.mapButton();
+    loadFull().then(function (col) {
+      if (self.col !== col) self.adopt(col);
+      if (self.pend !== mark || !self.box.isConnected) return;
+      self.pend = null;
+      again();
+    }).catch(function (e) {
+      if (root.console) console.warn(e);
+      if (self.pend === mark) run.innerHTML = '<p class="pzx-loading">' + self.E(self.t.error) + "</p>";
+    });
+    return false;
   };
 
-  Path.prototype.init = function (col) {
+  Path.prototype.start = function () {
+    var self = this;
+    if (shared.col && (shared.full || !this.ctx.exercise)) return this.init(shared.col);
+    this.box.innerHTML = '<p class="pzx-loading">' + this.E(this.t.loading) + "</p>";
+    var host = document.querySelector("[data-pz-app]"), idx = host && host.getAttribute("data-pz-index");
+    var first = !idx || this.ctx.exercise ? loadFull() :   // a link to one exercise needs that exercise
+      getJson(idx).then(function (col) { return shared.col || (shared.col = col); }, function () { return loadFull(); });
+    first.then(function (col) { if (self.box.isConnected) self.init(col); }).catch(function (e) { self.fail(e); });
+  };
+
+  /* Take over a catalogue and look at the saved progress with it */
+  Path.prototype.adopt = function (col) {
     var self = this;
     this.col = col;
     this.byId = {};
@@ -189,6 +242,17 @@
     this.keepProgress();
     var tracks = col.tracks.map(function (t) { return t.id; });
     if (tracks.indexOf(this.st.track) < 0) this.st.track = tracks[0];
+  };
+  Path.prototype.init = function (col) {
+    var self = this;
+    this.adopt(col);
+    // the complete exercises follow once the map is on the screen
+    if (!shared.full) (root.requestIdleCallback ? function (f) { root.requestIdleCallback(f, { timeout: 1500 }); } : function (f) { setTimeout(f, 200); })(function () {
+      loadFull().then(function (c) {
+        if (self.col === c || !self.box.isConnected || self.pend || self.cur) return;
+        self.adopt(c); self.showMap();                     // the index was not the one of these exercises
+      }).catch(function () { /* asked again when an exercise is opened */ });
+    });
     // a link to one exercise (?p=...): open it, on "All" so that it is always in the list
     var want = this.ctx.exercise && this.byId[this.ctx.exercise];
     this.build();
@@ -533,8 +597,8 @@
 
   Path.prototype.unitInfo = function (u) {
     var t = this.t, E = this.E.bind(this);
-    var hasQ = u.list.some(function (p) { return (p.questions || []).length; });
-    var hasH = u.list.some(function (p) { return (p.hints || []).length; });
+    var hasQ = u.list.some(function (p) { return p.hasQ || (p.questions || []).length; });
+    var hasH = u.list.some(function (p) { return p.hasH || (p.hints || []).length; });
     var btn = u.state === "locked" ? '<button type="button" class="pzl-start" disabled>' + ico(I.lock) + "<span>" + E(t.locked) + "</span></button>" +
       '<p class="pzl-locked">' + E(t.lockedTxt) + "</p>" :
       '<button type="button" class="pzl-start" data-start>' + ico(I.play) + "<span>" + E(u.newN ? t.practiseNew : u.complete ? t.review : u.solved ? t.cont : t.start) + "</span></button>";
@@ -595,6 +659,7 @@
   /* ---------------- Running a unit ---------------- */
   Path.prototype.openUnit = function (trackId, unitId, exId) {
     var self = this, t = this.t, E = this.E.bind(this);
+    if (!this.ready(function () { self.openUnit(trackId, unitId, exId); })) return;
     this.st.track = trackId; this.st.unit = unitId;
     var units = this.units(trackId);
     var u = units.filter(function (x) { return x.id === unitId; })[0];
@@ -770,11 +835,12 @@
   Path.prototype.loadClassics = function () {
     var self = this;
     if (this.classics || this.classicsLoading) return;
+    if (shared.classics) { this.classics = shared.classics; return; }
     this.classicsLoading = true;
     var host = document.querySelector("[data-pz-app]");
     var url = (host && host.getAttribute("data-pz-training")) || "/data/training-puzzles.json";
     fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { self.classics = (d.puzzles || d).map(function (p) { return { id: p.id, goal: p.goal, level: p.level }; }); self.renderSkills(); })
+      .then(function (d) { self.classics = shared.classics = (d.puzzles || d).map(function (p) { return { id: p.id, goal: p.goal, level: p.level }; }); self.renderSkills(); })
       .catch(function () { self.classicsFailed = true; self.renderSkills(); });
   };
   Path.prototype.skillScores = function () {
@@ -873,6 +939,9 @@
   Path.prototype.openRun = function (mode, title, sub, list, onEnd) {
     var self = this, t = this.t, E = this.E.bind(this);
     if (!list.length) return;
+    if (!this.ready(function () { self.openRun(mode, title, sub, list, onEnd); })) return;
+    list = list.map(function (p) { return self.byId[p.id]; }).filter(Boolean);
+    if (!list.length) return this.showMap();
     this.closeRun();
     this.rootEl.classList.add("is-running");
     this.cur = { mode: mode, list: list, results: {}, unit: { id: mode, list: list, title: null }, track: list[0].track, onEnd: onEnd };
@@ -930,11 +999,12 @@
   Path.prototype.closeRun = function () {
     if (this.app) { this.app.destroy(); this.app = null; }
     this.cur = null;
+    this.pend = null;
     var run = this.box.querySelector("[data-run]");
     if (run) { run.hidden = true; run.innerHTML = ""; }
   };
 
-  Path.prototype.shown = function () { if (!this.cur) this.drawPath(); };
+  Path.prototype.shown = function () { if (!this.cur && !this.pend && this.rootEl) this.drawPath(); };
 
   /* Settings menu of the top bar (Learning Path): Board settings and Interaction.
      Same shared settings as the Puzzles mode, saved and synced the same way. */
@@ -984,7 +1054,7 @@
       p.start();
       var redraw = function () { if (!box.hidden) p.drawPath(); };
       root.addEventListener("resize", function () { clearTimeout(p._rt); p._rt = setTimeout(redraw, 120); });
-      return { el: box, shown: function () { p.shown(); }, busy: function () { return !!p.cur; }, rotate: function () { if (p.app) p.app.rotateBoard(); } };
+      return { el: box, shown: function () { p.shown(); }, busy: function () { return !!(p.cur || p.pend); }, rotate: function () { if (p.app) p.app.rotateBoard(); } };
     }
   };
 })(window);
