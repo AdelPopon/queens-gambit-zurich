@@ -18,7 +18,7 @@ EXPLORE = {"centre-first-move", "dev-early-queen", "dev-stop-scholars-mate", "ki
 # Raise by one whenever exercises are added to the units or change level, and mark them:
 # "since": N on new exercises, "was": {"N-1": old level} on exercises with a new level.
 # js/puzzles/path.js (keepProgress) uses this so that no completed or open unit is lost.
-CATALOGUE = 3   # 1: up to 22.12.2026, 2: phase 2 (Tactics), 3: phase 3 (Principles and Plans)
+CATALOGUE = 4   # 1: up to 22.12.2026, 2: phase 2 (Tactics), 3: phase 3 (Principles and Plans), 4: phase 4 (Openings)
 
 
 def load():
@@ -38,5 +38,7 @@ def load():
     c_rev_tactics.apply(h.P)
     import c_rev_principles
     c_rev_principles.apply(h.P)
+    import c_rev_openings
+    c_rev_openings.apply(h.P)
     from tracks import TRACKS
     return {"version": 2, "catalogue": CATALOGUE, "tracks": TRACKS, "puzzles": h.P}, owner

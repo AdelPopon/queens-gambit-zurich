@@ -279,8 +279,8 @@ test("Colle System: at least 25 exercises, bilingual, Socratic, with good moves 
   assert.ok(list.filter(p => p.prompts).length >= 2, "guided sequences");
   // the other openings keep their exercises
   const others = { italian: 7, "queens-gambit": 10, sicilian: 8, "french-caro": 8, london: 5, flexibility: 14 };
-  // (the Learning Path stage of 21.12.2026 added exercises to every opening: at least the old ones remain)
-  Object.entries(others).forEach(([t, n]) => assert.ok(col.puzzles.filter(p => p.track === "openings" && p.topic === t && !p.id.startsWith("lp-") && !p.final).length === n, `${t} unchanged`));
+  // (the Learning Path stage of 21.12.2026 and phase 4 added exercises, marked "since": the old ones all remain)
+  Object.entries(others).forEach(([t, n]) => assert.ok(col.puzzles.filter(p => p.track === "openings" && p.topic === t && !p.id.startsWith("lp-") && !p.since && !p.final).length === n, `${t} unchanged`));
 });
 
 test("Grand Prix Attack: at least 20 exercises, mostly for White, bilingual, Socratic, all levels", () => {
@@ -305,6 +305,6 @@ test("Grand Prix Attack: at least 20 exercises, mostly for White, bilingual, Soc
   assert.ok(list.filter(p => (p.answer.goodMoves || []).length && p.answer.whyBest).length >= 3, "good moves with a why-question");
   assert.ok(list.some(p => p.prompts && p.answer.lines[0].length >= 3), "guided sequence");
   const others = { italian: 7, "queens-gambit": 10, sicilian: 8, "french-caro": 8, london: 5, colle: 25, flexibility: 14 };
-  // (the Learning Path stage of 21.12.2026 added exercises to every opening: at least the old ones remain)
-  Object.entries(others).forEach(([t, n]) => assert.ok(col.puzzles.filter(p => p.track === "openings" && p.topic === t && !p.id.startsWith("lp-") && !p.final).length === n, `${t} unchanged`));
+  // (the Learning Path stage of 21.12.2026 and phase 4 added exercises, marked "since": the old ones all remain)
+  Object.entries(others).forEach(([t, n]) => assert.ok(col.puzzles.filter(p => p.track === "openings" && p.topic === t && !p.id.startsWith("lp-") && !p.since && !p.final).length === n, `${t} unchanged`));
 });

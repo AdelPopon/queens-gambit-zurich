@@ -158,4 +158,6 @@ test("every new exercise and every changed level is marked for keepProgress", as
   expect(levels(OLD)).toEqual([79, 150, 170, 100]);
   expect(catalogue(2).puzzles.length).toBe(667);   // after phase 2, before phase 3
   expect(levels(catalogue(2))).toEqual([91, 188, 191, 97]);
+  expect(catalogue(3).puzzles.length).toBe(705);   // after phase 3, before phase 4
+  expect(levels(catalogue(3))).toEqual([101, 212, 213, 79]);
 });
