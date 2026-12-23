@@ -113,12 +113,16 @@ for (const lang of ["en", "de"]) {
       expect(s.h, `${sel}: no extra height`).toBeLessThanOrEqual(48);
       if (sel !== ".pz-act--help") expect(s.w, `${sel}: touch width`).toBeGreaterThanOrEqual(44);
     }
-    // previous and next on one row above the card; Ask me a question and Explore position on one row under it
+    // Explore position and Report a problem on one row right under the board, then previous and next, the card, Ask me a question
     const prev = await page.locator(".pz-act--prev").boundingBox(), next = await page.locator(".pz-act--next").boundingBox(), help = await page.locator(".pz-act--help").boundingBox();
     const ex = await page.locator(".pz-act--e").boundingBox(), card = await page.locator(".pz-panel").boundingBox();
     expect(Math.abs(prev.y - next.y)).toBeLessThan(4);
     expect(prev.y + prev.height).toBeLessThanOrEqual(card.y + 1);
-    expect(Math.abs((help.y + help.height / 2) - (ex.y + ex.height / 2))).toBeLessThan(4);
+    const board = await page.locator(".pz-board").boundingBox(), rep = await page.locator(".pz-reportlink").boundingBox();
+    expect(Math.abs((rep.y + rep.height / 2) - (ex.y + ex.height / 2))).toBeLessThan(4);
+    expect(ex.y).toBeGreaterThanOrEqual(board.y + board.height - 1);
+    expect(ex.y + ex.height).toBeLessThanOrEqual(prev.y + 1);
+    expect(await page.locator("[data-pz-jump]").count(), "no exercise number").toBe(0);
     expect(help.y).toBeGreaterThanOrEqual(card.y + card.height - 1);
   });
 
@@ -132,7 +136,7 @@ for (const lang of ["en", "de"]) {
   });
 }
 
-// Phones (Learning Path): previous and next stay above the card; under it, after solving: start
+// Phones (Learning Path): previous and next stay above the card; under the board, after solving: start
 // again and Explore position on one row; while exploring: back, undo and reset.
 const { playMove } = require("./fixtures");
 for (const lang of ["en", "de"]) for (const width of [390, 320]) {

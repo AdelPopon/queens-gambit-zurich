@@ -5185,6 +5185,8 @@ window.QGZ_PIECES = {
       this.navMid = this.navRow.querySelector(".pz-navrow__mid");
       main.appendChild(this.navRow);
       main.appendChild(this.panel);
+      this.tools = el("div", "pz-actions pz-tools");
+      under.insertBefore(this.tools, this.boardBar);
       this.actRow = el("div", "pz-actrow");
       this.actRow.appendChild(this.actions);
       main.appendChild(this.actRow);
@@ -5512,7 +5514,7 @@ window.QGZ_PIECES = {
       if (p.line && p.line.length) html += ibtn("l", "L", "replay", t.replay, false);
       html += '<span class="pz-actions__nav">' + ibtn("prev", "←", "prev", t.prev, false) + ibtn("next", "→", "next", t.next, false) + "</span>";
     } else if (this.navRow) {
-      // Learning Path: previous and next sit above the card; under it: finish, help, explore
+      // Learning Path: previous and next sit above the card; under it: finish, help
       var nextCls = this.s.done || this.revealed ? "btn--primary" : "btn--ghost";
       this.navRow.querySelector(".pz-navrow__prev").innerHTML = ibtn("prev", "", "prev", t.prev, false);
       this.navRow.querySelector(".pz-navrow__next").innerHTML = ibtn("next", "", "next", t.next, false, nextCls);
@@ -5523,12 +5525,15 @@ window.QGZ_PIECES = {
       if (st) {
         var lb = st.kind === "q" ? (this.qShown ? fmt(t.questionN, st) : t.question) : st.kind === "h" ? fmt(t.hintN, st) : t.solution;
         html += btn("help", "", lb, !!this.exploring, null, st.kind === "s" ? "btn--ghost" : this.finishAct ? "btn--ghost" : "btn--primary");
-      } else if (!this.exploring) {
-        html += ibtn("r", "", "restart", t.again, false);
       }
-      html += '<span class="pz-explore-row">' + btn(this.exploring ? "ex" : "e", "", this.exploring ? t.exploreBack : t.explore, !this.exploring && this.timers.length > 0, null, "btn--ghost btn--sm") +
+      // under the board: start again (once solved), explore the position; Report a problem stays at the end of that row
+      this.tools.innerHTML = (!st && !this.exploring ? ibtn("r", "", "restart", t.again, false) : "") +
+        '<span class="pz-explore-row">' + btn(this.exploring ? "ex" : "e", "", this.exploring ? t.exploreBack : t.explore, !this.exploring && this.timers.length > 0, null, "btn--ghost btn--sm") +
         (this.exploring ? ibtn("u", "", "undo", t.exploreUndo, !this.exploring.history().length, "btn--ghost btn--sm") +
           ibtn("x", "", "restart", t.exploreReset, !this.exploring.history().length, "btn--ghost btn--sm") : "") + "</span>";
+      [].forEach.call(this.tools.querySelectorAll("[data-act]"), function (b) {
+        b.addEventListener("click", function () { if (b.getAttribute("aria-disabled") !== "true") self.act(b.dataset.act); });
+      });
     } else {
       html += ibtn("prev", "", "prev", t.prev, false);
       if (st) {
@@ -5565,7 +5570,8 @@ window.QGZ_PIECES = {
 
   App.prototype.renderBoardBar = function () {
     var n = this.index + 1, tot = this.list.length, solved = this.solvedIds[this.puzzle.id];
-    var html = '<span class="pz-count">' + esc(this.t.exercise) + ' <input type="number" class="pz-count__n" data-pz-jump inputmode="numeric" min="1" max="' + tot + '" value="' + n + '" aria-label="' + esc(this.t.goTo) + '" title="' + esc(this.t.goTo) + '"> ' + esc(this.t.of) + " " + tot + (solved ? ' <span class="pz-count__ok" aria-hidden="true">✓</span>' : "") + "</span>";
+    // Learning Path: the counter above the card is enough, no exercise number here
+    var html = this.navRow ? "" : '<span class="pz-count">' + esc(this.t.exercise) + ' <input type="number" class="pz-count__n" data-pz-jump inputmode="numeric" min="1" max="' + tot + '" value="' + n + '" aria-label="' + esc(this.t.goTo) + '" title="' + esc(this.t.goTo) + '"> ' + esc(this.t.of) + " " + tot + (solved ? ' <span class="pz-count__ok" aria-hidden="true">✓</span>' : "") + "</span>";
     if (!this.classMode && this.puzzle.line && this.puzzle.line.length) html += '<button type="button" class="pz-iconbtn" data-replay aria-label="' + esc(this.t.replay) + '" title="' + esc(this.t.replay) + '">' + icon("replay") + "</button>";
     this.boardBar.innerHTML = html;
     var self = this, rb = this.boardBar.querySelector("[data-replay]");
@@ -6120,7 +6126,12 @@ window.QGZ_PIECES = {
     row.innerHTML = '<button type="button" class="pz-reportlink" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>' + esc(R.link) + "</span></button>" +
       '<div class="pz-reportform" role="dialog" aria-label="' + esc(R.title) + '" hidden></div>';
     var link = row.querySelector(".pz-reportlink"), box = row.querySelector(".pz-reportform");
-    if (this.actRow) { this.actRow.appendChild(link); main.insertBefore(row, this.actRow.nextSibling); }   // the link at the end of the actions, the form under them
+    if (this.tools) {   // Learning Path: the link at the end of the row under the board, the form right below it
+      var under = this.tools.parentNode, slot = el("span", "pz-reportslot");
+      link.title = R.link;
+      slot.appendChild(link); under.appendChild(slot);
+      under.parentNode.insertBefore(row, under.nextSibling);
+    }
     else main.insertBefore(row, this.actions.nextSibling);
     function close() { box.hidden = true; box.innerHTML = ""; link.setAttribute("aria-expanded", "false"); }
     link.addEventListener("click", function () {
@@ -6134,6 +6145,7 @@ window.QGZ_PIECES = {
         '<div class="pz-reportform__row"><button type="button" class="pzl-start pz-reportform__send" data-rs>' + esc(R.send) + '</button><button type="button" class="pzx-linkbtn" data-rx>' + esc(R.cancel) + "</button></div>" +
         '<p class="pz-reportform__msg" role="status" aria-live="polite" data-rm></p>';
       box.hidden = false; link.setAttribute("aria-expanded", "true");
+      if (self.tools && box.scrollIntoView) box.scrollIntoView({ block: "nearest" });
       box.querySelector("[data-rx]").addEventListener("click", close);
       box.querySelector("[data-rs]").addEventListener("click", function () { self.sendReport(box, opened, R); });
     });
