@@ -256,6 +256,13 @@ html[data-pz-theme="dark"] .pzt-mission--defence { color: #A9B5FF; background: r
 .pzt-feedback.is-ok { color: var(--x-ok); }
 .pzt-feedback.is-bad { color: var(--x-bad); }
 .pzt-feedback.is-hint { color: var(--x-hint); }
+/* optional explanation of a wrong move (Puzzles) */
+.pzt-fbrow { display: flex; align-items: flex-start; gap: .5rem; }
+.pzt-fbrow .pzt-feedback { flex: 1 1 auto; min-width: 0; }
+.pzt-why { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; margin-top: -.05rem; border-radius: 50%; border: 1.5px solid currentColor; background: transparent; color: var(--x-bad); font: 700 .85rem/1 inherit; cursor: pointer; display: inline-grid; place-items: center; padding: 0; }
+.pzt-why[aria-expanded="true"] { background: var(--x-bad); color: #fff; border-color: var(--x-bad); }
+.pzt-why:focus-visible { outline: 2px solid var(--x-turq, #2bd4c4); outline-offset: 2px; }
+.pzt-whybox { margin: 0; padding: .55rem .7rem; border-radius: 10px; font-size: .88rem; line-height: 1.45; color: var(--x-text, inherit); background: color-mix(in srgb, var(--x-bad) 9%, transparent); border: 1px solid color-mix(in srgb, var(--x-bad) 28%, transparent); }
 .pzt-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .5rem; }
 .pzt-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 46px; padding: .4rem .6rem; cursor: pointer;
@@ -1551,3 +1558,28 @@ html[data-pz-theme="dark"] .pzx .qb__sq--dark .qb__coord { color: #FFFFFF; }
   /* room for the bar under the last content of the page */
   body:has(.pzx[data-view="path"] .pzl:not(.is-running)) { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* ======================= Learning Path: tools right under the board (23.12) ======================= */
+/* start again · Explore position · replay · Report a problem (right). Under the card stay only help and Finish. */
+.pz--path .pz-under { gap: .4rem; margin-top: .45rem; }
+.pz--path .pz-under > .pz-tools { flex: 0 1 auto; flex-wrap: nowrap; width: auto; max-width: none; min-width: 0; margin: 0; gap: .4rem; order: 0; }
+.pz--path .pz-under > .pz-boardbar { flex: 0 0 auto; margin: 0; }
+.pz--path .pz-under > .pz-boardbar:empty { display: none; }
+.pz.pz--path .pz-tools .btn { min-height: 40px; }
+.pz.pz--path .pz-tools .pz-act--icon { width: 40px; min-width: 40px; padding: 0; }
+.pz.pz--path .pz-tools .btn:not(.pz-act--icon) { font-size: .88rem; padding-inline: .9rem; }
+/* the label of Report a problem shows when it fits on the row; otherwise only the flag */
+.pz--path .pz-reportslot { flex: 1 1 28px; min-width: 28px; display: flex; justify-content: flex-end; }
+.pz--path .pz-reportslot .pz-reportlink { flex-wrap: wrap; justify-content: flex-end; align-content: flex-start; height: 40px; max-width: 100%; padding: 0 .1rem; column-gap: .35rem; row-gap: 0; line-height: 40px; overflow: hidden; }
+.pz--path .pz-reportslot .pz-reportlink svg { width: 17px; height: 40px; }
+.pz--path .pz-reportslot .pz-reportlink span { white-space: nowrap; }
+.pz--path .pz-reportrow { margin: .5rem 0 0; max-width: none; }
+.pz--path .pz-actrow:not(:has(.btn)) { display: none; }
+@media (max-width: 719px) {
+  .pz--path .pz-under { gap: .1rem; margin-top: .2rem; }
+  .pz--path .pz-under > .pz-tools { gap: 0; }
+  .pz.pz--path .pz-tools .btn { min-height: 44px; }
+  .pz.pz--path .pz-tools .pz-act--icon { width: 44px; min-width: 44px; }
+  .pz.pz--path .pz-tools .btn:not(.pz-act--icon) { padding-inline: .35rem; }
+}
+@media (max-width: 359px) { .pz.pz--path .pz-tools .btn:not(.pz-act--icon) { white-space: normal; } .pz.pz--path .pz-tools .pz-explore-row { flex: 0 1 auto; } }
