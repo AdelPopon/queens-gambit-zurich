@@ -39,7 +39,12 @@
       whyEval: "Evaluation for you after your move: {a}; with the best move: {b}.",
       whyLost: "Now you are worse.", whyWorse: "Your position gets much worse.", whyEqual: "The advantage is gone: the position is about equal.", whyLess: "You keep an advantage, but a much smaller one.",
       whyClose: "Stockfish rates your move almost as well as the solution. If you think this puzzle is wrong, please report it.",
-      whyDraw: "After your move the game is a draw (stalemate or no more mating material).", mateIn: "mate in {n}", pieces: { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen" }, shown: "Here is the solution.", hintTxt: "Look at the highlighted piece.",
+      whyDraw: "After your move the game is a draw (stalemate or no more mating material).", mateIn: "mate in {n}",
+      review: "Explain this puzzle", revSol: "Why the solution works", revYours: "Your wrong moves", revNone: "You made no wrong moves.",
+      revMate1: "{m} is checkmate.", revMate: "After {m} the mate cannot be stopped: mate in {n}.",
+      revTakes: "{m} takes {p}.", revDef: "After {m}, your opponent's best defence is {r}.", revDefTakes: "After {m}, your opponent's best defence is {r}, which takes your {p}.",
+      revEval: "Evaluation for you afterwards: {a}.", revMore: "and {n} more",
+      oppPieces: { p: "a pawn", n: "a knight", b: "a bishop", r: "a rook", q: "the queen" }, pieces: { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen" }, shown: "Here is the solution.", hintTxt: "Look at the highlighted piece.",
       hint2: "The arrow shows the move.", settings: "Settings", close: "Close", loading: "Loading puzzles…",
       error: "The puzzles could not be loaded. Please reload the page.", board: "Chessboard",
       s: {
@@ -75,7 +80,12 @@
       whyEval: "Bewertung für dich nach deinem Zug: {a}; mit dem besten Zug: {b}.",
       whyLost: "Jetzt stehst du schlechter.", whyWorse: "Deine Stellung wird viel schlechter.", whyEqual: "Der Vorteil ist weg: Die Stellung ist etwa ausgeglichen.", whyLess: "Du behältst einen Vorteil, aber einen viel kleineren.",
       whyClose: "Stockfish bewertet deinen Zug fast so gut wie die Lösung. Wenn du denkst, dass dieses Puzzle falsch ist, melde es bitte.",
-      whyDraw: "Nach deinem Zug ist die Partie remis (Patt oder kein Mattmaterial mehr).", mateIn: "Matt in {n}", pieces: { p: "deinen Bauern", n: "deinen Springer", b: "deinen Läufer", r: "deinen Turm", q: "deine Dame" }, shown: "Hier ist die Lösung.", hintTxt: "Schau dir die markierte Figur an.",
+      whyDraw: "Nach deinem Zug ist die Partie remis (Patt oder kein Mattmaterial mehr).", mateIn: "Matt in {n}",
+      review: "Dieses Puzzle erklären", revSol: "Warum die Lösung funktioniert", revYours: "Deine falschen Züge", revNone: "Du hast keinen falschen Zug gemacht.",
+      revMate1: "{m} ist Matt.", revMate: "Nach {m} ist das Matt nicht mehr aufzuhalten: Matt in {n}.",
+      revTakes: "{m} schlägt {p}.", revDef: "Nach {m} ist die beste Verteidigung deines Gegners {r}.", revDefTakes: "Nach {m} ist die beste Verteidigung deines Gegners {r}, und sie schlägt {p}.",
+      revEval: "Bewertung für dich danach: {a}.", revMore: "und {n} weitere",
+      oppPieces: { p: "einen Bauern", n: "einen Springer", b: "einen Läufer", r: "einen Turm", q: "die Dame" }, pieces: { p: "deinen Bauern", n: "deinen Springer", b: "deinen Läufer", r: "deinen Turm", q: "deine Dame" }, shown: "Hier ist die Lösung.", hintTxt: "Schau dir die markierte Figur an.",
       hint2: "Der Pfeil zeigt den Zug.", settings: "Einstellungen", close: "Schliessen", loading: "Puzzles werden geladen…",
       error: "Die Puzzles konnten nicht geladen werden. Bitte lade die Seite neu.", board: "Schachbrett",
       s: {
@@ -474,6 +484,12 @@
     this.box.querySelector('[data-act="solution"]').disabled = this.ps.done;
     this.box.querySelector('[data-act="explore"]').hidden = !this.ps.done;
     if (!this.ps.done && !this.busy && !this.ps.hints && this.fb.className === "pzt-feedback") this.feedback(this.task(), "");
+    // after the puzzle: the same "?" explains the solution and the wrong moves (optional, counts nothing)
+    var review = this.ps.done && !this.ex;
+    if (review || !this.wrongAt) this.whyBtn.hidden = !review;
+    var lbl = review ? t.review : t.why;
+    this.whyBtn.setAttribute("aria-label", lbl); this.whyBtn.title = lbl;
+    this.whyBtn.classList.toggle("is-review", review);
   };
 
   Training.prototype.feedback = function (text, kind) {
@@ -482,7 +498,7 @@
     // any new message closes the explanation of the last wrong move
     this.wrongAt = null; this.whyTok = (this.whyTok || 0) + 1;
     this.whyBtn.hidden = true; this.whyBtn.setAttribute("aria-expanded", "false");
-    this.whyBox.hidden = true; this.whyBox.textContent = "";
+    this.whyBox.hidden = true; this.whyBox.textContent = ""; this.whyBox.classList.remove("is-review");
   };
 
   Training.prototype.act = function (a) {
@@ -629,7 +645,8 @@
   var WHY_GO = "go depth 14 movetime 2500";
   Training.prototype.explain = function () {
     var self = this, w = this.wrongAt, t = this.t;
-    if (!w || this.ps.done) return;
+    if (this.ps.done) return this.review();
+    if (!w) return;
     if (!this.whyBox.hidden) { this.whyBox.hidden = true; this.whyBtn.setAttribute("aria-expanded", "false"); return; }
     this.whyBtn.setAttribute("aria-expanded", "true");
     this.whyBox.hidden = false;
@@ -653,6 +670,76 @@
       });
     });
   };
+  /* one search as a promise (rejects when Stockfish cannot run) */
+  function search(fen) {
+    return new Promise(function (ok, no) { engine.run(fen, WHY_GO, function (r) { if (r.error) no(r); else { r.fen = fen; ok(r); } }); });
+  }
+  Training.prototype.searchBefore = function (fen) {
+    var self = this;
+    this.whyCache = this.whyCache || {};
+    if (this.whyCache[fen]) return Promise.resolve(this.whyCache[fen]);
+    return search(fen).then(function (b) { self.whyCache[fen] = b; return b; });
+  };
+  Training.prototype.sanL = function (san) {
+    return this.lang === "de" ? san.replace(/[QRBN]/g, function (x) { return { Q: "D", R: "T", B: "L", N: "S" }[x]; }) : san;
+  };
+  /* After the puzzle (solved or solution shown): why the solution works, then each wrong move */
+  Training.prototype.review = function () {
+    var self = this, t = this.t, E = this.Z.esc, p = this.p, box = this.whyBox;
+    if (!box.hidden) { box.hidden = true; this.whyBtn.setAttribute("aria-expanded", "false"); return; }
+    this.whyBtn.setAttribute("aria-expanded", "true");
+    box.hidden = false; box.classList.add("is-review");
+    if (this.revFor === p.id + "|" + this.ps.tries.join(",") && this.revHtml) { box.innerHTML = this.revHtml; return; }
+    box.textContent = t.whyLoading;
+    var tok = this.whyTok, cur = function () { return self.whyTok === tok; };
+    // the solution's first move, from the start position
+    var c = new root.Chess(p.fen), u = p.moves[0], m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" });
+    var san = this.sanL(m.san), sol;
+    if (c.isCheckmate()) sol = Promise.resolve(fmtT(t.revMate1, { m: san }));
+    else sol = search(c.fen()).then(function (a) {
+      var out = [], after = whyScore(a, true);
+      if (m.captured) out.push(fmtT(t.revTakes, { m: san, p: t.oppPieces[m.captured] }));
+      if (after && after.mate != null && after.mate > 0) { out.push(fmtT(t.revMate, { m: san, n: after.mate + 1 })); return out.join(" "); }
+      if (a.best) {
+        var d = new root.Chess(a.fen), r = null;
+        try { r = d.move({ from: a.best.slice(0, 2), to: a.best.slice(2, 4), promotion: a.best[4] || "q" }); } catch (e) { r = null; }
+        if (r) out.push(r.captured ? fmtT(t.revDefTakes, { m: san, r: self.sanL(r.san), p: t.pieces[r.captured] }) : fmtT(t.revDef, { m: san, r: self.sanL(r.san) }));
+      }
+      if (after) out.push(fmtT(t.revEval, { a: self.whyFmt(after) }));
+      return out.join(" ");
+    });
+    // the wrong moves of this try (each once, at most 3), each from the position where it was played
+    var seen = {}, wrong = [];
+    this.ps.tries.forEach(function (x) { if (!seen[x]) { seen[x] = 1; wrong.push(x); } });
+    var more = Math.max(0, wrong.length - 3);
+    wrong = wrong.slice(0, 3);
+    var key = p.id + "|" + this.ps.tries.join(",");
+    var html = function (solTxt, rows) {
+      return "<strong>" + E(t.revSol) + "</strong><br>" + E(solTxt) +
+        '<span class="pzt-whybox__sep"></span><strong>' + E(t.revYours) + "</strong><br>" +
+        (rows.length ? rows.map(function (r) { return "<b>" + E(r.m) + "</b>: " + E(r.text); }).join("<br>") + (more ? "<br>" + E(fmtT(t.revMore, { n: more })) : "") : E(t.revNone));
+    };
+    sol.then(function (solTxt) {
+      var rows = [], chain = Promise.resolve();
+      wrong.forEach(function (x) {
+        chain = chain.then(function () {
+          var step = +x.split(":")[0], w = x.split(":")[1], c2 = new root.Chess(p.fen);
+          p.moves.slice(0, step).forEach(function (v) { c2.move({ from: v.slice(0, 2), to: v.slice(2, 4), promotion: v[4] || "q" }); });
+          var fen = c2.fen(), mv = c2.move({ from: w.slice(0, 2), to: w.slice(2, 4), promotion: w[4] || "q" });
+          var label = self.sanL(mv.san);
+          if (c2.isGameOver()) { rows.push({ m: label, text: self.whyText({ fen: c2.fen(), gameOver: true }, null) }); return; }
+          return search(c2.fen()).then(function (a) {
+            return self.searchBefore(fen).then(function (b) { rows.push({ m: label, text: self.whyText(a, b, p.goal) || t.whyNo }); });
+          });
+        });
+      });
+      return chain.then(function () {
+        if (!cur()) return;
+        self.revFor = key; self.revHtml = html(solTxt, rows);
+        box.innerHTML = self.revHtml;
+      });
+    }).catch(function () { if (cur()) box.textContent = t.whyNo; });
+  };
   /* scores from the player's side: after = the search after the wrong move (opponent to move), best = before it */
   function whyScore(res, flip) {
     if (!res) return null;
@@ -675,7 +762,7 @@
       var c = new root.Chess(a.fen), r = null;
       try { r = c.move({ from: a.best.slice(0, 2), to: a.best.slice(2, 4), promotion: a.best[4] || "q" }); } catch (e) { r = null; }
       if (r) {
-        var m = this.lang === "de" ? r.san.replace(/[QRBN]/g, function (x) { return { Q: "D", R: "T", B: "L", N: "S" }[x]; }) : r.san;
+        var m = this.sanL(r.san);
         if (c.isCheckmate()) out.push(fmtT(t.whyMate, { m: m }));
         else if (after && after.mate != null && after.mate < 0) out.push(fmtT(t.whyMateIn, { m: m, n: -after.mate - 1 || 1 }));
         else if (r.captured) out.push(fmtT(t.whyTakes, { m: m, p: t.pieces[r.captured] }));

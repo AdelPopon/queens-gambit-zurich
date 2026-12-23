@@ -125,6 +125,20 @@ test("Puzzles: optional explanation of a wrong move (Stockfish), counted as help
     await expect(page.locator(".pzt")).toHaveClass(/is-done/);
     const r = (await store(page, "qgz-pz-training")).res[p0.id];
     expect(r.qf).toBe(.25);   // 1 − 0.5 (mistake) − 0.25 (explanation)
+    // after the puzzle the "?" explains the solution and the wrong move; it counts nothing
+    const why = page.locator("[data-why]");
+    await expect(why).toBeVisible();
+    await expect(why).toHaveClass(/is-review/);
+    await expect(page.locator("[data-whybox]")).toBeHidden();
+    await why.click();
+    await expect(box).toContainText(lang === "en" ? "Why the solution works" : "Warum die Lösung funktioniert");
+    await expect(box).toContainText(lang === "en" ? "Your wrong moves" : "Deine falschen Züge", { timeout: 30000 });
+    const wsan = await page.evaluate(([fen, u]) => { const c = new Chess(fen); return c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: "q" }).san; }, [p0.fen, wrong]);
+    const wl = lang === "de" ? wsan.replace(/[QRBN]/g, x => ({ Q: "D", R: "T", B: "L", N: "S" })[x]) : wsan;
+    await expect(box.locator("b").first()).toHaveText(wl);
+    const st2 = await store(page, "qgz-pz-training");
+    expect(st2.res[p0.id].qf).toBe(.25);
+    expect(st2.current.explained).toBe(1);
   }
 });
 
