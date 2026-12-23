@@ -643,10 +643,11 @@
     "Course details &amp; booking": "Kursdetails &amp; Buchung",
     "Next: Course details &amp; booking": "Weiter: Kursdetails &amp; Buchung",
     "Review the course schedule, prices and booking options before confirming your registration.": "Auf der nächsten Seite sehen Sie Kurszeiten, Preise und Buchungsoptionen, bevor Sie die Anmeldung bestätigen.",
-    "{from}–{to}": "{from} bis {to} Uhr",
+    "{from}–{to}": "{from}–{to} Uhr",
     "Taught in English": "Unterricht auf Englisch",
     "For beginners and advanced players": "Für Anfänger und Fortgeschrittene",
     "completed": "abgeschlossen",
-    "from {from} to {to}": "vom {from} bis {to}"
+    "{from} to {to}": "{from} bis {to}",
+    "All skill levels": "Alle Spielniveaus"
   }
 }

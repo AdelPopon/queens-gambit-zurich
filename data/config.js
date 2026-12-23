@@ -78,7 +78,7 @@ window.QGZ_CONFIG = {
       // place, grades: extra lines in "Course info" for that school (optional)
       { id: "rssz", school: "Rudolf Steiner Schule Zürich",
         place: { en: "Grade 4 classroom, 3rd floor, Haus 37", de: "Klassenzimmer der 4. Klasse, 3. Stock, Haus 37" },
-        grades: { en: "for pupils in grades 1 to 6", de: "für Schülerinnen und Schüler der 1. bis 6. Klasse" } },
+        grades: { en: "Grades 1 to 6", de: "1. bis 6. Klasse" } },
       { id: "serendipity-zollikon", school: "Serendipity Montessori School – Zollikon" },
       { id: "serendipity-horgen", school: "Trinity Montessori School – Horgen" }
     ]

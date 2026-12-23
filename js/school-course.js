@@ -64,8 +64,9 @@
     de: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
   };
   function dLong(iso, year) {
-    var p = parts(iso), d = LANG === "de" ? p[2] + ". " + MONTHS_LONG.de[p[1] - 1] : p[2] + " " + MONTHS_LONG.en[p[1] - 1];
-    return year ? d + " " + p[0] : d;
+    var nb = "\u00a0";                                   // "3 March" never breaks across lines
+    var p = parts(iso), d = LANG === "de" ? p[2] + "." + nb + MONTHS_LONG.de[p[1] - 1] : p[2] + nb + MONTHS_LONG.en[p[1] - 1];
+    return year ? d + nb + p[0] : d;
   }
   function weekdays(iso) { var p = parts(iso); return DAYS[LANG][new Date(p[0], p[1] - 1, p[2]).getDay()]; }
 
@@ -130,8 +131,9 @@
   function hasBlocks() { return !!(course && course.blocks && course.blocks.length === 2); }
   function canShort() { return course && !course.blocks && course.lessons.length > SHORT; }
 
-  /* "Course info": a short text. Day, time and dates come from the course;
-     place and grades are per school (config, optional). */
+  /* "Course info": three short lines. 1 when (bold), 2 where, 3 grades ·
+     language · level. Day, time and dates come from the course; place and
+     grades are per school (config, optional: a missing one is left out). */
   function info(school) {
     var list = SC.schools || [];
     for (var i = 0; i < list.length; i++) if (list[i].id === school) return list[i];
@@ -142,11 +144,20 @@
     if (!box) return;
     var t = String(course.time || "").split(/\s*[–-]\s*/), extra = info(course.id), first = ls[0], last = ls[ls.length - 1];
     var sameYear = first.slice(0, 4) === last.slice(0, 4);
-    var when = weekdays(first) + ", " + (t.length === 2 ? msg("timeRange", { from: t[0], to: t[1] }) : course.time) + ", " +
-      msg("dateRange", { from: dLong(first, !sameYear), to: dLong(last, true) }) + ".";
-    var place = extra.place && extra.place[LANG] ? " " + extra.place[LANG] + "." : "";
-    var who = " " + msg("factLanguage") + (extra.grades && extra.grades[LANG] ? ", " + extra.grades[LANG] : "") + ". " + msg("factLevel") + ".";
-    box.textContent = when + place + who;
+    var lines = [
+      weekdays(first) + ", " + (t.length === 2 ? msg("timeRange", { from: t[0], to: t[1] }) : course.time) + " · " +
+        msg("dateRange", { from: dLong(first, !sameYear), to: dLong(last, true) }),
+      extra.place && extra.place[LANG],
+      [extra.grades && extra.grades[LANG], msg("factLanguage"), msg("factLevel")].filter(Boolean).join(" · ")
+    ];
+    box.innerHTML = "";
+    lines.forEach(function (text, i) {
+      if (!text) return;
+      var p = document.createElement("p");
+      p.className = i === 0 ? "scr-info__when" : "scr-info__line";
+      p.textContent = text;
+      box.appendChild(p);
+    });
   }
 
   /* Progress bar above the form: the current step, a tick on the one done. */
