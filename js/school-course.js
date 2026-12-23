@@ -237,38 +237,44 @@
     var full = 2700 * n * kids;
     return { children: mine, total: total, fullPrice: full, saved: full - total, sibling: true };
   }
+  /* Booking summary: "Block 1 · 1 child · 7 lessons", then plain rows
+     (price per lesson, number of lessons, total), all the same size. With
+     several children: one price row per child. */
+  function row(box, label, value) {
+    var r = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = label; dd.textContent = value;
+    r.appendChild(dt); r.appendChild(dd); box.appendChild(r);
+  }
   function renderPrice() {
     if (!course) return;
     var kids = childBoxes().length, p = plan(), lines = $("[data-scr-lines]");
     lines.innerHTML = ""; shownTotal = null;
     var n = p ? lessonsFor(p).length : 0;
-    $("[data-scr-summary-line]").textContent = p ? msg(p === "next5" ? "summaryNext5" : /^block/.test(p) ? "summaryBlock" : "summaryYear",
-      { kids: kids > 1 ? msg("kidsN", { k: kids }) : msg("kids1"), w: n, b: p.slice(-1) }) : "";
+    var planName = p === "next5" ? msg("planNext5") : /^block/.test(p) ? msg("planBlock", { b: p.slice(-1) }) : msg("planYear");
+    if (p === "year") planName += " " + msg("yearOff");
+    $("[data-scr-summary-line]").textContent = p ? msg("summaryPlan",
+      { plan: planName, kids: kids > 1 ? msg("kidsN", { k: kids }) : msg("kids1"), w: n }) : "";
     if (!course.publishPrices || !Price || !p) {
-      $("[data-scr-total]").textContent = p ? "" : "–";
-      $("[data-scr-saving]").hidden = true;
       if (p) $("[data-scr-summary-line]").textContent += " · " + msg("noPrice");
       return;
     }
     var earlier = earlierSiblings();
     var r = quote(n, kids, p === "year", earlier);
     shownTotal = r.total;
-    var names = readChildren();
-    r.children.forEach(function (c, i) {
-      var row = document.createElement("div");
-      var dt = document.createElement("dt");
-      var nm = names[i] && names[i].first;
-      dt.textContent = i === 0 && !earlier ? (nm || msg("first1")) : (nm ? msg("siblingN", { name: nm }) : msg("firstN", { n: i + 1 + earlier }));
-      var hint = document.createElement("span"); hint.className = "ksp-breakdown__hint";
-      hint.textContent = msg("perLesson", { price: Price.chf(c.perLesson), w: n });
-      dt.appendChild(hint);
-      var dd = document.createElement("dd"); dd.textContent = Price.chf(c.total);
-      row.appendChild(dt); row.appendChild(dd); lines.appendChild(row);
-    });
-    $("[data-scr-total]").textContent = Price.chf(r.total);
-    $("[data-scr-saving]").hidden = !(r.saved > 0);
-    $("[data-scr-full]").textContent = Price.chf(r.fullPrice);
-    $("[data-scr-saved]").textContent = Price.chf(r.saved);
+    if (r.children.length === 1 && !earlier) {
+      row(lines, msg("rowPrice"), Price.chf(r.children[0].perLesson));
+    } else {                                    // several children: one indented price per child
+      row(lines, msg("rowPrice"), "");
+      var names = readChildren();
+      r.children.forEach(function (ch, i) {
+        var nm = names[i] && names[i].first;
+        var who = i === 0 && !earlier ? (nm || msg("first1")) : (nm ? msg("siblingN", { name: nm }) : msg("firstN", { n: i + 1 + earlier }));
+        row(lines, who, Price.chf(ch.perLesson));
+        lines.lastChild.className = "scr-summary__sub";
+      });
+    }
+    row(lines, msg("rowLessons"), String(n));
+    row(lines, msg("rowTotal"), Price.chf(r.total));
   }
 
   /* ----- Validation ----- */

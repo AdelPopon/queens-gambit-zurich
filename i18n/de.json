@@ -648,6 +648,16 @@
     "For beginners and advanced players": "Für Anfänger und Fortgeschrittene",
     "completed": "abgeschlossen",
     "{from} to {to}": "{from} bis {to}",
-    "All skill levels": "Alle Spielniveaus"
+    "All skill levels": "Alle Spielniveaus",
+    "Sibling": "Geschwister",
+    "+ Add sibling": "+ Geschwister hinzufügen",
+    "Booking summary": "Buchungsübersicht",
+    "{plan} · {kids} · {w} lessons": "{plan} · {kids} · {w} Lektionen",
+    "Next 5 lessons": "Nächste 5 Lektionen",
+    "Block {b}": "Block {b}",
+    "Whole semester": "Ganzes Semester",
+    "Price per lesson": "Preis pro Lektion",
+    "(−10%)": "(−10 %)",
+    "More classes depending on demand.": "Weitere Kurse je nach Nachfrage."
   }
 }
