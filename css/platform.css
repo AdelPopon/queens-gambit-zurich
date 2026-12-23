@@ -1481,3 +1481,73 @@ html[data-pz-theme="dark"] .pzx .qb__sq--dark .qb__coord { color: #FFFFFF; }
 .pzx .qb__coord--file { bottom: 2%; right: 4%; }
 /* very narrow phones, exercise open: "All modes" shows its arrow only, so every button stays inside the screen */
 @media (max-width: 350px) { .pzx[data-view="path"]:has(.pzl.is-running) .pzx-bar > [data-home] span { font-size: 0; } }
+
+/* ======================= Learning Path on phones: Learn, Stats, More (23.12) ======================= */
+/* Bottom navigation, category picker and the More screen exist on phones only; tablet and desktop are unchanged. */
+.pzl-pick, .pzl-tabs, .pzl-more { display: none; }
+@media (max-width: 719px) {
+  /* Account and Settings are in More: not in the top bar of the path (they stay there while an exercise is open) */
+  .pzx[data-view="path"]:not(:has(.pzl.is-running)) .pzx-bar :is(.pzx-acc, .pzx-set) { display: none; }
+
+  /* Learn: category, progress, level, Continue learning and Review & Practice, then the path */
+  .pzl-mapcard { gap: .85rem; }
+  .pzl-mapcard > .pzl-side, .pzl-side > .pzl-nav { display: contents; }
+  .pzl-pick { order: -6; }
+  .pzl-tracks { order: -5; }
+  .pzl-side > .pzl-mapprog { order: -4; min-height: 0; }
+  .pzl-nav > .pzl-lvl { order: -3; padding: 0; }
+  .pzl-mapcard > .pzl-mapmain > .pzl-acts { order: -2; margin: .15rem 0 0; }
+  .pzl-nav > .pzl-dev { order: 1; }
+  .pzl-more { order: 2; }
+
+  /* category picker: icon and name of the chosen category; the list opens under it */
+  .pzl-pick {
+    display: flex; align-items: center; gap: .7rem; width: 100%; min-height: 54px; padding: .55rem .9rem;
+    border-radius: 14px; border: 1px solid var(--x-border-2); background: var(--x-surface-2); color: var(--x-text);
+    font: 700 1rem/1.2 var(--font-body); text-align: left; cursor: pointer;
+  }
+  :where(html[data-pz-theme="light"]) .pzl-pick { background: rgb(255 255 255 / calc(.55 + .2 * var(--x-d))); border-color: var(--x-edge); }
+  html[data-pz-theme="dark"] .pzl-pick { background: rgba(24, 42, 66, .9); border-color: rgba(140, 200, 240, .24); color: #E8ECF8; }
+  .pzl-pick__ico { width: 26px; height: 26px; stroke-width: 1.6; color: var(--x-done); }
+  .pzl-pick__name { flex: 1 1 auto; min-width: 0; }
+  .pzl-pick__chev { width: 20px; height: 20px; color: var(--x-muted); transition: transform .2s ease; }
+  .pzl-pick[aria-expanded="true"] .pzl-pick__chev { transform: rotate(180deg); }
+  .pzl-pick:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; }
+  .pzl-tracks { display: none; }
+  .pzl.is-picking .pzl-tracks {
+    display: grid; gap: .25rem; margin-top: -.45rem; padding: .35rem; overflow: visible;
+    border-radius: 14px; border: 1px solid var(--x-border); background: var(--x-surface-2); box-shadow: var(--x-shadow);
+  }
+  :where(html[data-pz-theme="light"]) .pzl.is-picking .pzl-tracks { background: var(--x-inner); border-color: var(--x-edge); }
+  .pzl.is-picking .pzl-track { width: 100%; min-width: 0; }
+
+  /* Stats: Skills and Your chess development; More: Account and Settings */
+  .pzl:not([data-tab="stats"]) .pzl-dev { display: none; }
+  .pzl[data-tab="stats"] :is(.pzl-pick, .pzl-tracks, .pzl-mapprog, .pzl-lvl, .pzl-acts, [data-mapcard]),
+  .pzl[data-tab="more"] :is(.pzl-pick, .pzl-tracks, .pzl-mapprog, .pzl-lvl, .pzl-acts, [data-mapcard]) { display: none; }
+  .pzl[data-tab="stats"] .pzl-dev { border-top: 0; padding: .2rem .15rem .3rem; }
+  .pzl[data-tab="more"] .pzl-more { display: grid; gap: .85rem; }
+  .pzl-more .is-inline { position: static; inset: auto; width: auto; max-width: none; max-height: none; overflow: visible; z-index: auto; }
+  .pzl-more .pzx-setpop [data-setclose] { display: none; }
+  .pzp:has(.pzl-more .is-inline) { z-index: auto; }
+
+  /* bottom navigation: fixed, inside the safe area, hidden while an exercise is open */
+  .pzl-tabs {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: .4rem max(.75rem, env(safe-area-inset-right, 0px)) calc(.4rem + env(safe-area-inset-bottom, 0px)) max(.75rem, env(safe-area-inset-left, 0px));
+    background: var(--x-surface-2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--x-border);
+  }
+  html[data-pz-theme="light"] .pzl-tabs { background: rgba(236, 244, 255, .82); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
+  .pzl.is-running .pzl-tabs { display: none; }
+  .pzl-tab {
+    display: grid; justify-items: center; align-content: center; gap: .2rem; min-height: 52px; padding: .3rem .2rem;
+    border: 0; border-radius: 12px; background: transparent; color: var(--x-muted); font: 600 .74rem/1.1 var(--font-body); cursor: pointer;
+  }
+  .pzl-tab__ico { width: 22px; height: 22px; }
+  .pzl-tab[aria-current="page"] { background: rgba(20, 121, 255, .08); color: var(--x-electric); font-weight: 800; }
+  html[data-pz-theme="dark"] .pzl-tab[aria-current="page"] { background: rgba(61, 147, 255, .14); color: #6FAEFF; }
+  .pzl-tab:focus-visible { outline: 2px solid var(--x-accent); outline-offset: -2px; }
+  /* room for the bar under the last content of the page */
+  body:has(.pzx[data-view="path"] .pzl:not(.is-running)) { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+}
