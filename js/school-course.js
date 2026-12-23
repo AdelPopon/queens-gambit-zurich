@@ -59,6 +59,14 @@
   };
   function parts(iso) { return iso.split("-").map(Number); }
   function dShort(iso) { var p = parts(iso); return LANG === "de" ? p[2] + ". " + MONTHS.de[p[1] - 1] : p[2] + " " + MONTHS.en[p[1] - 1]; }
+  var MONTHS_LONG = {
+    en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    de: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
+  };
+  function dLong(iso, year) {
+    var p = parts(iso), d = LANG === "de" ? p[2] + ". " + MONTHS_LONG.de[p[1] - 1] : p[2] + " " + MONTHS_LONG.en[p[1] - 1];
+    return year ? d + " " + p[0] : d;
+  }
   function weekdays(iso) { var p = parts(iso); return DAYS[LANG][new Date(p[0], p[1] - 1, p[2]).getDay()]; }
 
   var courses = [], course = null, openedAt = Date.now();
@@ -120,11 +128,64 @@
   function hasBlocks() { return !!(course && course.blocks && course.blocks.length === 2); }
   function canShort() { return course && !course.blocks && course.lessons.length > SHORT; }
 
+  /* "Course info": one line per fact, each with a small icon. Day, time and
+     dates come from the course; place and grades are per school (config). */
+  var ICONS = {
+    time: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    dates: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>',
+    place: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+    lang: '<path d="M4 5.5h16v10H11l-4.5 4v-4H4z"/><path d="M8 10.5h8"/>',
+    grades: '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.8 14.3c2.4-.3 4.3 1.2 4.8 4.2"/>',
+    level: '<path d="M4 20h4v-5H4zM10 20h4v-9h-4zM16 20h4V6h-4z"/>'
+  };
+  function info(school) {
+    var list = SC.schools || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === school) return list[i];
+    return {};
+  }
+  function renderFacts(ls) {
+    var box = $("[data-scr-facts]");
+    if (!box) return;
+    var t = String(course.time || "").split(/\s*[–-]\s*/), extra = info(course.id), first = ls[0], last = ls[ls.length - 1];
+    var sameYear = first.slice(0, 4) === last.slice(0, 4);
+    var facts = [
+      ["time", weekdays(first) + ", " + (t.length === 2 ? msg("timeRange", { from: t[0], to: t[1] }) : course.time)],
+      ["dates", msg("dateRange", { from: dLong(first, !sameYear), to: dLong(last, true) })],
+      ["place", extra.place && extra.place[LANG]],
+      ["lang", msg("factLanguage")],
+      ["grades", extra.grades && extra.grades[LANG]],
+      ["level", msg("factLevel")]
+    ];
+    box.innerHTML = "";
+    facts.forEach(function (f) {
+      if (!f[1]) return;
+      var li = document.createElement("li");
+      li.className = "scr-facts__item";
+      li.innerHTML = '<svg class="scr-facts__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[f[0]] + "</svg>";
+      var span = document.createElement("span");
+      span.textContent = f[1];
+      li.appendChild(span);
+      box.appendChild(li);
+    });
+  }
+
+  /* Progress bar above the form: the current step, a tick on the one done. */
+  function setProgress(n) {
+    $$("[data-scr-progress]").forEach(function (li) {
+      var k = +li.getAttribute("data-scr-progress"), label = li.querySelector(".scr-progress__label"), sr = li.querySelector(".scr-sr");
+      li.classList.toggle("is-current", k === n);
+      li.classList.toggle("is-done", k < n);
+      if (k === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+      if (k < n && !sr) { sr = document.createElement("span"); sr.className = "scr-sr"; sr.textContent = " (" + msg("stepDone") + ")"; label.appendChild(sr); }
+      if (k >= n && sr) sr.remove();
+    });
+  }
+
   function renderCourse() {
     if (!course) return;
     var ls = course.lessons;
     $("[data-scr-course-school]").textContent = course.school;
-    $("[data-scr-info]").textContent = msg("courseInfo", { day: weekdays(ls[0]), time: course.time, n: ls.length });
+    renderFacts(ls);
     var short = canShort(), next5 = $('input[name="plan"][value="next5"]');
     $("[data-scr-plan-next5]").hidden = !short;
     if (!short && next5.checked) $('input[name="plan"][value="year"]').checked = true;
@@ -297,17 +358,20 @@
       parent: f.parentFirst.value.trim() + " " + f.parentLast.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim() });
     stage1.hidden = true; stage2.hidden = false; alertBox.hidden = true;
     if (lead) lead.hidden = true;
+    setProgress(2);
     $("[data-scr-conditions]").hidden = false;
     renderCourse();
     saveDraft();
     var card = $("[data-scr-course]");
     if (quiet === true) return;
-    window.scrollTo({ top: card.getBoundingClientRect().top + window.pageYOffset - 90, behavior: "smooth" });
+    var top = $(".scr-progress") || card;                 // the progress bar stays in view
+    window.scrollTo({ top: top.getBoundingClientRect().top + window.pageYOffset - 90, behavior: "smooth" });
     card.focus({ preventScroll: true });
   }
   function goStep1() {
     stage2.hidden = true; stage1.hidden = false; alertBox.hidden = true;
     if (lead) lead.hidden = false;
+    setProgress(1);
     $("[data-scr-conditions]").hidden = true;
     saveDraft();
     if (!closedBox.classList.contains("is-info")) closedBox.hidden = true;
