@@ -160,3 +160,7 @@
 .scr-child__head:not(:has(> :not([hidden]))) { display: none; }
 /* "School" looks like the other sections: same line and the same space */
 .scr-stage > .kreg-step:first-child { padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+/* Course info: three compact lines, the first one bold */
+.scr-info { display: grid; gap: .2rem; }
+.scr-info p { margin: 0; line-height: 1.45; }
+.scr-info__when { font-weight: 700; }
