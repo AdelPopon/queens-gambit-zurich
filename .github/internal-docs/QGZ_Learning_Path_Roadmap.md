@@ -1,6 +1,6 @@
 # QGZ Learning Path | Roadmap di sviluppo didattico
 
-**Ultimo aggiornamento:** 22.12.2026
+**Ultimo aggiornamento:** 23.12.2026
 
 Documento interno: fonte di riferimento per lo sviluppo didattico del Learning Path.
 Leggerlo prima di riprendere il lavoro in una nuova chat; aggiornarlo alla fine di ogni fase.
@@ -18,15 +18,15 @@ pubblico su GitHub: non inserire qui dati riservati.
 | 1 | Analisi del materiale esistente | Completed (22.12.2026) |
 | 2 | Tactics | Completed (22.12.2026) |
 | 3 | Principles and Plans | Completed (22.12.2026) |
-| 4 | Openings | Pending (attende autorizzazione) |
-| 5 | Endgames | Pending |
+| 4 | Openings | Completed (23.12.2026) |
+| 5 | Endgames | Pending (attende autorizzazione) |
 | 6 | Advanced Insight | Pending |
 | 7 | Review & Practice e Checkpoints | Pending |
 | 8 | Revisione didattica finale | Pending |
 
-Fasi completate: 3/8
+Fasi completate: 4/8
 
-**Prossima attività:** Fase 4, Openings. Non iniziare senza l'autorizzazione di Adela.
+**Prossima attività:** Fase 5, Endgames (con la nuova unità sui finali di donna). Non iniziare senza l'autorizzazione di Adela.
 
 ## 2. Decisioni didattiche approvate (richiesta di Adela, 22.12.2026)
 
@@ -49,13 +49,13 @@ criterio; alternative valide accettate; EN e DE sempre insieme; nessuna modifica
 | Categoria | Unità | Checkpoint | Review & Practice | Totale iniziale (22.12.2026) | Dopo espansione |
 |---|---|---|---|---|---|
 | Principles and Plans | 167 (era 129) | 15 | 25 | 169 | **207** |
-| Openings | 126 | 14 | 25 | 165 | 165 |
+| Openings | 185 (era 126) | 14 | 25 | 165 | **224** |
 | Tactics | 186 (era 118) | 16 | 25 | 159 | **227** |
 | Endgames | 71 | 10 | 25 | 106 | 106 |
-| **Totale** | **550** (era 444) | **55** | **100** | **599** | **705** |
+| **Totale** | **609** (era 444) | **55** | **100** | **599** | **764** |
 
-Livelli Easy / Medium / Hard / Extra Hard: 121 / 240 / 241 / 103 (prima della Fase 2: 99 / 178 / 198 / 124; dopo la Fase 2: 111 / 216 / 219 / 121).
-Origine: 374 scritti a mano (68 nella Fase 2, ID `t2-`; 38 nella Fase 3, ID `p3-`), 331 generati da template (ID `lp-` e `lpf-`, esclusi `lp-game-*` e `lp-cmp-*`).
+Livelli Easy / Medium / Hard / Extra Hard: 130 / 272 / 270 / 92 (prima della Fase 2: 99 / 178 / 198 / 124; dopo la Fase 2: 111 / 216 / 219 / 121; dopo la Fase 3: 121 / 240 / 241 / 103).
+Origine: 433 scritti a mano (68 nella Fase 2, ID `t2-`; 38 nella Fase 3, ID `p3-`; 59 nella Fase 4, ID `o4-`), 331 generati da template (ID `lp-` e `lpf-`, esclusi `lp-game-*` e `lp-cmp-*`).
 
 ## 4. Risultati della Fase 1 (situazione prima della Fase 2)
 
@@ -142,6 +142,21 @@ Origine: 374 scritti a mano (68 nella Fase 2, ID `t2-`; 38 nella Fase 3, ID `p3-
 - 71 esercizi generati riscritti con testi specifici per la posizione (69 di Principles, `lp-plan-530b98` e `lp-plan-549571`), 36 livelli rivisti, i sei esercizi con opzioni quasi equivalenti corretti.
 - I testi generati degli altri checkpoint e di Review & Practice restano com'erano: Fase 7.
 
+### Fase 4 (Openings): cosa è stato fatto
+
+| Unità | Prima | Dopo | Concetti aggiunti |
+|---|---|---|---|
+| `italian` | 12 | 19 | gioco lento con d3, viaggio del cavallo, ritirata dell'alfiere, ...d5 e d4 al momento giusto, ...Na5 o ...Nxd5, quando giocare ...g5 |
+| `queens-gambit` | 10 | 19 | pedone isolato (blocco, piani, spinta), piano del Nero nella Karlsbad, cambi e ...e5 liberatrice, Slava con a4, Catalana, partita Botvinnik-Vidmar 1936 |
+| `sicilian` | 11 | 25 | perché ...a6, ...e6, ...e5, colonna c, casa d5, ...d5 e come impedirla, legame Maroczy, arrocchi opposti, trappole in e5, sacrificio in d5 |
+| `french-caro` | 13 | 21 | alfiere c8, cambio o spinta, piano del Bianco, ...f6 e risposta, trappole della Caro-Kann, attacco di minoranza del Nero |
+| `london` | 11 | 21 | ordine delle mosse, h3, risposte a ...Bd6, ...Nh5, ...Qb6 e ...Bf5, colonne dopo il cambio in d4, Ne5, attacco sul re, sacrificio in h7 |
+| `flexibility` | 16 | 27 | St. George, 1.b3, Nimzowitsch, 1.f4 (From), Englund, Grob, gambetto d'ala, ippopotamo, trasposizioni, strutture uguali da aperture diverse |
+| `colle`, `grand-prix` | 28, 25 | 28, 25 | nessuna espansione: solo testi generati riscritti |
+
+- 26 esercizi generati riscritti con testi specifici per la posizione, 14 livelli rivisti. `lp-opp-5f92b1`, `lp-opp-ef039f`, `lp-opp-eb7368` ora chiedono la risposta alla minaccia, `lp-cand-101757` accetta due mosse equivalenti.
+- I testi generati dei checkpoint e di Review & Practice restano com'erano: Fase 7.
+
 ### Indicazioni usate per la Fase 2 (Tactics)
 
 Quantità indicative, circa due posizioni per ogni concetto mancante: `safety` 6-8, `mate` 4-6, `fork` 3-5, `lines` 6-8,
@@ -181,3 +196,4 @@ Ordine proposto: errori e testi generici; `safety` e `defence`; `discovered` e `
 | 22.12.2026 | 1 | Analisi completa di 31 unità, checkpoint e Review & Practice; controllo con Stockfish; creazione di questo documento. Nessuna modifica a contenuti o piattaforma. | 599 → 599 |
 | 22.12.2026 | 2 | Tactics: 4 errori corretti, 43 esercizi riscritti, 28 livelli rivisti, 68 nuovi esercizi, protezione dei progressi. Decisione: unità sui finali di donna nella Fase 5. | 599 → 667 |
 | 22.12.2026 | 3 | Principles and Plans: 71 esercizi riscritti, 36 livelli rivisti, 6 esercizi ambigui corretti, 38 nuovi esercizi. | 667 → 705 |
+| 23.12.2026 | 4 | Openings: 26 esercizi riscritti, 14 livelli rivisti, 59 nuovi esercizi (piani e strutture dopo le prime mosse, aperture insolite). | 705 → 764 |

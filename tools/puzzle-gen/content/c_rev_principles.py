@@ -23,8 +23,13 @@ def board(p):
 
 def apply(puzzles):
     import c_rev_principles2  # noqa: F401 (adds to REV)
+    apply_rev(puzzles, REV, "2")
+
+
+def apply_rev(puzzles, rev, cat):
+    """rev: new texts by id; cat: the catalogue in which the old levels were last valid ("was")"""
     by = {p["id"]: p for p in puzzles}
-    for pid, r in REV.items():
+    for pid, r in rev.items():
         p = by[pid]; b = board(p)
         u = lambda san: b.parse_san(san).uci()
         p.update(title=T(*r["title"]), task=T(*r["task"]), questions=[Q(*q) for q in r["qs"]],
@@ -46,7 +51,7 @@ def apply(puzzles):
         if r["act"]: p["activity"] = r["act"]
         if r["skill"]: p["skill"] = r["skill"]
         if r["level"] and r["level"] != p["level"]:
-            p["was"] = dict(p.get("was", {}), **{"2": p["level"]})
+            p["was"] = dict(p.get("was", {}), **{cat: p["level"]})
             p["level"] = r["level"]
 
 
