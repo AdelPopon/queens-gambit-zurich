@@ -104,7 +104,9 @@
   function renumber() {
     var boxes = childBoxes();
     boxes.forEach(function (b, i) {
-      $("[data-scr-child-title]", b).textContent = boxes.length > 1 ? msg("childN", { n: i + 1 }) : msg("child1");
+      var title = $("[data-scr-child-title]", b);       // only with siblings: "Child 1", "Child 2"
+      title.textContent = boxes.length > 1 ? msg("childN", { n: i + 1 }) : "";
+      title.hidden = boxes.length < 2;
       $("[data-scr-remove]", b).hidden = i === 0;           // the first child stays
     });
     addBtn.hidden = boxes.length >= MAX_CHILDREN;
