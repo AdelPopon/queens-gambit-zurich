@@ -47,13 +47,14 @@ TRACKS = [
      ]},
     {"id": "endgames",
      "title": T("Endgames: Logic Over Theory", "Endspiele: Logik statt Theorie"),
-     "intro": T("King activity, opposition, pawn races, the key rook and minor piece endings, and practical technique: think it through instead of memorising.",
-                "Königsaktivität, Opposition, Bauernwettläufe, die wichtigsten Turm- und Leichtfigurenendspiele und praktische Technik: durchdenken statt auswendig lernen."),
+     "intro": T("King activity, opposition, pawn races, the key rook, minor piece and queen endings, and practical technique: think it through instead of memorising.",
+                "Königsaktivität, Opposition, Bauernwettläufe, die wichtigsten Turm-, Leichtfiguren- und Damenendspiele und praktische Technik: durchdenken statt auswendig lernen."),
      "topics": [
          {"id": "opposition", "title": T("King activity and opposition", "Königsaktivität und Opposition")},
          {"id": "pawn-endings", "title": T("Pawn endgames and promotion", "Bauernendspiele und Umwandlung")},
          {"id": "rook-endings", "title": T("Rook endgames: core principles", "Turmendspiele: Grundprinzipien")},
          {"id": "minor-endings", "title": T("Minor piece endgames", "Leichtfigurenendspiele")},
+         {"id": "queen-endings", "title": T("Queen endgames", "Damenendspiele")},
          {"id": "technique", "title": T("Practical endgame technique", "Praktische Endspieltechnik")},
      ]},
 ]
