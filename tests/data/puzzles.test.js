@@ -214,9 +214,9 @@ test("category structure: four paths, openings unchanged, new topics with at lea
   assert.deepEqual(topics("openings"), ["italian", "queens-gambit", "sicilian", "french-caro", "london", "colle", "grand-prix", "flexibility"], "openings: existing topics unchanged, Colle and Grand Prix added");
   assert.deepEqual(topics("principles"), ["centre", "development", "king", "activity", "plans", "structure", "prophylaxis", "sacrifice", "conversion"]);
   assert.deepEqual(topics("tactics"), ["safety", "mate", "fork", "lines", "discovered", "defence", "combos", "deflection", "removal"]);
-  assert.deepEqual(topics("endgames"), ["opposition", "pawn-endings", "rook-endings", "minor-endings", "technique"]);
+  assert.deepEqual(topics("endgames"), ["opposition", "pawn-endings", "rook-endings", "minor-endings", "queen-endings", "technique"]);
   const NEW = { principles: ["structure", "prophylaxis", "sacrifice", "conversion"], tactics: ["deflection", "removal"],
-    endgames: ["opposition", "pawn-endings", "rook-endings", "minor-endings", "technique"] };
+    endgames: ["opposition", "pawn-endings", "rook-endings", "minor-endings", "queen-endings", "technique"] };
   let total = 0;
   Object.entries(NEW).forEach(([tr, list]) => list.forEach(tp => {
     const n = col.puzzles.filter(p => p.track === tr && p.topic === tp).length;
@@ -234,7 +234,7 @@ test("category structure: four paths, openings unchanged, new topics with at lea
 });
 
 test("new topics teach the Socratic way and use good vs best moves and guided sequences", () => {
-  const NEWT = ["structure", "prophylaxis", "sacrifice", "conversion", "deflection", "removal", "opposition", "pawn-endings", "rook-endings", "minor-endings", "technique"];
+  const NEWT = ["structure", "prophylaxis", "sacrifice", "conversion", "deflection", "removal", "opposition", "pawn-endings", "rook-endings", "minor-endings", "queen-endings", "technique"];
   const fresh = col.puzzles.filter(p => NEWT.includes(p.topic));
   fresh.forEach(p => {
     assert.ok((p.questions || []).length >= 1, `${p.id}: at least one guiding question`);

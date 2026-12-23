@@ -48,7 +48,7 @@ R("lp-cand-cdf5f8", ("Take or step back?", "Schlagen oder zurückgehen?"),
 
 R("lp-cand-97ac78", ("Calm first", "Zuerst Ruhe"),
   ("White to move. The pawn on g5 attacks your bishop. You could retreat, or attack Black's bishop with b4. What is simplest and best?", "Weiss am Zug. Der Bauer g5 greift deinen Läufer an. Du könntest zurückgehen oder mit b4 den schwarzen Läufer angreifen. Was ist am einfachsten und besten?"),
-  [("What does Black do after b4?", "Was macht Schwarz nach b4?", "The bishop goes to a7, and yours is still attacked.", "Der Läufer geht nach a7, und deiner ist immer noch angegriffen."), ("What did ...g5 cost Black?", "Was hat ...g5 Schwarz gekostet?", "The pawn cover of the king.", "Den Bauernschutz des Königs.")],
+  [("What does Black do after b4?", "Was macht Schwarz nach b4?", "For example the bishop goes to a7, and yours is still attacked.", "Zum Beispiel geht der Läufer nach a7, und deiner ist immer noch angegriffen."), ("What did ...g5 cost Black?", "Was hat ...g5 Schwarz gekostet?", "The pawn cover of the king.", "Den Bauernschutz des Königs.")],
   [("Keep the bishop and the long-term weakness.", "Behalte den Läufer und die dauerhafte Schwäche.", "h4 g3")],
   ("Bg3! The bishop is safe and looks at e5, and Black's king stays without its pawns for the rest of the game. After b4 ...Ba7 White still has to move the bishop, and the b-pawn has only made squares weak. Nxg5 gives a piece for two pawns, but too few white pieces are near the king. A weakness does not run away: first put things in order.",
    "Lg3! Der Läufer ist sicher und schaut auf e5, und der schwarze König bleibt für den Rest der Partie ohne seine Bauern. Nach b4 ...La7 muss Weiss den Läufer trotzdem ziehen, und der b-Bauer hat nur Felder geschwächt. Sxg5 gibt eine Figur für zwei Bauern, aber es stehen zu wenige weisse Figuren beim König. Eine Schwäche läuft nicht davon: Bring zuerst alles in Ordnung."),
@@ -62,8 +62,8 @@ R("lp-cand-76f286", ("Protect or count one move further?", "Decken oder einen Zu
   ("Black to move. Queen and bishop attack your knight on d5. ...Be6 protects it. Is there something stronger?", "Schwarz am Zug. Dame und Läufer greifen deinen Springer d5 an. ...Le6 deckt ihn. Gibt es etwas Stärkeres?"),
   [("What does ...Be6 leave unprotected?", "Was lässt ...Le6 ungedeckt?", "The pawn on b7.", "Den Bauern b7."), ("If White takes on d5, which black move attacks the queen on b3?", "Wenn Weiss auf d5 schlägt, welcher schwarze Zug greift die Dame b3 an?", "...Na5.", "...Sa5.")],
   [("After Bxd5 look at the edge.", "Schau nach Lxd5 an den Rand.", "d5 a5 b3")],
-  ("...O-O! lets White take: Bxd5 Na5! attacks the queen, and she has no good square from which she still protects the bishop on d5. Bxf7+ Rxf7 costs White the good bishop, and the d3 pawn becomes weak. After ...Be6 Qxb7 Black must fight for equality. If a piece is attacked twice, first ask what happens if it is really taken.",
-   "...O-O! lässt Weiss schlagen: Lxd5 Sa5! greift die Dame an, und sie hat kein gutes Feld mehr, von dem sie den Läufer d5 deckt. Lxf7+ Txf7 kostet Weiss den guten Läufer, und der Bauer d3 wird schwach. Nach ...Le6 Dxb7 muss Schwarz um den Ausgleich kämpfen. Ist eine Figur zweimal angegriffen, frag zuerst, was passiert, wenn sie wirklich geschlagen wird."),
+  ("...O-O! lets White take: Bxd5 Na5! attacks the queen, and she has no good square from which she still protects the bishop on d5. Bxf7+ Rxf7 costs White the good bishop, and the d3 pawn becomes weak. After ...Be6 Qxb7 Na5 the game is only equal. If a piece is attacked twice, first ask what happens if it is really taken.",
+   "...O-O! lässt Weiss schlagen: Lxd5 Sa5! greift die Dame an, und sie hat kein gutes Feld mehr, von dem sie den Läufer d5 deckt. Lxf7+ Txf7 kostet Weiss den guten Läufer, und der Bauer d3 wird schwach. Nach ...Le6 Dxb7 Sa5 ist das Spiel nur ausgeglichen. Ist eine Figur zweimal angegriffen, frag zuerst, was passiert, wenn sie wirklich geschlagen wird."),
   ("Attacked does not always mean lost: count one move further.", "Angegriffen heisst nicht immer verloren: Rechne einen Zug weiter."),
   good=[("Be6", "It protects the knight but gives up b7. What happens if you let White take on d5?", "Das deckt den Springer, gibt aber b7 auf. Was passiert, wenn du Weiss auf d5 schlagen lässt?")],
   why=(("Why can Black castle here?", "Warum kann Schwarz hier rochieren?"), ("After Bxd5 the move ...Na5 attacks the queen that protects the bishop.", "Nach Lxd5 greift ...Sa5 die Dame an, die den Läufer deckt."),
@@ -150,15 +150,15 @@ R("lp-cand-32ee1b", ("Which jump must you stop?", "Welchen Sprung musst du verhi
 
 # ================= London =================
 R("lp-opp-c4491a", ("Two pieces, one pawn", "Zwei Figuren, ein Bauer"),
-  ("White to move. Before you choose, look from Black's side. Which black pawn move hurts most?", "Weiss am Zug. Bevor du wählst, schau von der schwarzen Seite. Welcher schwarze Bauernzug tut am meisten weh?"),
+  ("White to move. Before you choose, look from Black's side. Which black move hurts most?", "Weiss am Zug. Bevor du wählst, schau von der schwarzen Seite. Welcher schwarze Zug tut am meisten weh?"),
   [("Which two white pieces could one pawn attack?", "Welche zwei weissen Figuren könnte ein Bauer angreifen?", "The bishop on d3 and the knight on f3.", "Den Läufer d3 und den Springer f3."), ("From which square?", "Von welchem Feld?", "From e4.", "Von e4.")],
   [("Look for a pawn fork.", "Such eine Bauerngabel.", "e4 d3 f3")],
   ("Black threatens ...e4, a pawn fork against bishop and knight. White's best answer is b4: the bishop on c5 must move, and then b5 chases the knight on c6, so White gets time to defend. ...exf4 opens the e-file for White's rook, and ...Bh3 allows Nxe5. In every opening with a black pawn on e5 ask: is ...e4 a threat?",
    "Schwarz droht ...e4, eine Bauerngabel gegen Läufer und Springer. Die beste weisse Antwort ist b4: Der Läufer c5 muss ziehen, und dann vertreibt b5 den Springer c6, sodass Weiss Zeit zur Verteidigung gewinnt. ...exf4 öffnet dem weissen Turm die e-Linie, und ...Lh3 erlaubt Sxe5. Frag in jeder Eröffnung mit einem schwarzen Bauern auf e5: Droht ...e4?"),
   ("Pawns fork, too: watch the square in front of them.", "Auch Bauern gabeln: Achte auf das Feld vor ihnen."),
   opts=[("a", "...e4, attacking bishop and knight", "...e4, Läufer und Springer angreifen", True, "Yes: one of them would be lost.", "Ja: Eine der beiden ginge verloren."),
-        ("b", "...Bh3, attacking the rook", "...Lh3, den Turm angreifen", False, "Nxe5 answers, and after a trade Qh5+ comes with an attack.", "Es folgt Sxe5, und nach dem Tausch kommt Dh5+ mit Angriff."),
-        ("c", "...exf4, opening the position", "...exf4, die Stellung öffnen", False, "Then Re1+ comes with check, and Black's king is in trouble.", "Dann kommt Te1+ mit Schach, und der schwarze König hat Sorgen.")])
+        ("b", "...Bh3, attacking the rook", "...Lh3, den Turm angreifen", False, "White can answer Nxe5. ...e4 wins a piece.", "Weiss kann mit Sxe5 antworten. ...e4 gewinnt eine Figur."),
+        ("c", "...exf4, opening the position", "...exf4, die Stellung öffnen", False, "Then Re1+ comes with check, and Black can no longer castle comfortably.", "Dann kommt Te1+ mit Schach, und Schwarz kann nicht mehr bequem rochieren.")])
 
 R("lp-plan-579a14", ("After the raid on b2", "Nach dem Raubzug auf b2"),
   ("White to move. Black's queen has taken on b2 and attacks your rook in the corner. Which move protects it and helps your development?", "Weiss am Zug. Die schwarze Dame hat auf b2 geschlagen und greift deinen Turm in der Ecke an. Welcher Zug deckt ihn und hilft deiner Entwicklung?"),
@@ -185,7 +185,7 @@ R("lp-cand-44c850", ("Weaken the support", "Schwäche die Stütze"),
 R("lp-cand-c01c11", ("Back, but not all the way", "Zurück, aber nicht ganz"),
   ("Black to move. The pawn on b4 attacks your bishop. Which retreat helps you castle?", "Schwarz am Zug. Der Bauer b4 greift deinen Läufer an. Welcher Rückzug hilft dir zu rochieren?"),
   [("What stands between king and rook?", "Was steht zwischen König und Turm?", "Nothing, if the bishop does not go to f8.", "Nichts, wenn der Läufer nicht nach f8 geht."), ("Can you take on b4 with a piece?", "Kannst du mit einer Figur auf b4 schlagen?", "No: after Bxd7+ and cxb4 you lose material.", "Nein: Nach Lxd7+ und cxb4 verlierst du Material.")],
-  [("Keep the way free for the rochade.", "Halte den Weg für die Rochade frei.", "e7 e8")],
+  [("Keep the way free for castling.", "Halte den Weg für die Rochade frei.", "e7 e8")],
   ("...Be7! and Black castles next. On f8 the bishop is safe, too, but it blocks the rook, and Black loses two moves. ...Nxb4 is a mistake: Bxd7+ comes first. A retreat is not a loss of time if the piece still does a job afterwards. The pawn on b4 has also left the square c4 behind for Black's pieces.",
    "...Le7! und als Nächstes rochiert Schwarz. Auf f8 ist der Läufer auch sicher, aber er versperrt den Turm, und Schwarz verliert zwei Züge. ...Sxb4 ist ein Fehler: Zuerst kommt Lxd7+. Ein Rückzug ist kein Zeitverlust, wenn die Figur danach noch eine Aufgabe hat. Der Bauer b4 hat ausserdem das Feld c4 den schwarzen Figuren überlassen."),
   ("Retreat to a square that does not block your own plans.", "Zieh auf ein Feld zurück, das deine eigenen Pläne nicht stört."), level=2,
@@ -196,7 +196,7 @@ R("lp-cand-c01c11", ("Back, but not all the way", "Zurück, aber nicht ganz"),
 
 R("lp-cand-3649d9", ("The knight at the edge", "Der Springer am Rand"),
   ("Black to move. The pawn on g4 attacks your knight on h5. ...g5 attacks a bishop in return. Which is better?", "Schwarz am Zug. Der Bauer g4 greift deinen Springer h5 an. ...g5 greift im Gegenzug einen Läufer an. Was ist besser?"),
-  [("What does White take after ...g5?", "Was schlägt Weiss nach ...g5?", "Bxg5 fxg5 gxh5: Black's king has no pawns in front.", "Lxg5 fxg5 gxh5: Der schwarze König hat keine Bauern mehr vor sich."), ("Which safe square has the knight?", "Welches sichere Feld hat der Springer?", "g7.", "g7.")],
+  [("What does White take after ...g5?", "Was schlägt Weiss nach ...g5?", "Bxg5 fxg5 gxh5: Black's king has no pawns in front.", "Lxg5 fxg5 gxh5: Der schwarze König hat keine Bauern mehr vor sich."), ("Which safe square does the knight have?", "Welches sichere Feld hat der Springer?", "g7.", "g7.")],
   [("A small step is enough.", "Ein kleiner Schritt genügt.", "h5 g7")],
   ("...Ng7! saves the knight, and Black's pawns on f6 and g6 stay together. White's own pawn on g4 now looks advanced and can be attacked with ...h5. ...g5 leads to an exchange where Black's king loses its cover: Bxg5 fxg5 gxh5. A counter-attack is only good if you like the position at the end of it.",
    "...Sg7! rettet den Springer, und die schwarzen Bauern f6 und g6 bleiben zusammen. Der weisse Bauer g4 steht jetzt weit vorn und kann mit ...h5 angegriffen werden. ...g5 führt zu einem Tausch, nach dem der schwarze König seinen Schutz verliert: Lxg5 fxg5 gxh5. Ein Gegenangriff ist nur gut, wenn dir die Stellung am Ende gefällt."),
@@ -214,11 +214,11 @@ R("lp-cand-34519e", ("The pawn that wants to be taken", "Der Bauer, der geschlag
   ("A free pawn that scatters your pieces is not free.", "Ein Gratisbauer, der deine Figuren zerstreut, ist nicht gratis."), level=3,
   good=[("Nxa5", "A pawn, but dxc5 and b4 gain time against queen and knight. What is calmer?", "Ein Bauer, aber dxc5 und b4 gewinnen Zeit gegen Dame und Springer. Was ist ruhiger?")],
   why=(("Why is ...Qd8 better than ...Nxa5?", "Warum ist ...Dd8 besser als ...Sxa5?"), ("Black keeps the pieces together and still attacks f4.", "Schwarz hält die Figuren zusammen und greift weiter f4 an."),
-       ("...Nxa5 is not legal.", "...Sxa5 ist nicht erlaubt.", "It is legal, but it costs time.", "Es ist erlaubt, kostet aber Zeit."), ("...Qd8 wins the a5 pawn.", "...Dd8 gewinnt den Bauern a5 zwangsläufig.", "No: it saves the queen and keeps order.", "Nein: Es rettet die Dame und hält Ordnung.")))
+       ("...Nxa5 is not legal.", "...Sxa5 ist nicht erlaubt.", "It is legal, but it costs time.", "Es ist erlaubt, kostet aber Zeit."), ("...Qd8 wins the a5 pawn by force.", "...Dd8 gewinnt den Bauern a5 zwangsläufig.", "No: it saves the queen and keeps order.", "Nein: Es rettet die Dame und hält Ordnung.")))
 
 # ================= Colle =================
 R("lp-cand-9b80a0", ("Hold the front pawn", "Halte den vordersten Bauern"),
-  ("White to move. Queen and knight attack your pawn on e5. Do you protect it or strike with e4?", "Weiss am Zug. Dame und Springer greifen deinen Bauern e5 an. Deckst du ihn, oder schlägst du mit e4 zu?"),
+  ("White to move. The queen attacks your pawn on e5, and the knight joins in as soon as the pin ends. Do you protect it or strike with e4?", "Weiss am Zug. Die Dame greift deinen Bauern e5 an, und der Springer hilft mit, sobald die Fesselung weg ist. Deckst du ihn, oder schlägst du mit e4 zu?"),
   [("What does the e5 pawn take from Black?", "Was nimmt der Bauer e5 Schwarz weg?", "The square f6 for a knight.", "Das Feld f6 für einen Springer."), ("Which pawn can support it?", "Welcher Bauer kann ihn stützen?", "The f-pawn.", "Der f-Bauer.")],
   [("Build a small chain.", "Bau eine kleine Kette.", "e5 f4")],
   ("f4! protects e5, and White has space on the kingside, where the attack will come. After e4 Black plays ...a6, chases the bishop back with ...b5 and takes on e5. In the Colle e4 is the main break, but it is no law: here the pawn has already gone to e5, and the plan has changed.",
@@ -297,7 +297,7 @@ R("lp-cand-cf173c", ("A pawn up, two pins", "Ein Mehrbauer, zwei Fesselungen"),
 
 # ================= Surprises =================
 R("lp-plan-102e0a", ("The thorn", "Der Stachel"),
-  ("Black to move. You are a pawn up in a King's Gambit. White's knight on g2 stands badly. How do you keep it that way?", "Schwarz am Zug. Du hast im Königsgambit einen Bauern mehr. Der weisse Springer g2 steht schlecht. Wie bleibt das so?"),
+  ("Black to move. You are a pawn up in a King's Gambit, and your f-pawn stands close to White's king. Do you take with it, or is there something better?", "Schwarz am Zug. Du hast im Königsgambit einen Bauern mehr, und dein f-Bauer steht nahe beim weissen König. Schlägst du mit ihm, oder gibt es etwas Besseres?"),
   [("What happens to the lines if you take on g3?", "Was passiert mit den Linien, wenn du auf g3 schlägst?", "They open for White's rook on h1.", "Sie öffnen sich für den weissen Turm h1."), ("Which pawn move attacks the knight?", "Welcher Bauernzug greift den Springer an?", "The push of the f-pawn.", "Der Vorstoss des f-Bauern.")],
   [("Push instead of taking.", "Vorstossen statt schlagen.", "g2 f4")],
   ("...f3! attacks the knight and leaves a protected pawn deep in White's position: White's king cannot castle short comfortably, and the queen loses her diagonal. ...fxg3 hxg3 gives the rook on h1 an open file for nothing. When you have taken a gambit pawn, keep lines closed. A pawn that stays can hurt more than a pawn that takes.",

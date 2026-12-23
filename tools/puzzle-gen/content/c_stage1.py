@@ -97,19 +97,20 @@ add("dev-develop-castle", PR, "development", 1,
     line=L("1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5"), opening=T("Italian Game", "Italienische Partie"),
     takeaway=T("Develop and castle first, attack later.", "Zuerst entwickeln und rochieren, später angreifen."))
 
+# Phase 5 (23.12.2026): this id used to repeat the position of dev-early-queen; new exercise, same id, unit and level.
 add("dev-meet-the-queen", PR, "development", 1,
-    T("The queen is out early", "Die Dame ist früh draussen"),
-    T("You are Black. White's queen attacks your e5 pawn. Which moves are good?", "Du spielst Schwarz. Die weisse Dame greift deinen Bauern e5 an. Welche Züge sind gut?"),
-    EXPLORE(OPT("nc6", "...Nc6", "...Sc6", True, "Yes: the knight develops and protects e5.", "Ja: Der Springer entwickelt sich und deckt e5.", "b8c6"),
-            OPT("qe7", "...Qe7", "...De7", True, "Yes: it protects e5, though the knight move develops more.", "Ja: Es deckt e5, auch wenn der Springerzug mehr entwickelt.", "d8e7"),
-            OPT("g6", "...g6", "...g6", False, "It chases the queen but forgets e5: Qxe5+ forks king and rook h8.", "Es jagt die Dame, vergisst aber e5: Dxe5+ gabelt König und Turm h8.", "g7g6")),
-    T("An early queen is a target: develop pieces that defend and later attack it. First protect what is attacked (e5), and only then chase the queen.",
-      "Eine früh herausgebrachte Dame ist ein Ziel: Entwickle Figuren, die verteidigen und sie später angreifen. Decke zuerst, was angegriffen ist (e5), und jage die Dame erst danach."),
-    questions=[Q("What does the white queen attack?", "Was greift die weisse Dame an?", "The pawn on e5 (and f7 with the bishop's help later).", "Den Bauern e5 (und später mit Hilfe eines Läufers f7)."),
-               Q("Which developing move protects that pawn?", "Welcher Entwicklungszug deckt diesen Bauern?")],
-    hints=[H("Protect e5 with a piece that also develops.", "Decke e5 mit einer Figur, die sich dabei entwickelt.", "e5")],
-    line=L("1.e4 e5 2.Qh5"), opening=T("King's Pawn, early queen", "Königsbauer, frühe Dame"),
-    takeaway=T("Defend first, then chase the queen with tempo.", "Zuerst verteidigen, dann die Dame mit Tempo jagen."))
+    T("Take back and develop", "Zurückschlagen und entwickeln"),
+    T("White to move. Black's pawn has taken on c3. How do you take back?", "Weiss am Zug. Der schwarze Bauer hat auf c3 geschlagen. Wie schlägst du zurück?"),
+    CHOICE(OPT("nxc3", "Nxc3, with the knight", "Sxc3, mit dem Springer", True, "Yes: you win the pawn back and bring out a new piece in one move.", "Ja: Du holst den Bauern zurück und bringst im selben Zug eine neue Figur ins Spiel.", "b1c3"),
+           OPT("bxc3", "bxc3, with the pawn", "bxc3, mit dem Bauern", False, "The pawn is back, but no piece is developed, and the knight has lost its best square.", "Der Bauer ist zurück, aber keine Figur ist entwickelt, und der Springer hat sein bestes Feld verloren.", "b2c3"),
+           OPT("qd4", "Qd4, the queen into the centre", "Dd4, die Dame ins Zentrum", False, "...Nc6 attacks the queen, and Black develops while you move her again.", "...Sc6 greift die Dame an, und Schwarz entwickelt sich, während du sie noch einmal ziehst.", "d1d4")),
+    T("Nxc3 does two things at once: it takes the pawn and develops a piece. White has given a pawn on the way here, but the bishops have open lines and the knight already stands well. When you can take back in several ways, prefer the one that brings a new piece into the game.",
+      "Sxc3 tut zwei Dinge auf einmal: Es schlägt den Bauern und entwickelt eine Figur. Weiss hat auf dem Weg hierher einen Bauern gegeben, aber die Läufer haben offene Linien, und der Springer steht schon gut. Kannst du auf mehrere Arten zurückschlagen, nimm lieber die, die eine neue Figur ins Spiel bringt."),
+    questions=[Q("Which white pieces can take on c3?", "Welche weissen Steine können auf c3 schlagen?", "The knight from b1 and the pawn from b2.", "Der Springer von b1 und der Bauer von b2."),
+               Q("Which of them is still waiting to be developed?", "Wer von ihnen wartet noch auf die Entwicklung?", "The knight.", "Der Springer.")],
+    hints=[H("One of the captures is also a developing move.", "Einer der Schlagzüge ist auch ein Entwicklungszug.", "c3 b1 b2")],
+    line=L("1.e4 e5 2.d4 exd4 3.c3 dxc3"), opening=T("Danish Gambit, accepted", "Dänisches Gambit, angenommen"),
+    takeaway=T("Take back with a piece that was still at home.", "Schlag mit einer Figur zurück, die noch zu Hause stand."))
 
 add("dev-tempo-on-queen", PR, "development", 2,
     T("Develop with tempo", "Entwickeln mit Tempo"),
@@ -178,19 +179,20 @@ add("dev-knight-squares", PR, "development", 1,
     takeaway=T("Knights to c3 and f3 (or c6 and f6).", "Springer nach c3 und f3 (oder c6 und f6)."))
 
 # ============================ King safety ============================
+# Phase 5 (23.12.2026): this id used to repeat the position of ita-b-ng5; new exercise, same id, unit and level.
 add("king-defend-f7", PR, "king", 2,
-    T("Two attackers on one square", "Zwei Angreifer auf ein Feld"),
-    T("You are Black. White's knight and bishop both aim at f7. Find the move that holds.", "Du spielst Schwarz. Springer und Läufer zielen beide auf f7. Finde den Zug, der hält."),
-    CHOICE(OPT("d5", "...d5", "...d5", True, "Yes: the pawn blocks the bishop's diagonal to f7 and fights for the centre.", "Ja: Der Bauer sperrt die Diagonale des Läufers nach f7 und kämpft um das Zentrum.", "d7d5"),
-           OPT("h6", "...h6", "...h6", False, "Too slow: Nxf7 forks queen and rook.", "Zu langsam: Sxf7 gabelt Dame und Turm.", "h7h6"),
-           OPT("be7", "...Be7", "...Le7", False, "It prepares castling, but Nxf7 comes first and forks queen and rook.", "Es bereitet die Rochade vor, aber Sxf7 kommt zuerst und gabelt Dame und Turm.", "f8e7")),
-    T("f7 is protected only by the king, and two white pieces attack it. ...d5 cuts the bishop off and creates counterplay in the centre. Against a double attack on f7, block one of the attackers or defend with a second piece.",
-      "f7 ist nur vom König gedeckt, und zwei weisse Figuren greifen es an. ...d5 schneidet den Läufer ab und schafft Gegenspiel im Zentrum. Gegen einen Doppelangriff auf f7: einen Angreifer blockieren oder mit einer zweiten Figur verteidigen."),
-    questions=[Q("How many white pieces attack f7, and how many black pieces defend it?", "Wie viele weisse Figuren greifen f7 an, und wie viele schwarze verteidigen?", "Two attack, one (the king) defends.", "Zwei greifen an, einer (der König) verteidigt."),
-               Q("Can you block one attacker?", "Kannst du einen Angreifer blockieren?")],
-    hints=[H("Put a pawn on the bishop's diagonal.", "Stelle einen Bauern auf die Diagonale des Läufers.", "f7 c4")],
-    line=L("1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5"), opening=T("Two Knights Defence", "Zweispringerspiel im Nachzug"),
-    takeaway=T("f7 attacked twice: block or add a defender.", "f7 zweimal angegriffen: blockieren oder Verteidiger hinzufügen."))
+    T("The pawn beside the king", "Der Bauer neben dem König"),
+    T("You are Black. White attacks your e5 pawn a second time. Which of these answers weakens your king?", "Du spielst Schwarz. Weiss greift deinen Bauern e5 ein zweites Mal an. Welche dieser Antworten schwächt deinen König?"),
+    CHOICE(OPT("exd4", "...exd4", "...exd4", False, "No: the best answer. The tension is gone, and your king stays covered.", "Nein: die beste Antwort. Die Spannung ist weg, und dein König bleibt gedeckt.", "e5d4"),
+           OPT("d6", "...d6", "...d6", False, "No: a little passive, but the king's shelter stays whole.", "Nein: etwas passiv, aber der Schutz des Königs bleibt ganz.", "d7d6"),
+           OPT("f6", "...f6", "...f6", True, "Yes: it opens lines to your own king and takes the best square from the knight on g8.", "Ja: Er öffnet Linien zu deinem eigenen König und nimmt dem Springer g8 das beste Feld.", "f7f6")),
+    T("...f6 protects e5, but the pawn is missing next to the king afterwards. After dxe5 fxe5 Bc4 White's bishop looks along the open diagonal to g8, and Black cannot castle short. Before castling move the f-pawn only with a very good reason: there is nearly always another way.",
+      "...f6 deckt e5, aber danach fehlt der Bauer neben dem König. Nach dxe5 fxe5 Lc4 schaut der weisse Läufer über die offene Diagonale nach g8, und Schwarz kann nicht kurz rochieren. Zieh den f-Bauern vor der Rochade nur mit sehr gutem Grund: Fast immer gibt es einen anderen Weg."),
+    questions=[Q("Which diagonal to your king's side opens when the f-pawn leaves f7?", "Welche Diagonale zu deinem Königsflügel öffnet sich, wenn der f-Bauer f7 verlässt?", "The one from c4 to g8.", "Die von c4 nach g8."),
+               Q("Which white piece can use it?", "Welche weisse Figur kann sie nutzen?", "The bishop from f1.", "Der Läufer von f1.")],
+    hints=[H("Imagine the white bishop on c4 after each move.", "Stell dir nach jedem Zug den weissen Läufer auf c4 vor.", "c4 g8")],
+    line=L("1.e4 e5 2.Nf3 Nc6 3.d4"), opening=T("Scotch Game", "Schottische Partie"),
+    takeaway=T("Before castling leave the f-pawn alone.", "Lass vor der Rochade den f-Bauern in Ruhe."))
 
 add("king-dont-loosen", PR, "king", 2,
     T("Keep the shelter", "Den Schutz behalten"),
