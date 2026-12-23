@@ -22,6 +22,9 @@ const OLD = catalogue(1);
 /* the page with one of the two catalogues; the Learning Path object is made reachable for the test */
 async function open(page, col, st) {
   await page.unroute("**/data/puzzles.json*").catch(() => {});
+  await page.unroute("**/data/puzzles-index.json*").catch(() => {});
+  await page.route("**/data/puzzles-index.json*", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ...col,
+    puzzles: col.puzzles.map(({ id, track, topic, level, skill, checkpoint, final, since, was }) => ({ id, track, topic, level, skill, checkpoint, final, since, was })) }) }));
   await page.route("**/data/puzzles.json*", r => r.fulfill({ status: 200, body: JSON.stringify(col), contentType: "application/json" }));
   await page.route("**/js/puzzles/path.js*", r => r.fulfill({
     status: 200, contentType: "text/javascript",

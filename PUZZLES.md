@@ -122,7 +122,7 @@ switches pupils' moves on the projected board on or off.
 
 | Part | File |
 |---|---|
-| Exercises | `data/puzzles.json`, loaded at runtime (no build needed to publish new puzzles) |
+| Exercises | `data/puzzles.json`, loaded at runtime. After a change run `python3 tools/build.py`: it renews `data/puzzles-index.json` (light index for the Learning Path map) and the stamps in the page |
 | Page | `tools/puzzles.html` → `aufgaben/` and `en/puzzles/` (built by `tools/build.py`; German texts in `i18n/de.json`; interface texts EN/DE inside the scripts) |
 | Platform, Puzzles, Learning Path | `js/puzzles/platform.js`, `training.js`, `path.js`, `css/platform.css` |
 | Page logic and class mode | `js/puzzles/app.js` (interface texts EN/DE inside) |

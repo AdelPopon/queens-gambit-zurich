@@ -143,7 +143,7 @@
     this.box.innerHTML = '<p class="pzx-loading">' + this.Z.esc(this.t.loading) + "</p>";
     var host = document.querySelector("[data-pz-app]");
     var url = (host && host.getAttribute("data-pz-training")) || "/data/training-puzzles.json";
-    fetch(url, { cache: "no-cache" })
+    fetch(url, /[?&]v=/.test(url) ? {} : { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { self.init(d); })
       .catch(function () { self.box.innerHTML = '<p class="pzx-loading">' + self.Z.esc(self.t.error) + "</p>"; });
