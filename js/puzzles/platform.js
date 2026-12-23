@@ -196,12 +196,13 @@
     this.bar.querySelector("[data-rotate]").addEventListener("click", function () { var v = self.views[self.mode]; if (v && v.rotate) v.rotate(); });
     (function () {
       var sb = self.bar.querySelector("[data-setbtn]"), sp = self.bar.querySelector("[data-setpop]"), wrap = self.bar.querySelector(".pzx-set");
-      function close() { sp.hidden = true; sb.setAttribute("aria-expanded", "false"); self.emitSettings("close"); }
+      function close() { if (sp.classList.contains("is-inline")) return; sp.hidden = true; sb.setAttribute("aria-expanded", "false"); self.emitSettings("close"); }
       sb.addEventListener("click", function (e) { e.stopPropagation(); if (!sp.hidden) return close(); sp.hidden = false; sb.setAttribute("aria-expanded", "true"); });
       sp.querySelector("[data-setclose]").addEventListener("click", close);
       document.addEventListener("click", function (e) { if (!sp.hidden && e.target.isConnected && !wrap.contains(e.target)) close(); });
-      sp.addEventListener("keydown", function (e) { if (e.key === "Escape") { close(); sb.focus(); } });
+      sp.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sp.classList.contains("is-inline")) { close(); sb.focus(); } });
       self.closeSettings = close;
+      self.setPop = sp; self.setWrap = wrap;
       // Contrast: separation between page, cards and panels (texts, board and brand colours stay)
       var cr = sp.querySelector("[data-contrast]"), rs = sp.querySelector("[data-contrastreset]");
       function showReset() { rs.hidden = Math.abs(+cr.value - 1) < 0.001; }
@@ -268,6 +269,13 @@
     // bar as the panel's frame and cuts it off.
     var vv = root.visualViewport, phone = function () { return root.matchMedia && root.matchMedia("(max-width: 719px)").matches; };
     function place() {
+      if (self.accInline) {
+        if (pop.parentNode !== self.accInline) self.accInline.appendChild(pop);
+        pop.classList.remove("pzx-acc__pop--sheet"); pop.classList.add("is-inline");
+        return;
+      }
+      pop.classList.remove("is-inline");
+      if (pop.parentNode !== wrap && pop.parentNode !== document.body) wrap.appendChild(pop);
       var onBody = pop.parentNode === document.body, want = phone() && !pop.hidden;
       if (want && !onBody) document.body.appendChild(pop);
       else if (!want && onBody) wrap.appendChild(pop);
@@ -275,7 +283,7 @@
     }
     function fit() {
       place();
-      if (pop.hidden) return;
+      if (pop.hidden || self.accInline) { pop.style.top = pop.style.maxHeight = ""; return; }
       if (!phone()) { pop.style.top = pop.style.maxHeight = ""; return; }
       var vTop = vv ? vv.offsetTop : 0, vH = vv ? vv.height : root.innerHeight;
       var top = Math.max(vTop + 8, Math.min(btn.getBoundingClientRect().bottom + 8, vTop + vH - 160));
@@ -287,8 +295,8 @@
     if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
     root.addEventListener("resize", fit);
     pop.addEventListener("focusin", function () { setTimeout(fit, 300); });
-    document.addEventListener("click", function (e) { if (!pop.hidden && e.target.isConnected && !wrap.contains(e.target) && !pop.contains(e.target)) { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
-    this.accPop = pop; this.accDot = wrap.querySelector(".pzx-acc__dot");
+    document.addEventListener("click", function (e) { if (!pop.hidden && !self.accInline && e.target.isConnected && !wrap.contains(e.target) && !pop.contains(e.target)) { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+    this.accPop = pop; this.accFit = fit; this.accDot = wrap.querySelector(".pzx-acc__dot");
     var justIn = false;
     S.on(function (state) {
       self.accDot.hidden = !S.session();
@@ -407,6 +415,7 @@
       this.views["class"].destroy();
       delete this.views["class"];
     }
+    this.inlinePanels(null);
     this.mode = mode;
     this.rootEl.setAttribute("data-view", mode || "home");
     if (this.section) this.section.setAttribute("data-pzx-view", mode || "home");
@@ -432,6 +441,24 @@
       var top = this.section ? this.section.getBoundingClientRect().top + root.pageYOffset - 80 : 0;
       if (root.pageYOffset > top) root.scrollTo({ top: Math.max(0, top) });
     }
+  };
+
+  /* Phones, Learning Path "More": Account and Settings shown as open panels inside host
+     (the same panels as in the top bar, with all their functions). null gives them back. */
+  Platform.prototype.inlinePanels = function (host) {
+    var sp = this.setPop, pop = this.accPop;
+    if (host) {
+      host.innerHTML = "";
+      if (pop) { var a = el("div", "pzl-more__card pzl-more__card--acc"); host.appendChild(a); this.accInline = a; pop.hidden = false; this.renderAccount(); this.accFit(); }
+      if (sp) { var s = el("div", "pzl-more__card pzl-more__card--set"); host.appendChild(s); s.appendChild(sp); sp.classList.add("is-inline"); sp.hidden = false; }
+      return;
+    }
+    if (sp && sp.classList.contains("is-inline")) {
+      sp.classList.remove("is-inline"); sp.hidden = true; this.setWrap.appendChild(sp);
+      this.bar.querySelector("[data-setbtn]").setAttribute("aria-expanded", "false");
+      this.emitSettings("close");
+    }
+    if (pop && this.accInline) { this.accInline = null; pop.hidden = true; this.accFit(); }
   };
 
   /* A mode adds its own settings to the Settings menu (shown only in that mode) */
