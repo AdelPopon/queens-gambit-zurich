@@ -118,7 +118,7 @@
       s.className = "pzx-inst";
       s.setAttribute("aria-labelledby", "pzx-inst-t");
       s.innerHTML = '<div class="pzx-inst__head"><span class="pzx-inst__ico">' + svg("phone") + '</span><div><h2 id="pzx-inst-t">' + esc(t.title) + "</h2><p>" + esc(t.sub) + "</p></div></div>" +
-        '<div class="pzx-inst__btns"><button type="button" class="pzx-inst__btn pzx-inst__btn--main" data-install>' + svg("download") + "<span>" + esc(t.install) + "</span></button>" +
+        '<div class="pzx-inst__btns pzx-pair"><button type="button" class="pzx-inst__btn pzx-inst__btn--main" data-install>' + esc(t.install) + "</button>" +
         '<button type="button" class="pzx-inst__btn" data-how aria-haspopup="dialog">' + esc(t.how) + "</button></div>";
       host.appendChild(s);
       var main = s.querySelector("[data-install]"), how = s.querySelector("[data-how]");

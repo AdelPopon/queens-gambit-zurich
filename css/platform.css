@@ -647,7 +647,6 @@ html[data-pz-theme="dark"] .pz--class .pz-kbd { background: rgba(255, 255, 255, 
   .pzx-bar__mode { font-size: .95rem; }
   .pzx-back { min-height: 38px; padding: .25rem .7rem .25rem .45rem; font-size: .82rem; box-shadow: none; }
   .pzx-theme__opt { width: 32px; height: 32px; }
-  .pzp__credit { margin-top: 1.5rem; }
 }
 
 /* Start screen: the theme switch sits at the right of the page title */
@@ -749,7 +748,6 @@ html[data-pz-theme="dark"] .pzl-check.is-available .pzl-cnode { border: 0; backg
   .pzp[data-pzx-view="home"] .pzp__title { padding-right: 0; }
   .pzx-modes { gap: 1rem; }
   .pzx-mode { padding: 1.05rem 1.1rem; }
-  .pzp[data-pzx-view="home"] .pzp__credit { margin-top: 2rem; }
 }
 /* Add to Home Screen, in the tools row of the start screen only */
 .pzx-install .pz-install { position: relative; top: auto; right: auto; }
@@ -1581,31 +1579,26 @@ html[data-pz-theme="dark"] .pzx .qb__sq--dark .qb__coord { color: #FFFFFF; }
 @media (max-width: 359px) { .pz.pz--path .pz-tools .btn:not(.pz-act--icon) { white-space: normal; } .pz.pz--path .pz-tools .pz-explore-row { flex: 0 1 auto; } }
 
 /* ======================= Install section (start screen, phones and tablets) =======================
-   js/puzzles/install.js. Not a fourth mode: a tinted band without lift, with its own buttons. */
+   js/puzzles/install.js: the same glass as the cards, compact; its buttons are also used by the account
+   buttons of the start screen (css/start.css) */
 .pzx-inst {
-  display: grid; gap: .95rem; margin-top: 1.5rem; padding: 1.1rem; border-radius: var(--x-radius); color: var(--x-text);
-  border: 1px solid rgba(25, 211, 197, .45);
-  background: linear-gradient(135deg, rgba(25, 211, 197, .16), rgba(20, 121, 255, .12) 60%, rgba(57, 73, 171, .1));
+  display: grid; gap: .7rem; margin-top: 1.35rem; padding: .85rem 1rem; color: var(--x-text);
+  border-radius: var(--x-radius); border: 1px solid var(--x-border); background: var(--x-surface); box-shadow: var(--x-shadow);
   -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
 }
-html[data-pz-theme="dark"] .pzx-inst { border-color: rgba(25, 211, 197, .35); background: linear-gradient(135deg, rgba(25, 211, 197, .14), rgba(20, 121, 255, .14) 60%, rgba(18, 34, 56, .5)); }
-.pzx-inst__head { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: center; }
-.pzx-inst__ico { display: grid; place-items: center; width: 44px; color: #0B7E76; }
+.pzx-inst__head { display: grid; grid-template-columns: auto 1fr; gap: .7rem; align-items: center; }
+.pzx-inst__ico { display: grid; place-items: center; color: #0B7E76; }
 html[data-pz-theme="dark"] .pzx-inst__ico { color: var(--x-turq); }
-.pzx-inst__ico .pzx-ico { width: 40px; height: 40px; stroke-width: 1.5; }
-.pzx-inst h2, .pzx-guide h2 { margin: 0; font: 800 1.08rem/1.25 var(--font-body); letter-spacing: -.01em; text-transform: none; color: var(--x-text); }
-.pzx-inst p, .pzx-guide__head p { margin: .2rem 0 0; font: 400 .9rem/1.4 var(--font-body); color: var(--x-muted); }
-.pzx-inst__btns { display: flex; flex-wrap: wrap; gap: .6rem; }
-.pzx-inst__btns .pzx-inst__btn { flex: 1 1 auto; white-space: nowrap; }
+.pzx-inst__ico .pzx-ico { width: 34px; height: 34px; stroke-width: 1.5; }
+.pzx-inst h2, .pzx-guide h2 { margin: 0; font: 800 1rem/1.25 var(--font-body); letter-spacing: -.01em; text-transform: none; color: var(--x-text); }
+.pzx-inst p, .pzx-guide__head p { margin: .1rem 0 0; font: 400 .86rem/1.35 var(--font-body); color: var(--x-muted); }
 .pzx-inst__btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 46px; padding: .5rem .8rem; border-radius: 12px; cursor: pointer;
   border: 1px solid var(--x-border-2); background: var(--x-surface-2); color: var(--x-text); font: 700 .95rem/1.15 var(--font-body);
 }
 .pzx-inst__btn--main { border-color: transparent; background: linear-gradient(180deg, #1A6FE6, #0B5FD6); color: #fff; }
-.pzx-inst__btn .pzx-ico { flex: 0 0 auto; width: 20px; height: 20px; stroke-width: 2.1; }
 @media (min-width: 720px) {
-  .pzx-inst { grid-template-columns: 1fr auto; align-items: center; padding: 1.1rem 1.4rem; }
-  .pzx-inst__btn { padding-inline: 1.2rem; }
+  .pzx-inst { grid-template-columns: 1fr minmax(18rem, auto); align-items: center; padding: .8rem 1.25rem; }
 }
 /* The guide: a panel at the bottom on phones, in the middle on tablets */
 .pzx-guide {

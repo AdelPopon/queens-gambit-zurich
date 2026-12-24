@@ -226,6 +226,48 @@ test.describe("install section", () => {
     await expect(page.locator(".pzx-inst")).toHaveCount(0);
   });
 });
+// Start screen: account buttons on phones, icon and one button on wider screens (texts and layout: Adela, 24.12.2026)
+for (const [lang, url, T] of [["en", "/en/puzzles/", ["Create free account", "Log in", "My account", "Create your free account", "at your own pace"]], ["de", "/aufgaben/", ["Gratis registrieren", "Anmelden", "Mein Konto", "Kostenloses Konto erstellen", "in deinem eigenen Tempo"]]]) {
+  test(`start screen, account on phones and computers (${lang})`, async ({ page }) => {
+    await page.route("https://*.supabase.co/**", r => r.fulfill({ status: 200, contentType: "application/json", body: "[]", headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" } }));
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(BASE + url);
+    await expect(page.locator(".pzp__lead")).toContainText(T[4]);
+    const b = page.locator(".pzx-home__acc button"), pop = page.locator(".pzx-acc__pop");
+    await expect(b).toHaveText([T[0], T[1]]);
+    await expect(page.locator(".pzx-acc__btn")).toBeHidden();
+    await expect(page.locator(".pzx-setbtn")).toBeVisible();
+    const r = await b.evaluateAll(x => x.map(e => { const q = e.getBoundingClientRect(); return [Math.round(q.width), Math.round(q.height), Math.round(q.top)]; }));
+    expect(r[0]).toEqual(r[1]);
+    for (const [i, mode] of [[0, "signup"], [1, "login"]]) {
+      await b.nth(i).click();
+      await expect(pop).toBeVisible();
+      await expect(pop.locator(`[data-accmode="${mode}"]`)).toHaveAttribute("aria-checked", "true");
+      expect((await pop.boundingBox()).y).toBeGreaterThan(r[0][2]);
+      await pop.locator("[data-accx]").click();
+      await expect(pop).toBeHidden();
+    }
+    const h = await page.locator(".pzx-mode").evaluateAll(x => x.map(e => Math.round(e.getBoundingClientRect().height)));
+    expect(new Set(h).size, "cards of the same height").toBe(1);
+    await expect(page.locator(".site-footer .pzp__credit")).toContainText("Colin M.L. Burnett");
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(page.locator(".pzx-home__acc")).toBeHidden();
+    await expect(page.locator(".pzx-acc__btn")).toBeVisible();
+    await page.locator(".pzx-create").click();
+    await expect(pop.locator('[data-accmode="signup"]')).toHaveAttribute("aria-checked", "true");
+    await expect(page.locator(".pzx-create__l")).toHaveText(T[3]);
+    // signed in: My account, with everything the panel offers
+    await page.evaluate(() => localStorage.setItem("qgz-pz-session", JSON.stringify({ access_token: "x", refresh_token: "y", expires_at: Date.now() / 1000 + 9e5, email: "a@example.org", user: "u1" })));
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.reload();
+    await expect(b).toHaveText([T[2]]);
+    await b.click();
+    await expect(pop.locator("[data-out]")).toBeVisible();
+    await expect(pop.locator("[data-del]")).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(page.locator(".pzx-create")).toBeHidden();
+  });
+}
 test("install section: not on a computer, even in a narrow window", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(BASE + "/en/puzzles/");
