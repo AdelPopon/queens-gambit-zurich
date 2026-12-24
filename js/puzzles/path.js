@@ -30,7 +30,7 @@
       title: "Learning Path", lead: "A structured and progressive way to improve your chess understanding.",
       chooseLevel: "Choose level", levels: { all: "Mixed", l1: "Easy", l2: "Medium", l3: "Hard", l4: "Extra Hard" },
       paths: "Paths", complete: "complete", unit: "Unit", exercises: "Exercises", questions: "Guiding questions", hints: "Hints", explanation: "Explanation",
-      start: "Start unit", cont: "Continue unit", review: "Review", locked: "Locked", lockedTxt: "Complete the unit before to open this one.", unitTest: "Take a test to open this unit", newD: "New to chess? From the rules to your first game.", newGo: "Start", newCont: "Continue", newBtn: "Chess Fundamentals", placeQ: "Not sure where to start?", placeBtn: "Assess my chess skills",
+      start: "Start unit", cont: "Continue unit", review: "Review", locked: "Locked", lockedTxt: "Complete the unit before to open this one.", unitTest: "Take a test to open this unit", newBtn: "Chess Fundamentals", placeBtn: "Chess Skills Assessment",
       contLearning: "Continue learning", startLearning: "Start learning", map: "Map", of: "of",
       finishUnit: "Finish unit", finishCheck: "Finish checkpoint", finishReview: "Finish review",
       unitDone: "Unit complete!", unitDoneTxt: "Well done: you finished “{u}”.", nextUnit: "Next unit", backMap: "Back to the map",
@@ -69,7 +69,7 @@
       title: "Lernpfad", lead: "Strukturiert und Schritt für Schritt zu einem besseren Schachverständnis.",
       chooseLevel: "Stufe wählen", levels: { all: "Gemischt", l1: "Leicht", l2: "Mittel", l3: "Schwer", l4: "Extra schwer" },
       paths: "Pfade", complete: "abgeschlossen", unit: "Einheit", exercises: "Aufgaben", questions: "Leitfragen", hints: "Tipps", explanation: "Erklärung",
-      start: "Einheit starten", cont: "Einheit fortsetzen", review: "Wiederholen", locked: "Gesperrt", lockedTxt: "Schliesse zuerst die Einheit davor ab.", unitTest: "Mit einem Test diese Einheit öffnen", newD: "Neu im Schach? Von den Regeln bis zu deiner ersten Partie.", newGo: "Loslegen", newCont: "Weitermachen", newBtn: "Schachgrundlagen", placeQ: "Unsicher, wo du beginnen sollst?", placeBtn: "Schachkenntnisse einschätzen",
+      start: "Einheit starten", cont: "Einheit fortsetzen", review: "Wiederholen", locked: "Gesperrt", lockedTxt: "Schliesse zuerst die Einheit davor ab.", unitTest: "Mit einem Test diese Einheit öffnen", newBtn: "Schachgrundlagen", placeBtn: "Schachkenntnisse einschätzen",
       contLearning: "Weiterlernen", startLearning: "Loslegen", map: "Karte", of: "von",
       finishUnit: "Einheit abschliessen", finishCheck: "Checkpoint abschliessen", finishReview: "Wiederholung abschliessen",
       unitDone: "Einheit abgeschlossen!", unitDoneTxt: "Gut gemacht: Du hast „{u}“ abgeschlossen.", nextUnit: "Nächste Einheit", backMap: "Zurück zur Karte",
@@ -541,8 +541,6 @@
       '<div class="pzl-body">' +
       '<section class="pzl-mapcard" aria-label="' + E(t.title) + '"><div class="pzl-mapmain">' +
       '<div class="pzl-acts"><button type="button" class="pzl-act pzl-act--go" data-continue></button><button type="button" class="pzl-act pzl-act--review" data-review></button></div>' +
-      '<button type="button" class="pzl-fund" data-basics><img alt="" src="' + root.QGZ_PIECES.wP + '"><span class="pzl-fund__t"><strong>' + E(t.newBtn) + "</strong><span>" + E(t.newD) + '</span></span><span class="pzl-fund__go" data-fundgo></span></button>' +
-      '<p class="pzl-place"><span>' + E(t.placeQ) + ' <button type="button" class="pzx-linkbtn" data-place>' + E(t.placeBtn) + "</button></span></p>" +
       '<div data-mapcard></div></div>' +
       '<div class="pzl-more" data-more></div>' +
       '<aside class="pzl-side"><div class="pzl-mapprog" data-prog></div>' +
@@ -553,6 +551,8 @@
       '<p class="pzl-lvl__info" data-lvinfo></p></div>' +
       '<button type="button" class="pzl-pick" data-pick aria-expanded="false"></button>' +
       '<div class="pzl-tracks" data-tracks></div><div class="pzl-dev" data-skills></div></nav></aside>' +
+      // the other two ways to begin, also on the start screen: quiet links, never above the map
+      '<p class="pzl-entry"><button type="button" class="pzx-linkbtn" data-basics>' + E(t.newBtn) + '</button><button type="button" class="pzx-linkbtn" data-place>' + E(t.placeBtn) + "</button></p>" +
       "</section></div>" +
       '<div class="pzl-run" data-run hidden></div>' +
       '<div class="pzl-modal" data-modal hidden></div>' +
@@ -640,8 +640,6 @@
       else this.url(null);
     }
     this.showLevel();
-    var fd = root.QGZPz.Store.get("qgz-pz-basics", null) || {};
-    this.box.querySelector("[data-fundgo]").textContent = fd.end ? this.t.status.completed : fd.last ? this.t.newCont : this.t.newGo;
     this.renderTracks();
     this.renderMap();
     this.renderContinue();

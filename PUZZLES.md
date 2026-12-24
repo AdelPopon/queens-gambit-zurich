@@ -13,12 +13,15 @@ each one continues where this browser stopped (localStorage, no account).
 | **Learning Path** | the QGZ teaching exercises below (`data/puzzles.json`, unchanged) as a map of units (one unit per topic), level filter, progress, Continue learning | `js/puzzles/path.js` (exercise player: `app.js`) |
 | **Class Mode** | the group-lesson view described below, unchanged | `js/puzzles/app.js` |
 
-Two more parts open from the Learning Path (and from the choice after creating an account); they are not on the
-start screen, whose texts are fixed (`css/start.css`):
+Two more parts open from the start screen ("Find your starting point", two small cards under the modes, description
+only behind the info icon), from the choice after creating an account and from two quiet links in the Learning Path
+(beside or under the map, never above it). Order of the start screen: title (computers and tablets only), account
+buttons with Settings at their right (phones), the three modes, Find your starting point, install section. Its texts
+are fixed (`css/start.css`, `platform.js`: `tag`, `begin`):
 
 | Part | Content | Code |
 |---|---|---|
-| **Chess Fundamentals** (`?mode=basics`) | from the board to a first whole game, for people who have never played: six topics, 30 lessons and 6 checkpoints, 157 steps (`data/fundamentals.json`), nothing locked. Entry: the card in the Learning Path. Not part of the Learning Path, never counted in Skills or exercise statistics | `js/puzzles/basics.js`, player `steps.js` |
+| **Chess Fundamentals** (`?mode=basics`) | from the board to a first whole game, for people who have never played: six topics, 30 lessons and 6 checkpoints, 157 steps (`data/fundamentals.json`), nothing locked. Not part of the Learning Path, never counted in Skills or exercise statistics | `js/puzzles/basics.js`, player `steps.js` |
 | **Chess Skills Assessment** (`?mode=assess`) | adaptive test, 5 to 12 exercises per category, can be paused; also the test that opens one locked unit (4 to 8 exercises) | `js/puzzles/placement.js`, player `steps.js` |
 
 **The assessment.** The method, with every threshold, is described at the top of `placement.js`. In short: a general

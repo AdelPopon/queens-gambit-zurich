@@ -40,7 +40,8 @@ test("Assessment: result first, nothing opened until it is used; progress, skill
   await page.goto(BASE + PAGES.en + "?mode=path");
   const skills = await page.locator(".pzl-dev").innerText();
   const before = await store(page, "qgz-pz-path"), act = await store(page, "qgz-pz-activity");
-  await page.locator("[data-place]").click();
+  await page.goto(BASE + PAGES.en);
+  await page.locator('[data-begin="assess"]').click();
   await expect(page.locator(".pza-title")).toHaveText("Find your starting point");
   await only(page, ["principles", "tactics"]);
   await page.locator("[data-start]").click();

@@ -108,6 +108,9 @@
       modes: { puzzles: "Puzzles", path: "Learning Path", "class": "Class Mode", basics: "Chess Fundamentals", assess: "Chess Skills Assessment" },
       // start screen: definitive texts (Adela, 24.12.2026), one description per card and nothing else
       tag: { puzzles: "Challenge yourself with interactive chess puzzles across different difficulty levels.", path: "Develop your chess understanding through structured, progressive lessons.", "class": "Explore chess positions and exercises together in a group learning environment." },
+      // "Find your starting point", under the three cards: the description opens with the info icon only
+      begin: { title: "Find your starting point", info: "About {n}",
+        basics: ["Start learning", "Completely new to chess? Learn from the beginning."], assess: ["Start assessment", "Already playing chess? Discover your starting level."] },
       retry: "Try again", offLang: "The other language needs an internet connection.",
       resume: "Continue", home: "All modes", back: "Back",
       theme: "Theme", light: "Light", dark: "Dark", system: "System", settings: "Settings", rotate: "Rotate board", appearance: "Appearance", close: "Close", contrast: "Contrast", reset: "Reset",
@@ -135,6 +138,8 @@
       eyebrow: "Queen's Gambit Zürich · Aufgaben", title: "Schachaufgaben",
       modes: { puzzles: "Puzzles", path: "Lernpfad", "class": "Klassenmodus", basics: "Schachgrundlagen", assess: "Schachkenntnisse einschätzen" },
       tag: { puzzles: "Fordere dich mit interaktiven Schachaufgaben in verschiedenen Schwierigkeitsstufen heraus.", path: "Entwickle dein Schachverständnis mit strukturierten Lektionen, die aufeinander aufbauen.", "class": "Entdecke Schachstellungen und Aufgaben gemeinsam mit anderen in der Gruppe." },
+      begin: { title: "Finde deinen Startpunkt", info: "Über {n}",
+        basics: ["Jetzt lernen", "Ganz neu im Schach? Lerne von Anfang an."], assess: ["Test starten", "Du spielst schon Schach? Finde dein Einstiegsniveau heraus."] },
       retry: "Noch einmal versuchen", offLang: "Für die andere Sprache brauchst du eine Internetverbindung.",
       resume: "Weitermachen", home: "Alle Modi", back: "Zurück",
       theme: "Design", light: "Hell", dark: "Dunkel", system: "System", settings: "Einstellungen", rotate: "Brett drehen", appearance: "Erscheinungsbild", close: "Schliessen", contrast: "Kontrast", reset: "Zurücksetzen",
@@ -163,6 +168,8 @@
   var ICON = {
     puzzles: '<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/>',
     basics: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5v13"/>',
+    assess: '<path d="M15.5 4.5H18a1.5 1.5 0 0 1 1.5 1.5v13.5A1.5 1.5 0 0 1 18 21H6a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 6 4.5h2.5"/><rect x="8.5" y="2.8" width="7" height="3.6" rx="1.2"/><path d="m8.6 13.6 2.5 2.5 4.5-4.8"/>',
+    info: '<circle cx="12" cy="12" r="8.8"/><path d="M12 11v5.2"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>',
     path: '<circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.8"/>',
     "class": '<rect x="3" y="3.5" width="18" height="12.5" rx="1.6"/><path d="M8 20.5h8M12 16v4.5"/><path d="M8.5 12.5V9M12 12.5V7M15.5 12.5v-2"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
@@ -292,7 +299,8 @@
     });
     this.renderTheme();
 
-    // start screen: account buttons (phones), three equal choices, install section (phones and tablets)
+    // start screen: three equal choices, Find your starting point, install section (phones and tablets);
+    // on phones the account buttons and Settings are the row above (top bar)
     this.home = el("div", "pzx-home");
     this.buildHomeAccount();
     var grid = el("div", "pzx-modes");
@@ -308,6 +316,7 @@
       grid.appendChild(b);
     });
     this.home.appendChild(grid);
+    this.buildBegin();
     this.rootEl.appendChild(this.home);
     // Installable app: a section under the modes on phones and tablets, a button in the top bar on computers
     if (root.QGZInstall && root.QGZInstall.mobile()) root.QGZInstall.mount(this.home, this.lang, root.QGZPuzzles && root.QGZPuzzles.nativeInstall);
@@ -423,13 +432,39 @@
     if (mode) this.accMode = mode;
     setTimeout(function () { if (self.accPop.hidden) b.click(); else self.renderAccount(); }, 0);
   };
-  /* Start screen: Create free account and Log in between the heading and the cards (phones), or My
-     account when signed in; on wider screens one button beside the account icon. */
+  /* Start screen, under the three modes: Chess Fundamentals and Chess Skills Assessment, two equal cards.
+     The description of a card opens and closes with its info icon (click, tap or keyboard). */
+  Platform.prototype.buildBegin = function () {
+    var self = this, t = this.t, B = t.begin, s = el("section", "pzx-begin"), open = null;
+    s.setAttribute("aria-labelledby", "pzx-begin-t");
+    s.innerHTML = '<h2 id="pzx-begin-t">' + esc(B.title) + '</h2><div class="pzx-begin__cards">' + ["basics", "assess"].map(function (k) {
+      var n = t.modes[k];
+      return '<div class="pzx-start"><span class="pzx-start__ico">' + svg(k) + "</span><h3>" + esc(n) + "</h3>" +
+        '<button type="button" class="pzx-start__i" data-info aria-expanded="false" aria-controls="pzx-info-' + k + '" aria-label="' + esc(B.info.replace("{n}", n)) + '">' + svg("info") + "</button>" +
+        '<p class="pzx-start__pop" id="pzx-info-' + k + '" role="status" hidden>' + esc(B[k][1]) + "</p>" +
+        '<button type="button" class="pzx-inst__btn pzx-start__go" data-begin="' + k + '" aria-label="' + esc(n + ": " + B[k][0]) + '">' + esc(B[k][0]) + "</button></div>";
+    }).join("") + "</div>";
+    function set(b) {
+      if (open) { open.setAttribute("aria-expanded", "false"); open.nextSibling.hidden = true; }
+      open = b === open ? null : b;
+      if (open) { open.setAttribute("aria-expanded", "true"); open.nextSibling.hidden = false; open.nextSibling.scrollIntoView({ block: "nearest" }); }
+    }
+    s.addEventListener("click", function (e) {
+      var i = e.target.closest("[data-info]"), g = e.target.closest("[data-begin]");
+      if (i) return set(i);
+      if (g) { set(null); self.show(g.dataset.begin); }
+    });
+    s.addEventListener("keydown", function (e) { if (e.key === "Escape" && open) { var b = open; set(null); b.focus(); } });
+    document.addEventListener("click", function (e) { if (open && !open.parentNode.contains(e.target)) set(null); });
+    this.home.appendChild(s);
+  };
+  /* Start screen on phones: Create free account and Log in, or My account when signed in, in one frame
+     at the left of Settings; on wider screens one button beside the account icon. */
   Platform.prototype.buildHomeAccount = function () {
     var S = root.QGZSync, self = this;
     if (!S || !S.enabled || !this.accPop) return;
     this.homeAcc = el("div", "pzx-home__acc pzx-pair");
-    this.home.appendChild(this.homeAcc);
+    this.bar.insertBefore(this.homeAcc, this.bar.querySelector(".pzx-acc"));
     this.homeCreate = el("button", "pzx-create", '<span class="pzx-create__l">' + esc(this.t.acc.createLong) + '</span><span class="pzx-create__s">' + esc(this.t.acc.create) + "</span>");
     this.homeCreate.type = "button";
     this.homeCreate.addEventListener("click", function () { self.openAccount("signup"); });
