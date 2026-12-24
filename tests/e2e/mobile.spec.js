@@ -149,7 +149,7 @@ for (const lang of ["en", "de"]) for (const width of [390, 320]) {
     await expect(page.locator(".pz-act--e")).toBeVisible();
     expect(Math.abs((await navTop()) - before), "next stays in place").toBeLessThan(2);
     const row = async () => {
-      const r = await page.locator(".pz-actions [data-act]").evaluateAll(els => els.map(e => { const b = e.getBoundingClientRect(); return { act: e.dataset.act, x: b.x, y: b.y + b.height / 2, w: b.width }; }));
+      const r = await page.locator(".pz-actions [data-act]:not(.pz-act--next2)").evaluateAll(els => els.map(e => { const b = e.getBoundingClientRect(); return { act: e.dataset.act, x: b.x, y: b.y + b.height / 2, w: b.width }; }));
       const ys = r.map(o => o.y);
       expect(Math.max(...ys) - Math.min(...ys), "one row").toBeLessThan(8);
       r.forEach(o => expect(o.x + o.w).toBeLessThanOrEqual(width));
