@@ -30,7 +30,7 @@
       title: "Learning Path", lead: "A structured and progressive way to improve your chess understanding.",
       chooseLevel: "Choose level", levels: { all: "Mixed", l1: "Easy", l2: "Medium", l3: "Hard", l4: "Extra Hard" },
       paths: "Paths", complete: "complete", unit: "Unit", exercises: "Exercises", questions: "Guiding questions", hints: "Hints", explanation: "Explanation",
-      start: "Start unit", cont: "Continue unit", review: "Review", locked: "Locked", lockedTxt: "Complete the unit before to open this one.", unitTest: "Take a test to open this unit", newQ: "New to chess?", newBtn: "Chess Fundamentals", placeQ: "Not sure where to start?", placeBtn: "Assess my chess skills",
+      start: "Start unit", cont: "Continue unit", review: "Review", locked: "Locked", lockedTxt: "Complete the unit before to open this one.", unitTest: "Take a test to open this unit", newD: "New to chess? From the rules to your first game.", newGo: "Start", newCont: "Continue", newBtn: "Chess Fundamentals", placeQ: "Not sure where to start?", placeBtn: "Assess my chess skills",
       contLearning: "Continue learning", startLearning: "Start learning", map: "Map", of: "of",
       finishUnit: "Finish unit", finishCheck: "Finish checkpoint", finishReview: "Finish review",
       unitDone: "Unit complete!", unitDoneTxt: "Well done: you finished “{u}”.", nextUnit: "Next unit", backMap: "Back to the map",
@@ -69,7 +69,7 @@
       title: "Lernpfad", lead: "Strukturiert und Schritt für Schritt zu einem besseren Schachverständnis.",
       chooseLevel: "Stufe wählen", levels: { all: "Gemischt", l1: "Leicht", l2: "Mittel", l3: "Schwer", l4: "Extra schwer" },
       paths: "Pfade", complete: "abgeschlossen", unit: "Einheit", exercises: "Aufgaben", questions: "Leitfragen", hints: "Tipps", explanation: "Erklärung",
-      start: "Einheit starten", cont: "Einheit fortsetzen", review: "Wiederholen", locked: "Gesperrt", lockedTxt: "Schliesse zuerst die Einheit davor ab.", unitTest: "Mit einem Test diese Einheit öffnen", newQ: "Neu im Schach?", newBtn: "Schachgrundlagen", placeQ: "Unsicher, wo du beginnen sollst?", placeBtn: "Schachkenntnisse einschätzen",
+      start: "Einheit starten", cont: "Einheit fortsetzen", review: "Wiederholen", locked: "Gesperrt", lockedTxt: "Schliesse zuerst die Einheit davor ab.", unitTest: "Mit einem Test diese Einheit öffnen", newD: "Neu im Schach? Von den Regeln bis zu deiner ersten Partie.", newGo: "Loslegen", newCont: "Weitermachen", newBtn: "Schachgrundlagen", placeQ: "Unsicher, wo du beginnen sollst?", placeBtn: "Schachkenntnisse einschätzen",
       contLearning: "Weiterlernen", startLearning: "Loslegen", map: "Karte", of: "von",
       finishUnit: "Einheit abschliessen", finishCheck: "Checkpoint abschliessen", finishReview: "Wiederholung abschliessen",
       unitDone: "Einheit abgeschlossen!", unitDoneTxt: "Gut gemacht: Du hast „{u}“ abgeschlossen.", nextUnit: "Nächste Einheit", backMap: "Zurück zur Karte",
@@ -541,7 +541,8 @@
       '<div class="pzl-body">' +
       '<section class="pzl-mapcard" aria-label="' + E(t.title) + '"><div class="pzl-mapmain">' +
       '<div class="pzl-acts"><button type="button" class="pzl-act pzl-act--go" data-continue></button><button type="button" class="pzl-act pzl-act--review" data-review></button></div>' +
-      '<p class="pzl-place"><span>' + E(t.newQ) + ' <button type="button" class="pzx-linkbtn" data-basics>' + E(t.newBtn) + '</button></span> <span>' + E(t.placeQ) + ' <button type="button" class="pzx-linkbtn" data-place>' + E(t.placeBtn) + "</button></span></p>" +
+      '<button type="button" class="pzl-fund" data-basics><img alt="" src="' + root.QGZ_PIECES.wP + '"><span class="pzl-fund__t"><strong>' + E(t.newBtn) + "</strong><span>" + E(t.newD) + '</span></span><span class="pzl-fund__go" data-fundgo></span></button>' +
+      '<p class="pzl-place"><span>' + E(t.placeQ) + ' <button type="button" class="pzx-linkbtn" data-place>' + E(t.placeBtn) + "</button></span></p>" +
       '<div data-mapcard></div></div>' +
       '<div class="pzl-more" data-more></div>' +
       '<aside class="pzl-side"><div class="pzl-mapprog" data-prog></div>' +
@@ -639,6 +640,8 @@
       else this.url(null);
     }
     this.showLevel();
+    var fd = root.QGZPz.Store.get("qgz-pz-basics", null) || {};
+    this.box.querySelector("[data-fundgo]").textContent = fd.end ? this.t.status.completed : fd.last ? this.t.newCont : this.t.newGo;
     this.renderTracks();
     this.renderMap();
     this.renderContinue();
@@ -1228,16 +1231,16 @@
   Path.prototype.goUnit = function (track, id) {
     var has = function (list) { return list.filter(function (u) { return u.id === id; })[0]; };
     this.st.track = track;
-    if (!has(this.units(track))) this.st.level = "all";
-    this.selUnit = id;
+    if (id && !has(this.units(track))) this.st.level = "all";
+    this.selUnit = id || null;
     this.save();
     this.setTab("learn", true);
     this.showMap();
-    var li = this.box.querySelector('[data-unit="' + id + '"]');
+    var li = id && this.box.querySelector('[data-unit="' + id + '"]');
     if (li) { li.scrollIntoView({ block: "center" }); li.querySelector(".pzl-node").focus({ preventScroll: true }); }
   };
   /* from "Your training": the skills */
-  /* from the result of the assessment: [path, unit] */
+  /* from the result of the assessment: [path, unit]; from the end of Chess Fundamentals: [path] */
   Path.prototype.toUnit = function () {
     var x = this.wantUnit; this.wantUnit = null;
     this.showMap(); this.goUnit(x[0], x[1]);
