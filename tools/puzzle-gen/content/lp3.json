@@ -334,13 +334,13 @@
     {
      "id": "b",
      "label": {
-      "en": "Qf5+",
-      "de": "Df5+"
+      "en": "Qxg4+",
+      "de": "Dxg4+"
      },
      "ok": false,
      "why": {
-      "en": "Qf5+ is possible, but it is not the real danger.",
-      "de": "Df5+ ist möglich, aber nicht die echte Gefahr."
+      "en": "Qxg4+ takes the rook, but your knight on f6 takes the queen.",
+      "de": "Dxg4+ schlägt den Turm, aber dein Springer auf f6 schlägt die Dame."
      }
     },
     {
@@ -7361,13 +7361,13 @@
     {
      "id": "c",
      "label": {
-      "en": "Re8+",
-      "de": "Te8+"
+      "en": "Rxf6",
+      "de": "Txf6"
      },
      "ok": false,
      "why": {
-      "en": "Re8+ is possible, but it is not the real danger.",
-      "de": "Te8+ ist möglich, aber nicht die echte Gefahr."
+      "en": "Rxf6 takes a pawn, but your king takes the rook.",
+      "de": "Txf6 schlägt einen Bauern, aber dein König schlägt den Turm."
      }
     }
    ]

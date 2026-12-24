@@ -32,6 +32,10 @@ test("light index of the Learning Path map matches the exercises (python3 tools/
   }));
 });
 
+test("no exercise offers the same answer twice", () => {
+  for (const p of col.puzzles) for (const l of ["en", "de"]) { const o = (p.answer.options || []).map(x => x.label[l]); assert.equal(new Set(o).size, o.length, p.id + " " + l); }
+});
+
 test("collection basics", () => {
   assert.equal(col.version, 2);
   assert.ok(col.puzzles.length >= 256, "at least 256 exercises");
