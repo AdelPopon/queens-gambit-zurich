@@ -236,3 +236,24 @@ test("after creating an account: how would you like to begin, once, on any devic
   await page.locator(".pzx-acc__pop [data-place]").click();
   await expect(d).toBeVisible();
 });
+
+test("Invitation to create an account: once, after the first completed unit, leads to Sign up; none when signed in", async ({ page }) => {
+  await supabase(page);
+  const D = require("../../data/puzzles.json"), unit = D.puzzles.filter(p => p.track === "principles" && p.topic === "centre" && !p.checkpoint && !p.final).sort((a, b) => a.level - b.level);
+  const last = unit.filter(p => p.answer.type === "move" && p.answer.lines[0].length === 1 && !p.answer.whyBest && !(p.steps || []).length).at(-1);
+  const finish = async () => {
+    await page.evaluate(ids => { const st = { level: "all", track: "principles", done: {}, stats: {}, checks: {} }; ids.forEach(i => { st.done[i] = 1; }); localStorage.setItem("qgz-pz-path", JSON.stringify(st)); }, unit.filter(p => p !== last).map(p => p.id));
+    await page.goto(BASE + PAGES.en + "?mode=path&ex=" + last.id);
+    const u = last.answer.lines[0][0];
+    await page.locator(`.pz .qb__sq[data-sq="${u.slice(0, 2)}"]`).click(); await page.locator(`.pz .qb__sq[data-sq="${u.slice(2, 4)}"]`).click();
+    await page.locator(".pz-act--fin").click();
+    await expect(page.locator(".pzl-modal__in")).toBeVisible();
+  };
+  await page.goto(BASE + PAGES.en);
+  await finish();
+  await expect(page.locator("[data-invite]")).toContainText("Your progress is only in this browser");
+  await page.locator("[data-invite] [data-yes]").click();
+  await expect(page.getByRole("radio", { name: "Sign up" })).toHaveAttribute("aria-checked", "true");
+  await finish();
+  await expect(page.locator("[data-invite]")).toHaveCount(0);
+});

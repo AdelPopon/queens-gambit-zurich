@@ -18,7 +18,7 @@ window.QGZ_CONFIG = {
   // accountInvite: after the first completed unit, one discreet invitation to create an
   // account. Set to true once sign-in emails go through an own mail service (SMTP): until
   // then Supabase sends only about 2 emails per hour (tools/supabase/README.md).
-  accountInvite: false,
+  accountInvite: true,
   supabase: {
     url: "https://ihuflifdsrgkaezhmvip.supabase.co",   // project qgz-learning-platform
     // public key, meant for the browser; access is limited by Row Level Security
