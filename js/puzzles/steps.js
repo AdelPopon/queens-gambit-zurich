@@ -302,7 +302,7 @@
   /* test: the answer waits for "Next" */
   Player.prototype.hold = function (ok) { this.held = { ok: ok }; this.render(); };
   Player.prototype.commit = function (ok) {
-    if (this.done || Date.now() - this.since < 250) return;       // a double click does not answer the next exercise too
+    if (this.done) return;
     this.done = true;
     this.o.onDone({ step: this.step, ok: ok });
   };
@@ -358,7 +358,7 @@
     function on(q, fn) { [].forEach.call(self.card.querySelectorAll(q), function (b) { b.addEventListener("click", function () { fn(b); }); }); }
     on("[data-opt]", function (b) { self.choose(b.dataset.opt); });
     on("[data-help]", function () { self.help(); });
-    on("[data-dunno]", function () { self.commit(false); });
+    on("[data-dunno]", function () { if (Date.now() - self.since > 600) self.commit(false); });       // a double click does not answer the next exercise too
     on("[data-commit]", function () { self.commit(self.held.ok); });
     on("[data-next]", function () { if (self.o.onNext) self.o.onNext(s); });
     on("[data-demo]", function () { self.demo(); });

@@ -809,7 +809,7 @@
       var m = platform.mode;
       if (m === "puzzles") return true;
       if (m === "path") return !!document.querySelector(".pzl.is-running");
-      if (m === "basics" || m === "assess") return !!document.querySelector(".pzs");
+      if (m === "basics") return !!document.querySelector(".pzs");
       return false;
     }
     setInterval(function () {

@@ -22,23 +22,35 @@ test("exercises: they exist, one clear answer each, not easy to guess; every uni
     for (const lv of [1, 2, 3, 4]) assert.ok(mine.filter(p => p.level === lv).length >= 6, t.id + " level " + lv);
   }
 });
-test("method: finds the right place, is careful, guessing opens nothing", () => {
-  const r = report(400);
-  for (const [k, x] of Object.entries(r)) {
-    assert.ok(x.near >= 74 && x.tooFar <= 9, k + " " + JSON.stringify(x));
-    assert.ok(x.guessingStartsAt1or2 >= 97, k);
-    assert.ok(x.length <= 9, k); assert.ok(x.kinds >= (k === "tactics" ? 1.8 : 2.5), k);
-    assert.ok(x.unitTest.able >= 78 && x.unitTest.notAble <= 10 && x.unitTest.guessing <= 2, k + " " + JSON.stringify(x.unitTest));
+test("exercises: one board only; moves that also count are moves of the exercise", () => {
+  for (const id of Object.keys(pool.items)) assert.ok(!by[id].compare, id);
+  for (const [id, ms] of Object.entries(pool.good)) { assert.ok(pool.items[id], id); ms.forEach(m => assert.ok(by[id].answer.goodMoves.some(g => g.move === m), id)); }
+});
+test("method: careful, finds gaps, one answer does not decide, guessing opens nothing", () => {
+  for (const [k, x] of Object.entries(report(200))) {
+    const s = k + " " + JSON.stringify(x);
+    assert.ok(x.beginner.withinOne >= 95 && x.beginner.length <= 7, s);
+    assert.ok(x.strong.withinOne >= 80 && x.strong.length <= 11.5, s);
+    assert.ok(x.middle.withinOne >= 42 && x.middle.unknownUnitsSkipped <= .25, s);
+    assert.ok(x.flat.unknownUnitsSkipped <= .35, s);
+    assert.ok(x.gap.past <= 62, s);
+    assert.ok(x.oneSlipCostsMoreThan2Units <= 25 && x.oneLuckyAnswerOpensMoreThan1 <= 5 && x.guessingOpensMoreThan1 <= 3, s);
+    assert.ok(x.unitTest.able >= 80 && x.unitTest.notAble <= 15 && x.unitTest.lacksUnitBefore <= 40 && x.unitTest.guessing <= 6, s);
   }
 });
-test("method: all right reaches the end, all wrong stays at the first unit, one lucky answer opens nothing", () => {
+test("method: all right reaches the end, all wrong stays at the first unit, one right answer opens nothing", () => {
   for (const t of col.tracks) {
-    const best = run(t.id, null, { th: 30 }), none = run(t.id, null, { th: -30 });
-    assert.ok(best.start >= t.topics.length - 2, t.id); assert.ok(none.start === 0 && none.log.length <= 6);
-    const m = new Model(t.topics.length); for (let i = 0; i < 5; i++) m.answer({ u: 4, lv: 4, k: "x", g: .05 }, i === 2); assert.equal(m.start(), 0);
+    const n = t.topics.length, all = th => Array(n).fill(th);
+    let far = 0; for (let i = 0; i < 20; i++) if (run(t.id, null, { at: all(30) }).start >= n - 2) far++;
+    assert.ok(far >= 14, t.id + far);
+    const none = run(t.id, null, { at: all(-30) }); assert.ok(none.log.length <= 12);
+    const m = new Model(n); for (let i = 0; i < 5; i++) m.answer({ u: i, lv: 4, k: "x", g: .05 }, i === 2); assert.equal(m.start(), 0); assert.deepEqual(m.extra(), []);
+    // a later unit known, an earlier one not: the start is the gap, the later one opens too
+    const g = new Model(n); [0, 0, 2, 2].forEach(u => g.answer({ u, lv: 3, k: "x", g: .05 }, true)); [1, 1].forEach(u => g.answer({ u, lv: 2, k: "x", g: .05 }, false));
+    assert.equal(g.start(), 1); assert.deepEqual(g.extra(), [2]);
   }
-  // the test for one unit asks only about earlier units
-  for (let u = 1; u < 6; u++) assert.ok(run("tactics", u, { th: 3 }).log.every(([it]) => it.u < u));
+  // the test for one unit asks only about the units right before it
+  for (let u = 1; u < 8; u++) assert.ok(run("tactics", u, { at: Array(9).fill(3) }).log.every(([it]) => it.u < u && it.u >= u - 3));
 });
 test("two copies are joined: newest result of each category, the longer test, none that has ended", () => {
   const a = { _t: 5, res: { tactics: { at: 9, n: 3 }, openings: { at: 1, n: 1, use: 4 } }, asked: { tactics: ["a", "b"] }, run: { at: 20, queue: ["tactics"], i: 0, ans: [1, 2] } };
@@ -46,6 +58,7 @@ test("two copies are joined: newest result of each category, the longer test, no
   for (const m of [merge(a, b), merge(b, a)]) {
     assert.equal(m.res.tactics.n, 3); assert.equal(m.res.openings.use, 4); assert.deepEqual(m.asked.tactics.slice().sort(), ["a", "b", "c"]); assert.equal(m.run.ans.length, 2);
   }
-  assert.equal(merge(a, { _t: 7, ended: 25 }).run, undefined);
-  assert.equal(merge({ _t: 1, ended: 10 }, a).run.at, 20);
+  assert.equal(merge(a, { _t: 7, ended: [20] }).run, undefined);
+  assert.equal(merge({ _t: 1, ended: [30] }, a).run.at, 20);               // another test, even with a clock that is ahead
+  const u = merge(a, { _t: 8, urun: { at: 3, queue: ["openings"], unit: 2, i: 0, ans: [] } }); assert.ok(u.run && u.urun);
 });

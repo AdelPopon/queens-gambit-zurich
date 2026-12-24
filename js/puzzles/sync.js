@@ -122,6 +122,8 @@
       out[k] = k === "qgz-pz-path" ? mergePath(a, b) : k === "qgz-pz-training" ? mergeTraining(a, b) : k === "qgz-pz-activity" ? mergeActivity(a, b) : k === "qgz-pz-basics" ? mergeBasics(a, b) : k === "qgz-pz-assess" && root.QGZPlacement ? root.QGZPlacement.merge(a, b) : (a && typeof a === "object" && b && typeof b === "object") ? newer(a, b)
         : (b && b.v !== undefined && a && a.v !== undefined) ? newer(a, b) : (a != null ? a : b);
     });
+    // data that only a newer version of this page knows stays in the account
+    Object.keys(remote || {}).forEach(function (k) { if (/^qgz-pz-/.test(k) && KEYS.indexOf(k) < 0) out[k] = remote[k]; });
     return out;
   }
   /* Same content? (the time "_t" and the order of the keys do not matter) */

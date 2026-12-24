@@ -3,27 +3,30 @@
    unit"). Optional, with or without an account, and it can be paused.
 
    METHOD (tried out with simulated learners: tools/assessment/simulate.js)
-   Every category is assessed on its own. "Ability" is one number on the scale of the difficulty of the
-   exercises: difficulty = 2 x place of the unit in its category (0 first .. 1 last) + 1.1 x (level - 1),
-   levels 1 Easy .. 4 Extra Hard. The chance of a right answer rises with ability - difficulty; it never
-   falls under the chance of guessing (1 / number of answers, 5% for a move) and never reaches 100% (slips).
-   - After each answer the probabilities of all abilities are worked out again from ALL answers so far, so
-     one answer alone never decides, and contradictory answers leave the picture open.
-   - Next exercise: the one that tells most at the ability estimated now (harder after right answers, easier
-     after wrong ones), changing unit and kind of thinking, first those not solved or asked before.
-   - A unit counts as known when its exercises between Medium and Hard would be solved in about 7 of 10
-     cases. Starting point = the furthest unit whose earlier units are all known with a probability of
-     65% (careful: rather a unit too early). It needs two right answers, one of them Medium or harder, and
-     goes at most two units beyond the last unit with a right answer, and beyond where it would be if any
-     one of the right answers had been wrong.
-   - End of a category: from 6 exercises on when the starting point is sure to one unit (85%) and
-     no single answer would move it by more than two; from 5 on when it is the first unit (90%); at the
-     latest after 10.
-   - Test for one unit: exercises only from the units before it. Passed at 80%, not passed at 20%, from 4
-     exercises on; after 8 it needs 65%.
+   Every category is assessed on its own, and in it every unit: knowing one unit well says something about the
+   others, but not everything (someone may know all openings except the Sicilian). So the model has a general
+   ability in the category and, for each unit, how far the person is above or below it there (standard
+   deviation 1). Difficulty of an exercise = 1.1 x (level - 1), levels 1 Easy .. 4 Extra Hard, + 0.6 x place of
+   the unit in the category (0 first .. 1 last). The chance of a right answer rises with ability - difficulty; it
+   never falls under the chance of guessing (1 / number of answers, 5% for a move) and never reaches 100% (slips).
+   - After each answer all probabilities are worked out again from ALL answers so far.
+   - A unit counts as known when its Medium exercises would be solved in about 7 of 10 cases, and some Hard ones.
+   - Next exercise: from the unit whose result matters most now (uncertain, and the units before it probably
+     known), at the level that tells most: harder after right answers, easier after wrong ones. It also
+     changes the kind of thinking, and prefers exercises not solved or asked before.
+   - Starting point = the first unit not known with a probability of 60% (72% when an answer in it was wrong);
+     every unit before it has been asked. It goes at most one unit beyond the last
+     unit with a right answer, and needs two right answers, one of them Medium or harder.
+   - One answer alone never makes a gap or an open unit: a unit with a single wrong answer is asked again when the
+     rest looks well known.
+   - Later units shown to be known (70%, with a right answer in that very unit) are opened as well.
+   - End of a category: from 6 exercises on when the unit to start with is clearly not known yet (or all are
+     known), from 5 on when it is the first unit and the general ability is low, at the latest after 12.
+   - Test for one unit: exercises from the (up to) three units right before it, at least two from the last one.
+     Passed when each of them is known with 55% and the last one with 65%; from 4 exercises on, 8 at most.
 
    WHAT IS SAVED, each apart:
-   qgz-pz-assess  { res: {category: result}, run: the test being done, ended, asked: {category: [ids]} }
+   qgz-pz-assess  { res: {category: result}, run, urun: tests being done, ended: [..], asked: {category: [ids]} }
    qgz-pz-path    un (units opened), place (starting point chosen), onb (onboarding). Units are opened only when the person
    uses the result, or passes the test for a unit. Exercises solved, results, Skills and training time are
    never touched. */
@@ -33,31 +36,31 @@
   var UI = {
     en: {
       h: "Find your starting point", lead: "For players who already know the rules. A few exercises show what you know in each category and where you can start in the Learning Path.",
-      p1: "5 to 10 exercises for each category. They get harder or easier with your answers.", p2: "Take your time. You can pause and go on later.", p3: "There are no hints and no solutions during the test. Not knowing something is fine.", p4: "The test does not change your progress, your Skills or your statistics.",
+      p1: "5 to 12 exercises for each category. They get harder or easier with your answers.", p2: "Take your time. You can pause and go on later.", p3: "There are no hints and no solutions during the test. Not knowing something is fine.", p4: "The test does not change your progress, your Skills or your statistics.",
       which: "What would you like to have assessed?", start: "Start", back: "Back to the Learning Path", loading: "Loading…", error: "The exercises could not be loaded.",
       goOn: "Continue the test", again: "Start again", paused: "Your test is paused: {c}, exercise {n}.", last: "See your last result", seeNow: "See the result so far",
-      q: "Exercise {n}", max: "5 to 10 exercises", max1: "4 to 8 exercises", pause: "Pause",
-      uh: "Test for unit {n}: {u}", ulead: "Show that you know what this unit builds on, and it opens at once.", up1: "4 to 8 exercises from the units before it.",
+      q: "Exercise {n}", max: "5 to 12 exercises", max1: "4 to 8 exercises", pause: "Pause",
+      uh: "Test for unit {n}: {u}", ulead: "Show that you know what this unit builds on, and it opens at once.", up1: "4 to 8 exercises from the units right before it. If you pass, the units before it open too.",
       resH: "Your result", resLead: "This is a first assessment of what you know today, not a grade. It is kept apart from your progress in the Learning Path.",
-      startAt: "Suggested start: unit {n}, {u}", first: "Suggested start: the first unit, {u}", earlier: "The {n} units before it open too. They are not marked as done.", earlier1: "The unit before it opens too. It is not marked as done.",
+      startAt: "Suggested start: unit {n}, {u}", first: "Suggested start: the first unit, {u}", earlier: "The {n} units before it open too. They are not marked as done.", earlier1: "The unit before it opens too. It is not marked as done.", also: "Also open, because you know them: {x}",
       lv: ["A good base comes first", "Solid with easy exercises", "Solid up to Medium", "Solid up to Hard", "Solid up to Extra Hard"], good: "You showed: {x}", train: "Worth a second look: {x}", basis: "Based on {n} exercises", open: "Your answers were mixed, so the suggestion is careful.",
       use: "Use this starting point", used: "In use since {d}", beg: "Start from the beginning", begTxt: "Whatever you choose, all units open now stay open.", all: "To the Learning Path", redo: "Take it again", beginner: "If some rules are still new to you, begin with Chess Fundamentals.", fund: "Open Chess Fundamentals",
-      passH: "Unit opened", pass: "You know what this unit builds on. Unit {n}, {u}, is open.", go: "Go to this unit", failH: "Not yet", fail: "The earlier units will help you with this one. Nothing has changed in your progress, and you can try again with other exercises.", failAt: "Go on with unit {n}: {u}",
+      passH: "Unit opened", pass: "You know what this unit builds on. Unit {n}, {u}, is open, and so are the units before it. They are not marked as done.", go: "Go to this unit", failH: "Not yet", fail: "The earlier units will help you with this one. Nothing has changed in your progress, and you can try again with other exercises.", failAt: "Go on with unit {n}: {u}",
       onH: "How would you like to begin?", onLead: "Your account is ready. You can change your mind at any time.", oNew: "I'm completely new to chess", oNewD: "Learn the rules step by step in Chess Fundamentals.", oTest: "Assess my chess skills", oTestD: "A few exercises find the right starting point in each category.",
       oStart: "Start from the beginning", oStartD: "Open the Learning Path at the first unit.", oLater: "Decide later", oLaterD: "You will find everything in the Learning Path and in your account."
     },
     de: {
       h: "Finde deinen Startpunkt", lead: "Für alle, die die Regeln schon kennen. Ein paar Aufgaben zeigen, was du in jeder Kategorie kannst und wo du im Lernpfad einsteigen kannst.",
-      p1: "5 bis 10 Aufgaben pro Kategorie. Mit deinen Antworten werden sie schwerer oder leichter.", p2: "Nimm dir Zeit. Du kannst eine Pause machen und später weitermachen.", p3: "Während des Tests gibt es keine Tipps und keine Lösungen. Etwas nicht zu wissen, ist in Ordnung.", p4: "Der Test verändert weder deinen Fortschritt noch deine Fähigkeiten oder Statistiken.",
+      p1: "5 bis 12 Aufgaben pro Kategorie. Mit deinen Antworten werden sie schwerer oder leichter.", p2: "Nimm dir Zeit. Du kannst eine Pause machen und später weitermachen.", p3: "Während des Tests gibt es keine Tipps und keine Lösungen. Etwas nicht zu wissen, ist in Ordnung.", p4: "Der Test verändert weder deinen Fortschritt noch deine Fähigkeiten oder Statistiken.",
       which: "Was möchtest du einschätzen lassen?", start: "Loslegen", back: "Zurück zum Lernpfad", loading: "Wird geladen…", error: "Die Aufgaben konnten nicht geladen werden.",
       goOn: "Test fortsetzen", again: "Neu beginnen", paused: "Dein Test ist unterbrochen: {c}, Aufgabe {n}.", last: "Letztes Ergebnis ansehen", seeNow: "Bisheriges Ergebnis ansehen",
-      q: "Aufgabe {n}", max: "5 bis 10 Aufgaben", max1: "4 bis 8 Aufgaben", pause: "Pause",
-      uh: "Test für Einheit {n}: {u}", ulead: "Zeig, dass du kennst, worauf diese Einheit aufbaut, und sie öffnet sich sofort.", up1: "4 bis 8 Aufgaben aus den Einheiten davor.",
+      q: "Aufgabe {n}", max: "5 bis 12 Aufgaben", max1: "4 bis 8 Aufgaben", pause: "Pause",
+      uh: "Test für Einheit {n}: {u}", ulead: "Zeig, dass du kennst, worauf diese Einheit aufbaut, und sie öffnet sich sofort.", up1: "4 bis 8 Aufgaben aus den Einheiten direkt davor. Wenn du bestehst, öffnen sich auch die Einheiten davor.",
       resH: "Dein Ergebnis", resLead: "Das ist eine erste Einschätzung dessen, was du heute kannst, keine Note. Sie bleibt getrennt von deinem Fortschritt im Lernpfad.",
-      startAt: "Vorgeschlagener Start: Einheit {n}, {u}", first: "Vorgeschlagener Start: die erste Einheit, {u}", earlier: "Die {n} Einheiten davor öffnen sich ebenfalls. Sie gelten nicht als erledigt.", earlier1: "Die Einheit davor öffnet sich ebenfalls. Sie gilt nicht als erledigt.",
+      startAt: "Vorgeschlagener Start: Einheit {n}, {u}", first: "Vorgeschlagener Start: die erste Einheit, {u}", earlier: "Die {n} Einheiten davor öffnen sich ebenfalls. Sie gelten nicht als erledigt.", earlier1: "Die Einheit davor öffnet sich ebenfalls. Sie gilt nicht als erledigt.", also: "Ebenfalls offen, weil du sie kennst: {x}",
       lv: ["Zuerst eine gute Grundlage", "Sicher bei leichten Aufgaben", "Sicher bis Mittel", "Sicher bis Schwer", "Sicher bis Extra schwer"], good: "Das hast du gezeigt: {x}", train: "Lohnt einen zweiten Blick: {x}", basis: "Beruht auf {n} Aufgaben", open: "Deine Antworten waren gemischt, deshalb ist der Vorschlag vorsichtig.",
       use: "Diesen Startpunkt verwenden", used: "In Verwendung seit {d}", beg: "Von vorn beginnen", begTxt: "Egal wofür du dich entscheidest: Alle schon geöffneten Einheiten bleiben offen.", all: "Zum Lernpfad", redo: "Noch einmal machen", beginner: "Falls dir einige Regeln noch neu sind, beginne mit den Schachgrundlagen.", fund: "Schachgrundlagen öffnen",
-      passH: "Einheit geöffnet", pass: "Du kennst, worauf diese Einheit aufbaut. Einheit {n}, {u}, ist offen.", go: "Zu dieser Einheit", failH: "Noch nicht", fail: "Die früheren Einheiten helfen dir bei dieser. An deinem Fortschritt hat sich nichts geändert, und du kannst es mit anderen Aufgaben noch einmal versuchen.", failAt: "Weiter mit Einheit {n}: {u}",
+      passH: "Einheit geöffnet", pass: "Du kennst, worauf diese Einheit aufbaut. Einheit {n}, {u}, ist offen, ebenso die Einheiten davor. Sie gelten nicht als erledigt.", go: "Zu dieser Einheit", failH: "Noch nicht", fail: "Die früheren Einheiten helfen dir bei dieser. An deinem Fortschritt hat sich nichts geändert, und du kannst es mit anderen Aufgaben noch einmal versuchen.", failAt: "Weiter mit Einheit {n}: {u}",
       onH: "Wie möchtest du beginnen?", onLead: "Dein Konto ist bereit. Du kannst dich jederzeit anders entscheiden.", oNew: "Schach ist ganz neu für mich", oNewD: "Lerne die Regeln Schritt für Schritt in den Schachgrundlagen.", oTest: "Meine Schachkenntnisse einschätzen", oTestD: "Ein paar Aufgaben finden den passenden Startpunkt in jeder Kategorie.",
       oStart: "Von vorn beginnen", oStartD: "Öffne den Lernpfad bei der ersten Einheit.", oLater: "Später entscheiden", oLaterD: "Du findest alles im Lernpfad und in deinem Konto."
     }
@@ -65,94 +68,128 @@
   function fmt(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
 
   /* ---------------- The method itself (no page, no storage) ----------------
-     n units; unit = test for this unit only (0 = first). item: { u: unit, lv: 1..4, g: chance of guessing }.
+     n units; unit = test for this unit only (0 = first). item: { u: unit, lv: 1..4, k: kind, g: chance of guessing }.
      The whole state follows from the answers, so a paused test goes on exactly where it was. */
-  var A = 1.6, SLIP = .05, UNIT = 2, LEVEL = 1.1, KNOWN = .55;
+  var A = 1.6, SLIP = .05, UNIT = .6, LEVEL = 1.1, OWNSD = 1, MAX = 12, MAX1 = 8, TH = [], DL = [], DW = [];
+  (function () {
+    for (var x = -2.4; x <= 7.21; x += .4) TH.push(x);
+    for (var d = -2.4; d <= 2.41; d += .4) { DL.push(d); DW.push(Math.exp(-d * d / (2 * OWNSD * OWNSD))); }
+    var s = DW.reduce(function (a, b) { return a + b; }, 0); DW = DW.map(function (w) { return w / s; });
+  })();
   function diff(u, lv, n) { return UNIT * u / Math.max(1, n - 1) + LEVEL * (lv - 1); }
   function chance(th, it, n) { return it.g + (1 - SLIP - it.g) / (1 + Math.exp(-A * (th - diff(it.u, it.lv, n)))); }
+  /* ability needed in unit u for it to count as known */
+  function need(u, n) { return diff(u, 2.15, n) + .5; }
   function Model(n, unit) {
     this.n = n; this.unit = unit == null ? null : unit; this.log = [];
-    this.th = []; this.p = [];
-    var m = this.unit == null ? 1.7 : this.need(this.unit) - .3, sd = this.unit == null ? 1.9 : 1.5;
-    for (var x = -2.5; x <= 7.5; x += .2) { this.th.push(x); this.p.push(Math.exp(-(x - m) * (x - m) / (2 * sd * sd))); }
-    this.norm();
+    var m = this.unit == null ? 1.6 : 1.9, sd = 1.5;
+    this.prior = TH.map(function (x) { return Math.exp(-(x - m) * (x - m) / (2 * sd * sd)); });
+    this.L = [];                                             // per unit: likelihood of its answers for ability x deviation
+    for (var u = 0; u < n; u++) this.L.push(TH.map(function () { return DL.map(function () { return 1; }); }));
+    this.sum();
   }
-  Model.prototype.norm = function () { var s = this.p.reduce(function (a, b) { return a + b; }, 0); this.p = this.p.map(function (x) { return x / s; }); };
-  /* ability needed so that the unit before s, and all before that, count as known */
-  Model.prototype.need = function (s) { return diff(s - 1, 2.5, this.n) + KNOWN; };
+  Model.prototype.sum = function () {
+    var self = this, n = this.n;
+    var W = this.L.map(function (L) { return L.map(function (row) { return row.reduce(function (a, l, d) { return a + l * DW[d]; }, 0); }); });
+    var p = TH.map(function (_, i) { return self.prior[i] * W.reduce(function (a, w) { return a * w[i]; }, 1); }), s = p.reduce(function (a, b) { return a + b; }, 0);
+    p = p.map(function (x) { return x / s; });
+    this.mean = p.reduce(function (a, x, i) { return a + x * TH[i]; }, 0);
+    this.at = []; this.known = [];
+    for (var u = 0; u < n; u++) {
+      var k = 0, m = 0, nd = need(u, n);
+      p.forEach(function (x, i) { DL.forEach(function (d, j) { var w = x * self.L[u][i][j] * DW[j] / W[u][i], a = TH[i] + d; m += w * a; k += w / (1 + Math.exp(-6 * (a - nd))); }); });
+      this.known.push(k); this.at.push(m);                   // probability that the unit is known, ability expected in it
+    }
+  };
   Model.prototype.answer = function (it, ok) {
-    var self = this;
+    var n = this.n;
     this.log.push({ u: it.u, lv: it.lv, k: it.k, g: it.g, ok: !!ok });
-    this.p = this.p.map(function (p, i) { var c = chance(self.th[i], it, self.n); return p * (ok ? c : 1 - c); });
-    this.norm();
+    this.L[it.u] = this.L[it.u].map(function (row, i) { return row.map(function (l, j) { var c = chance(TH[i] + DL[j], it, n); return l * (ok ? c : 1 - c); }); });
+    this.sum();
   };
-  /* probability that the person can start at unit s or further on */
-  Model.prototype.sure = function (s) { if (s <= 0) return 1; var need = this.need(s), self = this; return this.p.reduce(function (a, p, i) { return a + (self.th[i] >= need ? p : 0); }, 0); };
-  Model.prototype.mean = function () { var self = this; return this.p.reduce(function (a, p, i) { return a + p * self.th[i]; }, 0); };
-  Model.prototype.raw = function () { var s = 0; while (s < this.n - 1 && this.sure(s + 1) >= .65) s++; return s; };
-  /* the starting points if one of the answers had been the other way round */
-  Model.prototype.turned = function (which) {
-    var self = this, base = this.log;
-    return base.filter(function (x) { return which == null || x.ok === which; }).map(function (x) {
-      var m = new Model(self.n, self.unit);
-      base.forEach(function (y) { m.answer(y, y === x ? !y.ok : y.ok); });
-      return m.raw();
-    });
-  };
+  Model.prototype.count = function (u, ok) { return this.log.filter(function (x) { return x.u === u && (ok == null || x.ok === ok); }).length; };
+  Model.prototype.enough = function () { var r = this.log.filter(function (x) { return x.ok; }); return r.length > 1 && r.some(function (x) { return x.lv > 1; }); };
   Model.prototype.start = function () {
-    var right = this.log.filter(function (x) { return x.ok; }), s = this.raw();
-    if (right.length < 2 || !right.some(function (x) { return x.lv > 1; })) return 0;
-    return Math.min(s, Math.max.apply(null, right.map(function (x) { return x.u; })) + 2, Math.min.apply(null, this.turned(true)) + 2);
+    var s = 0, last = -1;
+    this.log.forEach(function (x) { if (x.ok) last = Math.max(last, x.u); });
+    if (!this.enough()) return 0;
+    while (s < this.n - 1 && s <= last && this.count(s) && this.known[s] >= (this.count(s, false) ? .72 : .6)) s++;
+    return s;
   };
-  /* no single answer moves the starting point by more than two units */
-  Model.prototype.steady = function () { var s = this.start(); return this.turned().every(function (x) { return Math.abs(x - s) <= 2; }); };
-  /* probability that the starting point is right to one unit */
-  Model.prototype.near = function () { var s = this.start(); return this.sure(s - 1) - (s + 2 < this.n ? this.sure(s + 2) : 0); };
-  Model.prototype.end = function () {
-    var k = this.log.length;
-    if (this.unit != null) { var p = this.sure(this.unit); return k >= 8 || (k >= 4 && (p >= .8 || p <= .2)); }
-    return k >= 10 || (k >= 6 && this.near() >= .85 && this.steady()) || (k >= 5 && this.sure(1) <= .1);
-  };
-  Model.prototype.passed = function () { return this.sure(this.unit) >= (this.log.length >= 8 ? .65 : .8) && this.log.filter(function (x) { return x.ok; }).length > 2; };
-  /* the highest level solved that the person would also solve on average in this category (0 = none) */
-  Model.prototype.level = function () {
-    var self = this, th = this.mean(), out = 0;
-    [1, 2, 3, 4].forEach(function (lv) { if (self.log.some(function (x) { return x.ok && x.lv === lv; }) && th >= diff((self.n - 1) / 2, lv, self.n) + .3) out = lv; });
+  /* later units shown to be known */
+  Model.prototype.extra = function () {
+    var out = [], s = this.start();
+    if (this.enough()) for (var u = s + 1; u < this.n; u++) if (this.known[u] >= .7 && this.count(u, true)) out.push(u);
     return out;
   };
-  /* How well an exercise fits now: small = good. Information at the ability estimated, then variety. */
-  Model.prototype.cost = function (it) {
-    var th = this.mean(), c = chance(th, it, this.n), s = 1 / (1 + Math.exp(-A * (th - diff(it.u, it.lv, this.n)))), d = A * (1 - SLIP - it.g) * s * (1 - s), info = d * d / (c * (1 - c)), last = this.log[this.log.length - 1];
-    var same = function (f) { return function (x) { return x[f] === it[f]; }; };
-    return (.55 - info) * 6 + this.log.filter(same("u")).length * .55 + this.log.filter(same("k")).length * .3 + (last && last.k === it.k ? .3 : 0) + (last && last.u === it.u ? .5 : 0);
+  /* one wrong answer in a unit, while the person seems able: not settled yet */
+  Model.prototype.open = function (u) { return this.count(u) === 1 && this.count(u, false) === 1 && this.mean > need(u, this.n) - .4; };
+  Model.prototype.sure = function () { var s = this.start(); return this.known.slice(0, s).every(function (k) { return k >= .65; }) && (s === this.n - 1 || (this.count(s) && this.known[s] <= .4)); };
+  Model.prototype.end = function () {
+    var k = this.log.length, s;
+    if (this.unit != null) return k >= MAX1 || (k >= 4 && (this.passed() || this.lost()));
+    s = this.start();
+    if (k >= MAX) return true;
+    if (this.open(s)) return false;
+    return (k >= 6 && this.sure()) || (k >= 5 && s === 0 && this.known[0] <= .25 && this.mean < need(0, this.n));
+  };
+  Model.prototype.base = function () { var out = []; for (var u = Math.max(0, this.unit - 3); u < this.unit; u++) out.push(u); return out; };
+  Model.prototype.passed = function () {
+    var self = this, last = this.unit - 1;
+    return this.enough() && this.count(last) > 1 && this.count(last, true) > 0 && this.known[last] >= .65 && this.base().every(function (u) { return self.count(u) && self.known[u] >= .55; });
+  };
+  Model.prototype.lost = function () { var last = this.unit - 1; return (this.count(last) > 1 && this.known[last] <= .2) || this.mean < need(last, this.n) - 1.3; };
+  /* the highest level solved that the person would also solve on average in this category (0 = none) */
+  Model.prototype.level = function () {
+    var self = this, out = 0;
+    [1, 2, 3, 4].forEach(function (lv) { if (self.log.some(function (x) { return x.ok && x.lv === lv; }) && self.mean >= diff((self.n - 1) / 2, lv, self.n) + .3) out = lv; });
+    return out;
+  };
+  /* How much the units matter for the next exercise */
+  Model.prototype.weights = function () {
+    var self = this, reach = 1, only = this.unit != null ? this.base() : null, last = this.log[this.log.length - 1];
+    return this.known.map(function (k, u) {
+      var c = self.count(u), w;
+      if (only) {
+        if (only.indexOf(u) < 0) return -9;
+        w = k * (1 - k) * 4 + (c ? 0 : 1.2) + (u === self.unit - 1 && c < 2 ? .9 : 0);
+      } else { w = 4 * k * (1 - k) * Math.sqrt(reach) + (c ? 0 : .45 * reach) + (self.open(u) ? .8 * reach : 0); reach *= k; }
+      return w - .28 * c - (last && last.u === u ? .35 : 0);
+    });
+  };
+  /* How well an exercise fits now: small = good */
+  Model.prototype.cost = function (it, w) {
+    var th = .75 * this.at[it.u] + .25 * need(it.u, this.n), b = diff(it.u, it.lv, this.n), s = 1 / (1 + Math.exp(-A * (th - b))), c = it.g + (1 - SLIP - it.g) * s, d = A * (1 - SLIP - it.g) * s * (1 - s), info = d * d / (c * (1 - c)), last = this.log[this.log.length - 1];
+    return (.55 - info) * 3 - 3 * w[it.u] + this.log.filter(function (x) { return x.k === it.k; }).length * .3 + (last && last.k === it.k ? .3 : 0);
   };
 
   /* ---------------- Exercises ----------------
      data/assessment.json: the exercises of the Learning Path that are clear enough for a test, with their
-     kind of thinking (made by tools/assessment/build.py, which says how they are chosen). */
+     kind of thinking (made by tools/assessment/build.py, which says how they are chosen); good: moves other than
+     the solution that are as good and count as right. */
   function items(col, pool, tr, unit) {
     var at = {}, out = [];
     tr.topics.forEach(function (x, i) { at[x.id] = i; });
     col.puzzles.forEach(function (p) {
-      if (p.track !== tr.id || !pool.items[p.id] || (unit != null && at[p.topic] >= unit)) return;
-      out.push({ id: p.id, p: p, u: at[p.topic], lv: Math.min(p.level, 4), k: pool.items[p.id], g: p.answer.type === "choice" ? 1 / p.answer.options.length : .05 });
+      if (p.track !== tr.id || !pool.items[p.id] || (unit != null && (at[p.topic] >= unit || at[p.topic] < unit - 3))) return;
+      out.push({ id: p.id, p: p, good: (pool.good || {})[p.id] || [], u: at[p.topic], lv: Math.min(p.level, 4), k: pool.items[p.id], g: p.answer.type === "choice" ? 1 / p.answer.options.length : .05 });
     });
     return out;
   }
   function pick(model, list, used, seen, done) {
-    var best = null, low = 1e9;
+    var best = null, low = 1e9, w = model.weights();
     list.forEach(function (it) {
       if (used[it.id]) return;
-      var c = model.cost(it) + (seen[it.id] ? 2.5 : 0) + (done[it.id] ? 2 : 0) + (it.p.final || it.p.checkpoint ? .4 : 0) + Math.random() * .6;
+      var c = model.cost(it, w) + (seen[it.id] ? 2.5 : 0) + (done[it.id] ? 2 : 0) + (it.p.final || it.p.checkpoint ? .4 : 0) + Math.random() * .6;
       if (c < low) { low = c; best = it; }
     });
     return best;
   }
   /* The exercise as one step of js/puzzles/steps.js: no title (it can give the answer away) */
-  function step(p) {
-    var a = p.answer, s = { id: p.id, type: a.type, fen: root.QGZPuzzle.start(p).startFen, task: p.task, turn: "w" };
+  function step(it) {
+    var p = it.p, a = p.answer, s = { id: p.id, type: a.type, fen: root.QGZPuzzle.start(p).startFen, task: p.task, turn: "w" };
     if (p.line && p.line.length) s.last = p.line[p.line.length - 1];
-    if (a.type === "move") { s.lines = a.lines; s.mate = a.mate; s.good = (a.goodMoves || []).map(function (g) { return g.move; }); }
+    if (a.type === "move") { s.lines = a.lines; s.mate = a.mate; s.good = it.good; }
     else s.options = a.options.map(function (o) { return { id: o.id, label: o.label, ok: o.ok }; });
     return s;
   }
@@ -175,20 +212,24 @@
     if (P.views.path && P.views.path.external) P.views.path.external();
   }
   function saved() { return root.QGZPz.Store.get(KEY, null) || {}; }
-  function own() { var o = root.QGZPz.Store.get(OWN, null) || {}; o.res = o.res || {}; o.asked = o.asked || {}; return o; }
-  function keepOwn(fn) { var o = own(); fn(o); root.QGZPz.Store.set(OWN, o); return o; }
+  /* run: the test of the categories being done, urun: the test for one unit, ended: tests that are over (their "at") */
+  var mem = null;                                            // when the browser does not let the page save
+  function own() { var o = root.QGZPz.Store.get(OWN, null) || mem || {}; o.res = o.res || {}; o.asked = o.asked || {}; o.ended = o.ended || []; return o; }
+  function keepOwn(fn) { var S = root.QGZPz.Store, o = own(); fn(o); mem = null; S.set(OWN, o); if (!S.get(OWN, null)) mem = o; return o; }
+  function over(o, slot, at) { o.ended = o.ended.filter(function (x) { return x !== at; }).concat(at).slice(-20); if (o[slot] && o[slot].at === at) delete o[slot]; }
   function merge(a, b) {
     if (!a) return b; if (!b) return a;
     var out = JSON.parse(JSON.stringify((b._t || 0) > (a._t || 0) ? b : a)), A = a.res || {}, B = b.res || {};
     out.res = Object.assign({}, A);
-    Object.keys(B).forEach(function (k) { if (!A[k] || (B[k].at || 0) > (A[k].at || 0)) out.res[k] = B[k]; else if (B[k].at === A[k].at && B[k].use) out.res[k] = B[k]; });
+    Object.keys(B).forEach(function (k) { if (!A[k] || (B[k].at || 0) > (A[k].at || 0)) out.res[k] = B[k]; else if (B[k].at === A[k].at && (B[k].use || 0) > (A[k].use || 0)) out.res[k] = B[k]; });
     out.asked = {};
     [a.asked || {}, b.asked || {}].forEach(function (s) { Object.keys(s).forEach(function (k) { out.asked[k] = (out.asked[k] || []).concat(s[k].filter(function (x) { return (out.asked[k] || []).indexOf(x) < 0; })).slice(-60); }); });
-    // the test being done: the one begun last (of the same test: the copy with more answers), unless it has ended
-    out.ended = Math.max(a.ended || 0, b.ended || 0);
-    var r = a.run, q = b.run;
-    out.run = !r ? q : !q ? r : q.at !== r.at ? (q.at > r.at ? q : r) : q.ans.length > r.ans.length ? q : r;
-    if (!out.run || out.run.at <= out.ended) delete out.run;
+    out.ended = (a.ended || []).concat((b.ended || []).filter(function (x) { return (a.ended || []).indexOf(x) < 0; })).sort(function (x, y) { return x - y; }).slice(-20);
+    // a test being done: the one begun last (of the same test: the copy with more answers), unless it is over
+    ["run", "urun"].forEach(function (s) {
+      var c = [a[s], b[s]].filter(function (r) { return r && out.ended.indexOf(r.at) < 0; }).sort(function (x, y) { return y.at - x.at || y.ans.length - x.ans.length; });
+      if (c[0]) out[s] = c[0]; else delete out[s];
+    });
     return out;
   }
   /* units at the start of a category that have been worked through */
@@ -225,10 +266,10 @@
   Assess.prototype.index = function (tr, id) { var k = -1; tr.topics.forEach(function (x, i) { if (x.id === id) k = i; }); return k; };
 
   Assess.prototype.intro = function () {
-    var self = this, t = this.t, E = this.E, o = own(), run = this.valid(o.run), u = this.test, tr = u && this.track(u.track), k = tr ? this.index(tr, u.unit) : -1;
+    var self = this, t = this.t, E = this.E, o = own(), u = this.test, tr = u && this.track(u.track), k = tr ? this.index(tr, u.unit) : -1;
     if (k < 1) this.test = u = null;
-    if (run && u && !(run.unit === k && run.queue[0] === u.track)) run = null;      // another test: it is replaced when this one starts
-    if (run && !u && run.unit != null) { u = this.test = { track: run.queue[0], unit: this.track(run.queue[0]).topics[run.unit].id }; tr = this.track(u.track); k = run.unit; }
+    var run = this.valid(u ? o.urun : o.run);
+    if (run && u && !(run.unit === k && run.queue[0] === u.track)) run = null;      // the test for another unit gives way
     var has = !u && ORDER.filter(function (x) { return o.res[x] && self.track(x); }), fresh = run && has && has.some(function (x) { return o.res[x].at >= run.at; });
     this.page('<h2 class="pza-title" tabindex="-1">' + E(u ? fmt(t.uh, { n: k + 1, u: this.tx(tr.topics[k].title) }) : t.h) + '</h2><p class="pza-lead">' + E(u ? t.ulead : t.lead) + "</p>" +
       (run ? '<p class="pza-paused" role="status">' + E(fmt(t.paused, { c: this.name(run.queue[run.i]), n: this.mine(run).length + 1 })) + '</p><div class="pza-acts"><button type="button" class="pzl-start" data-goon>' + E(t.goOn) + '</button><button type="button" class="pzl-ghost" data-again>' + E(t.again) + "</button></div>" : "") +
@@ -240,7 +281,7 @@
       if (q.length) self.go({ at: Date.now(), queue: q, i: 0, unit: u ? k : null, ans: [] });
     });
     this.on("[data-goon]", function () { self.go(run); });
-    this.on("[data-again]", function () { keepOwn(function (o) { o.ended = Date.now(); delete o.run; }); self.intro(); });
+    this.on("[data-again]", function () { keepOwn(function (o) { over(o, u ? "urun" : "run", run.at); }); self.intro(); });
     this.on("[data-last]", function () { self.summary(has); });
     this.on(".pza-pick input", function () { self.box.querySelector("[data-start]").disabled = !self.box.querySelector(".pza-pick input:checked"); });
     this.top();
@@ -285,48 +326,57 @@
     }
     if (!it) return this.close();
     r.cur = it.id; this.it = it;
-    keepOwn(function (o) { o.run = r; });
-    var n = m.log.length, most = r.unit != null ? 8 : 10, pct = Math.round(100 * (r.i + n / most) / r.queue.length), bar = this.box.querySelector("[data-bar]");
+    if (!this.keep()) return;
+    var n = m.log.length, most = r.unit != null ? MAX1 : MAX, pct = Math.round(100 * (r.i + n / most) / r.queue.length), bar = this.box.querySelector("[data-bar]");
     this.box.querySelector("[data-h]").textContent = this.name(this.tr.id) + (r.queue.length > 1 ? " · " + (r.i + 1) + " / " + r.queue.length : "");
     this.box.querySelector("[data-n]").innerHTML = this.E(fmt(t.q, { n: n + 1 })) + "<small>" + this.E(r.unit != null ? t.max1 : t.max) + "</small>";
     bar.innerHTML = r.queue.map(function (_, i) { return "<i><b style=\"width:" + (i < r.i ? 100 : i > r.i ? 0 : Math.round(100 * n / most)) + '%"></b></i>'; }).join("");
     bar.setAttribute("aria-valuenow", pct); bar.setAttribute("aria-label", fmt(t.q, { n: n + 1 }));
-    this.player.show(step(it.p));
+    this.player.show(step(it));
     this.top();                                                          // phones: the new board, not the end of the last text
   };
   Assess.prototype.answer = function (ok) {
     var r = this.run, it = this.it, self = this;
     this.model.answer(it, ok); this.used[it.id] = 1;
     r.ans.push({ t: this.tr.id, id: it.id, ok: ok ? 1 : 0 }); delete r.cur;
-    keepOwn(function (o) { o.run = r; var a = o.asked[self.tr.id] || []; o.asked[self.tr.id] = a.filter(function (x) { return x !== it.id; }).concat(it.id).slice(-60); });
+    if (!this.keep()) return;
+    keepOwn(function (o) { var a = o.asked[self.tr.id] || []; o.asked[self.tr.id] = a.filter(function (x) { return x !== it.id; }).concat(it.id).slice(-60); });
     this.ask();
+  };
+  /* Saves the test. Another tab or device may have gone further with it, or ended it: false, and this page follows. */
+  Assess.prototype.keep = function () {
+    var r = this.run, slot = r.unit != null ? "urun" : "run", o = own(), x = this.valid(o[slot]);
+    if (o.ended.indexOf(r.at) > -1 || (x && x.at > r.at)) { this.intro(); return false; }
+    if (x && x.at === r.at && x.ans.length > r.ans.length) { this.run = x; this.category(); return false; }
+    keepOwn(function (o) { o[slot] = r; });
+    return true;
   };
   /* a category is finished */
   Assess.prototype.close = function () {
     var r = this.run, m = this.model, tr = this.tr, self = this, now = Date.now();
     if (r.unit != null) {
       var ok = m.passed();
-      keepOwn(function (o) { o.ended = now; delete o.run; });
+      keepOwn(function (o) { over(o, "urun", r.at); });
       if (ok) this.open(tr, r.unit);
       return this.unitEnd(ok, r.unit);
     }
     var good = {}, bad = {};
     m.log.forEach(function (x) { (x.ok ? good : bad)[tr.topics[x.u].id] = 1; });
-    var s = Math.max(m.start(), through(this.col, tr));
+    var s = Math.max(m.start(), through(this.col, tr)), last = r.i + 1 >= r.queue.length;
     keepOwn(function (o) {
-      o.res[tr.id] = { at: now, n: s, unit: tr.topics[s].id, lv: m.level(), q: m.log.length, sure: Math.round(100 * m.near()) / 100, good: Object.keys(good).filter(function (x) { return !bad[x]; }), bad: Object.keys(bad) };
-      if (r.i + 1 < r.queue.length) { r.i++; o.run = r; } else { o.ended = now; delete o.run; }
+      o.res[tr.id] = { at: now, n: s, unit: tr.topics[s].id, lv: m.level(), q: m.log.length, sure: m.sure() ? 1 : 0, more: m.extra().filter(function (u) { return u > s; }).map(function (u) { return tr.topics[u].id; }), good: Object.keys(good).filter(function (x) { return !bad[x]; }), bad: Object.keys(bad) };
+      if (last) over(o, "run", r.at); else { r.i++; o.run = r; }
     });
-    if (own().run) return this.category();
+    if (!last) return this.category();
     this.summary(r.queue);
   };
-  /* opens the units up to number s (from 0) and makes it the starting point */
-  Assess.prototype.open = function (tr, s) {
+  /* opens the units up to number s (from 0) and those in more; with start: s is the starting point from now on */
+  Assess.prototype.open = function (tr, s, more, start) {
     var now = Date.now();
     change(this.P, function (st) {
       st.un = st.un || {}; st.place = st.place || {};
-      for (var i = 0; i <= s; i++) if (!st.un[tr.id + "/" + tr.topics[i].id]) st.un[tr.id + "/" + tr.topics[i].id] = now;
-      st.place[tr.id] = { at: now, n: s, unit: tr.topics[s].id };
+      tr.topics.forEach(function (x, i) { if ((i <= s || (more || []).indexOf(x.id) > -1) && !st.un[tr.id + "/" + x.id]) st.un[tr.id + "/" + x.id] = now; });
+      if (start) st.place[tr.id] = { at: now, n: s, unit: tr.topics[s].id };
     });
   };
 
@@ -344,20 +394,20 @@
     ids = ORDER.filter(function (x) { return ids.indexOf(x) > -1 && o.res[x]; });
     if (!ids.length) return this.intro();
     var R = ids.map(function (id) { var tr = self.track(id), r = o.res[id], k = self.index(tr, r.unit); return { id: id, tr: tr, r: r, s: k < 0 ? 0 : k }; });
-    var ahead = R.some(function (x) { return x.s > 0; }), used = R.every(function (x) { return x.r.use; }), weak = R.every(function (x) { return x.s === 0 && x.r.lv < 2; });
+    var ahead = R.some(function (x) { return x.s > 0 || (x.r.more || []).length; }), used = R.every(function (x) { return x.r.use; }), weak = R.every(function (x) { return x.s === 0 && x.r.lv < 2; });
     function names(tr, list) { return tr.topics.filter(function (x) { return (list || []).indexOf(x.id) > -1; }).map(function (x) { return self.tx(x.title); }).join(", "); }
     var date = used && new Date(Math.max.apply(null, R.map(function (x) { return x.r.use; }))).toLocaleDateString(this.lang === "de" ? "de-CH" : "en-GB");
     this.page('<h2 class="pza-title" tabindex="-1">' + E(t.resH) + '</h2><p class="pza-lead">' + E(t.resLead) + '</p><ul class="pza-res">' + R.map(function (x) {
       var u = self.tx(x.tr.topics[x.s].title), g = names(x.tr, x.r.good), b = names(x.tr, x.r.bad);
       return "<li><h3>" + E(self.name(x.id)) + '</h3><p class="pza-res__lv">' + E(t.lv[x.r.lv]) + '</p><p class="pza-res__at">' + E(x.s ? fmt(t.startAt, { n: x.s + 1, u: u }) : fmt(t.first, { u: u })) + "</p>" +
-        (x.s ? "<p>" + E(x.s === 1 ? t.earlier1 : fmt(t.earlier, { n: x.s })) + "</p>" : "") + (g ? "<p>" + E(fmt(t.good, { x: g })) + "</p>" : "") + (b ? "<p>" + E(fmt(t.train, { x: b })) + "</p>" : "") +
-        '<p class="pza-res__q">' + E(fmt(t.basis, { n: x.r.q }) + ".") + (x.r.sure < .7 ? " " + E(t.open) : "") + "</p></li>";
+        (x.s ? "<p>" + E(x.s === 1 ? t.earlier1 : fmt(t.earlier, { n: x.s })) + "</p>" : "") + ((x.r.more || []).length ? "<p>" + E(fmt(t.also, { x: names(x.tr, x.r.more) })) + "</p>" : "") + (g ? "<p>" + E(fmt(t.good, { x: g })) + "</p>" : "") + (b ? "<p>" + E(fmt(t.train, { x: b })) + "</p>" : "") +
+        '<p class="pza-res__q">' + E(fmt(t.basis, { n: x.r.q }) + ".") + (!x.r.sure ? " " + E(t.open) : "") + "</p></li>";
     }).join("") + "</ul>" + (weak ? '<p class="pza-weak">' + E(t.beginner) + ' <button type="button" class="pzx-linkbtn" data-fund>' + E(t.fund) + "</button></p>" : "") +
       (used ? '<p class="pza-paused">' + E(fmt(t.used, { d: date })) + "</p>" : "") +
-      '<div class="pza-acts">' + (used ? '<button type="button" class="pzl-start" data-path>' + E(t.all) + "</button>" : ahead ? '<button type="button" class="pzl-start" data-use>' + E(t.use) + '</button><button type="button" class="pzl-ghost" data-beg>' + E(t.beg) + "</button>" : '<button type="button" class="pzl-start" data-beg>' + E(t.beg) + "</button>") +
+      '<div class="pza-acts">' + (used ? '<button type="button" class="pzl-start" data-path>' + E(t.all) + '</button><button type="button" class="pzl-ghost" data-beg>' + E(t.beg) + "</button>" : ahead ? '<button type="button" class="pzl-start" data-use>' + E(t.use) + '</button><button type="button" class="pzl-ghost" data-beg>' + E(t.beg) + "</button>" : '<button type="button" class="pzl-start" data-beg>' + E(t.beg) + "</button>") +
       '<button type="button" class="pzl-ghost" data-redo>' + E(t.redo) + "</button></div>" + (used || !ahead ? "" : '<p class="pza-note">' + E(t.begTxt) + "</p>"));
     this.on("[data-use]", function () {
-      R.forEach(function (x) { self.open(x.tr, x.s); });
+      R.forEach(function (x) { self.open(x.tr, x.s, x.r.more, true); });
       keepOwn(function (o) { R.forEach(function (x) { o.res[x.id].use = Date.now(); }); });
       self.P.show("path", { unit: [R[0].id, R[0].tr.topics[R[0].s].id] });
     });
@@ -366,7 +416,7 @@
       change(self.P, function (st) { R.forEach(function (x) { if (st.place && st.place[x.id]) st.place[x.id] = { at: Date.now(), n: 0, unit: x.tr.topics[0].id }; }); });
       self.P.show("path", { unit: [R[0].id, R[0].tr.topics[0].id] });
     });
-    this.on("[data-redo]", function () { if (own().run) return self.intro(); self.begin(null); });
+    this.on("[data-redo]", function () { self.begin(null); });
     this.top();
   };
 
@@ -387,7 +437,7 @@
   }
 
   root.QGZPlacement = {
-    KEY: OWN, UI: UI, Model: Model, items: items, pick: pick, step: step, merge: merge, chance: chance, onboarding: onboarding,
+    KEY: OWN, UI: UI, Model: Model, items: items, pick: pick, step: step, merge: merge, diff: diff, need: need, onboarding: onboarding,
     mount: function (box, ctx) {
       var a = new Assess(box, ctx);
       return { el: box, begin: function (x) { a.begin(x); }, busy: function () { return true; } };

@@ -6,21 +6,21 @@ const byId = Object.fromEntries(DATA.puzzles.map(p => [p.id, p]));
 const store = (page, k) => page.evaluate(key => JSON.parse(localStorage.getItem(key)), k);
 const put = (page, k, v) => page.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [k, v]);
 const sq = (page, s) => page.locator(`.pzs .qb__sq[data-sq="${s}"]`);
-const cur = async page => byId[(await store(page, "qgz-pz-assess")).run.cur];
+const cur = async (page, slot = "run") => byId[(await store(page, "qgz-pz-assess"))[slot].cur];
 const units = t => DATA.tracks.find(x => x.id === t).topics.map(x => x.id);
 async function move(page, u) {
   await sq(page, u.slice(0, 2)).click(); await sq(page, u.slice(2, 4)).click();
   if (await page.locator(".qb__promo").count()) await page.locator(`.qb__promo [data-p="${u[4] || "q"}"]`).click();
 }
 /* answers the test on the page until it ends; ok(puzzle, number) says whether to answer right */
-async function answer(page, ok, stop) {
+async function answer(page, ok, stop, slot) {
   for (let n = 0; n < 60; n++) {
     await page.locator(".pzs-task, .pza-card").first().waitFor();
     if (!await page.locator(".pzs").count()) return n;
     if (stop === n) return n;
-    const p = await cur(page);
+    const p = await cur(page, slot);
     expect(POOL[p.id]).toBeTruthy();
-    await page.waitForTimeout(260);                              // the double click guard
+    if (!ok(p, n)) await page.waitForTimeout(620);                // the double click guard
     if (ok(p, n)) {
       if (p.answer.type === "choice") await page.locator(`[data-opt="${p.answer.options.find(o => o.ok).id}"]`).click(); else await move(page, p.answer.lines[0][0]);
       // nothing says right or wrong, no help, no explanation
@@ -45,7 +45,7 @@ test("Assessment: result first, nothing opened until it is used; progress, skill
   await only(page, ["principles", "tactics"]);
   await page.locator("[data-start]").click();
   const n = await answer(page, p => p.track === "principles");       // knows Principles and Plans, not Tactics
-  expect(n).toBeGreaterThanOrEqual(10); expect(n).toBeLessThanOrEqual(20);
+  expect(n).toBeGreaterThanOrEqual(10); expect(n).toBeLessThanOrEqual(24);
   const res = page.locator(".pza-res li");
   await expect(res).toHaveCount(2);
   await expect(res.nth(0)).toContainText("Suggested start: unit"); await expect(res.nth(1)).toContainText("the first unit");
@@ -106,7 +106,9 @@ test("Assessment: pause, reload and the other language go on with the same exerc
   await page.locator("[data-again]").click();
   await expect(page.locator(".pza-pick")).toBeVisible();
   const o = await store(page, "qgz-pz-assess");
-  expect([!!o.run, o.ended > 0, Object.keys(o.res).length]).toEqual([false, true, 0]);
+  const m = await page.evaluate(() => window.QGZSync.merge({ "qgz-pz-assess": { _t: 2, ended: [5], run: { at: 9, ans: [1] } } }, { "qgz-pz-assess": { _t: 1, run: { at: 5, ans: [1, 2] }, res: { tactics: { at: 4 } } }, "qgz-pz-later": { a: 1 } }));
+  expect([m["qgz-pz-assess"].run.at, m["qgz-pz-assess"].res.tactics.at, m["qgz-pz-later"].a]).toEqual([9, 4, 1]);
+  expect([!!o.run, o.ended.length, Object.keys(o.res).length]).toEqual([false, 1, 0]);
 });
 
 test("Test for one unit: only earlier units, opens it and those before; failing changes nothing", async ({ page }) => {
@@ -114,13 +116,13 @@ test("Test for one unit: only earlier units, opens it and those before; failing 
   const open = async () => { await page.locator('[data-unit="activity"] .pzl-node').click(); await page.locator("[data-unittest]").click(); await page.locator("[data-start]").click(); };
   const asked = [], early = units("principles").slice(0, 3);
   await open();
-  expect(await answer(page, p => { asked.push(p.topic); return false; })).toBeLessThanOrEqual(8);
+  expect(await answer(page, p => { asked.push(p.topic); return false; }, undefined, "urun")).toBeLessThanOrEqual(8);
   await expect(page.locator(".pza-title")).toHaveText("Noch nicht");
   expect((await store(page, "qgz-pz-path") || {}).un || {}).toEqual({});
   await page.locator(".pza-acts [data-path]").click();
   await page.reload();
   await open();
-  const n = await answer(page, p => { asked.push(p.topic); return true; });
+  const n = await answer(page, p => { asked.push(p.topic); return true; }, undefined, "urun");
   expect(n).toBeGreaterThanOrEqual(4);
   expect(asked.every(x => early.includes(x))).toBe(true);
   await expect(page.locator(".pza-title")).toHaveText("Einheit geöffnet");
@@ -129,6 +131,48 @@ test("Test for one unit: only earlier units, opens it and those before; failing 
   await expect(page.locator('[data-unit="plans"]')).toHaveClass(/is-locked/);
   expect((await store(page, "qgz-pz-path")).done || {}).toEqual({});
   expect((await store(page, "qgz-pz-assess")).res).toEqual({});
+});
+
+test("Two tests at once, two tabs, no training time, storage blocked", async ({ page, context }) => {
+  test.setTimeout(120000);
+  await page.goto(BASE + PAGES.en + "?mode=assess");
+  await only(page, ["tactics", "endgames"]); await page.locator("[data-start]").click();
+  await answer(page, () => true, 2);
+  // a test for one unit does not touch the paused one
+  await page.goto(BASE + PAGES.en + "?mode=path");
+  await page.locator('[data-unit="development"] .pzl-node').click(); await page.locator("[data-unittest]").click(); await page.locator("[data-start]").click();
+  await page.locator(".pzs-task").waitFor();
+  let o = await store(page, "qgz-pz-assess");
+  expect([o.run.ans.length, o.urun.ans.length]).toEqual([2, 0]);
+  // the same test in two tabs: the one behind follows the one ahead
+  await page.goto(BASE + PAGES.en + "?mode=assess"); await page.locator("[data-goon]").click(); await page.locator(".pzs-task").waitFor();
+  const tab = await context.newPage(); await tab.goto(BASE + PAGES.en + "?mode=assess"); await tab.locator("[data-goon]").click();
+  await answer(tab, () => true, 2);
+  expect((await store(page, "qgz-pz-assess")).run.ans.length).toBe(4);
+  await page.waitForTimeout(620); await page.locator("[data-dunno]").click();
+  await expect(page.locator("[data-n]")).toContainText("Exercise 5");
+  expect((await store(page, "qgz-pz-assess")).run.ans.length).toBe(4);
+  // ended in one tab: the other one stops
+  await tab.locator("[data-pause]").click(); await tab.locator("[data-again]").click();
+  await page.waitForTimeout(620); await page.locator("[data-dunno]").click();
+  await expect(page.locator(".pza-pick")).toBeVisible();
+  expect((await store(page, "qgz-pz-assess")).run).toBeUndefined();
+  await tab.close();
+  // blocked storage: the result still comes
+  await page.addInitScript(() => { for (const f of ["setItem", "getItem"]) { const old = Storage.prototype[f]; Storage.prototype[f] = function (k) { if (/^qgz/.test(k)) throw new Error("blocked"); return old.apply(this, arguments); }; } });
+  await page.goto(BASE + PAGES.en + "?mode=assess");
+  await only(page, ["tactics", "endgames"]); await page.locator("[data-start]").click();
+  for (let n = 0; n < 24 && !await page.locator(".pza-res").count(); n++) { await page.waitForTimeout(650); await page.locator("[data-dunno]").click(); }
+  await expect(page.locator(".pza-res li")).toHaveCount(2);
+});
+
+test("Assessment does not count as training time", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-24T10:00:05") });
+  await page.goto(BASE + PAGES.en + "?mode=assess");
+  await page.locator("[data-start]").click(); await page.locator(".pzs-task").waitFor();
+  for (let i = 0; i < 20; i++) { await page.mouse.move(100 + i, 200); await page.clock.runFor(5000); }
+  expect((await store(page, "qgz-pz-activity") || {}).days || {}).toEqual({});
+  expect(JSON.stringify(await store(page, "qgz-pz-activity") || "")).not.toContain("2026-12-24");
 });
 
 test("Onboarding: four choices, asked once, kept when two copies are joined", async ({ page }) => {
