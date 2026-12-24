@@ -19,12 +19,21 @@ start screen, whose texts are fixed (`css/start.css`):
 | Part | Content | Code |
 |---|---|---|
 | **Chess Fundamentals** (`?mode=basics`) | from the board to a first whole game, for people who have never played: six topics, 30 lessons and 6 checkpoints, 157 steps (`data/fundamentals.json`), nothing locked. Entry: the card in the Learning Path. Not part of the Learning Path, never counted in Skills or exercise statistics | `js/puzzles/basics.js`, player `steps.js` |
-| **Placement Assessment** (`?mode=assess`) | adaptive test, 2 to 9 exercises per category; also the test that opens one locked unit | `js/puzzles/placement.js`, player `steps.js` |
+| **Chess Skills Assessment** (`?mode=assess`) | adaptive test, 5 to 10 exercises per category, can be paused; also the test that opens one locked unit (4 to 8 exercises) | `js/puzzles/placement.js`, player `steps.js` |
 
-The assessment writes only `un` (units opened, `"track/unit"`: time), `place` (latest result per category: `n` units
-known, `unit` to start with, `lv`, `ask` = exercises asked lately) and `onb` (choice made after creating an account) in
-`qgz-pz-path`. It never touches `done`, `stats` or the skills: an exercise is done only when it is solved in the
-Learning Path. The rules of the test are at the top of `placement.js`.
+**The assessment.** The method, with every threshold, is described at the top of `placement.js`. In short: one ability
+per category on the scale of the difficulty of the exercises (unit and level), worked out again from all answers after
+each one; the next exercise is the one that tells most; the starting point is the furthest unit whose earlier units
+are all known with a probability of 65%. `node tools/assessment/simulate.js 1000` tries it out with simulated learners
+(they follow the assumptions of the method, so it shows consistency, not proof with real people); the limits are in
+`tests/data/assessment.test.js`.
+- Exercises: `data/assessment.json`, a choice from the existing exercises with their kind of thinking, made by
+  `tools/assessment/build.py` (rules there; `--scan` evaluates new or changed exercises with Stockfish, numbers in `scan.json`).
+  **After changing exercises run `python3 tools/assessment/build.py --scan`**, otherwise the changed ones are left out.
+- Saved apart from the progress: `qgz-pz-assess` `{ res: {category: { at, n, unit, lv, q, sure, good, bad, use }}, run, ended, asked }`
+  (results, the test being done, exercises asked). In `qgz-pz-path` only `un` (units opened, `"track/unit"`: time),
+  `place` (starting point chosen per category) and `onb` (choice made after creating an account) are written, and `un` and `place`
+  only when the person uses the result or passes the test for a unit. `done`, `stats` and the Skills are never touched.
 
 `fundamentals.json`: `topics[] { id, piece, title, desc, lessons[] { id, title, steps[] } }`. The last lesson of a topic
 is its checkpoint (`check: true`, `about`: the lesson to look at again after a mistake; it never blocks), the lesson before
@@ -64,7 +73,7 @@ settings, shared), `qgz-pz-training` (difficulty, cycles, current puzzle and mov
 `qgz-pz-path` (solved exercises by id, level, path, unit, last exercise),
 `qgz-pz-class` (exercise, board input, board only, flipped), and with an account
 `qgz-pz-session`, `qgz-pz-synced`, `qgz-pz-owner` (whose progress this browser holds). Also `qgz-pz-basics`
-(Chess Fundamentals: steps done, last step, checkpoint results) and `qgz-pz-activity` (training minutes). Saved progress is always joined with
+(Chess Fundamentals: steps done, last step, checkpoint results), `qgz-pz-assess` (assessment) and `qgz-pz-activity` (training minutes). Saved progress is always joined with
 what another tab or a sync has stored meanwhile (`Store.join`), never overwritten. Progress is stored by
 exercise id, so EN/DE and every level share it.
 
