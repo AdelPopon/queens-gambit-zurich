@@ -38,6 +38,7 @@
       loading: "Loading exercises…", error: "The exercises could not be loaded. Please reload the page.", empty: "No exercises at this level in this path.",
       close: "Close", solvedN: "{n} of {t} solved",
       checkpoint: "Checkpoint", checkTxt: "Apply what you've learned.", checkStart: "Start checkpoint", checkRetry: "Try again",
+      endOpen: "End of the unit", endOpenTxt: "{n} exercises are not solved yet. The unit is complete once you have solved all of them yourself.", endOpen1: "One exercise is not solved yet. The unit is complete once you have solved all of them yourself.", goOpen: "Go to the open exercises", goOpen1: "Go to the open exercise", toCheck: "Go to the checkpoint",
       checkDone: "Checkpoint finished", checkRes: "{n} of {t} solved on your own.", checkReview: "The others are waiting in Review & Practice.",
       review: "Review & Practice", reviewN: "{n} recommended", reviewNone: "Nothing to review yet", reviewTopics: "To consolidate: {t}", reviewDone: "Review finished",
       reviewEnd: "{n} of {t} solved on your own. Exercises that still need help come back sooner.",
@@ -72,6 +73,7 @@
       loading: "Aufgaben werden geladen…", error: "Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.", empty: "Keine Aufgaben auf dieser Stufe in diesem Pfad.",
       close: "Schliessen", solvedN: "{n} von {t} gelöst",
       checkpoint: "Checkpoint", checkTxt: "Wende an, was du gelernt hast.", checkStart: "Checkpoint starten", checkRetry: "Noch einmal",
+      endOpen: "Ende der Einheit", endOpenTxt: "{n} Aufgaben sind noch nicht gelöst. Die Einheit ist abgeschlossen, sobald du alle selbst gelöst hast.", endOpen1: "Eine Aufgabe ist noch nicht gelöst. Die Einheit ist abgeschlossen, sobald du alle selbst gelöst hast.", goOpen: "Zu den offenen Aufgaben", goOpen1: "Zur offenen Aufgabe", toCheck: "Zum Checkpoint",
       checkDone: "Checkpoint beendet", checkRes: "{n} von {t} selbstständig gelöst.", checkReview: "Die anderen warten in «Wiederholen & Üben».",
       review: "Wiederholen & Üben", reviewN: "{n} empfohlen", reviewNone: "Noch nichts zu wiederholen", reviewTopics: "Festigen: {t}", reviewDone: "Wiederholung beendet",
       reviewEnd: "{n} von {t} selbstständig gelöst. Aufgaben, bei denen du noch Hilfe brauchst, kommen früher wieder.",
@@ -171,6 +173,7 @@
     this.lang = ctx.lang;
     this.t = UI[this.lang] || UI.en;
     this.Z = root.QGZPz;
+    this.raw = this.Z.Store.raw(KEY);
     var s = this.Z.Store.get(KEY, null) || {};
     s.done = s.done || {};
     s.stats = s.stats || {};   // per exercise: tries, alone, help, shown, box, due, last
@@ -178,7 +181,19 @@
     if (LEVELS.indexOf(s.level) < 0) s.level = "all";
     this.st = s;
   }
-  Path.prototype.save = function () { this.st.seen = root.QGZPath.count(this.st); this.Z.Store.set(KEY, this.st); };
+  Path.prototype.save = function () { this.st.seen = root.QGZPath.count(this.st); this.raw = this.Z.Store.join(KEY, this.st, this.raw, root.QGZSync && root.QGZSync.mergePath); };
+  /* Another tab has saved: take its results over; the map shows them at once */
+  Path.prototype.external = function () {
+    if (!this.col || this.Z.Store.raw(KEY) === this.raw) return;
+    var other = this.Z.Store.get(KEY, null), self = this;
+    if (!other || !root.QGZSync) return;
+    var t = this.st._t; this.st._t = Date.now();
+    var all = root.QGZSync.mergePath(this.st, other);
+    Object.keys(all).forEach(function (k) { self.st[k] = all[k]; });
+    this.st._t = Math.max(t || 0, other._t || 0);
+    this.raw = this.Z.Store.raw(KEY);
+    if (!this.cur && !this.pend && this.rootEl) this.showMap();
+  };
   Path.prototype.tx = function (o) { return root.QGZPuzzle.text(o, this.lang); };
   Path.prototype.E = function (s) { return this.Z.esc(s); };
 
@@ -424,7 +439,7 @@
         self.endMessage(t.finalDone, fmt(t.finalRes, { n: n, t: total }), [
           [t.finalAgain, function () { self.openFinal(trackId); }], [t.backMap, function () { self.selUnit = "final"; self.showMap(); }]]);
       };
-    });
+    }, "final/" + this.finalKey(trackId));
   };
   Path.prototype.finalInfo = function (trackId, state) {
     var t = this.t, E = this.E.bind(this), f = (this.st.finals || {})[this.finalKey(trackId)];
@@ -717,10 +732,25 @@
   };
 
   Path.prototype.continueLearning = function () {
-    var p = this.lastHere();
-    if (p) return this.openUnit(p.track, p.topic, p.id);
-    var units = this.units(this.st.track), u = units.filter(function (x) { return x.current; })[0] || units[0];
-    if (u) this.openUnit(this.st.track, u.id);
+    var p = this.lastHere(), tr = this.st.track, units = this.units(tr);
+    var of = function (f) { return units.filter(f)[0]; };
+    // the unit in progress (new exercises of a completed unit do not call back), then the first one still open,
+    // then the checkpoints, then the final unit
+    var u = p && of(function (x) { return x.id === p.topic && !x.complete; }) || of(function (x) { return x.current; });
+    if (u) return this.openUnit(tr, u.id);
+    var c = of(function (x) { return x.complete && x.check.length && !x.checkDone; });
+    if (c) return this.openCheck(tr, c);
+    if (this.hasFinal(tr) && this.finalOpen(tr, units)) return this.openFinal(tr);
+    if (units.length) this.openUnit(tr, (p && of(function (x) { return x.id === p.topic; }) || units[0]).id);
+  };
+
+  /* Where to go on in a unit: the exercise reached if it is not solved, else the next one not solved
+     (from there to the end, then from the beginning); the first one when all are solved */
+  Path.prototype.firstOpen = function (u, trackId) {
+    var st = this.st, l = st.last, at = 0;
+    if (l && l.unit === u.id && l.track === trackId) u.list.forEach(function (p, i) { if (p.id === l.id) at = i; });
+    var open = u.list.slice(at).concat(u.list.slice(0, at)).filter(function (p) { return !st.done[p.id]; })[0];
+    return (open || u.list[0]).id;
   };
 
   /* ---------------- Running a unit ---------------- */
@@ -733,11 +763,7 @@
     if (!u) { this.st.level = "all"; units = this.units(trackId); u = units.filter(function (x) { return x.id === unitId; })[0]; }
     if (!u) return this.showMap();
     // start at the exercise asked for, else at the first one not solved yet
-    var start = exId || (!u.newN && this.st.last && this.st.last.unit === unitId && this.st.last.track === trackId && this.st.last.id);
-    if (!start || !u.list.some(function (p) { return p.id === start; })) {
-      var open = u.list.filter(function (p) { return !self.st.done[p.id]; })[0];
-      start = (open || u.list[0]).id;
-    }
+    var start = exId && u.list.some(function (p) { return p.id === exId; }) ? exId : this.firstOpen(u, trackId);
     this.save();
     this.closeRun();
     this.running();
@@ -751,11 +777,36 @@
       list: u.list.map(function (p) { return p.id; }), startId: start,
       onChange: function (st) { self.st.last = { id: st.id, track: trackId, unit: unitId }; self.save(); self.renderDots(st.id); },
       onSolved: function (id) { self.solved(id); },
-      onResult: function (r) { self.record(r); }
+      onResult: function (r) { self.record(r); },
+      attempt: function (id) { return self.attempt(id); }, onAttempt: function (id, x) { self.keepAttempt(id, x); },
+      tried: function (id) { return !!self.st.stats[id]; },
+      onEnd: function () { return self.unitEnd(); }
     });
     this.renderDots(start);
     var top = run.getBoundingClientRect().top + root.pageYOffset - 76;
     if (root.pageYOffset > top) root.scrollTo({ top: Math.max(0, top) });
+  };
+
+  /* Mistakes and help of an exercise that is not finished yet (st.att), so that leaving it, or
+     reloading the page, does not turn the next answer into a first try */
+  Path.prototype.attempt = function (id) { return (this.st.att || {})[id]; };
+  Path.prototype.keepAttempt = function (id, x) {
+    var att = this.st.att = this.st.att || {}, o = att[id];
+    if (o && o.m === x.m && o.h === x.h && o.q === x.q && o.w === x.w && o.s === x.s) return;
+    x.at = Date.now(); att[id] = x;
+    this.save();
+  };
+  /* "Next" on the last exercise of a unit: finish it, or say what is still open */
+  Path.prototype.unitEnd = function () {
+    var self = this, t = this.t, c = this.cur;
+    if (!c || c.mode) return false;
+    var open = c.unit.list.filter(function (p) { return !self.st.done[p.id]; });
+    if (!open.length) { if (this.app && this.app.finishAct) { this.app.finishAct.fn(); return true; } return false; }
+    var one = open.length === 1;
+    this.endMessage(t.endOpen, one ? t.endOpen1 : fmt(t.endOpenTxt, { n: open.length }), [
+      [one ? t.goOpen1 : t.goOpen, function () { self.app.go(c.unit.list.indexOf(open[0])); self.app.scrollToBoard(); }],
+      [t.backMap, function () { self.showMap(); }]]);
+    return true;
   };
 
   /* "Map" sits in the top bar next to "All modes" while an exercise is open (shown by CSS only
@@ -775,9 +826,12 @@
     var self = this, box = this.app && this.app.navMid;
     if (!box || !this.cur) return;
     box.classList.add("pzl-dots");
-    var list = this.cur.unit.list, n = list.filter(function (p) { return self.st.done[p.id]; }).length;
+    var list = this.cur.unit.list, res = this.cur.mode && this.cur.results;
+    // checkpoint, review, final unit: what was done in this session, not before
+    var is = function (p) { return res ? res[p.id] != null : self.st.done[p.id]; };
+    var n = list.filter(is).length;
     box.innerHTML = '<span class="pzl-dots__n">' + n + " / " + list.length + '</span><span class="pzl-dots__row" aria-hidden="true">' +
-      list.map(function (p) { return '<i class="' + (self.st.done[p.id] ? "is-done" : "") + (p.id === curId ? " is-cur" : "") + '"></i>'; }).join("") + "</span>";
+      list.map(function (p) { return '<i class="' + (is(p) ? "is-done" : "") + (p.id === curId ? " is-cur" : "") + '"></i>'; }).join("") + "</span>";
   };
 
   Path.prototype.solved = function (id) {
@@ -798,20 +852,24 @@
     var self = this, t = this.t, E = this.E.bind(this), modal = this.box.querySelector("[data-modal]");
     var units = this.units(this.cur.track), idx = -1;
     units.forEach(function (u, i) { if (u.id === self.cur.unit.id) idx = i; });
-    var next = units[idx + 1];
+    var next = units[idx + 1], me = units[idx], chk = me && me.check.length && !me.checkDone ? me : null;
     modal.innerHTML = '<div class="pzl-modal__in" role="dialog" aria-modal="true" aria-labelledby="pzl-done-t">' +
       '<div class="pzl-modal__badge">' + ico(I.check) + "</div>" +
       '<h3 id="pzl-done-t">' + E(t.unitDone) + "</h3><p>" + E(fmt(t.unitDoneTxt, { u: this.tx(this.cur.unit.title) })) + "</p>" +
-      (next ? "" : "<p>" + E(t.pathDone) + "</p>") +
+      (next || chk ? "" : "<p>" + E(t.pathDone) + "</p>") +
       '<div class="pzl-modal__btns">' +
-      (next ? '<button type="button" class="pzl-start" data-next>' + ico(I.play) + "<span>" + E(t.nextUnit) + "</span></button>" : "") +
+      (chk ? '<button type="button" class="pzl-start" data-chk>' + ico(I.flag) + "<span>" + E(t.toCheck) + "</span></button>" : "") +
+      (next ? '<button type="button" class="' + (chk ? "pzl-ghost" : "pzl-start") + '" data-next>' + (chk ? "" : ico(I.play)) + "<span>" + E(t.nextUnit) + "</span></button>" : "") +
       '<button type="button" class="pzl-ghost" data-map>' + E(t.backMap) + "</button></div></div>";
     modal.hidden = false;
     var close = function () { modal.hidden = true; modal.innerHTML = ""; };
     var nb = modal.querySelector("[data-next]");
     if (nb) nb.addEventListener("click", function () { close(); self.openUnit(self.cur.track, next.id); });
+    var cb = modal.querySelector("[data-chk]");
+    if (cb) cb.addEventListener("click", function () { close(); self.openCheck(self.cur.track, chk); });
     modal.querySelector("[data-map]").addEventListener("click", function () { close(); self.selUnit = next ? next.id : null; self.showMap(); });
-    (nb || modal.querySelector("[data-map]")).focus();
+    this.trap(modal, function () { modal.querySelector("[data-map]").click(); });
+    (cb || nb || modal.querySelector("[data-map]")).focus();
   };
 
   /* ---------------- Results, checkpoints, review, skills ---------------- */
@@ -833,8 +891,12 @@
     st.box = v >= .99 ? Math.min(st.box + 1, 5) : v >= .6 ? Math.max(st.box, 1) : 0;
     st.due = Date.now() + BOX_DAYS[st.box] * DAY;
     this.st.stats[r.id] = st;
+    if (this.st.att) delete this.st.att[r.id];
+    if (this.cur && this.cur.mode) {
+      this.cur.results[r.id] = v;
+      if (this.cur.key) (this.st.part = this.st.part || {})[this.cur.key] = { ids: this.cur.list.map(function (p) { return p.id; }), res: this.cur.results, at: Date.now() };
+    }
     this.save();
-    if (this.cur && this.cur.mode) this.cur.results[r.id] = v;
   };
 
   /* Exercises to bring back: tried, still needing help, and due */
@@ -1003,15 +1065,20 @@
   };
 
   /* A run that is not a unit: checkpoint or review */
-  Path.prototype.openRun = function (mode, title, sub, list, onEnd) {
+  Path.prototype.openRun = function (mode, title, sub, list, onEnd, key) {
     var self = this, t = this.t, E = this.E.bind(this);
     if (!list.length) return;
-    if (!this.ready(function () { self.openRun(mode, title, sub, list, onEnd); })) return;
+    if (!this.ready(function () { self.openRun(mode, title, sub, list, onEnd, key); })) return;
+    // left before the end: go on with the same exercises and the results so far (st.part)
+    var part = key && (this.st.part || {})[key];
+    if (part && !part.ids.every(function (id) { return self.byId[id]; })) part = null;
+    if (part) list = part.ids.map(function (id) { return self.byId[id]; });
     list = list.map(function (p) { return self.byId[p.id]; }).filter(Boolean);
     if (!list.length) return this.showMap();
     this.closeRun();
     this.running();
-    this.cur = { mode: mode, list: list, results: {}, unit: { id: mode, list: list, title: null }, track: list[0].track, onEnd: onEnd };
+    var from = part && list.filter(function (p) { return part.res[p.id] == null; })[0] || list[0];
+    this.cur = { mode: mode, list: list, key: key, results: part ? Object.assign({}, part.res) : {}, unit: { id: mode, list: list, title: null }, track: list[0].track, onEnd: onEnd };
     var run = this.box.querySelector("[data-run]");
     run.hidden = false;
     run.innerHTML = '<div class="pzl-player" data-player></div>';
@@ -1022,17 +1089,21 @@
       if (ended || !self.cur || !self.cur.results || Object.keys(self.cur.results).length < list.length) return;
       ended = true;
       var n = list.filter(function (p) { return self.cur.results[p.id] >= .99; }).length;
+      if (key && self.st.part) delete self.st.part[key];
       var show = onEnd(n, list.length);              // saves the result now
       if (show && self.app && self.app.setFinish) self.app.setFinish(mode === "check" ? t.finishCheck : t.finishReview, show);
     };
     this.app = root.QGZPuzzles.mount(run.querySelector("[data-player]"), {
       collection: this.col, lang: this.lang, platform: "path",
-      list: list.map(function (p) { return p.id; }), startId: list[0].id,
+      list: list.map(function (p) { return p.id; }), startId: from.id,
+      attempt: function (id) { return self.attempt(id); }, onAttempt: function (id, x) { self.keepAttempt(id, x); },
+      tried: function (id) { return !!self.st.stats[id]; },
+      onEnd: function () { if (ended && self.app && self.app.finishAct) { self.app.finishAct.fn(); return true; } return false; },
       onChange: function (st) { self.renderDots(st.id); },
       onSolved: function (id) { self.st.done[id] = 1; self.save(); },
       onResult: function (r) { self.record(r); self.renderDots(r.id); check(); }
     });
-    this.renderDots(list[0].id);
+    this.renderDots(from.id);
   };
 
   Path.prototype.openCheck = function (trackId, u) {
@@ -1044,7 +1115,7 @@
         self.endMessage(t.checkDone, fmt(t.checkRes, { n: n, t: total }) + (n < total ? " " + t.checkReview : ""), [
           [t.checkRetry, function () { self.openCheck(trackId, u); }], [t.backMap, function () { self.showMap(); }]]);
       };
-    });
+    }, "check/" + trackId + "/" + u.id);
   };
   Path.prototype.openReview = function () {
     var self = this, t = this.t, r = this.reviewList();
@@ -1060,7 +1131,18 @@
     [].forEach.call(modal.querySelectorAll("[data-b]"), function (el) {
       el.addEventListener("click", function () { modal.hidden = true; modal.innerHTML = ""; buttons[+el.dataset.b][1](); });
     });
+    this.trap(modal, function () { modal.querySelector("[data-b]:last-of-type").click(); });
     modal.querySelector("[data-b]").focus();
+  };
+  /* A message on top of the page: Tab stays inside, Escape takes the last button (back to the map) */
+  Path.prototype.trap = function (modal, esc) {
+    modal.onkeydown = function (e) {
+      if (e.key === "Escape") { e.preventDefault(); return esc(); }
+      if (e.key !== "Tab") return;
+      var f = modal.querySelectorAll("button"), a = document.activeElement;
+      if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    };
   };
 
   Path.prototype.closeRun = function () {
@@ -1121,7 +1203,7 @@
       p.start();
       var redraw = function () { if (!box.hidden) p.drawPath(); };
       root.addEventListener("resize", function () { clearTimeout(p._rt); p._rt = setTimeout(redraw, 120); });
-      return { el: box, shown: function () { p.shown(); }, busy: function () { return !!(p.cur || p.pend); }, rotate: function () { if (p.app) p.app.rotateBoard(); } };
+      return { el: box, external: function () { p.external(); }, shown: function () { p.shown(); }, busy: function () { return !!(p.cur || p.pend); }, rotate: function () { if (p.app) p.app.rotateBoard(); } };
     }
   };
 })(window);

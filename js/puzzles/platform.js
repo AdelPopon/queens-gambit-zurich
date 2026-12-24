@@ -25,6 +25,24 @@
       if (value && typeof value === "object" && !Array.isArray(value)) value._t = Date.now();   // newest copy wins when syncing
       try { root.localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage unavailable */ }
       if (root.QGZSync && key.indexOf("qgz-pz-") === 0) root.QGZSync.schedule();
+    },
+    raw: function (key) { try { return root.localStorage.getItem(key); } catch (e) { return null; } },
+    /* Save progress held in memory. seen = the stored text this page last read or wrote: when something
+       else is stored now (another tab, or a sync), it is joined into value first, so that nobody's
+       results are overwritten. Returns the text now stored. */
+    join: function (key, value, seen, merge) {
+      var now = Store.raw(key);
+      if (now != null && now !== seen && merge) {
+        var other = null;
+        try { other = JSON.parse(now); } catch (e) { other = null; }
+        if (other && typeof other === "object") {
+          value._t = Date.now();                       // this page is the one in use: its place wins
+          var all = merge(value, other);
+          Object.keys(all).forEach(function (k) { value[k] = all[k]; });
+        }
+      }
+      Store.set(key, value);
+      return Store.raw(key);
     }
   };
 
@@ -100,8 +118,11 @@
         login: "Log in", signup: "Sign up", choose: "Log in or sign up", loginIntro: "You already have an account: enter its email.", signupIntro: "New here? Create a free account with your email.",
         sendLogin: "Send sign-in link", sendSignup: "Create account",
         secureH: "Secure sign-in", secure: "For your security, we use passwordless authentication. Check your email for a secure sign-in link to access your account and sync your progress.",
-        noAccount: "There is no account with this email yet. Choose Sign up to create one.", tooMany: "Too many emails in a short time. Please wait a few minutes and try again.", waiting: "Waiting for the link from the email…",
-        handed: "Done: you are signed in where you asked for the link (for example the installed app). You can close this page.", bad: "Please enter a valid email address.",
+        noAccount: "There is no account with this email yet. Choose Sign up to create one.", tooMany: "Too many sign-in emails have been sent just now. Please try again in about an hour. Until then your progress stays safe in this browser.", waiting: "Waiting for the link from the email…",
+        handed: "Almost done: go back to the page or app where you asked for the link. It signs in by itself.", handedHere: "Sign in here instead", handedGone: "You are already signed in on the page where you asked for the link. You can close this one.",
+        outH: "Sign out", outTxt: "Your progress is saved in your account. Should a copy also stay in this browser?", outKeep: "Sign out, keep the copy", outClear: "Sign out and remove it from this browser", outTip: "Remove it on a computer that others use too.", outFail: "Your account could not be reached, so nothing was removed. Please try again when you are online.", cancel: "Cancel",
+        askH: "Whose progress is this?", askTxt: "This browser holds the progress of another account. What would you like to see in your account?", askMine: "Only my own progress", askJoin: "Add this browser's progress to mine", askTip: "“Only my own progress” takes the other copy off this browser. It stays in the other account.",
+        bad: "Please enter a valid email address.",
         stores: "Stored: your progress, results for review, skills and settings. No name, no tracking.", minors: "Under 16? Please ask a parent before creating an account.",
         privacy: "Privacy policy", signedIn: "Signed in as {e}", synced: "Synced {t}", syncing: "Syncing…", offline: "Offline: saved in this browser, synced later.",
         syncNow: "Sync now", signOut: "Sign out", del: "Delete account and data", delConfirm: "Delete your account and all saved data? The copy in this browser stays.", deleted: "Account and data deleted.",
@@ -123,8 +144,11 @@
         login: "Anmelden", signup: "Registrieren", choose: "Anmelden oder registrieren", loginIntro: "Du hast schon ein Konto: Gib seine E-Mail-Adresse ein.", signupIntro: "Neu hier? Erstelle mit deiner E-Mail ein kostenloses Konto.",
         sendLogin: "Anmeldelink senden", sendSignup: "Konto erstellen",
         secureH: "Sichere Anmeldung", secure: "Zu deiner Sicherheit melden wir dich ohne Passwort an. In deiner E-Mail findest du einen sicheren Anmeldelink, mit dem du auf dein Konto zugreifst und deinen Fortschritt synchronisierst.",
-        noAccount: "Mit dieser E-Mail gibt es noch kein Konto. Wähle Registrieren, um eines zu erstellen.", tooMany: "Zu viele E-Mails in kurzer Zeit. Bitte warte ein paar Minuten und versuch es noch einmal.", waiting: "Warte auf den Link aus der E-Mail…",
-        handed: "Fertig: Du bist dort angemeldet, wo du den Link angefordert hast (zum Beispiel in der installierten App). Du kannst diese Seite schliessen.", bad: "Bitte gib eine gültige E-Mail-Adresse ein.",
+        noAccount: "Mit dieser E-Mail gibt es noch kein Konto. Wähle Registrieren, um eines zu erstellen.", tooMany: "Gerade wurden zu viele Anmelde-E-Mails verschickt. Bitte versuch es in etwa einer Stunde noch einmal. Dein Fortschritt bleibt so lange sicher in diesem Browser.", waiting: "Warte auf den Link aus der E-Mail…",
+        handed: "Fast fertig: Geh zurück zur Seite oder App, in der du den Link angefordert hast. Sie meldet dich von selbst an.", handedHere: "Stattdessen hier anmelden", handedGone: "Du bist bereits dort angemeldet, wo du den Link angefordert hast. Du kannst diese Seite schliessen.",
+        outH: "Abmelden", outTxt: "Dein Fortschritt ist in deinem Konto gespeichert. Soll auch in diesem Browser eine Kopie bleiben?", outKeep: "Abmelden, Kopie behalten", outClear: "Abmelden und aus diesem Browser entfernen", outTip: "Entferne sie auf einem Computer, den auch andere benutzen.", outFail: "Dein Konto war nicht erreichbar, deshalb wurde nichts entfernt. Bitte versuch es noch einmal, wenn du online bist.", cancel: "Abbrechen",
+        askH: "Wem gehört dieser Fortschritt?", askTxt: "In diesem Browser liegt der Fortschritt eines anderen Kontos. Was möchtest du in deinem Konto sehen?", askMine: "Nur meinen eigenen Fortschritt", askJoin: "Den Fortschritt dieses Browsers zu meinem hinzufügen", askTip: "«Nur meinen eigenen Fortschritt» entfernt die andere Kopie aus diesem Browser. Im anderen Konto bleibt sie erhalten.",
+        bad: "Bitte gib eine gültige E-Mail-Adresse ein.",
         stores: "Gespeichert werden: dein Fortschritt, Ergebnisse für die Wiederholung, Fähigkeiten und Einstellungen. Kein Name, kein Tracking.", minors: "Unter 16? Frag bitte zuerst deine Eltern, bevor du ein Konto erstellst.",
         privacy: "Datenschutzerklärung", signedIn: "Angemeldet als {e}", synced: "Synchronisiert {t}", syncing: "Wird synchronisiert…", offline: "Offline: in diesem Browser gespeichert, wird später synchronisiert.",
         syncNow: "Jetzt synchronisieren", signOut: "Abmelden", del: "Konto und Daten löschen", delConfirm: "Dein Konto und alle gespeicherten Daten löschen? Die Kopie in diesem Browser bleibt.", deleted: "Konto und Daten gelöscht.",
@@ -197,7 +221,7 @@
     (function () {
       var sb = self.bar.querySelector("[data-setbtn]"), sp = self.bar.querySelector("[data-setpop]"), wrap = self.bar.querySelector(".pzx-set");
       function close() { if (sp.classList.contains("is-inline")) return; sp.hidden = true; sb.setAttribute("aria-expanded", "false"); self.emitSettings("close"); }
-      sb.addEventListener("click", function (e) { e.stopPropagation(); if (!sp.hidden) return close(); sp.hidden = false; sb.setAttribute("aria-expanded", "true"); });
+      sb.addEventListener("click", function (e) { e.stopPropagation(); if (!sp.hidden) return close(); if (self.closeAccount) self.closeAccount(); sp.hidden = false; sb.setAttribute("aria-expanded", "true"); });
       sp.querySelector("[data-setclose]").addEventListener("click", close);
       document.addEventListener("click", function (e) { if (!sp.hidden && e.target.isConnected && !wrap.contains(e.target)) close(); });
       sp.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sp.classList.contains("is-inline")) { close(); sb.focus(); } });
@@ -245,6 +269,12 @@
     this.stage = el("div", "pzx-stage");
     this.rootEl.appendChild(this.stage);
 
+    // another tab has saved progress: take it over
+    root.addEventListener("storage", function (e) {
+      var v = e.key === "qgz-pz-path" && self.views.path;
+      if (v && v.external) v.external();
+      if (!self.mode && e.key && e.key.indexOf("qgz-pz-") === 0) self.renderResume();
+    });
     root.addEventListener("popstate", function () { self.fromUrl(true); });
     this.fromUrl(false);
   };
@@ -258,7 +288,7 @@
       '<div class="pzx-acc__pop" role="dialog" aria-label="' + esc(a.title) + '" hidden></div>';
     this.bar.insertBefore(wrap, this.bar.querySelector(".pzx-set"));
     var btn = wrap.querySelector("button"), pop = wrap.querySelector(".pzx-acc__pop");
-    btn.addEventListener("click", function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; btn.setAttribute("aria-expanded", pop.hidden ? "false" : "true"); if (!pop.hidden) { self.renderAccount(); fit(); } });
+    btn.addEventListener("click", function (e) { e.stopPropagation(); pop.hidden = !pop.hidden; btn.setAttribute("aria-expanded", pop.hidden ? "false" : "true"); self.accView = null; if (!pop.hidden) { if (self.closeSettings) self.closeSettings(); self.renderAccount(); fit(); var f = pop.querySelector("input, button"); if (f && !phone()) f.focus(); } });
     // Phones: the panel spans the screen width under the top bar and stays inside the part of the
     // screen that the keyboard leaves free (visual viewport). It is moved to <body> while it is open
     // on a phone: inside the sticky top bar (which has a backdrop filter) Safari on iPhone uses the
@@ -294,10 +324,16 @@
     document.addEventListener("click", function (e) { if (!pop.hidden && !self.accInline && e.target.isConnected && !wrap.contains(e.target) && !pop.contains(e.target)) { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
     this.accPop = pop; this.accFit = fit; this.accDot = wrap.querySelector(".pzx-acc__dot");
     var justIn = false;
+    function close(back) { if (pop.hidden || self.accInline) return; pop.hidden = true; self.accView = null; btn.setAttribute("aria-expanded", "false"); if (back) btn.focus(); }
+    this.closeAccount = close;
+    pop.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); close(true); } });
+    btn.addEventListener("keydown", function (e) { if (e.key === "Escape") close(true); });
     S.on(function (state) {
+      if (state === "cleared") return root.location.reload();      // the progress of this browser was taken off: start again
+      if (state === "ask" && pop.hidden) { pop.hidden = false; btn.setAttribute("aria-expanded", "true"); fit(); }
       self.accDot.hidden = !S.session();
       if (state === "in") justIn = true;
-      if (!pop.hidden) self.renderAccount();
+      if (!pop.hidden && !self.accHold) self.renderAccount();
       if (state === "synced" && justIn) { justIn = false; if (S.changed) self.refreshViews(); }
       if (state === "synced" && self.afterSync) self.afterSync();
     });
@@ -313,10 +349,39 @@
   Platform.prototype.renderAccount = function () {
     var self = this, S = root.QGZSync, a = this.t.acc, pop = this.accPop, s = S.session();
     var priv = this.lang === "de" ? "/datenschutz/" : "/en/privacy/";
-    if (!s && this.handed) { pop.innerHTML = '<strong class="pzx-acc__h">' + esc(a.title) + '</strong><p class="pzx-acc__msg" role="status">' + esc(a.handed) + "</p>"; return; }
+    var head = function (h) { return '<div class="pzx-acc__top"><strong class="pzx-acc__h">' + esc(h) + '</strong><button type="button" class="pzx-iconbtn pzx-acc__x" data-accx aria-label="' + esc(self.t.close) + '">✕</button></div>'; };
+    var html = function (h) { pop.innerHTML = h; var x = pop.querySelector("[data-accx]"); if (x) x.addEventListener("click", function (e) { e.stopPropagation(); if (self.closeAccount) self.closeAccount(true); }); };
+    if (!s && this.handed) {
+      html(head(a.title) + '<p class="pzx-acc__msg" role="status">' + esc(a.handed) + '</p><button type="button" class="pzl-ghost" data-here>' + esc(a.handedHere) + "</button>");
+      pop.querySelector("[data-here]").addEventListener("click", function (e) {
+        e.stopPropagation();
+        var m = pop.querySelector(".pzx-acc__msg"), b = this;
+        b.disabled = true; m.textContent = "…";
+        S.takeBack().then(function (ok) { self.handed = false; if (ok) return self.renderAccount(); m.textContent = a.handedGone; b.remove(); }, function () { m.textContent = a.error; b.disabled = false; });
+      });
+      return;
+    }
+    if (s && S.foreign()) {
+      html(head(a.askH) + "<p>" + esc(a.signedIn.replace("{e}", s.email || "")) + "</p><p>" + esc(a.askTxt) + '</p><div class="pzx-acc__col"><button type="button" class="pzl-start" data-ask="mine">' + esc(a.askMine) + '</button><button type="button" class="pzl-ghost" data-ask="join">' + esc(a.askJoin) + '</button></div><p class="pzx-acc__small">' + esc(a.askTip) + "</p>");
+      [].forEach.call(pop.querySelectorAll("[data-ask]"), function (b) {
+        b.addEventListener("click", function (e) { e.stopPropagation(); S.choose(b.dataset.ask).then(function () { self.renderAccount(); self.refreshViews(); }); });
+      });
+      return;
+    }
+    if (s && this.accView === "out") {
+      html(head(a.outH) + "<p>" + esc(a.outTxt) + '</p><div class="pzx-acc__col"><button type="button" class="pzl-start" data-keep>' + esc(a.outKeep) + '</button><button type="button" class="pzl-ghost" data-clear>' + esc(a.outClear) + '</button></div><p class="pzx-acc__small">' + esc(a.outTip) + '</p><p class="pzx-acc__msg" role="status"></p><button type="button" class="pzx-linkbtn" data-cancel>' + esc(a.cancel) + "</button>");
+      pop.querySelector("[data-keep]").addEventListener("click", function (e) { e.stopPropagation(); self.accView = null; S.signOut(); });
+      pop.querySelector("[data-cancel]").addEventListener("click", function (e) { e.stopPropagation(); self.accView = null; self.renderAccount(); });
+      pop.querySelector("[data-clear]").addEventListener("click", function (e) {
+        e.stopPropagation();
+        self.accHold = true;                             // the sync's own messages do not replace this panel
+        S.signOutAndClear().then(function (ok) { self.accHold = false; if (!ok) { var m = pop.querySelector(".pzx-acc__msg"); if (m) m.textContent = a.outFail; } });
+      });
+      return;
+    }
     if (!s) {
-      var mode = this.accMode || "login", login = mode === "login";
-      pop.innerHTML = '<strong class="pzx-acc__h">' + esc(a.title) + '</strong><p>' + esc(a.intro) + '</p>' +
+      var mode = this.accMode || (S.known() || S.waiting() ? "login" : "signup"), login = mode === "login";
+      html(head(a.title) + '<p>' + esc(a.intro) + '</p>' +
         '<div class="pzx-acc__tabs" role="radiogroup" aria-label="' + esc(a.choose) + '">' +
         '<button type="button" role="radio" data-accmode="login" aria-checked="' + login + '">' + esc(a.login) + "</button>" +
         '<button type="button" role="radio" data-accmode="signup" aria-checked="' + !login + '">' + esc(a.signup) + "</button></div>" +
@@ -324,7 +389,7 @@
         '<form class="pzx-acc__form" novalidate><label><span class="pzx-vh">' + esc(a.email) + '</span><input type="email" required autocomplete="email" placeholder="' + esc(a.email) + '"></label>' +
         '<button type="submit" class="pzl-start">' + esc(login ? a.sendLogin : a.sendSignup) + '</button></form>' +
         '<div class="pzx-acc__msg" role="status" aria-live="polite"></div>' +
-        '<p class="pzx-acc__small">' + esc(a.stores) + (login ? "" : " " + esc(a.minors)) + ' <a href="' + priv + '">' + esc(a.privacy) + "</a></p>";
+        '<p class="pzx-acc__small">' + esc(a.stores) + (login ? "" : " " + esc(a.minors)) + ' <a href="' + priv + '">' + esc(a.privacy) + "</a></p>");
       var f = pop.querySelector("form"), msg = pop.querySelector(".pzx-acc__msg");
       var secure = function () { msg.innerHTML = '<strong class="pzx-acc__ok">' + esc(a.secureH) + "</strong><span>" + esc(a.secure) + "</span>"; };
       [].forEach.call(pop.querySelectorAll("[data-accmode]"), function (b) {
@@ -350,11 +415,11 @@
     }
     var when = S.lastSync() ? new Date(S.lastSync()).toLocaleString(this.lang === "de" ? "de-CH" : "en-GB", { dateStyle: "short", timeStyle: "short" }) : "";
     var st = S.state === "syncing" ? a.syncing : S.state === "offline" ? a.offline : when ? a.synced.replace("{t}", when) : "";
-    pop.innerHTML = '<strong class="pzx-acc__h">' + esc(a.title) + '</strong><p>' + esc(a.signedIn.replace("{e}", s.email || "")) + '</p><p class="pzx-acc__msg" role="status">' + esc(st) + "</p>" +
+    html(head(a.title) + '<p>' + esc(a.signedIn.replace("{e}", s.email || "")) + '</p><p class="pzx-acc__msg" role="status">' + esc(st) + "</p>" +
       '<div class="pzx-acc__row"><button type="button" class="pzl-ghost" data-sync>' + esc(a.syncNow) + '</button><button type="button" class="pzl-ghost" data-out>' + esc(a.signOut) + "</button></div>" +
-      '<button type="button" class="pzx-acc__del" data-del>' + esc(a.del) + '</button><p class="pzx-acc__small"><a href="' + priv + '">' + esc(a.privacy) + "</a></p>";
+      '<button type="button" class="pzx-acc__del" data-del>' + esc(a.del) + '</button><p class="pzx-acc__small"><a href="' + priv + '">' + esc(a.privacy) + "</a></p>");
     pop.querySelector("[data-sync]").addEventListener("click", function () { S.sync().then(function (ok) { if (ok) self.refreshViews(); }); });
-    pop.querySelector("[data-out]").addEventListener("click", function () { S.signOut(); });
+    pop.querySelector("[data-out]").addEventListener("click", function (e) { e.stopPropagation(); self.accView = "out"; self.renderAccount(); });
     pop.querySelector("[data-del]").addEventListener("click", function () {
       if (!root.confirm(a.delConfirm)) return;
       S.deleteAccount().then(function () { pop.querySelector(".pzx-acc__msg") && (pop.innerHTML = "<p>" + esc(a.deleted) + "</p>"); }, function () { var m = pop.querySelector(".pzx-acc__msg"); if (m) m.textContent = a.error; });

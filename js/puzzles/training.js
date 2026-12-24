@@ -154,13 +154,15 @@
     this.t = UI[this.lang] || UI.en;
     this.Z = root.QGZPz;
     this.st = this.Z.Store.get(KEY, null) || {};
+    this.raw = this.Z.Store.raw(KEY);
     if (LEVELS.indexOf(this.st.level) < 0) this.st.level = "all";
     this.st.queues = this.st.queues || {};
     this.st.res = this.st.res || {};   // per puzzle: n tries, f first and v latest result, l level, g goal
     this.timers = [];
   }
 
-  Training.prototype.save = function () { this.Z.Store.set(KEY, this.st); };
+  /* Another tab, or a sync, may have saved since this page last looked: its results are joined, never overwritten */
+  Training.prototype.save = function () { this.raw = this.Z.Store.join(KEY, this.st, this.raw, root.QGZSync && root.QGZSync.mergeTraining); };
   Training.prototype.later = function (fn, ms) { this.timers.push(setTimeout(fn, ms)); };
   Training.prototype.clearTimers = function () { this.timers.forEach(clearTimeout); this.timers = []; };
 
@@ -383,11 +385,17 @@
   };
 
   /* ps: play state {id, played: [uci...], done, shown, mistakes, hints} */
-  Training.prototype.load = function (p, saved) {
+  Training.prototype.load = function (p, saved, keep) {
     this.clearTimers();
+    this.board.stop();
+    this.busy = false;                 // whatever was still being shown belongs to the puzzle before
     if (this.ex) this.exStop(true);
     this.p = p;
     this.ps = { id: p.id, played: [], done: false, shown: false, mistakes: 0, hints: 0, tries: [] };
+    // seen before (solved, or the solution shown): the next success is not "at the first try"
+    this.ps.again = !!(this.st.res[p.id] && this.st.res[p.id].n);
+    // Retry before the end is the same try: mistakes and help stay
+    if (keep) { this.ps.mistakes = keep.mistakes || 0; this.ps.hints = keep.hints || 0; this.ps.explained = keep.explained || 0; this.ps.tries = keep.tries || []; this.ps.shown = !!keep.shown; }
     this.chess = new root.Chess(p.fen);
     this.player = this.chess.turn();
     this.selected = null;
@@ -399,6 +407,8 @@
       this.ps.played = saved.played.slice();
       this.ps.done = !!saved.done; this.ps.shown = !!saved.shown; this.ps.recorded = !!saved.done;
       this.ps.mistakes = saved.mistakes || 0;
+      this.ps.hints = saved.hints || 0;
+      this.ps.again = !!saved.again;
       this.ps.explained = saved.explained || 0;
       this.ps.tries = (saved.tries || []).slice(0, 30);
     }
@@ -516,7 +526,7 @@
     if (a === "explore") return this.exStart();
     if (a === "retry") {
       var side = this.board.orientation;
-      this.load(this.p, null);
+      this.load(this.p, null, this.ps.done ? null : this.ps);
       if (side !== this.board.orientation) this.board.rotate();   // same puzzle: keep the chosen view
       return;
     }
@@ -537,6 +547,7 @@
       this.board.setArrows([{ from: u.slice(0, 2), to: u.slice(2, 4), cls: "is-good" }]);
       this.feedback(this.t.hint2, "hint");
     }
+    this.store();
   };
 
   Training.prototype.solution = function () {
@@ -544,6 +555,7 @@
     if (this.ps.done) return;
     this.clearTimers();
     this.ps.shown = true;
+    this.store();
     this.busy = true;
     this.unselect();
     this.feedback(this.t.shown, "hint");
@@ -561,13 +573,14 @@
 
   /* Animated move on the board, then fn() */
   Training.prototype.play = function (u, fn) {
-    var self = this, before = this.chess.fen();
+    var self = this, before = this.chess.fen(), ps = this.ps;
     var m = this.apply(u);
     if (!m) { if (fn) fn(); return; }
     this.ps.played.push(u);
     this.board.clearMarks("is-hint is-sel is-dot is-cap");
     var ms = ANIM_MS[this.s.anim] || 0;
     this.board.animate(m.from + m.to, this.chess.fen(), ms, function () {
+      if (self.ps !== ps) return;
       self.markLast();
       if (fn) fn();
     }, before);
@@ -640,7 +653,8 @@
     this.ps.done = true;
     this.recordResult();
     if (this.s.sound) tone("ok");
-    this.feedback(this.ps.mistakes || this.ps.hints ? this.t.solved : this.t.solvedFirst, "ok");
+    var ps = this.ps, first = !ps.mistakes && !ps.hints && !ps.explained && !ps.shown && !ps.again;
+    this.feedback(first ? this.t.solvedFirst : this.t.solved, "ok");
     this.renderStatus();
     this.store();
   };

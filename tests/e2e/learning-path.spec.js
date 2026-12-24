@@ -247,7 +247,7 @@ test("account: sign-in link, merge local and remote progress, delete account", a
   await expect(page.locator(".pzx-acc__pop")).toContainText("Account (optional)");
   await page.locator(".pzx-acc__form input").fill("ada@example.org");
   await page.locator(".pzx-acc__form button").click();
-  await expect(page.locator(".pzx-acc__msg")).toContainText("Secure sign-in");
+  await expect(page.locator(".pzx-acc__msg")).toContainText("Check your inbox");   // first visit: Sign up is open
   expect(db.calls).toContain("POST /auth/v1/otp");
   // the link brings the person back with a session in the address
   await page.goto(BASE + PAGES.en + "?mode=path#access_token=tok-1&refresh_token=r-1&expires_in=3600&token_type=bearer");
