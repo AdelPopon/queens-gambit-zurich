@@ -228,9 +228,10 @@ test("Learning Path: locked units, start, solve, progress and unit complete", as
   await page.locator(".pzl-modal [data-map]").click();
   await expect(units.first()).toHaveClass(/is-completed/);
   await expect(units.nth(1)).not.toHaveClass(/is-locked/);
-  // Continue learning goes back to the last exercise
+  // Continue learning goes on with the next unit, not with an exercise already solved
+  const unit2 = DATA.puzzles.filter(p => p.track === "principles" && p.topic === "development" && !p.checkpoint && !p.final).sort((a, b) => a.level - b.level);
   await page.locator("[data-continue]").click();
-  await expect(page.locator(".pz-panel .pz-title")).toHaveText(last.title.en);
+  await expect(page.locator(".pz-panel .pz-title")).toHaveText(unit2[0].title.en);
   // progress is shared with the German page
   await page.goto(BASE + PAGES.de + "?mode=path");
   await expect(page.locator(".pzl-unit").first()).toHaveClass(/is-completed/);

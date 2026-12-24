@@ -167,16 +167,21 @@
     var reduce = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!ms || !img || !to || reduce) { this.setFen(fenAfter); if (done) done(); return; }
     var a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    var tok = this.animTok = (this.animTok || 0) + 1;
     from.classList.add("is-moving");
     img.style.transition = "transform " + ms + "ms cubic-bezier(.3,.7,.4,1)";
     img.style.transform = "translate(" + (b.left - a.left) + "px," + (b.top - a.top) + "px)";
     setTimeout(function () {
       img.style.transition = ""; img.style.transform = "";
       from.classList.remove("is-moving");
+      if (tok !== self.animTok) return;         // stopped: another position is on the board now
       self.setFen(fenAfter);
       if (done) done();
     }, ms + 10);
   };
+
+  /* Another position comes on the board: a piece still on its way does not bring the old one back */
+  Board.prototype.stop = function () { this.animTok = (this.animTok || 0) + 1; };
 
   Board.prototype.mark = function (sq, cls) { if (this.cells[sq]) this.cells[sq].classList.add(cls); };
   Board.prototype.unmark = function (sq, cls) { if (this.cells[sq]) this.cells[sq].classList.remove(cls); };

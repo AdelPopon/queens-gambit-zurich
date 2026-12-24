@@ -11,6 +11,8 @@
      opts.platform = "path"   the exercise player of the Learning Path: opts.list
                               (exercise ids of one unit), opts.startId,
                               opts.onSolved(id), opts.onChange({id, index})
+                              opts.attempt(id) / opts.onAttempt(id, {m, h, q, w, s}): mistakes and help of a
+                              try that is not finished yet, so that leaving the exercise does not erase them
      opts.platform = "class"  Class Mode: opts.startId, opts.onChange(state),
                               opts.onExit()
    The exercise logic is the same in every case. No cookies; the browser keeps
@@ -28,7 +30,7 @@
       solution: "Show the solution", again: "Start again", answer: "Answer", think: "Think first",
       wrong: "Not this one. Look again.", illegal: "That move is not possible here.",
       wrongSq: "Not this square.", foundSq: "Yes! {n} left.", solved: "Solved!",
-      solvedFirst: "Solved at the first try!", shown: "Here is the solution.", yourTurn: "Your turn again.",
+      solvedFirst: "Solved at the first try!", shown: "Here is the solution.", shownAgain: "Start again and solve it yourself to complete this exercise.", yourTurn: "Your turn again.",
       reply: "Reply", takeaway: "Remember", moves: "Moves", line: "How we got here",
       replay: "Replay the moves", classMode: "Class mode", exit: "Exit", flip: "Flip board",
       boardOnly: "Board only", showText: "Show text", move: "Next move", explain: "Explanation",
@@ -59,7 +61,7 @@
       solution: "Lösung zeigen", again: "Neu beginnen", answer: "Antwort", think: "Zuerst denken",
       wrong: "Nicht dieser. Schau noch einmal.", illegal: "Dieser Zug ist hier nicht möglich.",
       wrongSq: "Nicht dieses Feld.", foundSq: "Ja! Noch {n}.", solved: "Gelöst!",
-      solvedFirst: "Beim ersten Versuch gelöst!", shown: "Hier ist die Lösung.", yourTurn: "Du bist wieder am Zug.",
+      solvedFirst: "Beim ersten Versuch gelöst!", shown: "Hier ist die Lösung.", shownAgain: "Beginne neu und löse sie selbst, um diese Aufgabe abzuschliessen.", yourTurn: "Du bist wieder am Zug.",
       reply: "Antwort", takeaway: "Merke", moves: "Züge", line: "So kam es zu dieser Stellung",
       replay: "Züge nachspielen", classMode: "Klassenmodus", exit: "Beenden", flip: "Brett drehen",
       boardOnly: "Nur Brett", showText: "Text zeigen", move: "Nächster Zug", explain: "Erklärung",
@@ -519,7 +521,7 @@
     this.timers.push(id);
   };
 
-  App.prototype.load = function (p) {
+  App.prototype.load = function (p, again) {
     this.clearTimers();
     this.exploring = null; this.exploreSaved = null;
     if (this.root) this.root.classList.remove("pz--exploring");
@@ -529,6 +531,14 @@
     this.qShown = 0; this.hShown = 0; this.answersShown = {};
     if (this.closeReport) this.closeReport(); this.whyDone = false; this.whyPicked = []; this.whyWrong = 0; this.explainForced = false; this.reported = false; this.pendingFeedback = null; this.pendingComplete = null;
     this.scrollKey = null;
+    this.carried = false;
+    this.wasTried = !!(this.opts.tried && this.opts.tried(p.id));
+    var att = this.opts.attempt && !again && this.opts.attempt(p.id);
+    if (att) {                                       // left before the end: mistakes and help of that try stay
+      this.s.mistakes = att.m || 0; this.s.subopt = att.s || 0; this.whyWrong = att.w || 0;
+      this.qShown = Math.min(att.q || 0, (p.questions || []).length); this.hShown = Math.min(att.h || 0, (p.hints || []).length);
+      this.carried = true;
+    }
     this.feedback = null; this.revealed = false; this.revealedMove = false; this.selected = null;
     this.board.setOrientation(this.s.player);
     this.board.setFen(this.s.startFen);
@@ -654,6 +664,13 @@
     });
     this.renderActions();
     this.renderBoardBar();
+    if (this.hShown && this.carried) { this.carried = false; this.showHintMarks(); }
+    this.keepAttempt();
+  };
+  App.prototype.keepAttempt = function () {
+    if (!this.opts.onAttempt || this.reported || this.revealed) return;
+    var s = this.s, x = { m: s.mistakes || 0, h: this.hShown || 0, q: this.qShown || 0, w: this.whyWrong || 0, s: s.subopt || 0 };
+    if (x.m + x.h + x.q + x.w + x.s) this.opts.onAttempt(this.puzzle.id, x);
   };
 
   App.prototype.helpStage = function () {
@@ -769,11 +786,14 @@
   /* ---------------- Actions ---------------- */
   App.prototype.act = function (a) {
     var p = this.puzzle;
-    if (a === "next") { this.go(this.index + 1); return this.scrollToBoard(); }
+    if (a === "next") {
+      if (this.opts.onEnd && this.index === this.list.length - 1 && this.opts.onEnd()) return;   // the end of the unit: say what is missing
+      this.go(this.index + 1); return this.scrollToBoard();
+    }
     if (a === "prev") { this.go(this.index - 1); return this.scrollToBoard(); }
     if (a === "r") {
       var side = this.board.orientation;
-      this.load(p);
+      this.load(p, true);
       if (!this.classMode && side !== this.board.orientation) this.rotateBoard();   // same exercise: keep the chosen view
       return this.scrollToBoard();
     }
@@ -832,7 +852,8 @@
     var self = this, a = this.puzzle.answer;
     this.report(false);
     this.revealed = true;
-    this.feedback = { kind: "hint", text: this.t.shown };
+    var shown = this.t.shown + (this.opts.platform === "path" ? " " + this.t.shownAgain : "");
+    this.feedback = { kind: "hint", text: shown };
     if (a.type === "move") {
       var step = function () {
         var mv = P.nextSolutionMove(self.s);
@@ -840,9 +861,10 @@
         self.playMove(mv, true);
         self.later(step, 1400);
       };
-      this.load(this.puzzle);
+      this.load(this.puzzle, true);
+      this.reported = true;                          // the result (solution shown) is already recorded
       this.revealed = true;
-      this.feedback = { kind: "hint", text: this.t.shown };
+      this.feedback = { kind: "hint", text: shown };
       this.render();
       this.later(step, 500);
       return;
@@ -1008,7 +1030,7 @@
     // Learning Path: the exercise counts as completed once the follow-up question is answered
     if (!shown && this.opts.platform === "path" && this.puzzle.answer.whyBest && !this.whyDone && !this.explainForced) this.pendingComplete = complete;
     else complete();
-    this.feedback = { kind: "ok", text: shown ? this.t.shown : (this.s.mistakes === 0 && !this.hShown && !this.s.goodTried ? this.t.solvedFirst : this.t.solved) };
+    this.feedback = { kind: "ok", text: shown ? this.t.shown + (this.opts.platform === "path" ? " " + this.t.shownAgain : "") : (this.s.mistakes === 0 && !this.hShown && !this.s.goodTried && !(this.opts.platform === "path" && (this.qShown || this.wasTried)) ? this.t.solvedFirst : this.t.solved) };
     // with a follow-up question, the final message waits until it is answered
     if (!shown && this.opts.platform === "path" && this.puzzle.answer.whyBest && !this.whyDone && !this.explainForced) {
       this.pendingFeedback = this.feedback;

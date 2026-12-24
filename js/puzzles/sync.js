@@ -10,14 +10,19 @@
    Auth and REST endpoints are called with fetch.
 
    Synced keys: qgz-pz-path, qgz-pz-training, qgz-pz-class, qgz-pz-settings,
-   qgz-pz-theme, qgz-pz-activity (training minutes: joined as a set). Merge, never overwrite: solved exercises are joined, results
+   qgz-pz-theme, qgz-pz-activity (training minutes: joined as a set), qgz-pz-basics
+   (Chess Fundamentals). Merge, never overwrite: solved exercises are joined, results
    per exercise keep the record with more tries, everything else takes the newer
    copy (each saved value carries its time "_t"). If Supabase cannot be reached,
    nothing changes for the person: the browser copy keeps working. */
 (function (root) {
   "use strict";
   var cfg = (root.QGZ_CONFIG && root.QGZ_CONFIG.supabase) || {};
-  var KEYS = ["qgz-pz-path", "qgz-pz-training", "qgz-pz-class", "qgz-pz-settings", "qgz-pz-theme", "qgz-pz-activity"];
+  var KEYS = ["qgz-pz-path", "qgz-pz-training", "qgz-pz-class", "qgz-pz-settings", "qgz-pz-theme", "qgz-pz-activity", "qgz-pz-basics"];
+  /* what a person has learnt or trained (settings and theme belong to the browser) */
+  var LEARN = ["qgz-pz-path", "qgz-pz-training", "qgz-pz-class", "qgz-pz-activity", "qgz-pz-basics"];
+  // the account whose progress this browser holds (kept after signing out)
+  var OWNER = "qgz-pz-owner";
   var SESSION = "qgz-pz-session", SYNCED = "qgz-pz-synced", PAIR = "qgz-pz-pair";
   var PAIR_MS = 10 * 60 * 1000;
   function newPair() {
@@ -63,7 +68,33 @@
     base.from = Math.min(a.from || 1, b.from || 1);
     base.finals = Object.assign({}, a.finals || {});   // final Review & Practice units: the latest result
     Object.keys(b.finals || {}).forEach(function (k) { var x = base.finals[k], y = b.finals[k]; base.finals[k] = !x || (y.at || 0) > (x.at || 0) ? y : x; });
+    base.un = Object.assign({}, b.un || {}, a.un || {});   // units opened by the Placement Assessment stay open
+    base.place = Object.assign({}, a.place || {});          // latest assessment of each category
+    Object.keys(b.place || {}).forEach(function (k) { var x = base.place[k], y = b.place[k]; base.place[k] = !x || (y.at || 0) > (x.at || 0) ? y : x; });
+    // exercises started but not finished (mistakes and help so far): the copy with more of them; none once there is a newer result
+    base.att = {};
+    [a.att || {}, b.att || {}].forEach(function (s) {
+      Object.keys(s).forEach(function (id) {
+        var x = base.att[id], y = s[id], r = base.stats[id];
+        if (r && (r.last || 0) > (y.at || 0)) return;
+        base.att[id] = !x || (y.m + y.h + y.q + y.w) > (x.m + x.h + x.q + x.w) ? y : x;
+      });
+    });
+    // checkpoints and final units left before the end: the newer one, none once there is a newer result
+    base.part = Object.assign({}, a.part || {});
+    Object.keys(b.part || {}).forEach(function (k) { var x = base.part[k], y = b.part[k]; base.part[k] = !x || (y.at || 0) > (x.at || 0) ? y : x; });
+    Object.keys(base.part).forEach(function (k) {
+      var i = k.indexOf("/"), r = (k.slice(0, i) === "check" ? base.checks : base.finals)[k.slice(i + 1)];
+      if (r && (r.at || 0) > (base.part[k].at || 0)) delete base.part[k];
+    });
     base._t = Math.max(a._t || 0, b._t || 0);
+    return base;
+  }
+  /* Chess Fundamentals: steps done are joined */
+  function mergeBasics(a, b) {
+    if (!a) return b; if (!b) return a;
+    var base = JSON.parse(JSON.stringify(newer(a, b)));
+    base.done = Object.assign({}, a.done || {}, b.done || {});
     return base;
   }
   /* Puzzles: the newer copy for the current puzzle and queues, results per puzzle joined */
@@ -84,7 +115,7 @@
     var out = {};
     KEYS.forEach(function (k) {
       var a = local[k], b = remote[k];
-      out[k] = k === "qgz-pz-path" ? mergePath(a, b) : k === "qgz-pz-training" ? mergeTraining(a, b) : k === "qgz-pz-activity" ? mergeActivity(a, b) : (a && typeof a === "object" && b && typeof b === "object") ? newer(a, b)
+      out[k] = k === "qgz-pz-path" ? mergePath(a, b) : k === "qgz-pz-training" ? mergeTraining(a, b) : k === "qgz-pz-activity" ? mergeActivity(a, b) : k === "qgz-pz-basics" ? mergeBasics(a, b) : (a && typeof a === "object" && b && typeof b === "object") ? newer(a, b)
         : (b && b.v !== undefined && a && a.v !== undefined) ? newer(a, b) : (a != null ? a : b);
     });
     return out;
@@ -151,6 +182,7 @@
   var Sync = {
     enabled: enabled,
     session: function () { return ls(SESSION); },
+    known: function () { return !!(ls(OWNER) || ls(SESSION)); },     // an account was used in this browser
     lastSync: function () { return (ls(SYNCED) || {}).t || null; },
     listeners: [],
     on: function (fn) { this.listeners.push(fn); },
@@ -162,7 +194,8 @@
        app, another device), that page hands the session over to this one. */
     sendLink: function (email, create) {
       var pair = newPair();
-      var back = root.location.origin + root.location.pathname + "?mode=path&qgzpair=" + pair;
+      // the time of the request travels with the link: after the ten minutes nobody waits for it any more
+      var back = root.location.origin + root.location.pathname + "?mode=path&qgzpair=" + pair + "&qgzat=" + Math.floor(now() / 1000);
       // Log in (create === false) never creates an account; Sign up does
       return api("/auth/v1/otp?redirect_to=" + encodeURIComponent(back), { method: "POST", anon: true, body: { email: email, create_user: create !== false } })
         .then(function (r) { ls(PAIR, { id: pair, at: now() }); Sync.waitHandoff(); return r; });
@@ -173,7 +206,8 @@
     fromUrl: function () {
       var h = root.location.hash, qs = new URLSearchParams(root.location.search), pair = qs.get("qgzpair");
       if (pair) {
-        qs.delete("qgzpair");
+        var asked = +qs.get("qgzat") * 1000 || 0;
+        qs.delete("qgzpair"); qs.delete("qgzat");
         var rest = qs.toString();
         try { root.history.replaceState(null, "", root.location.pathname + (rest ? "?" + rest : "") + (h.indexOf("access_token=") < 0 ? h : "")); } catch (e) { /* ignore */ }
       }
@@ -182,8 +216,10 @@
       var tok = { access_token: q.get("access_token"), refresh_token: q.get("refresh_token"), expires_in: +q.get("expires_in") || 3600 };
       try { root.history.replaceState(null, "", root.location.pathname + root.location.search); } catch (e) { /* ignore */ }
       if (!tok.access_token) return Promise.resolve(false);
-      var mine = pending();
-      if (pair && !(mine && mine.id === pair)) {
+      // the link was asked for in this browser (however long ago), or nobody waits for it any more: sign in here
+      var mine = ls(PAIR), here = !!(mine && mine.id === pair), late = asked && now() - asked > PAIR_MS;
+      if (pair && !here && !late) {
+        this.handedPair = pair;
         // opened in another browser than the one that asked: hand the session over
         return api("/rest/v1/rpc/put_sign_in_handoff", { method: "POST", retried: true, headers: { Authorization: "Bearer " + tok.access_token },
           body: { pair: pair, refresh: tok.refresh_token } })
@@ -191,6 +227,20 @@
       }
       if (mine) ls(PAIR, null);
       return this.keepHere(tok);
+    },
+    /* the session was handed to the page that asked for the link; the person wants it here instead.
+       Resolves true (signed in here) or false (the other page has already taken it). */
+    takeBack: function () {
+      var self = this;
+      if (!this.handedPair) return Promise.resolve(false);
+      return api("/rest/v1/rpc/claim_sign_in_handoff", { method: "POST", anon: true, body: { pair: this.handedPair } }).then(function (t) {
+        self.handedPair = null;
+        if (!t) return false;
+        ls(SESSION, { refresh_token: t, expires_at: 0 });
+        return refresh().then(function (s) {
+          return api("/auth/v1/user").then(function (u) { s.email = u.email; s.user = u.id; ls(SESSION, s); return true; });
+        }).then(function () { self.emit("in"); return self.sync().then(function () { return true; }); }, function (e) { ls(SESSION, null); throw e; });
+      });
     },
     keepHere: function (tok) {
       var s = keep(tok);
@@ -222,25 +272,55 @@
     },
     signOut: function () {
       var s = ls(SESSION);
+      clearTimeout(this.t);
       ls(SESSION, null); ls(SYNCED, null);
       this.emit("out");
-      if (s) api("/auth/v1/logout", { method: "POST" }).catch(function () { /* already signed out */ });
+      // closes this session on the server too (only this one: other devices stay signed in)
+      if (!s || !s.access_token) return Promise.resolve();
+      return api("/auth/v1/logout?scope=local", { method: "POST", retried: true, headers: { Authorization: "Bearer " + s.access_token } }).catch(function () { /* already signed out */ });
+    },
+    /* Shared computer: save everything to the account, then take the progress off this browser and sign
+       out. Nothing is removed when the account could not be reached (resolves false). */
+    signOutAndClear: function () {
+      var self = this;
+      return this.sync().then(function (ok) {
+        if (!ok) return false;
+        var out = self.signOut();
+        LEARN.concat([OWNER]).forEach(function (k) { ls(k, null); });
+        return Promise.race([out, new Promise(function (f) { setTimeout(f, 2500); })]).then(function () { self.emit("cleared"); return true; });
+      });
+    },
+    /* does this browser hold progress of another account than the one signed in? Then nothing is joined
+       before the person has chosen (see choose) */
+    foreign: function () {
+      var s = ls(SESSION), o = ls(OWNER);
+      return !!(s && s.user && o && o !== s.user && LEARN.some(function (k) { return ls(k) != null; }));
+    },
+    /* "mine": only my account's progress (this browser's copy is taken off); "join": put both together */
+    choose: function (how) {
+      ls(OWNER, null);
+      if (how !== "mine") return this.sync();
+      LEARN.forEach(function (k) { ls(k, null); });
+      this.emit("cleared");                          // the page starts again and fetches the account's progress
+      return Promise.resolve(true);
     },
     /* deletes the account and its row (ON DELETE CASCADE); the browser copy stays */
     deleteAccount: function () {
       var self = this;
       return ensureFresh().then(function () { return api("/rest/v1/rpc/delete_my_account", { method: "POST", body: {} }); })
-        .then(function () { ls(SESSION, null); ls(SYNCED, null); self.emit("out"); });
+        .then(function () { ls(SESSION, null); ls(SYNCED, null); ls(OWNER, null); self.emit("out"); });
     },
     /* pull, merge, write back locally and remotely */
     sync: function () {
       var self = this;
       if (!enabled || !ls(SESSION) || this.busy) return Promise.resolve(false);
+      if (this.foreign()) { this.emit("ask"); return Promise.resolve(false); }
       this.busy = true;
       this.emit("syncing");
       var s;
       return ensureFresh().then(function (sess) {
         s = sess;
+        if (self.foreign()) throw new Error("ask");
         return api("/rest/v1/progress?select=data,updated_at&user_id=eq." + encodeURIComponent(s.user));
       }).then(function (rows) {
         var remote = (rows && rows[0] && rows[0].data) || {};
@@ -263,13 +343,15 @@
           body: { user_id: s.user, data: merged, updated_at: new Date().toISOString() }
         });
       }).then(function () {
+        if (!ls(SESSION)) { self.busy = false; return false; }      // signed out meanwhile
         ls(SYNCED, { t: now() });
+        ls(OWNER, s.user);
         self.busy = false;
         self.emit("synced");
         return true;
-      }, function () {
+      }, function (e) {
         self.busy = false;
-        self.emit(ls(SESSION) ? "offline" : "out");     // the browser copy keeps working
+        self.emit(e && e.message === "ask" ? "ask" : ls(SESSION) ? "offline" : "out");     // the browser copy keeps working
         return false;
       });
     },
@@ -279,7 +361,7 @@
       clearTimeout(this.t);
       this.t = setTimeout(function () { self.sync(); }, 4000);
     },
-    merge: merge
+    merge: merge, mergePath: mergePath, mergeTraining: mergeTraining, mergeBasics: mergeBasics
   };
 
   if (enabled) {
@@ -289,7 +371,9 @@
     });
     // signed in in another tab of this browser (the link opened a new tab)
     root.addEventListener("storage", function (e) {
-      if (e.key === SESSION && e.newValue) { clearTimeout(Sync.ht); ls(PAIR, null); Sync.emit("in"); Sync.sync(); }
+      if (e.key !== SESSION) return;
+      if (e.newValue && !e.oldValue) { clearTimeout(Sync.ht); ls(PAIR, null); Sync.emit("in"); Sync.sync(); }
+      else if (!e.newValue) { clearTimeout(Sync.t); Sync.emit("out"); }      // signed out in another tab
     });
   }
   root.QGZSync = Sync;
