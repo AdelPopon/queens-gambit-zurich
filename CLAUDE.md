@@ -34,7 +34,7 @@ Never edit a generated file by hand. Edit the source, then run `python3 tools/bu
 | Legal texts | inside `tools/build.py` | `impressum/`, `datenschutz/`, `en/impressum/`, `en/privacy/` |
 | Kids and school pages | `tools/kids_*.html`, `tools/school_course.html` | `kids/`, `en/kids/` |
 | Puzzle page | `tools/puzzles.html` | `aufgaben/`, `en/puzzles/`, their `sw.js` and manifest |
-| Chess Fundamentals (rules for beginners) | `data/fundamentals.json`, then the build; code `js/puzzles/basics.js`, `steps.js` | page stamps |
+| Chess Fundamentals (rules for beginners) | `data/fundamentals.json` (format in `PUZZLES.md`), then the build; code `js/puzzles/basics.js`, `steps.js` | page stamps |
 | Placement Assessment, onboarding | `js/puzzles/placement.js` | |
 | Start screen of the Learning Platform | `css/start.css`, texts in `js/puzzles/platform.js` (`tag`): fixed by Adela, no further texts | |
 | Puzzle editor | `tools/puzzle_editor_src.html` | `tools/puzzle-editor.html` |

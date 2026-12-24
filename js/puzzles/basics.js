@@ -4,7 +4,8 @@
    Content: data/fundamentals.json (six topics > lessons > steps; the last lesson of a topic is its
    checkpoint). Steps are played with js/puzzles/steps.js.
    Address: ex = a step, a topic, or "complete" (the last screen).
-   Progress: qgz-pz-basics { done: {step id: 1}, last: step id, end: 1 all finished, checks: {topic id: { at, r: {step id: 1 right at once | 0} }} }
+   Progress: qgz-pz-basics { done: {step id: 1}, last: step id, end: 1 all finished, checks: {topic id: { at, r, now }} }
+   (r: {step id: 1 right at the first try | 0}, the last complete checkpoint; now: the one being done)
    in this browser, synced with an account. */
 (function (root) {
   "use strict";
@@ -14,12 +15,12 @@
       start: "Start", cont: "Continue", again: "Repeat", done: "Completed", n: "{n} of {t}", lessons: "{n} of {t} lessons", steps: "{n} steps", topics: "All topics", prev: "Previous step", topic: "Topic {n}", lesson: "Lesson {n}", error: "The lessons could not be loaded.", loading: "Loading…",
       first: "Begin with the first lesson", go: "Continue: {t}", check: "Checkpoint", checkD: "A few short questions on this topic", checkR: "{n} of {t} right at the first try", finish: "Finish lesson", result: "See the result",
       endH: "Checkpoint completed", endAll: "Everything right at the first try. You are ready for the next topic.", endSome: "Before you go on, it is worth looking at this again:", endOk: "You can go on at any time.", next: "Next topic: {t}", recheck: "Repeat the checkpoint",
-      allH: "Congratulations! You can play chess", allTxt: "You know the board, the pieces and the rules, and you have played your first whole game. The best thing now is to play. In the Learning Path you go on step by step.", plans: "Continue to Principles and Plans", path: "Back to Learning Path", assess: "Assess my chess skills", know: "You already know the rules?" },
+      allH: "Congratulations! You can play chess", allTxt: "You know the board, the pieces and the rules, and you have gone through a whole game move by move. The best thing now is to play. In the Learning Path you go on step by step.", plans: "Continue to Principles and Plans", path: "Back to Learning Path", assess: "Assess my chess skills", know: "You already know the rules?" },
     de: { title: "Schachgrundlagen", lead: "Lerne Schach von Anfang an und spiele deine erste Partie. Kurze Erklärungen, dann probierst du es selbst auf dem Brett aus. Du brauchst keine Vorkenntnisse.",
       start: "Loslegen", cont: "Weitermachen", again: "Wiederholen", done: "Abgeschlossen", n: "{n} von {t}", lessons: "{n} von {t} Lektionen", steps: "{n} Schritte", topics: "Alle Themen", prev: "Vorheriger Schritt", topic: "Thema {n}", lesson: "Lektion {n}", error: "Die Lektionen konnten nicht geladen werden.", loading: "Wird geladen…",
       first: "Mit der ersten Lektion beginnen", go: "Weitermachen: {t}", check: "Checkpoint", checkD: "Ein paar kurze Fragen zu diesem Thema", checkR: "{n} von {t} beim ersten Versuch richtig", finish: "Lektion abschliessen", result: "Ergebnis ansehen",
       endH: "Checkpoint abgeschlossen", endAll: "Alles beim ersten Versuch richtig. Du bist bereit für das nächste Thema.", endSome: "Bevor du weitergehst, lohnt sich hier ein zweiter Blick:", endOk: "Du kannst jederzeit weitergehen.", next: "Nächstes Thema: {t}", recheck: "Checkpoint wiederholen",
-      allH: "Herzlichen Glückwunsch! Du kannst Schach spielen", allTxt: "Du kennst das Brett, die Figuren und die Regeln, und du hast deine erste ganze Partie gespielt. Am besten spielst du jetzt einfach. Im Lernpfad geht es Schritt für Schritt weiter.", plans: "Weiter zu Prinzipien und Pläne", path: "Zurück zum Lernpfad", assess: "Meine Schachkenntnisse einschätzen", know: "Du kennst die Regeln schon?" }
+      allH: "Herzlichen Glückwunsch! Du kannst Schach spielen", allTxt: "Du kennst das Brett, die Figuren und die Regeln, und du bist eine ganze Partie Zug für Zug durchgegangen. Am besten spielst du jetzt einfach. Im Lernpfad geht es Schritt für Schritt weiter.", plans: "Weiter zu «Prinzipien und Pläne»", path: "Zurück zum Lernpfad", assess: "Meine Schachkenntnisse einschätzen", know: "Du kennst die Regeln schon?" }
   };
   function fmt(x, o) { return x.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
   var file = null;
@@ -129,7 +130,8 @@
   /* a lesson goes on at the first step not done; a finished one starts again */
   Basics.prototype.lesson = function (i, j) {
     var l = this.topics[i].lessons[j];
-    if (this.isCheck(l) && this.full(l)) delete this.st.checks[this.topics[i].id];
+    var c = this.st.checks[this.topics[i].id];
+    if (c && this.isCheck(l) && this.full(l)) delete c.now;
     var x = this.openStep(i, j);
     this.open(x[0], x[1], x[2]);
   };
@@ -144,6 +146,8 @@
       this.on("[data-up]", function () { self.topic(i); });
       this.player = new root.QGZSteps.Player(this.box.querySelector("[data-run]"), {
         lang: this.lang,
+        onRender: function () { self.prevBtn(); },
+        onMiss: function (x) { if (x.check) self.answer(x, 0); },
         onDone: function (r) { self.mark(r.step, r.clean); },
         onNext: function (x) { self.next(x); },
         onSkip: function (x) { self.mark(x); self.next(x); },
@@ -159,32 +163,40 @@
     this.dots();
   };
   Basics.prototype.dots = function () {
-    var self = this, l = this.topics[this.at[0]].lessons[this.at[1]], k = this.at[2], box = this.box.querySelector("[data-dots]"), P = this.t.prev;
+    var self = this, l = this.topics[this.at[0]].lessons[this.at[1]], k = this.at[2], box = this.box.querySelector("[data-dots]");
     this.box.querySelector("[data-n]").textContent = (k + 1) + " / " + l.steps.length;
     box.innerHTML = l.steps.map(function (s, n) { return '<i class="' + (self.st.done[s.id] ? "is-done" : "") + (n === k ? " is-cur" : "") + '"></i>'; }).join("");
-    var acts = this.player.card.querySelector(".pzs-acts");
+  };
+  Basics.prototype.prevBtn = function () {
+    var self = this, k = this.at[2], P = this.t.prev, acts = this.player.card.querySelector(".pzs-acts");
     if (k > 0 && acts && !acts.querySelector("[data-prev]")) {
       var b = this.Z.el("button", "pzl-ghost pzs-prev", "‹"); b.type = "button"; b.setAttribute("data-prev", ""); b.setAttribute("aria-label", P); b.title = P;
       b.addEventListener("click", function () { self.open(self.at[0], self.at[1], self.at[2] - 1); });
       acts.insertBefore(b, acts.firstChild);
     }
   };
+  /* checkpoint: the first answer counts, also after a reload; a new result replaces the old one when it is complete */
+  Basics.prototype.answer = function (s, ok) {
+    var tp = this.topics[this.at[0]], c = this.st.checks[tp.id] = this.st.checks[tp.id] || {};
+    c.now = c.now || {};
+    if (!(s.id in c.now)) c.now[s.id] = ok;
+    this.save();
+  };
   Basics.prototype.mark = function (s, clean) {
-    var id = this.topics[this.at[0]].id, c;
-    if (s.check) {                                      // the first answer counts for the result
-      c = this.st.checks[id] = this.st.checks[id] || { r: {} };
-      if (!(s.id in c.r)) c.r[s.id] = clean ? 1 : 0;
-      c.at = Date.now();
-    }
-    if (s.check || !this.st.done[s.id]) { this.st.done[s.id] = 1; this.save(); }
+    if (s.check) this.answer(s, clean ? 1 : 0);
+    if (!this.st.done[s.id]) { this.st.done[s.id] = 1; this.save(); }
     this.dots();
   };
   Basics.prototype.next = function (s) {
     if (s.type === "learn" || s.type === "recap") this.mark(s);
-    var i = this.at[0], j = this.at[1], k = this.at[2], ls = this.topics[i].lessons;
-    if (k + 1 < ls[j].steps.length) return this.open(i, j, k + 1);
-    if (s.check) return this.end(i);
-    this.lesson(i, j + 1);                              // straight on; the last lesson is always the checkpoint
+    var i = this.at[0], j = this.at[1], k = this.at[2], ls = this.topics[i].lessons, steps = ls[j].steps;
+    if (k + 1 < steps.length) return this.open(i, j, k + 1);
+    if (!s.check) return this.isCheck(ls[j + 1]) && this.full(ls[j + 1]) ? this.topic(i) : this.lesson(i, j + 1);      // straight on; the last lesson is always the checkpoint
+    var c = this.st.checks[this.topics[i].id], left = -1;
+    steps.forEach(function (x, n) { if (left < 0 && !(x.id in c.now)) left = n; });
+    if (left > -1) return this.open(i, j, left);        // begun in the middle
+    c.r = c.now; delete c.now; c.at = Date.now(); this.save();
+    this.end(i);
   };
 
   /* ---- after a checkpoint ---- */

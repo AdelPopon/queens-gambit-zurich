@@ -97,7 +97,7 @@
     var base = JSON.parse(JSON.stringify(newer(a, b)));
     base.done = Object.assign({}, a.done || {}, b.done || {});
     if (a.end || b.end) base.end = 1;
-    base.checks = {};                                    // checkpoints: the newer result of each topic
+    base.checks = base.checks || {};                     // checkpoints: the newer complete result of each topic
     [a.checks || {}, b.checks || {}].forEach(function (c) { Object.keys(c).forEach(function (k) { if (!base.checks[k] || (c[k].at || 0) > (base.checks[k].at || 0)) base.checks[k] = c[k]; }); });
     return base;
   }

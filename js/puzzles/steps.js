@@ -17,21 +17,29 @@
   "use strict";
   var UI = {
     en: { next: "Next", got: "Got it", hint: "Give me a hint", hint2: "One more hint", solution: "Show me the solution", right: "Right!", wrong: "Not yet. Try again.", wrongSq: "Not this square. Try again.",
-      found: "Good. {n} to go.", found1: "Good. One more.", reply: "Black plays {m}.", replyW: "White plays {m}.", shown: "This is the solution.", again: "Do it again", white: "White to move", black: "Black to move", board: "Chessboard",
+      found: "Good. {n} to go.", found1: "Good. One more.", from: "This is where the piece stands. Where can it go?", shown: "This is the solution.", again: "Do it again", white: "White to move", black: "Black to move", board: "Chessboard",
       demo: "Watch it on the board", demo2: "Watch again", back: "Put it back", reset: "Start again", moves: "Moves: {n}", left: "{n} to go", best: "Done in {n} moves. The shortest way takes {m}.", bestOk: "Done in {n} moves. There is no shorter way.",
-      win: "You did it!", lost: "Black got there first. Protect your pawns and try again.", drawn: "Nobody can move any more: a draw. Try again and keep a way open.", stale: "Stalemate: the king is not in check and cannot move. That is only a draw. Try again and leave him a square.", rook: "The king has taken a rook. Try again and keep your rooks at a distance.", long: "This takes long. Start again: one rook closes a rank, the other gives check on the next one.", skip: "Skip the game", checkok: "White is to move.",
+      win: "You did it!", lost: "Black got there first. Protect your pawns and try again.", drawn: "The side to move has no move left: a draw. Try again and keep a way open.", stale: "Stalemate: the king is not in check and cannot move. That is only a draw. Try again and leave him a square.", rook: "The king has taken a rook. Try again and keep your rooks at a distance.", long: "This takes long. Start again: one rook closes a rank, the other gives check on the next one.", skip: "Skip the game", checkok: "White is to move.",
       phase: { discover: "Discover", understand: "Understand", practise: "Practise", play: "Play", remember: "Remember" }, dunno: "I don't know", tRight: "Right.", tWrong: "Not the best answer.", tDunno: "No problem, that helps to find your starting point.", promote: "Promote to", task: "Your task" },
     de: { next: "Weiter", got: "Verstanden", hint: "Gib mir einen Tipp", hint2: "Noch ein Tipp", solution: "Zeig mir die Lösung", right: "Richtig!", wrong: "Noch nicht. Versuch es noch einmal.", wrongSq: "Nicht dieses Feld. Versuch es noch einmal.",
-      found: "Gut. Noch {n}.", found1: "Gut. Noch eines.", reply: "Schwarz spielt {m}.", replyW: "Weiss spielt {m}.", shown: "Das ist die Lösung.", again: "Noch einmal machen", white: "Weiss am Zug", black: "Schwarz am Zug", board: "Schachbrett",
+      found: "Gut. Noch {n}.", found1: "Gut. Noch eines.", from: "Hier steht die Figur selbst. Wohin kann sie ziehen?", shown: "Das ist die Lösung.", again: "Noch einmal machen", white: "Weiss am Zug", black: "Schwarz am Zug", board: "Schachbrett",
       demo: "Auf dem Brett anschauen", demo2: "Noch einmal anschauen", back: "Zurückstellen", reset: "Neu beginnen", moves: "Züge: {n}", left: "Noch {n}", best: "In {n} Zügen geschafft. Der kürzeste Weg braucht {m}.", bestOk: "In {n} Zügen geschafft. Kürzer geht es nicht.",
-      win: "Geschafft!", lost: "Schwarz war schneller. Decke deine Bauern und versuch es noch einmal.", drawn: "Niemand kann mehr ziehen: unentschieden. Versuch es noch einmal und halte einen Weg offen.", stale: "Patt: Der König steht nicht im Schach und kann nicht ziehen. Das ist nur ein Remis. Versuch es noch einmal und lass ihm ein Feld.", rook: "Der König hat einen Turm geschlagen. Versuch es noch einmal und halte deine Türme auf Abstand.", long: "Das dauert lange. Beginne neu: Ein Turm sperrt eine Reihe, der andere gibt auf der nächsten Schach.", skip: "Spiel überspringen", checkok: "Weiss ist am Zug.",
+      win: "Geschafft!", lost: "Schwarz war schneller. Decke deine Bauern und versuch es noch einmal.", drawn: "Wer am Zug ist, kann nicht mehr ziehen: unentschieden. Versuch es noch einmal und halte einen Weg offen.", stale: "Patt: Der König steht nicht im Schach und kann nicht ziehen. Das ist nur ein Remis. Versuch es noch einmal und lass ihm ein Feld.", rook: "Der König hat einen Turm geschlagen. Versuch es noch einmal und halte deine Türme auf Abstand.", long: "Das dauert lange. Beginne neu: Ein Turm sperrt eine Reihe, der andere gibt auf der nächsten Schach.", skip: "Spiel überspringen", checkok: "Weiss ist am Zug.",
       phase: { discover: "Entdecken", understand: "Verstehen", practise: "Üben", play: "Spielen", remember: "Merken" }, dunno: "Ich weiss es nicht", tRight: "Richtig.", tWrong: "Nicht die beste Antwort.", tDunno: "Kein Problem, das hilft, deinen Startpunkt zu finden.", promote: "Umwandeln in", task: "Deine Aufgabe" }
   };
-  var DE = { N: "S", B: "L", R: "T", Q: "D", K: "K" };
   function pos(fen) { return new root.Chess(fen, { skipValidation: true }); }
   function uci(m) { return m.from + m.to + (m.promotion || ""); }
   function turn(fen, side) { var f = fen.split(" "); f[1] = side; f[3] = "-"; return f.join(" "); }
   function noEp(c) { var f = c.fen().split(" "); f[3] = "-"; return pos(f.join(" ")); }        // the pawn race knows no en passant: it comes later
+  /* A reply in words: the notation is not taught here */
+  var WHO = { en: { w: "White", b: "Black", p: "pawn", n: "knight", b_: "bishop", r: "rook", q: "queen", k: "king" },
+    de: { w: "Weiss", b: "Schwarz", p: "Bauern", n: "Springer", b_: "Läufer", r: "Turm", q: "Dame", k: "König" } };
+  function said(m, lang) {
+    var L = WHO[lang] || WHO.en, who = L[m.color], p = L[m.piece === "b" ? "b_" : m.piece], de = lang === "de", h = de ? (m.piece === "q" ? ["die", "der"] : ["den", "dem"]) : null;
+    if (/[kq]/.test(m.flags)) return de ? who + " rochiert." : who + " castles.";
+    if (m.captured) return de ? who + " schlägt mit " + h[1] + " " + p + " auf " + m.to + "." : who + " captures on " + m.to + " with the " + p + ".";
+    return de ? who + " zieht " + h[0] + " " + p + " nach " + m.to + "." : who + " moves the " + p + " to " + m.to + ".";
+  }
   function fmt(x, o) { return x.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
   function count(c, color, type) { var n = 0; c.board().forEach(function (r) { r.forEach(function (x) { if (x && x.color === color && (!type || x.type === type)) n++; }); }); return n; }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -81,10 +89,10 @@
     b.arrowWidth = s.width; b.drawArrows();
   };
   Player.prototype.tx = function (x) { return !x ? "" : typeof x === "string" ? x : x[this.lang] || x.en; };
-  Player.prototype.later = function (fn, ms) { var self = this, s = this.step; setTimeout(function () { if (self.step === s && self.el.isConnected) fn(); }, ms); };
+  Player.prototype.later = function (fn, ms) { var self = this, n = this.run; setTimeout(function () { if (self.run === n && self.step && self.el.isConnected) fn(); }, ms); };
 
   Player.prototype.show = function (step, again) {
-    this.step = step;
+    this.step = step; this.run = (this.run || 0) + 1; this.missed = false;       // run: timers of an earlier step or try do nothing
     this.c = pos(step.fen); this.me = this.c.turn(); this.ply = 0;
     this.lines = (step.lines || []).slice();
     this.found = []; this.picked = []; this.hints = 0; this.mist = 0; this.done = false; this.busy = false; this.msg = null; this.prompt = null; this.sel = null; this.gaveUp = false; this.i = 0; this.n = 0; this.over = null; this.demoed = false;
@@ -156,6 +164,7 @@
   Player.prototype.tap = function (sq) {
     var s = this.step, t = this.t;
     if (this.found.indexOf(sq) > -1) return;
+    if (sq === s.from) { this.msg = ["info", t.from]; return this.render(); }
     if (s.squares.indexOf(sq) < 0) { this.mist++; this.board.flash(sq, "is-bad", 650); this.msg = ["bad", this.tx(s.wrongAll) || t.wrongSq]; return this.render(); }
     this.found.push(sq);
     this.board.mark(sq, "is-found");
@@ -203,7 +212,7 @@
       if (s.goal === "mate" && r.captured) return self.stopGame(t.rook);
       if (!self.c.moves().length) return self.stopGame(t.drawn);
       if (s.goal === "mate" && self.n >= 25) return self.stopGame(t.long);
-      self.msg = ["info", (r.color === "b" ? t.reply : t.replyW).replace("{m}", self.san(r.san)) + " " + t.checkok];
+      self.msg = ["info", said(r, self.lang) + " " + t.checkok];
       self.render();
     }, 600);
   };
@@ -243,15 +252,14 @@
     this.render();
     this.later(function () {
       var r = self.c.move({ from: reply.slice(0, 2), to: reply.slice(2, 4), promotion: reply[4] });
-      self.ply++; self.busy = false; self.hints = 0;
+      self.ply++; self.busy = !!byUs; self.hints = 0;
       self.glide(uci(r), self.c.fen());
       var p = s.prompts && s.prompts[self.ply / 2 - 1];
-      self.msg = ["info", (r.color === "b" ? t.reply : t.replyW).replace("{m}", self.san(r.san)) + (p ? " " + self.tx(p) : "")];
+      self.msg = ["info", said(r, self.lang) + (p ? " " + self.tx(p) : "")];
       self.render();
       if (byUs) self.later(function () { self.play(self.lines[0][self.ply], true); }, 1300);
     }, 650);
   };
-  Player.prototype.san = function (s) { return this.lang === "de" ? s.replace(/[NBRQK]/g, function (c) { return DE[c]; }) : s; };
   Player.prototype.glide = function (u, fen) {
     var b = this.board, ms = { off: 0, fast: 140, normal: 260 }[this.set.anim] || 0, self = this;
     b.stop(); b.clearMarks("is-last");
@@ -302,7 +310,8 @@
 
   Player.prototype.render = function (fresh) {
     var self = this, s = this.step, t = this.t, E = this.E, test = this.o.test, h = "";
-    var a = document.activeElement, key = a && this.card.contains(a) ? (a.dataset.opt ? '[data-opt="' + a.dataset.opt + '"]' : a.hasAttribute("data-help") ? "[data-help]" : null) : null;
+    var a = document.activeElement, inside = a && this.card.contains(a), key = !inside ? null : a.dataset.opt ? '[data-opt="' + a.dataset.opt + '"]' : ["data-help", "data-demo", "data-again"].filter(function (k) { return a.hasAttribute(k); }).map(function (k) { return "[" + k + "]"; })[0];
+    if (!this.missed && (this.mist || this.hints || this.gaveUp)) { this.missed = true; if (this.o.onMiss) this.o.onMiss(s); }
     function paras(x) { return self.tx(x).split("\n").map(function (p) { return "<p>" + E(p) + "</p>"; }).join(""); }
     var game = s.type === "collect" || s.type === "play";
     if (s.phase && !s.check && !test) h += '<p class="pzs-phase pzs-phase--' + s.phase + '">' + E(t.phase[s.phase]) + "</p>";
@@ -347,8 +356,10 @@
     on("[data-demo]", function () { self.demo(); });
     on("[data-skip]", function () { self.o.onSkip(s); });
     on("[data-again]", function () { self.show(s, true); });
-    if (fresh) { var f = this.card.querySelector(".pzs-title, .pzs-task"); if (f) f.focus({ preventScroll: true }); }
-    else if (key) { var k = this.card.querySelector(key); if (k) k.focus({ preventScroll: true }); }
+    if (this.o.onRender) this.o.onRender();
+    var k = !fresh && key && this.card.querySelector(key + ":not([disabled])");
+    if (k) k.focus({ preventScroll: true });
+    else if (fresh || inside) { var f = this.card.querySelector(".pzs-title, .pzs-task"); if (f) f.focus({ preventScroll: true }); }
   };
   Player.prototype.kind = function () { return this.gaveUp ? "info" : this.ok ? "ok" : "bad"; };
   Player.prototype.destroy = function () { this.board.stop(); this.step = null; this.el.remove(); };

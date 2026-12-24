@@ -531,8 +531,8 @@
         }
        ],
        "why": {
-        "en": "b6: file b, rank 6. With these names you can write down any game.",
-        "de": "b6: Linie b, Reihe 6. Mit diesen Namen kannst du jede Partie aufschreiben."
+        "en": "b6: file b, rank 6. Every square has exactly one name.",
+        "de": "b6: Linie b, Reihe 6. Jedes Feld hat genau einen Namen."
        },
        "phase": "practise",
        "wrongAll": {
@@ -695,7 +695,7 @@
        },
        "text": {
         "en": "A slanting line of squares that touch at the corners is called a diagonal.\nAll squares of a diagonal have the same colour.",
-        "de": "Eine schräge Reihe von Feldern, die sich an den Ecken berühren, heisst Diagonale.\nAlle Felder einer Diagonale haben dieselbe Farbe."
+        "de": "Felder, die schräg aneinanderliegen und sich nur an den Ecken berühren, bilden eine Diagonale.\nAlle Felder einer Diagonale haben dieselbe Farbe."
        },
        "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
        "marks": [
@@ -1152,8 +1152,8 @@
         "de": "Checkpoint"
        },
        "task": {
-        "en": "Which line is marked here?",
-        "de": "Welche Linie ist hier markiert?"
+        "en": "What is marked here?",
+        "de": "Was ist hier markiert?"
        },
        "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
        "options": [
@@ -1485,7 +1485,8 @@
        "wrongAll": {
         "en": "The rook cannot get there: it moves only in straight lines and does not jump over its own pawns.",
         "de": "Dorthin kommt der Turm nicht: Er zieht nur gerade und springt nicht über eigene Bauern."
-       }
+       },
+       "from": "a1"
       },
       {
        "id": "rook-collect",
@@ -1507,8 +1508,8 @@
        "hints": [
         {
          "text": {
-          "en": "Which pawn is on the same line as the rook?",
-          "de": "Welcher Bauer steht auf derselben Linie wie der Turm?"
+          "en": "Which pawn can the rook reach in a straight line?",
+          "de": "Welchen Bauern erreicht der Turm in gerader Richtung?"
          }
         }
        ],
@@ -1605,7 +1606,8 @@
        "wrongAll": {
         "en": "The bishop cannot get there: it moves only diagonally and stops in front of its own pawns.",
         "de": "Dorthin kommt der Läufer nicht: Er zieht nur schräg und bleibt vor eigenen Bauern stehen."
-       }
+       },
+       "from": "c1"
       },
       {
        "id": "bishop-collect",
@@ -1861,7 +1863,8 @@
        "wrongAll": {
         "en": "Too far: the king goes only one square.",
         "de": "Zu weit: Der König geht nur ein Feld."
-       }
+       },
+       "from": "e1"
       },
       {
        "id": "king-walk",
@@ -1989,7 +1992,8 @@
        "wrongAll": {
         "en": "Count again: two squares straight, then one to the side.",
         "de": "Zähl noch einmal: zwei Felder gerade, dann eines zur Seite."
-       }
+       },
+       "from": "a1"
       },
       {
        "id": "pieces-knight-jump",
@@ -2033,7 +2037,8 @@
        "wrongAll": {
         "en": "Not from g1. Count two squares up, then one to the side. Your own pieces block a landing square.",
         "de": "Nicht von g1 aus. Zähl zwei Felder nach oben, dann eines zur Seite. Auf eigenen Figuren kann er nicht landen."
-       }
+       },
+       "from": "g1"
       },
       {
        "id": "knight-collect",
@@ -2135,7 +2140,8 @@
        "wrongAll": {
         "en": "A pawn moves only straight ahead, and never more than two squares.",
         "de": "Ein Bauer zieht nur geradeaus und nie mehr als zwei Felder."
-       }
+       },
+       "from": "e2"
       },
       {
        "id": "pawn-later",
@@ -2169,7 +2175,8 @@
         "en": "A pawn goes straight ahead. Two squares are possible only from its starting square.",
         "de": "Ein Bauer geht geradeaus. Zwei Felder sind nur vom Startfeld aus möglich."
        },
-       "phase": "practise"
+       "phase": "practise",
+       "from": "c3"
       },
       {
        "id": "pawn-blocked",
@@ -2513,7 +2520,8 @@
        },
        "phase": "check",
        "check": true,
-       "about": "pieces-l3"
+       "about": "pieces-l3",
+       "from": "a1"
       },
       {
        "id": "pieces-c2",
@@ -2552,7 +2560,8 @@
        },
        "phase": "check",
        "check": true,
-       "about": "pieces-l5"
+       "about": "pieces-l5",
+       "from": "d1"
       },
       {
        "id": "pieces-c3",
@@ -2788,7 +2797,7 @@
        },
        "text": {
         "en": "If a piece of the other side stands on a square you can move to, you may capture it: your piece takes its place and it leaves the board.\nYou never capture your own pieces, and you do not have to capture.",
-        "de": "Steht eine Figur der anderen Seite auf einem Feld, auf das du ziehen kannst, darfst du sie schlagen: Deine Figur nimmt ihren Platz ein und sie verlässt das Brett.\nEigene Figuren schlägst du nie, und du musst nicht schlagen."
+        "de": "Steht eine Figur der anderen Seite auf einem Feld, auf das du ziehen kannst, darfst du sie schlagen: Deine Figur nimmt den Platz ein, und die geschlagene Figur verlässt das Brett.\nEigene Figuren schlägst du nie, und du musst nicht schlagen."
        },
        "fen": "8/8/3n4/8/8/8/8/3R4 w - - 0 1",
        "arrows": [
@@ -3189,7 +3198,7 @@
      "id": "capture-l3",
      "title": {
       "en": "Simple trades",
-      "de": "Einfache Tausche"
+      "de": "Einfaches Tauschen"
      },
      "steps": [
       {
@@ -3458,6 +3467,32 @@
        "wrongAll": {
         "en": "Does that move help? If the rook takes on e4, one of your pawns must be able to take back.",
         "de": "Hilft dieser Zug? Wenn der Turm auf e4 schlägt, muss einer deiner Bauern zurückschlagen können."
+       },
+       "wrong": {
+        "e4c3": {
+         "en": "Now the knight has moved away. This time leave it where it is and protect it with a pawn.",
+         "de": "Jetzt ist der Springer weggezogen. Lass ihn diesmal stehen und decke ihn mit einem Bauern."
+        },
+        "e4c5": {
+         "en": "Now the knight has moved away. This time leave it where it is and protect it with a pawn.",
+         "de": "Jetzt ist der Springer weggezogen. Lass ihn diesmal stehen und decke ihn mit einem Bauern."
+        },
+        "e4d6": {
+         "en": "Now the knight has moved away. This time leave it where it is and protect it with a pawn.",
+         "de": "Jetzt ist der Springer weggezogen. Lass ihn diesmal stehen und decke ihn mit einem Bauern."
+        },
+        "e4f6": {
+         "en": "Now the knight has moved away. This time leave it where it is and protect it with a pawn.",
+         "de": "Jetzt ist der Springer weggezogen. Lass ihn diesmal stehen und decke ihn mit einem Bauern."
+        },
+        "e4g3": {
+         "en": "Now the knight has moved away. This time leave it where it is and protect it with a pawn.",
+         "de": "Jetzt ist der Springer weggezogen. Lass ihn diesmal stehen und decke ihn mit einem Bauern."
+        },
+        "e4g5": {
+         "en": "Now the knight has moved away. This time leave it where it is and protect it with a pawn.",
+         "de": "Jetzt ist der Springer weggezogen. Lass ihn diesmal stehen und decke ihn mit einem Bauern."
+        }
        }
       },
       {
@@ -4078,7 +4113,8 @@
        "wrongAll": {
         "en": "The king cannot go there: the square is attacked, or it is more than one step away.",
         "de": "Dorthin kann der König nicht: Das Feld ist angegriffen oder mehr als einen Schritt entfernt."
-       }
+       },
+       "from": "e1"
       },
       {
        "id": "mate-block",
@@ -4288,6 +4324,12 @@
        "wrongAll": {
         "en": "That is not checkmate. The queen must attack the king and stand on a square your king protects.",
         "de": "Das ist kein Matt. Die Dame muss den König angreifen und auf einem Feld stehen, das dein König deckt."
+       },
+       "wrong": {
+        "g1g6": {
+         "en": "Now Black is not in check and has no move at all. Then nobody wins: you will meet this in the next lesson. The queen must attack the king.",
+         "de": "Jetzt steht Schwarz nicht im Schach und hat gar keinen Zug mehr. Dann gewinnt niemand: Das lernst du in der nächsten Lektion. Die Dame muss den König angreifen."
+        }
        }
       },
       {
@@ -4333,6 +4375,12 @@
        "wrongAll": {
         "en": "The black king still has a square. Leave one rook on the 7th rank and use the other.",
         "de": "Der schwarze König hat noch ein Feld. Lass einen Turm auf der 7. Reihe und benutze den anderen."
+       },
+       "wrong": {
+        "g1b1": {
+         "en": "Now Black is not in check and has no move at all. Then nobody wins: you will meet this in the next lesson. Give check on the 8th rank.",
+         "de": "Jetzt steht Schwarz nicht im Schach und hat gar keinen Zug mehr. Dann gewinnt niemand: Das lernst du in der nächsten Lektion. Gib auf der 8. Reihe Schach."
+        }
        }
       },
       {
@@ -4554,8 +4602,8 @@
         "de": "Gewinnen und Patt vermeiden"
        },
        "task": {
-        "en": "White to move. Give checkmate, and be careful: one move is stalemate.",
-        "de": "Weiss am Zug. Setze matt, und pass auf: Ein Zug ist Patt."
+        "en": "White to move. Give checkmate, and be careful: some moves are stalemate.",
+        "de": "Weiss am Zug. Setze matt, und pass auf: Manche Züge sind Patt."
        },
        "fen": "7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",
        "lines": [
@@ -4566,6 +4614,10 @@
        "mate": true,
        "wrong": {
         "f1f7": {
+         "en": "Careful: now Black has no legal move and is not in check. That is stalemate.",
+         "de": "Achtung: Jetzt hat Schwarz keinen erlaubten Zug und steht nicht im Schach. Das ist Patt."
+        },
+        "f1c4": {
          "en": "Careful: now Black has no legal move and is not in check. That is stalemate.",
          "de": "Achtung: Jetzt hat Schwarz keinen erlaubten Zug und steht nicht im Schach. Das ist Patt."
         }
@@ -4972,8 +5024,8 @@
         "de": "Wo steht der König sicherer?"
        },
        "task": {
-        "en": "White has a king in the middle, Black has a king in the corner behind his pawns. Who is safer?",
-        "de": "Weiss hat den König in der Mitte, Schwarz hat ihn in der Ecke hinter den Bauern. Wer steht sicherer?"
+        "en": "White has a king in the middle, Black has a king at the side, behind his pawns. Who is safer?",
+        "de": "Weiss hat den König in der Mitte, Schwarz hat ihn am Rand hinter den Bauern. Wer steht sicherer?"
        },
        "fen": "5rk1/5ppp/8/8/8/8/5PPP/4K2R w K - 0 1",
        "options": [
@@ -5216,7 +5268,7 @@
         "en": "The black rook gives check. May White castle to get out of it?",
         "de": "Der schwarze Turm gibt Schach. Darf Weiss rochieren, um herauszukommen?"
        },
-       "fen": "4r1k1/8/8/8/8/8/5PPP/4K2R w K - 0 1",
+       "fen": "4r1k1/8/8/8/8/8/3B1PPP/4K2R w K - 0 1",
        "options": [
         {
          "id": "yes",
@@ -5252,8 +5304,8 @@
         }
        ],
        "why": {
-        "en": "Castling is not a way out of check. If the king has not moved, White may still castle later.",
-        "de": "Die Rochade ist kein Weg aus dem Schach. Hat der König noch nicht gezogen, darf Weiss später noch rochieren."
+        "en": "Castling is not a way out of check. If the bishop goes in between on e3, the king has not moved and may still castle later.",
+        "de": "Die Rochade ist kein Weg aus dem Schach. Stellt sich der Läufer auf e3 dazwischen, hat der König nicht gezogen und darf später noch rochieren."
        },
        "phase": "practise"
       }
@@ -5504,8 +5556,8 @@
          },
          "ok": false,
          "why": {
-          "en": "The position looks the same, but the chance is gone.",
-          "de": "Die Stellung sieht gleich aus, aber die Gelegenheit ist vorbei."
+          "en": "The two pawns stand as before, but the chance is gone.",
+          "de": "Die beiden Bauern stehen wie vorher, aber die Gelegenheit ist vorbei."
          }
         },
         {
@@ -5552,8 +5604,8 @@
         "de": "Wenn niemand gewinnt"
        },
        "text": {
-        "en": "A game without a winner is a draw. You already know stalemate. The players can also agree on a draw at any time.\nThere are three more ways, and you will meet them now.",
-        "de": "Eine Partie, die niemand gewinnt, ist remis. Das Patt kennst du schon. Man kann sich auch jederzeit auf Remis einigen.\nEs gibt noch drei weitere Wege. Die lernst du jetzt kennen."
+        "en": "A game without a winner is a draw. You already know stalemate. The players can also agree on a draw during the game.\nThere are three more ways, and you will meet them now.",
+        "de": "Eine Partie, die niemand gewinnt, ist remis. Das Patt kennst du schon. Man kann sich während der Partie auch auf Remis einigen.\nEs gibt noch drei weitere Wege. Die lernst du jetzt kennen."
        },
        "fen": "8/8/4k3/8/8/4K3/8/8 w - - 0 1",
        "phase": "understand"
@@ -5778,8 +5830,8 @@
         "de": "Die 50-Züge-Regel"
        },
        "text": {
-        "en": "If 50 moves by each side pass without a capture and without a pawn move, you may claim a draw.\nEvery capture and every pawn move sets the count back to zero. So nobody can play on for ever without making progress.",
-        "de": "Vergehen 50 Züge beider Seiten ohne Schlagen und ohne Bauernzug, darfst du Remis verlangen.\nJedes Schlagen und jeder Bauernzug setzt die Zählung auf null zurück. So kann niemand ewig weiterspielen, ohne voranzukommen."
+        "en": "If White and Black each make 50 moves without a capture and without a pawn move, you may claim a draw.\nEvery capture and every pawn move sets the count back to zero. So nobody can play on for ever without making progress.",
+        "de": "Machen Weiss und Schwarz je 50 Züge ohne Schlagen und ohne Bauernzug, darfst du Remis verlangen.\nJedes Schlagen und jeder Bauernzug setzt die Zählung auf null zurück. So kann niemand ewig weiterspielen, ohne voranzukommen."
        },
        "fen": "8/8/4k3/8/3R4/4K3/8/8 w - - 0 1",
        "phase": "understand"
@@ -5792,8 +5844,8 @@
         "de": "Neu zählen?"
        },
        "task": {
-        "en": "Nothing has been captured for 40 moves. Now White moves a pawn. What happens to the count?",
-        "de": "Seit 40 Zügen wurde nichts geschlagen. Jetzt zieht Weiss einen Bauern. Was geschieht mit der Zählung?"
+        "en": "For 40 moves nothing has been captured and no pawn has moved. Now White moves a pawn. What happens to the count?",
+        "de": "Seit 40 Zügen wurde nichts geschlagen und kein Bauer gezogen. Jetzt zieht Weiss einen Bauern. Was geschieht mit der Zählung?"
        },
        "fen": "8/5k2/8/8/3R2p1/4K1P1/7P/6r1 w - - 80 90",
        "options": [
@@ -6592,6 +6644,9 @@
         ],
         [
          "g8h6"
+        ],
+        [
+         "d7d5"
         ]
        ],
        "wrong": {
@@ -6610,10 +6665,6 @@
         "e8e7": {
          "en": "The bishop protects the queen, so she can still take on f7. Then your king is driven out into the open.",
          "de": "Der Läufer deckt die Dame, deshalb kann sie trotzdem auf f7 schlagen. Dann wird dein König ins Freie getrieben."
-        },
-        "d7d5": {
-         "en": "That blocks the bishop, but f7 still falls with check. Protect f7 or close the queen's way.",
-         "de": "Das versperrt dem Läufer den Weg, aber f7 fällt trotzdem mit Schach. Decke f7 oder schliesse der Dame den Weg."
         }
        },
        "wrongAll": {
@@ -6639,8 +6690,8 @@
         }
        ],
        "why": {
-        "en": "The threat is stopped. A good move often begins with the question what the other side wants.",
-        "de": "Die Drohung ist abgewehrt. Ein guter Zug beginnt oft mit der Frage, was die andere Seite will."
+        "en": "The threat is stopped for now. A good move often begins with the question what the other side wants.",
+        "de": "Die Drohung ist fürs Erste abgewehrt. Ein guter Zug beginnt oft mit der Frage, was die andere Seite will."
        },
        "phase": "practise"
       },
@@ -6918,6 +6969,10 @@
         "b1a3": {
          "en": "At the edge a knight has fewer squares.",
          "de": "Am Rand hat ein Springer weniger Felder."
+        },
+        "b1d2": {
+         "en": "That is possible, but on d2 the knight stands in the way of your bishop. Another square is closer to the centre.",
+         "de": "Das geht, aber auf d2 steht der Springer deinem Läufer im Weg. Ein anderes Feld liegt näher am Zentrum."
         }
        },
        "hints": [

@@ -117,7 +117,10 @@ test("the chess statements of the lessons are true", () => {
   // the knight is safe exactly on the squares accepted
   const a = by["threat-away"];
   at(a.fen).moves({ square: "d4", verbose: true }).forEach(m => { const c = at(a.fen); c.move(m); assert.equal(c.moves({ verbose: true }).some(x => x.to === m.to), !a.lines.some(l => l[0] === "d4" + m.to), m.to); });
-  const c = at(by["mate-not-stalemate"].fen); c.move("Qf7"); assert.ok(c.isStalemate());
+  // every stalemate a learner can run into is named as one
+  for (const [, s] of steps.filter(x => x[1].type === "move")) for (const m of at(s.fen).moves({ verbose: true })) {
+    const c = at(s.fen); c.move(m); if (/k/.test(s.fen.split(" ")[0]) && c.isStalemate()) assert.ok(s.wrong && s.wrong[uci(m)], s.id + " " + m.san);
+  }
   // moves with check: exactly the two that count
   const g = by["mate-give-check"]; assert.deepEqual(at(g.fen).moves({ verbose: true }).filter(m => /\+/.test(m.san)).map(uci).sort(), ["a1a8", "a1e1"]);
   // the threat: after every accepted move Qxf7 is no checkmate, after every other move it is (or a piece is lost at once)

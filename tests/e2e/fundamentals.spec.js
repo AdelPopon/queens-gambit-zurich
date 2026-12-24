@@ -133,7 +133,20 @@ test("Fundamentals: checkpoint with a mistake shows what to look at again; repea
   await expect(page.locator(".pzb-end [data-next]")).toContainText("Continue: The board");
   await page.locator("[data-recheck]").click();
   await sq(page, "d6").click();
-  expect((await store(page, "qgz-pz-basics")).checks.board.r).toEqual({ "board-c1": 1 });
+  // the old result stays until the new one is complete
+  let c = (await store(page, "qgz-pz-basics")).checks.board;
+  expect([c.r, c.now]).toEqual([{ "board-c1": 0, "board-c2": 1, "board-c3": 1 }, { "board-c1": 1 }]);
+  // a mistake counts also after a reload; starting at the last question asks for the others too
+  await page.goto(BASE + PAGES.en + "?mode=basics&ex=board-c3");
+  await page.locator('[data-opt="rooks"]').click();
+  await page.reload();
+  await page.locator('[data-opt="kq"]').click(); await page.locator("[data-next]").click();
+  await expect(page.locator(".pzs-task")).toContainText("What is marked");
+  expect((await store(page, "qgz-pz-basics")).checks.board.now).toEqual({ "board-c1": 1, "board-c3": 0 });
+  // going through the lesson before again leaves the result alone
+  await page.goto(BASE + PAGES.en + "?mode=basics&ex=board-recap");
+  await page.locator("[data-next]").click();
+  await expect(page.locator(".pzb-lesson.is-check")).toContainText("2 of 3");
   const m = await page.evaluate(() => window.QGZSync.mergeBasics({ done: { a: 1 }, end: 1, checks: { board: { at: 1, r: { x: 0 } } }, _t: 1 }, { done: { b: 1 }, checks: { board: { at: 2, r: { x: 1 } }, mate: { at: 1, r: {} } }, _t: 2 }));
   expect([m.done, m.end, m.checks.board.r.x, !!m.checks.mate]).toEqual([{ a: 1, b: 1 }, 1, 1, true]);
 });
@@ -141,8 +154,10 @@ test("Fundamentals: checkpoint with a mistake shows what to look at again; repea
 test("Fundamentals: the last screen, with the two ways on", async ({ page }) => {
   await page.goto(BASE + PAGES.en);
   const done = Object.fromEntries(F.topics.flatMap(steps).map(s => [s.id, 1])); delete done["game-c5"];
-  await put(page, "qgz-pz-basics", { done, last: "game-c5" });      // without results: progress of version 1
+  await put(page, "qgz-pz-basics", { done, last: "game-c5", checks: { game: { now: { "game-c1": 1, "game-c2": 1, "game-c3": 1, "game-c4": 1 } } } });
+  const now = async () => { const b = await store(page, "qgz-pz-basics"); b.checks.game.now = { "game-c1": 1, "game-c2": 1, "game-c3": 1, "game-c4": 1 }; await put(page, "qgz-pz-basics", b); };
   for (const [btn, check] of [["[data-plans]", "principles"], ["[data-path]", null]]) {
+    await now();
     await page.goto(BASE + PAGES.en + "?mode=basics&ex=game-c5");
     await page.locator('[data-opt="stale"]').click(); await page.locator("[data-next]").click();
     await expect(page.locator(".pzb-title")).toContainText("Congratulations");
@@ -185,7 +200,16 @@ test("Fundamentals: the solution of a longer line is played to the end; a wrong 
   await move(page, "a2a4");
   await expect(page.locator(".pzs-msg")).toContainText("Here, follow the task");
   await page.locator("[data-help]").click(); await page.locator("[data-help]").click();
+  await expect(page.locator(".pzs-msg.is-info")).toContainText("Black moves the");
+  await expect(page.locator("[data-help]")).toBeDisabled();       // while the solution is shown nobody can move in between
+  await sq(page, "g1").click();
+  await expect(page.locator(".pzs .is-sel")).toHaveCount(0);
   await expect(page.locator(".pzs-why")).toBeVisible({ timeout: 15000 });
+  // the piece itself is no mistake, and the way back stays there
+  await page.goto(BASE + PAGES.en + "?mode=basics&ex=pieces-king-go");
+  await sq(page, "e1").click();
+  await expect(page.locator(".pzs-msg.is-info")).toContainText("where the piece stands");
+  await expect(page.locator("[data-prev]")).toBeVisible();
   await page.goto(BASE + PAGES.en + "?mode=basics&ex=mate-not-stalemate");
   await move(page, "f1f7");
   await expect(page.locator(".pzs-msg")).toContainText("stalemate");

@@ -18,7 +18,7 @@ start screen, whose texts are fixed (`css/start.css`):
 
 | Part | Content | Code |
 |---|---|---|
-| **Chess Fundamentals** (`?mode=basics`) | the rules of chess for people who have never played: six topics, 74 short lessons and exercises (`data/fundamentals.json`), nothing locked. Not part of the Learning Path, never counted in Skills or exercise statistics | `js/puzzles/basics.js`, player `steps.js` |
+| **Chess Fundamentals** (`?mode=basics`) | from the board to a first whole game, for people who have never played: six topics, 30 lessons and 6 checkpoints, 157 steps (`data/fundamentals.json`), nothing locked. Entry: the card in the Learning Path. Not part of the Learning Path, never counted in Skills or exercise statistics | `js/puzzles/basics.js`, player `steps.js` |
 | **Placement Assessment** (`?mode=assess`) | adaptive test, 2 to 9 exercises per category; also the test that opens one locked unit | `js/puzzles/placement.js`, player `steps.js` |
 
 The assessment writes only `un` (units opened, `"track/unit"`: time), `place` (latest result per category: `n` units
@@ -26,10 +26,23 @@ known, `unit` to start with, `lv`, `ask` = exercises asked lately) and `onb` (ch
 `qgz-pz-path`. It never touches `done`, `stats` or the skills: an exercise is done only when it is solved in the
 Learning Path. The rules of the test are at the top of `placement.js`.
 
-`fundamentals.json`: `topics[] { id, piece, title, desc, steps[] }`; a step is `learn` (`text`, `marks`, `arrows`), `tap`
-(`squares`, `mode` all/one), `move` (`lines`, `mate`, `prompts` after each reply, `wrong` per move, `wrongAll`) or
-`choice` (`options`), with `task`, `hints` and `why`. Positions may leave the kings out. Step ids never change
-(progress is stored by id).
+`fundamentals.json`: `topics[] { id, piece, title, desc, lessons[] { id, title, steps[] } }`. The last lesson of a topic
+is its checkpoint (`check: true`, `about`: the lesson to look at again after a mistake; it never blocks), the lesson before
+it ends with the `recap`. Every step has a `phase`: discover, understand, practise, play, remember, check. Types:
+
+| type | what | fields besides `task`, `hints`, `why` |
+|---|---|---|
+| `learn` | text on a position; `try`: the piece can be moved about; `demo`: moves to watch | `text`, `marks`, `arrows` |
+| `tap` | tap squares | `squares`, `mode` all/one |
+| `seq` | several squares, one after the other; with `pc` the piece is set up there | `items[] { ask, squares, pc }` |
+| `move` | play a move or a line | `lines`, `mate`, `prompts` after each reply |
+| `choice` | question with answers, each with its own explanation | `options[]` |
+| `collect` | mini game: only White moves; capture everything, or bring the king to `to` | `line` (the shortest way, tested) |
+| `play` | mini game against simple replies: `promote` (pawn race), `mate` (two rooks) | `goal` |
+| `recap` | what to remember | `points[]` |
+
+Feedback on mistakes: `wrong` per move, `wrongAll` for the rest. Positions may leave the kings out. Step ids never change
+(progress is stored by id); steps may move to another lesson. `npm run test:data` checks every chess statement it can.
 
 Puzzles, second filter: the four missions, "Endgames" (positions with at most 13 points of pieces a side, `isEndgame()` in
 `training.js`: 119 of the 500, each keeps its own mission) and "To try again".
@@ -51,7 +64,7 @@ settings, shared), `qgz-pz-training` (difficulty, cycles, current puzzle and mov
 `qgz-pz-path` (solved exercises by id, level, path, unit, last exercise),
 `qgz-pz-class` (exercise, board input, board only, flipped), and with an account
 `qgz-pz-session`, `qgz-pz-synced`, `qgz-pz-owner` (whose progress this browser holds). Also `qgz-pz-basics`
-(Chess Fundamentals: steps done, last step) and `qgz-pz-activity` (training minutes). Saved progress is always joined with
+(Chess Fundamentals: steps done, last step, checkpoint results) and `qgz-pz-activity` (training minutes). Saved progress is always joined with
 what another tab or a sync has stored meanwhile (`Store.join`), never overwritten. Progress is stored by
 exercise id, so EN/DE and every level share it.
 
