@@ -234,16 +234,12 @@
     });
     this.home.appendChild(grid);
     this.rootEl.appendChild(this.home);
-    // Add to Home Screen (installable app), as before on the start screen
-    if (root.QGZPuzzles && root.QGZPuzzles.installButton) {
+    // Installable app: a section under the modes on phones and tablets, a button in the top bar on computers
+    if (root.QGZInstall && root.QGZInstall.mobile()) root.QGZInstall.mount(this.home, this.lang, root.QGZPuzzles && root.QGZPuzzles.nativeInstall);
+    else if (root.QGZPuzzles && root.QGZPuzzles.installButton) {
       var slot = el("span", "pzx-install");
       this.bar.insertBefore(slot, this.bar.querySelector(".pzx-bar__gap").nextSibling);
       root.QGZPuzzles.installButton(slot, this.lang);
-      // phones: the install steps open under the button, inside the screen
-      var ib = slot.querySelector(".pz-install__btn"), tip = slot.querySelector(".pz-install__tip");
-      if (ib && tip) ib.addEventListener("click", function () {
-        tip.style.top = root.matchMedia && root.matchMedia("(max-width: 719px)").matches ? Math.round(ib.getBoundingClientRect().bottom + 8) + "px" : "";
-      });
     }
 
     this.stage = el("div", "pzx-stage");
