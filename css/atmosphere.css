@@ -213,3 +213,5 @@ body::before {
   transition: color .2s ease, text-decoration-color .2s ease;
 }
 .event__partner:hover, .event__partner:focus-visible { color: var(--g-blue); text-decoration-color: var(--g-blue); }
+/* narrowest phones: long German words in the footer break instead of making the page scroll sideways */
+@media (max-width: 359px) { .site-footer li a { overflow-wrap: anywhere; hyphens: auto; } }

@@ -30,7 +30,7 @@
       title: "Learning Path", lead: "A structured and progressive way to improve your chess understanding.",
       chooseLevel: "Choose level", levels: { all: "Mixed", l1: "Easy", l2: "Medium", l3: "Hard", l4: "Extra Hard" },
       paths: "Paths", complete: "complete", unit: "Unit", exercises: "Exercises", questions: "Guiding questions", hints: "Hints", explanation: "Explanation",
-      start: "Start unit", cont: "Continue unit", review: "Review", locked: "Locked", lockedTxt: "Complete the unit before to open this one.",
+      start: "Start unit", cont: "Continue unit", review: "Review", locked: "Locked", lockedTxt: "Complete the unit before to open this one.", unitTest: "Take a test to open this unit", placeQ: "Not sure where to start?", placeBtn: "Assess my chess skills",
       contLearning: "Continue learning", startLearning: "Start learning", map: "Map", of: "of",
       finishUnit: "Finish unit", finishCheck: "Finish checkpoint", finishReview: "Finish review",
       unitDone: "Unit complete!", unitDoneTxt: "Well done: you finished “{u}”.", nextUnit: "Next unit", backMap: "Back to the map",
@@ -69,7 +69,7 @@
       title: "Lernpfad", lead: "Strukturiert und Schritt für Schritt zu einem besseren Schachverständnis.",
       chooseLevel: "Stufe wählen", levels: { all: "Gemischt", l1: "Leicht", l2: "Mittel", l3: "Schwer", l4: "Extra schwer" },
       paths: "Pfade", complete: "abgeschlossen", unit: "Einheit", exercises: "Aufgaben", questions: "Leitfragen", hints: "Tipps", explanation: "Erklärung",
-      start: "Einheit starten", cont: "Einheit fortsetzen", review: "Wiederholen", locked: "Gesperrt", lockedTxt: "Schliesse zuerst die Einheit davor ab.",
+      start: "Einheit starten", cont: "Einheit fortsetzen", review: "Wiederholen", locked: "Gesperrt", lockedTxt: "Schliesse zuerst die Einheit davor ab.", unitTest: "Mit einem Test diese Einheit öffnen", placeQ: "Unsicher, wo du beginnen sollst?", placeBtn: "Schachkenntnisse einschätzen",
       contLearning: "Weiterlernen", startLearning: "Loslegen", map: "Karte", of: "von",
       finishUnit: "Einheit abschliessen", finishCheck: "Checkpoint abschliessen", finishReview: "Wiederholung abschliessen",
       unitDone: "Einheit abgeschlossen!", unitDoneTxt: "Gut gemacht: Du hast „{u}“ abgeschlossen.", nextUnit: "Nächste Einheit", backMap: "Zurück zur Karte",
@@ -289,6 +289,7 @@
     // a link to one exercise (?p=...): open it, on "All" so that it is always in the list
     var want = this.ctx.exercise && this.byId[this.ctx.exercise];
     this.build();
+    if (this.wantUnit) return this.toUnit();
     if (this.wantSkills) { this.wantSkills = false; this.showMap(); return this.toSkills(); }
     if (want) {
       this.st.level = "all";
@@ -408,13 +409,15 @@
       if (u.solved === u.list.length && !ud[k]) { ud[k] = Date.now(); rec = true; }
       u.complete = u.solved === u.list.length || !!ud[k];
       u.newN = u.complete ? u.list.length - u.solved : 0;
-      u.open = prevDone || u.solved > 0 || !!op[k] || (self.st.unit === u.id && self.st.track === trackId);
+      u.open = prevDone || u.solved > 0 || !!op[k] || !!(self.st.un || {})[trackId + "/" + u.id] || (self.st.unit === u.id && self.st.track === trackId);
       u.state = u.complete ? "completed" : !u.open ? "locked" : u.solved > 0 ? "progress" : "available";
       u.checkDone = u.check.length && (u.check.every(function (p) { return self.st.done[p.id]; }) || !!self.st.checks[trackId + "/" + u.id]);
       prevDone = u.complete;
     });
     if (rec) this.save();
-    var cur = out.filter(function (u) { return u.state === "progress" || u.state === "available"; })[0];
+    // the unit to go on with: the first one open from the starting point of the assessment on, else the first one open
+    var place = (this.st.place || {})[trackId], from = 0, openNow = out.filter(function (u, i) { if (place && u.id === place.unit) from = i; return u.state === "progress" || u.state === "available"; });
+    var cur = openNow.filter(function (u) { return u.n > from; })[0] || openNow[0];
     if (cur) cur.current = true;
     return out;
   };
@@ -497,6 +500,7 @@
       '<div class="pzl-body">' +
       '<section class="pzl-mapcard" aria-label="' + E(t.title) + '"><div class="pzl-mapmain">' +
       '<div class="pzl-acts"><button type="button" class="pzl-act pzl-act--go" data-continue></button><button type="button" class="pzl-act pzl-act--review" data-review></button></div>' +
+      '<p class="pzl-place">' + E(t.placeQ) + ' <button type="button" class="pzx-linkbtn" data-place>' + E(t.placeBtn) + "</button></p>" +
       '<div data-mapcard></div></div>' +
       '<div class="pzl-more" data-more></div>' +
       '<aside class="pzl-side"><div class="pzl-mapprog" data-prog></div>' +
@@ -505,7 +509,7 @@
       '<div class="pzl-lvl__labels">' + LEVELS.map(function (k) { return '<button type="button" class="pzl-lvl__opt" data-lv="' + k + '" aria-pressed="false">' + E(t.levels[k]) + "</button>"; }).join("") + "</div>" +
       '<label class="pzl-lvl__sel"><span class="pzx-vh">' + E(t.chooseLevel) + '</span><select data-lvsel>' + LEVELS.map(function (k) { return '<option value="' + k + '">' + E(t.levels[k]) + "</option>"; }).join("") + "</select></label>" +
       '<p class="pzl-lvl__info" data-lvinfo></p></div>' +
-      '<button type="button" class="pzl-pick" data-pick aria-expanded="false" aria-label="' + E(t.category) + '"></button>' +
+      '<button type="button" class="pzl-pick" data-pick aria-expanded="false"></button>' +
       '<div class="pzl-tracks" data-tracks></div><div class="pzl-dev" data-skills></div></nav></aside>' +
       "</section></div>" +
       '<div class="pzl-run" data-run hidden></div>' +
@@ -523,6 +527,7 @@
     [].forEach.call(this.box.querySelectorAll("[data-lv]"), function (b) { b.addEventListener("click", function () { setLevel(b.dataset.lv); }); });
     this.box.querySelector("[data-lvsel]").addEventListener("change", function (e) { setLevel(e.target.value); });
     this.box.querySelector("[data-continue]").addEventListener("click", function () { self.continueLearning(); });
+    this.box.querySelector("[data-place]").addEventListener("click", function () { self.ctx.platform.show("assess"); });
     this.box.querySelector("[data-review]").addEventListener("click", function () { self.openReview(); });
     // phones: category picker and bottom navigation
     var pick = this.box.querySelector("[data-pick]");
@@ -623,12 +628,12 @@
     });
     var pick = this.box.querySelector("[data-pick]"), cur = this.track(this.st.track) || this.col.tracks[0];
     if (pick && cur) {
-      pick.innerHTML = ico(TRACK_ICON[cur.id] || TRACK_ICON.principles, "pzl-pick__ico") +
+      pick.innerHTML = ico(TRACK_ICON[cur.id] || TRACK_ICON.principles, "pzl-pick__ico") + '<span class="pzx-vh">' + E(t.category) + ": </span>" +
         '<span class="pzl-pick__name">' + E(shortTitle(this.tx(cur.title))) + "</span>" + ico(CHEVRON, "pzl-pick__chev");
       pick.setAttribute("aria-expanded", this.rootEl.classList.contains("is-picking") ? "true" : "false");
     }
   };
-  function shortTitle(s) { return s.split(/[:,]/)[0]; }
+  function shortTitle(s) { return s.split(/[:,]| Schritt /)[0]; }
 
   Path.prototype.renderMap = function () {
     var self = this, t = this.t, E = this.E.bind(this);
@@ -731,7 +736,7 @@
     u.list.forEach(function (p) { var k = skillOf(p); sk[k] = (sk[k] || 0) + 1; });
     var main = Object.keys(sk).sort(function (a, b) { return sk[b] - sk[a]; }).filter(function (k, i) { return !i || sk[k] >= u.list.length / 3; }).slice(0, 2);
     var btn = u.state === "locked" ? '<button type="button" class="pzl-start" disabled>' + ico(I.lock) + "<span>" + E(t.locked) + "</span></button>" +
-      '<p class="pzl-locked">' + E(t.lockedTxt) + "</p>" :
+      '<p class="pzl-locked">' + E(t.lockedTxt) + "</p>" + '<button type="button" class="pzx-linkbtn pzl-totest" data-unittest>' + E(t.unitTest) + "</button>" :
       '<button type="button" class="pzl-start" data-start>' + ico(I.play) + "<span>" + E(u.newN ? t.practiseNew : u.complete ? t.review : u.solved ? t.cont : t.start) + "</span></button>";
     function row(icon, label, val) { return '<li>' + ico(icon) + "<span>" + E(label) + "</span>" + val + "</li>"; }
     return '<p class="pzl-up__n"><span class="pzl-up__state is-' + u.state + '">' + E(t.status[u.state]) + "</span></p>" +
@@ -759,6 +764,8 @@
       d.innerHTML = '<div class="pzl-drop__in">' + (u.final ? self.finalInfo(self.st.track, self.finalState || "locked") : self.unitInfo(u)) + "</div>";
       d.hidden = false;
       var sb = d.querySelector("[data-start]");
+      var ut = d.querySelector("[data-unittest]");
+      if (ut) ut.addEventListener("click", function () { self.ctx.platform.show("assess", { test: { track: self.st.track, unit: u.id } }); });
       if (sb) sb.addEventListener("click", function () { if (u.final) self.openFinal(self.st.track); else self.openUnit(self.st.track, u.id); });
     });
     this.drawPath();
@@ -780,7 +787,9 @@
   };
 
   Path.prototype.continueLearning = function () {
-    var p = this.lastHere(), tr = this.st.track, units = this.units(tr);
+    var tr = this.st.track, units = this.units(tr), place = (this.st.place || {})[tr];
+    // an assessment made after the last exercise decides where to go on
+    var p = place && place.at > ((this.st.last || {}).at || 0) ? null : this.lastHere();
     var of = function (f) { return units.filter(f)[0]; };
     // the unit in progress (new exercises of a completed unit do not call back), then the first one still open,
     // then the checkpoints, then the final unit
@@ -823,7 +832,7 @@
     this.app = root.QGZPuzzles.mount(run.querySelector("[data-player]"), {
       collection: this.col, lang: this.lang, platform: "path",
       list: u.list.map(function (p) { return p.id; }), startId: start,
-      onChange: function (st) { self.url(st.id); self.st.last = { id: st.id, track: trackId, unit: unitId }; self.save(); self.renderDots(st.id); },
+      onChange: function (st) { self.url(st.id); self.st.last = { id: st.id, track: trackId, unit: unitId, at: Date.now() }; self.save(); self.renderDots(st.id); },
       onSolved: function (id) { self.solved(id); },
       onResult: function (r) { self.record(r); },
       attempt: function (id) { return self.attempt(id); }, onAttempt: function (id, x) { self.keepAttempt(id, x); },
@@ -1181,6 +1190,11 @@
     if (li) { li.scrollIntoView({ block: "center" }); li.querySelector(".pzl-node").focus({ preventScroll: true }); }
   };
   /* from "Your training": the skills */
+  /* from the result of the assessment: [path, unit] */
+  Path.prototype.toUnit = function () {
+    var x = this.wantUnit; this.wantUnit = null;
+    this.showMap(); this.goUnit(x[0], x[1]);
+  };
   Path.prototype.toSkills = function () {
     var self = this;
     if (!this.rootEl) { this.wantSkills = true; return; }
@@ -1331,7 +1345,7 @@
       p.start();
       var redraw = function () { if (!box.hidden) p.drawPath(); };
       root.addEventListener("resize", function () { clearTimeout(p._rt); p._rt = setTimeout(redraw, 120); });
-      return { el: box, external: function () { p.external(); }, goTo: function (id) { p.goTo(id); }, skills: function () { p.toSkills(); },
+      return { el: box, external: function () { p.external(); }, goTo: function (id) { p.goTo(id); }, skills: function () { p.toSkills(); }, unit: function (x) { p.wantUnit = x; if (p.col && p.rootEl) p.toUnit(); },
         exercise: function () { return p.app && p.app.puzzle ? p.app.puzzle.id : null; }, shown: function () { p.shown(); }, busy: function () { return !!(p.cur || p.pend); }, rotate: function () { if (p.app) p.app.rotateBoard(); } };
     }
   };

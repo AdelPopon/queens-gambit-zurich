@@ -827,7 +827,8 @@ PUZZLE_PAGES = {
 }
 # pieces.js and board.js come with the shared scripts of the home page
 PUZZLE_SCRIPTS = ("vendor/chess.js", "puzzles/core.js", "puzzles/app.js", "puzzles/training.js",
-                  "puzzles/path.js", "puzzles/stats.js", "puzzles/sync.js", "puzzles/install.js", "puzzles/platform.js")
+                  "puzzles/path.js", "puzzles/steps.js", "puzzles/basics.js", "puzzles/placement.js", "puzzles/stats.js",
+                  "puzzles/sync.js", "puzzles/install.js", "puzzles/platform.js")
 # Theme before the first paint (Light / Dark / System, saved by js/puzzles/platform.js)
 PUZZLE_THEME_HEAD = """<script>
 (function () {{
@@ -857,7 +858,7 @@ def puzzle_data():
     text = json.dumps({**col, "puzzles": light}, ensure_ascii=False, separators=(",", ":")) + "\n"
     (ROOT / "data" / "puzzles-index.json").write_text(text)
     return {f"/data/{n}.json": f"/data/{n}.json?v=" + hashlib.md5((ROOT / "data" / f"{n}.json").read_bytes()).hexdigest()[:10]
-            for n in ("puzzles-index", "puzzles", "training-puzzles")}
+            for n in ("puzzles-index", "puzzles", "training-puzzles", "fundamentals")}
 
 
 def puzzle_pages(home_html, lang):

@@ -20,9 +20,13 @@ Teaching content stays in this repository; Supabase holds only each person's dat
    button appears on the puzzle page as soon as they are set.
 
 Optional: Authentication → Emails → edit the "Magic Link" text (EN/DE).
-The free plan sends a few sign-in emails per hour with Supabase's own mail
-service; for more, connect your own SMTP (e.g. the GoDaddy mailbox) under
-Authentication → Emails → SMTP Settings.
+**Before accounts are offered to many people:** Supabase's own mail service sends only 2 emails per
+hour for the whole project; after that nobody can sign in until the hour is over (seen on
+24.12.2026). Connect a mail service under Authentication → Emails → SMTP Settings, for example
+Resend (host `smtp.resend.com`, port 465, user `resend`, password = the Resend API key, sender on a
+domain verified there). The limit is then 30 emails per hour and can be raised under Authentication →
+Rate Limits. Then set `accountInvite: true` in `data/config.js`: the Learning Path offers an account
+once, after the first completed unit. The key is entered in Supabase only, never in this repository.
 
 ## Security
 

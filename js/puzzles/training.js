@@ -76,7 +76,7 @@
       reportEmail: "Per E-Mail senden", cancel: "Abbrechen",
       boardSettings: "Brett", interaction: "Bedienung",
       share: "Dieses Puzzle teilen", shareText: "Kannst du dieses Schachpuzzle lösen?", copied: "Link kopiert", copyFail: "Kopiere diesen Link:",
-      prev: "Vorheriges Puzzle", mission: "Aufgabe", missions: "Alle Aufgaben", toRetry: "Noch einmal versuchen ({n})", retryEmpty: "Hier gibt es nichts mehr zu wiederholen. Gut gemacht! Hier ist ein anderes Puzzle.",
+      prev: "Vorheriges Puzzle", mission: "Aufgabe", missions: "Alle Ziele", toRetry: "Noch einmal versuchen ({n})", retryEmpty: "Hier gibt es nichts mehr zu wiederholen. Gut gemacht! Hier ist ein anderes Puzzle.",
       stats: "Dein Training", again: "Noch einmal versuchen", sharedP: "Geteiltes Puzzle · {l}", sharedNote: "Es zählt nicht in deiner Statistik.", sharedBad: "Dieser Link führt zu keinem Puzzle. Hier ist ein anderes.",
       replies: { w: "Weiss antwortet {m}.", b: "Schwarz antwortet {m}." }, promo: "Umwandeln in", exFor: "Für dich: {s}", exMateFor: "Matt in {n}", exMateBy: "dein Gegner setzt matt in {n}",
       right: "Richtig! Weiter so.", solved: "Gelöst!", solvedFirst: "Beim ersten Versuch gelöst!",

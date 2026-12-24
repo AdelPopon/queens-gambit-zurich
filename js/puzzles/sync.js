@@ -71,6 +71,7 @@
     base.un = Object.assign({}, b.un || {}, a.un || {});   // units opened by the Placement Assessment stay open
     base.place = Object.assign({}, a.place || {});          // latest assessment of each category
     Object.keys(b.place || {}).forEach(function (k) { var x = base.place[k], y = b.place[k]; base.place[k] = !x || (y.at || 0) > (x.at || 0) ? y : x; });
+    if (!base.onb && (a.onb || b.onb)) base.onb = a.onb || b.onb;   // "How would you like to begin?" is asked once
     // exercises started but not finished (mistakes and help so far): the copy with more of them; none once there is a newer result
     base.att = {};
     [a.att || {}, b.att || {}].forEach(function (s) {
