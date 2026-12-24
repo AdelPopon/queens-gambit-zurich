@@ -543,7 +543,7 @@
       if (v.el) v.el.remove();
       delete self.views[k];
     });
-    if (this.mode && !this.views[this.mode]) this.views[this.mode] = this.mount(this.mode);
+    if (this.mode && !this.views[this.mode]) this.views[this.mode] = this.mount(this.mode, null, this.mode === "basics" ? new URLSearchParams(root.location.search).get("ex") : null);
     if (!this.mode) this.renderResume();
     applyTheme(); this.renderTheme();
     applyContrast();
