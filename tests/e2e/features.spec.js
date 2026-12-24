@@ -28,8 +28,7 @@ test.describe("arrow settings", () => {
     // saved centrally (shared with the Puzzles mode)
     const saved = JSON.parse(await page.evaluate(() => localStorage.getItem("qgz-pz-settings")));
     expect(saved).toMatchObject({ arrows: false, width: 0.15, opacity: 0.8 });
-    await page.reload();                                   // the Learning Path reopens on its map
-    await page.locator("[data-continue]").click();         // Continue learning: back to the exercise
+    await page.reload();                                   // the page reopens on the same exercise
     await page.locator(".pz-panel .pz-title").waitFor();
     await page.locator("[data-setbtn]").click();
     await expect(page.locator('.pzl-setrows [data-set="arrows"]')).not.toBeChecked();

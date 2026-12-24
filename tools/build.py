@@ -827,7 +827,7 @@ PUZZLE_PAGES = {
 }
 # pieces.js and board.js come with the shared scripts of the home page
 PUZZLE_SCRIPTS = ("vendor/chess.js", "puzzles/core.js", "puzzles/app.js", "puzzles/training.js",
-                  "puzzles/path.js", "puzzles/sync.js", "puzzles/platform.js")
+                  "puzzles/path.js", "puzzles/stats.js", "puzzles/sync.js", "puzzles/platform.js")
 # Theme before the first paint (Light / Dark / System, saved by js/puzzles/platform.js)
 PUZZLE_THEME_HEAD = """<script>
 (function () {{

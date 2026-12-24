@@ -151,15 +151,15 @@ test("skills: share of the whole programme, from 8 exercises in 2 topics, provis
   expect(v).toBeGreaterThanOrEqual(0);
   expect(v).toBeLessThanOrEqual(3);
   await expect(rows.nth(1)).toContainText("8 Aufgaben · vorläufig");
-  await expect(rows.nth(0).locator(".pzl-skill__v")).toHaveText("Zu wenige Daten");
+  await expect(rows.nth(0).locator(".pzl-skill__v")).toHaveText("–");
   // with only 7 exercises, or 8 from one topic: no value yet
   await setPath(page, { done: {}, stats: Object.fromEntries(eight.slice(0, 7).map(p => [p.id, rec])) });
   await page.reload();
-  await expect(page.locator(".pzl-dev .pzl-skill").nth(1).locator(".pzl-skill__v")).toHaveText("Zu wenige Daten");
+  await expect(page.locator(".pzl-dev .pzl-skill").nth(1).locator(".pzl-skill__v")).toHaveText("Erscheint nach 8 Aufgaben");
   const oneTopic = tac.filter(p => p.topic === topics[0]).slice(0, 8);
   await setPath(page, { done: {}, stats: Object.fromEntries(oneTopic.map(p => [p.id, rec])) });
   await page.reload();
-  await expect(page.locator(".pzl-dev .pzl-skill").nth(1).locator(".pzl-skill__v")).toHaveText("Zu wenige Daten");
+  await expect(page.locator(".pzl-dev .pzl-skill").nth(1).locator(".pzl-skill__v")).toHaveText("Erscheint nach einem zweiten Thema");
   // completion is separate from skills; training statistics are shown
   await expect(page.locator(".pzl-track").nth(2).locator(".pzl-track__pct")).toHaveText("0%");
   await expect(page.locator(".pzl-stat")).toHaveCount(4);
