@@ -16,9 +16,9 @@ for (const lang of ["en", "de"]) {
   test(`Learning Path: four paths and the new topics as units (${lang})`, async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.goto(BASE + PAGES[lang] + "?mode=path");
-    await expect(page.locator(".pzl-track__name")).toHaveText(T[lang].tracks.slice(1).map(t => t.split(/[:,]/)[0]));
+    await expect(page.locator(".pzl-track__name")).toHaveText([1, 3, 4, 2].map(i => T[lang].tracks[i].split(/[:,]/)[0]).concat(lang === "en" ? "Play against a bot" : "Gegen einen Bot spielen"));
     for (const [track, names] of Object.entries(T[lang].topics)) {
-      const i = ["principles", "openings", "tactics", "endgames"].indexOf(track);
+      const i = ["principles", "tactics", "endgames", "openings"].indexOf(track);
       await page.locator(".pzl-track").nth(i).click();
       for (const n of names) {
         const unit = page.locator(".pzl-label__t", { hasText: n });
@@ -42,7 +42,7 @@ for (const [lang, names] of [["en", ["Colle System", "Grand Prix Attack"]], ["de
   test(`Learning Path: openings show ${names.join(" and ")} (${lang})`, async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.goto(BASE + PAGES[lang] + "?mode=path");
-    await page.locator(".pzl-track").nth(1).click();
+    await page.locator(".pzl-track").nth(3).click();
     for (const name of names) {
       await page.locator(".pzl-label__t", { hasText: name }).click();
       const n = Number((await page.locator(".pzl-drop:visible .pzl-up__list li b").first().textContent()).trim().split("/").pop());

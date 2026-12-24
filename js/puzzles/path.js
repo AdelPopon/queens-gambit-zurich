@@ -106,6 +106,25 @@
     }
   };
 
+  /* Categories: order on the screen and in the recommendation after a completed one (Adela, 24.12.2026).
+     data/puzzles.json, Class Mode, progress and unlocking do not depend on it. */
+  var ORDER = ["principles", "tactics", "endgames", "openings"];
+  /* Fifth category, announced only: no exercises, not selectable, not part of progress, Skills or
+     recommendations until it is developed. */
+  var SOON = {
+    en: { name: "Play against a bot", soon: "Coming soon" },
+    de: { name: "Gegen einen Bot spielen", soon: "Demnächst" },
+    icon: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4.6M9.5 15.6h5M2.8 12.5v3M21.2 12.5v3"/><circle cx="12" cy="3.6" r="1"/><path d="M9.3 12v.1M14.7 12v.1" stroke-width="2.4"/>'
+  };
+  var CAT = {
+    en: { h: "Category complete!", txt: "Congratulations: you have completed “{c}”.", txtLv: "Congratulations: you have completed “{c}” at level {l}.",
+          next: "Recommended next: {n}. You can also choose any other category.", all: "You have now completed every category.", allLv: "You have now completed every category at this level.",
+          go: "Continue to {n}", back: "Back to Learning Path" },
+    de: { h: "Kategorie abgeschlossen!", txt: "Herzlichen Glückwunsch: Du hast „{c}“ abgeschlossen.", txtLv: "Herzlichen Glückwunsch: Du hast „{c}“ auf der Stufe {l} abgeschlossen.",
+          next: "Als Nächstes empfohlen: {n}. Du kannst auch jede andere Kategorie wählen.", all: "Damit hast du alle Kategorien abgeschlossen.", allLv: "Damit hast du alle Kategorien auf dieser Stufe abgeschlossen.",
+          go: "Weiter: {n}", back: "Zurück zum Lernpfad" }
+  };
+
   /* Path icons (stroke) */
   var TRACK_ICON = {
     principles: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M17.5 6.5 21 3M18 3h3v3"/>',
@@ -421,6 +440,27 @@
     if (cur) cur.current = true;
     return out;
   };
+  /* The categories in the order of the screen */
+  Path.prototype.tracks = function () {
+    var pos = function (t) { var i = ORDER.indexOf(t.id); return i < 0 ? ORDER.length : i; };
+    return this.col.tracks.slice().sort(function (a, b) { return pos(a) - pos(b); });
+  };
+  /* A whole category at the chosen level: every unit, every checkpoint and the final unit */
+  Path.prototype.categoryDone = function (trackId) {
+    var units = this.units(trackId);
+    return units.length > 0 && units.every(function (u) { return u.complete && (!u.check.length || u.checkDone); }) && (!this.hasFinal(trackId) || this.finalDone(trackId));
+  };
+  /* Congratulations for a category, with the next one still open as a recommendation (never automatic) */
+  Path.prototype.categoryMessage = function (trackId) {
+    var self = this, c = CAT[this.lang] || CAT.en, lv = this.st.level, all = this.tracks(), at = 0;
+    all.forEach(function (t, i) { if (t.id === trackId) at = i; });
+    var name = function (t) { return shortTitle(self.tx(t.title)); };
+    var next = all.slice(at + 1).concat(all.slice(0, at)).filter(function (t) { return self.trackProgress(t.id).t && !self.categoryDone(t.id); })[0];
+    var buttons = [[c.back, function () { self.selUnit = null; self.showMap(); }]];
+    if (next) buttons.unshift([fmt(c.go, { n: name(next) }), function () { self.st.track = next.id; self.st.unit = null; self.selUnit = null; self.save(); self.showMap(); root.scrollTo({ top: 0 }); }]);
+    this.endMessage(c.h, fmt(lv === "all" ? c.txt : c.txtLv, { c: name(all[at]), l: this.t.levels[lv] }) + " " +
+      (next ? fmt(c.next, { n: name(next) }) : lv === "all" ? c.all : c.allLv), buttons);
+  };
   Path.prototype.trackProgress = function (trackId) {
     var self = this, all = this.col.puzzles.filter(function (p) { return p.track === trackId && !p.final && self.inLevel(p); });
     var d = all.filter(function (p) { return self.st.done[p.id]; }).length, t = all.length;
@@ -469,10 +509,11 @@
     if (!list.length) return;
     this.openRun("final", shortTitle(this.tx(this.track(trackId).title)), t.final, list, function (n, total) {
       self.st.finals = self.st.finals || {};
-      var k = self.finalKey(trackId), prev = self.st.finals[k] || {};
+      var k = self.finalKey(trackId), prev = self.st.finals[k] || {}, was = self.categoryDone(trackId);
       self.st.finals[k] = { at: Date.now(), n: n, t: total, runs: (prev.runs || 0) + 1 };
       self.save();
       return function () {
+        if (!was && self.categoryDone(trackId)) return self.categoryMessage(trackId);
         self.endMessage(t.finalDone, fmt(t.finalRes, { n: n, t: total }), [
           [t.finalAgain, function () { self.openFinal(trackId); }], [t.backMap, function () { self.selUnit = "final"; self.showMap(); }]]);
       };
@@ -608,7 +649,7 @@
   Path.prototype.renderTracks = function () {
     var self = this, t = this.t, E = this.E.bind(this), box = this.box.querySelector("[data-tracks]");
     box.innerHTML = "";
-    this.col.tracks.forEach(function (tr) {
+    this.tracks().forEach(function (tr) {
       var pr = self.trackProgress(tr.id);
       var b = document.createElement("button");
       b.type = "button";
@@ -627,6 +668,10 @@
       });
       box.appendChild(b);
     });
+    var so = SOON[this.lang] || SOON.en, sb = document.createElement("button");
+    sb.type = "button"; sb.className = "pzl-track pzl-track--soon"; sb.disabled = true;
+    sb.innerHTML = ico(SOON.icon, "pzl-track__ico") + '<span class="pzl-track__name">' + E(so.name) + '</span><span class="pzl-track__soon">' + E(so.soon) + "</span>";
+    box.appendChild(sb);
     var pick = this.box.querySelector("[data-pick]"), cur = this.track(this.st.track) || this.col.tracks[0];
     if (pick && cur) {
       pick.innerHTML = ico(TRACK_ICON[cur.id] || TRACK_ICON.principles, "pzl-pick__ico") + '<span class="pzx-vh">' + E(t.category) + ": </span>" +
@@ -907,6 +952,7 @@
   };
 
   Path.prototype.congratulate = function () {
+    if (this.categoryDone(this.cur.track)) return this.categoryMessage(this.cur.track);
     var self = this, t = this.t, E = this.E.bind(this), modal = this.box.querySelector("[data-modal]");
     var units = this.units(this.cur.track), idx = -1;
     units.forEach(function (u, i) { if (u.id === self.cur.unit.id) idx = i; });
@@ -1247,11 +1293,12 @@
   };
 
   Path.prototype.openCheck = function (trackId, u) {
-    var self = this, t = this.t;
+    var self = this, t = this.t, was = this.categoryDone(trackId);
     this.openRun("check", this.tx(u.title), t.checkpoint, u.check, function (n, total) {
       self.st.checks[trackId + "/" + u.id] = { n: n, t: total, at: Date.now() };
       self.save();
       return function () {
+        if (!was && self.categoryDone(trackId)) return self.categoryMessage(trackId);
         self.endMessage(t.checkDone, fmt(t.checkRes, { n: n, t: total }) + (n < total ? " " + t.checkReview : ""), [
           [t.checkRetry, function () { self.openCheck(trackId, u); }], [t.backMap, function () { self.showMap(); }]]);
       };

@@ -101,7 +101,7 @@ test("Review & Practice: weak exercises and new positions on the same topic", as
   await page.goto(BASE + PAGES.en + "?mode=path");
   const btn = page.locator("[data-review]");
   await expect(btn).toBeDisabled();                     // Review & Practice works on the chosen path: nothing in Principles
-  await page.locator(".pzl-track").nth(2).click();       // Tactics
+  await page.locator(".pzl-track").nth(1).click();       // Tactics
   await expect(btn).toBeEnabled();
   await expect(btn).toHaveText("Review & Practice");
   await expect(btn).toHaveAttribute("title", /recommended/);
@@ -161,7 +161,7 @@ test("skills: share of the whole programme, from 8 exercises in 2 topics, provis
   await page.reload();
   await expect(page.locator(".pzl-dev .pzl-skill").nth(1).locator(".pzl-skill__v")).toHaveText("Erscheint nach einem zweiten Thema");
   // completion is separate from skills; training statistics are shown
-  await expect(page.locator(".pzl-track").nth(2).locator(".pzl-track__pct")).toHaveText("0%");
+  await expect(page.locator(".pzl-track").nth(1).locator(".pzl-track__pct")).toHaveText("0%");
   await expect(page.locator(".pzl-stat")).toHaveCount(4);
 });
 
@@ -296,4 +296,67 @@ test("no account button while Supabase is not configured", async ({ page }) => {
   await page.goto(BASE + PAGES.en);
   await expect(page.locator(".pzx-mode")).toHaveCount(3);
   await expect(page.locator(".pzx-acc__btn")).toHaveCount(0);
+});
+
+// Order of the categories, the message after a whole category, and the announced fifth category (24.12.2026)
+const CATS = {
+  en: { soon: ["Play against a bot", "Coming soon"], h: "Category complete!", go: "Continue to Tactics", back: "Back to Learning Path", fin: "Finish checkpoint" },
+  de: { soon: ["Gegen einen Bot spielen", "Demnächst"], h: "Kategorie abgeschlossen!", go: "Weiter: Taktik", back: "Zurück zum Lernpfad", fin: "Checkpoint abschliessen" }
+};
+/* Everything done in the given categories, except the checkpoint of one topic */
+function almost(tracks, track, topic) {
+  const st = { done: {}, stats: {}, checks: {}, finals: {}, level: "all", track, cat: DATA.catalogue, from: DATA.catalogue };
+  DATA.puzzles.forEach(p => { if (tracks.includes(p.track) && !p.final && !(p.checkpoint && p.track === track && p.topic === topic)) st.done[p.id] = 1; });
+  tracks.forEach(t => { st.finals[t + "/all"] = { at: 1, n: 9, t: 12, runs: 1 }; });
+  return st;
+}
+async function finishCheckpoint(page, lang, track, topic) {
+  await page.locator(`[data-check="${topic}"] button`).click();
+  const n = DATA.puzzles.filter(p => p.track === track && p.topic === topic && p.checkpoint && !p.final).slice(0, 3).length;
+  for (let i = 0; i < n; i++) {
+    await page.locator(".pz-act--help").click();
+    while (await page.locator(".pz-act--help").count()) await page.locator(".pz-act--help").click();
+    await page.waitForTimeout(400);
+    if (i < n - 1) await page.locator(".pz-act--next").click();
+  }
+  await expect(page.locator(".pz-act--fin")).toHaveText(CATS[lang].fin, { timeout: 15000 });
+  await page.locator(".pz-act--fin").click();
+}
+for (const lang of ["en", "de"]) {
+  test(`category complete: the next one is recommended, never opened by itself; the bot category is only announced (${lang})`, async ({ page }) => {
+    const T = CATS[lang];
+    await page.goto(BASE + PAGES[lang]);
+    await setPath(page, almost(["principles"], "principles", "centre"));
+    await page.goto(BASE + PAGES[lang] + "?mode=path");
+    const soon = page.locator(".pzl-track").nth(4);
+    await expect(page.locator(".pzl-track")).toHaveCount(5);
+    await expect(soon).toBeDisabled();
+    for (const x of T.soon) await expect(soon).toContainText(x);
+    await expect(soon.locator(".pzl-bar")).toHaveCount(0);
+    await finishCheckpoint(page, lang, "principles", "centre");
+    const m = page.locator(".pzl-modal__in");
+    await expect(m.locator("h3")).toHaveText(T.h);
+    await expect(m.locator("button")).toHaveCount(2);
+    await expect(m.locator("button").first()).toContainText(T.go);
+    await expect(m.locator("button").last()).toHaveText(T.back);
+    expect(await m.locator("button").last().evaluate(e => { const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), "nothing covers the message").toBe(true);
+    expect((await store(page, "qgz-pz-path")).track, "nothing chosen yet").toBe("principles");
+    await m.locator("button").first().click();
+    await expect(page.locator(".pzl-track").nth(1)).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".pzl-map .pzl-unit").first()).toBeVisible();
+    // free choice stays
+    await page.locator(".pzl-track").nth(3).click();
+    await expect(page.locator(".pzl-track").nth(3)).toHaveAttribute("aria-pressed", "true");
+  });
+}
+test("category complete: after the last open category only the way back, no bot", async ({ page }) => {
+  await page.goto(BASE + PAGES.en);
+  const first = DATA.tracks.find(t => t.id === "openings").topics[0].id;
+  await setPath(page, almost(DATA.tracks.map(t => t.id), "openings", first));
+  await page.goto(BASE + PAGES.en + "?mode=path");
+  await finishCheckpoint(page, "en", "openings", first);
+  const m = page.locator(".pzl-modal__in");
+  await expect(m.locator("h3")).toHaveText("Category complete!");
+  await expect(m.locator("button")).toHaveText(["Back to Learning Path"]);
+  await expect(m).not.toContainText("bot");
 });

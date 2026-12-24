@@ -56,6 +56,19 @@
   .pzx-mode__resume { top: .8rem; right: .8rem; transform: none; }
 }
 
+/* ---------- Learning Path: a category that is only announced ---------- */
+.pzl-track.pzl-track--soon:disabled { opacity: 1; cursor: default; }
+.pzl-track--soon :is(.pzl-track__ico, .pzl-track__name) { opacity: .6; }
+.pzl-track__soon { grid-column: 2 / 4; justify-self: start; font: 600 .78rem/1.3 var(--font-body); color: var(--x-muted); }
+
+/* Tablets: every category visible, without sideways scrolling */
+@media (min-width: 720px) and (max-width: 899px) {
+  .pzl-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+  .pzl-track { min-width: 0; }
+}
+/* An open message covers the whole page, the footer and the header included */
+.pzp:has(.pzl-modal:not([hidden])) { position: relative; z-index: 1000; }
+
 /* ---------- Footer of the puzzle pages: quieter, with the credits ---------- */
 .site-footer { padding-top: clamp(1.75rem, 3.5vw, 2.5rem); }
 .site-footer__grid { gap: 1.5rem 2rem; }
