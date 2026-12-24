@@ -11,6 +11,8 @@
   "use strict";
   var KEY = "qgz-pz-training";
   var LEVELS = ["all", "easy", "medium", "hard"];
+  /* mission filter: all, one mission, or the puzzles whose latest try was not solved alone */
+  var GOALS = ["all", "mate", "material", "best", "defence", "retry"], HIST = 30;
 
   var UI = {
     en: {
@@ -30,23 +32,26 @@
       reportEmail: "Send by email", cancel: "Cancel",
       boardSettings: "Board settings", interaction: "Interaction",
       share: "Share this puzzle", shareText: "Can you solve this chess puzzle?", copied: "Link copied", copyFail: "Copy this link:",
+      prev: "Previous puzzle", mission: "Mission", missions: "All missions", toRetry: "To try again ({n})", retryEmpty: "Nothing to try again here. Well done! Here is another puzzle.",
+      stats: "Your training", again: "Try again", sharedP: "Shared puzzle · {l}", sharedNote: "It does not count in your statistics.", sharedBad: "This link does not lead to a puzzle. Here is another one.",
+      replies: { w: "White answers {m}.", b: "Black answers {m}." }, promo: "Promote to", exFor: "For you: {s}", exMateFor: "mate in {n}", exMateBy: "your opponent mates in {n}",
       right: "Correct! Keep going.", solved: "Solved!", solvedFirst: "Solved at the first try!",
       wrong: "Not the right move. Try again.",
-      why: "Why is this move wrong?", whyLoading: "Stockfish is looking at your move…", whyNo: "Stockfish could not be started in this browser.",
+      why: "Why is this move wrong?", whyLoading: "The chess engine Stockfish is looking at your move…", whyNo: "Stockfish could not be started in this browser.",
       whyMate: "Your opponent answers {m} and it is checkmate.", whyMateIn: "Your opponent answers {m} and then has a forced mate in {n}.",
       whyTakes: "Your opponent answers {m} and takes your {p}.", whyCheck: "Your opponent answers {m} with check.", whyReply: "Best answer for your opponent: {m}.",
       whyNoMate: "After your move there is no longer a mate in {k}.", whySlower: "Your move also mates, but only in {n} moves: there is a faster mate.",
-      whyEval: "Evaluation for you after your move: {a}; with the best move: {b}.",
+      whyEval: "In numbers, for you: {a} instead of {b} (1 is worth about a pawn).", whySmall: "Your position gets a little worse.",
       whyLost: "Now you are worse.", whyWorse: "Your position gets much worse.", whyEqual: "The advantage is gone: the position is about equal.", whyLess: "You keep an advantage, but a much smaller one.",
       whyClose: "Stockfish rates your move almost as well as the solution. If you think this puzzle is wrong, please report it.",
       whyDraw: "After your move the game is a draw (stalemate or no more mating material).", mateIn: "mate in {n}",
       review: "Explain this puzzle", revSol: "Why the solution works", revYours: "Your wrong moves", revNone: "You made no wrong moves.",
       revMate1: "{m} is checkmate.", revMate: "After {m} the mate cannot be stopped: mate in {n}.",
       revTakes: "{m} takes {p}.", revDef: "After {m}, your opponent's best defence is {r}.", revDefTakes: "After {m}, your opponent's best defence is {r}, which takes your {p}.",
-      revEval: "Evaluation for you afterwards: {a}.", revMore: "and {n} more",
+      revEval: "In numbers, for you: {a} (1 is worth about a pawn).", revGood: "You are clearly better.", revSome: "You are better.", revHold: "You hold the position.", revMore: "and {n} more",
       oppPieces: { p: "a pawn", n: "a knight", b: "a bishop", r: "a rook", q: "the queen" }, pieces: { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen" }, shown: "Here is the solution.", hintTxt: "Look at the highlighted piece.",
       hint2: "The arrow shows the move.", settings: "Settings", close: "Close", loading: "Loading puzzles…",
-      error: "The puzzles could not be loaded. Please reload the page.", board: "Chessboard",
+      error: "The puzzles could not be loaded.", board: "Chessboard",
       s: {
         mission: "Show puzzle mission", legal: "Show legal moves", lastMove: "Highlight last move", coords: "Coordinates",
         anim: "Piece animations", method: "Move method", whiteBottom: "White always on bottom", sound: "Sound",
@@ -71,23 +76,26 @@
       reportEmail: "Per E-Mail senden", cancel: "Abbrechen",
       boardSettings: "Brett", interaction: "Bedienung",
       share: "Dieses Puzzle teilen", shareText: "Kannst du dieses Schachpuzzle lösen?", copied: "Link kopiert", copyFail: "Kopiere diesen Link:",
+      prev: "Vorheriges Puzzle", mission: "Aufgabe", missions: "Alle Ziele", toRetry: "Noch einmal versuchen ({n})", retryEmpty: "Hier gibt es nichts mehr zu wiederholen. Gut gemacht! Hier ist ein anderes Puzzle.",
+      stats: "Dein Training", again: "Noch einmal versuchen", sharedP: "Geteiltes Puzzle · {l}", sharedNote: "Es zählt nicht in deiner Statistik.", sharedBad: "Dieser Link führt zu keinem Puzzle. Hier ist ein anderes.",
+      replies: { w: "Weiss antwortet {m}.", b: "Schwarz antwortet {m}." }, promo: "Umwandeln in", exFor: "Für dich: {s}", exMateFor: "Matt in {n}", exMateBy: "dein Gegner setzt matt in {n}",
       right: "Richtig! Weiter so.", solved: "Gelöst!", solvedFirst: "Beim ersten Versuch gelöst!",
       wrong: "Nicht der richtige Zug. Versuch es noch einmal.",
-      why: "Warum ist dieser Zug falsch?", whyLoading: "Stockfish schaut sich deinen Zug an…", whyNo: "Stockfish konnte in diesem Browser nicht gestartet werden.",
+      why: "Warum ist dieser Zug falsch?", whyLoading: "Das Schachprogramm Stockfish schaut sich deinen Zug an…", whyNo: "Stockfish konnte in diesem Browser nicht gestartet werden.",
       whyMate: "Dein Gegner antwortet {m}, und das ist Matt.", whyMateIn: "Dein Gegner antwortet {m} und hat danach ein erzwungenes Matt in {n}.",
       whyTakes: "Dein Gegner antwortet {m} und schlägt {p}.", whyCheck: "Dein Gegner antwortet {m} mit Schach.", whyReply: "Beste Antwort deines Gegners: {m}.",
       whyNoMate: "Nach deinem Zug gibt es kein Matt in {k} mehr.", whySlower: "Dein Zug setzt auch matt, aber erst in {n} Zügen: Es gibt ein schnelleres Matt.",
-      whyEval: "Bewertung für dich nach deinem Zug: {a}; mit dem besten Zug: {b}.",
+      whyEval: "In Zahlen, für dich: {a} statt {b} (1 entspricht etwa einem Bauern).", whySmall: "Deine Stellung wird etwas schlechter.",
       whyLost: "Jetzt stehst du schlechter.", whyWorse: "Deine Stellung wird viel schlechter.", whyEqual: "Der Vorteil ist weg: Die Stellung ist etwa ausgeglichen.", whyLess: "Du behältst einen Vorteil, aber einen viel kleineren.",
       whyClose: "Stockfish bewertet deinen Zug fast so gut wie die Lösung. Wenn du denkst, dass dieses Puzzle falsch ist, melde es bitte.",
       whyDraw: "Nach deinem Zug ist die Partie remis (Patt oder kein Mattmaterial mehr).", mateIn: "Matt in {n}",
       review: "Dieses Puzzle erklären", revSol: "Warum die Lösung funktioniert", revYours: "Deine falschen Züge", revNone: "Du hast keinen falschen Zug gemacht.",
       revMate1: "{m} ist Matt.", revMate: "Nach {m} ist das Matt nicht mehr aufzuhalten: Matt in {n}.",
       revTakes: "{m} schlägt {p}.", revDef: "Nach {m} ist die beste Verteidigung deines Gegners {r}.", revDefTakes: "Nach {m} ist die beste Verteidigung deines Gegners {r}, und sie schlägt {p}.",
-      revEval: "Bewertung für dich danach: {a}.", revMore: "und {n} weitere",
+      revEval: "In Zahlen, für dich: {a} (1 entspricht etwa einem Bauern).", revGood: "Du stehst klar besser.", revSome: "Du stehst besser.", revHold: "Du hältst die Stellung.", revMore: "und {n} weitere",
       oppPieces: { p: "einen Bauern", n: "einen Springer", b: "einen Läufer", r: "einen Turm", q: "die Dame" }, pieces: { p: "deinen Bauern", n: "deinen Springer", b: "deinen Läufer", r: "deinen Turm", q: "deine Dame" }, shown: "Hier ist die Lösung.", hintTxt: "Schau dir die markierte Figur an.",
       hint2: "Der Pfeil zeigt den Zug.", settings: "Einstellungen", close: "Schliessen", loading: "Puzzles werden geladen…",
-      error: "Die Puzzles konnten nicht geladen werden. Bitte lade die Seite neu.", board: "Schachbrett",
+      error: "Die Puzzles konnten nicht geladen werden.", board: "Schachbrett",
       s: {
         mission: "Aufgabe des Puzzles zeigen", legal: "Mögliche Züge zeigen", lastMove: "Letzten Zug markieren", coords: "Koordinaten",
         anim: "Figurenanimation", method: "Ziehen mit", whiteBottom: "Weiss immer unten", sound: "Ton",
@@ -103,6 +111,8 @@
     solution: '<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
     retry: '<path d="M4 4v6h6"/><path d="M5.6 15a7 7 0 1 0 1.3-7.6L4 10"/>',
     next: '<path d="M5 12h13M13 6l6 6-6 6"/>',
+    prev: '<path d="M19 12H6M11 6l-6 6 6 6"/>',
+    bars: '<path d="M5 20v-6M12 20V9M19 20V4"/>',
     explore: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/><path d="M8.5 11h5M11 8.5v5"/>',
     undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
     redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>',
@@ -157,6 +167,8 @@
     this.raw = this.Z.Store.raw(KEY);
     if (LEVELS.indexOf(this.st.level) < 0) this.st.level = "all";
     this.st.queues = this.st.queues || {};
+    if (GOALS.indexOf(this.st.goal) < 0) this.st.goal = "all";
+    if (!Array.isArray(this.st.hist)) this.st.hist = [];      // the last puzzles, for Previous puzzle
     this.st.res = this.st.res || {};   // per puzzle: n tries, f first and v latest result, l level, g goal
     this.timers = [];
   }
@@ -174,7 +186,7 @@
     fetch(url, /[?&]v=/.test(url) ? {} : { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { self.init(d); })
-      .catch(function () { self.box.innerHTML = '<p class="pzx-loading">' + self.Z.esc(self.t.error) + "</p>"; });
+      .catch(function () { self.Z.failBox(self.box, self.t.error, self.lang, function () { self.start(); }); });
   };
 
   Training.prototype.init = function (data) {
@@ -186,11 +198,20 @@
     var shared = this.sharedFromUrl();
     if (shared) { this.shared = true; return this.load(shared, null); }
     var cur = this.st.current && this.byId[this.st.current.id];
-    if (cur && this.matches(cur)) this.load(cur, this.st.current);
+    if (cur && (this.matches(cur) || this.st.goal === "retry")) this.load(cur, this.st.current);
     else this.next();
+    if (shared === false) this.feedback(this.t.sharedBad, "hint");
   };
 
-  Training.prototype.matches = function (p) { return this.st.level === "all" || p.level === this.st.level; };
+  Training.prototype.matches = function (p) {
+    var g = this.st.goal;
+    return (this.st.level === "all" || p.level === this.st.level) && (g === "all" || (g === "retry" ? this.toRetry(p) : p.goal === g));
+  };
+  /* the latest try was not solved alone at the first go (mistakes, help or the solution shown) */
+  Training.prototype.toRetry = function (p) {
+    var r = this.st.res[p.id];
+    return !!(r && r.n && (r.ql != null ? r.ql < 1 : r.v < .99));
+  };
 
   /* ---------------- Layout ---------------- */
   Training.prototype.build = function () {
@@ -204,11 +225,14 @@
       '<div class="pzt-seg" role="group" aria-label="' + E(t.difficulty) + '">' + lv + "</div>" +
       '<label class="pzt-levelsel"><span class="pzx-vh">' + E(t.difficulty) + '</span><select data-levelsel>' +
       LEVELS.map(function (k) { return '<option value="' + k + '">' + E(t.levels[k]) + "</option>"; }).join("") + "</select></label>" +
-      '<button type="button" class="pzx-iconbtn pzt-flag" data-flag aria-expanded="false" aria-label="' + E(t.report) + '" title="' + E(t.report) + '">' + ico("flag") + "</button>" +
+      '<label class="pzt-goalsel"><span class="pzx-vh">' + E(t.mission) + '</span><select data-goalsel></select></label>' +
+      '<button type="button" class="pzx-iconbtn pzt-statsbtn" data-statsbtn aria-label="' + E(t.stats) + '" title="' + E(t.stats) + '">' + ico("bars") + "</button>" +
       "</div>" +
-      '<div class="pzt-boardcol"><div class="pzt-board" data-board></div></div>' +
+      '<div class="pzt-boardcol"><div class="pzt-board" data-board></div>' +
+      '<div class="pzt-under"><button type="button" class="pzt-prev" data-act="prev">' + ico("prev") + "<span>" + E(t.prev) + "</span></button>" +
+      '<button type="button" class="pz-reportlink pzt-flag" data-flag aria-expanded="false">' + ico("flag") + "<span>" + E(t.report) + "</span></button></div></div>" +
       '<div class="pzt-side">' +
-      '<div class="pzt-status"><span class="pzt-turn" data-turn></span><span class="pzt-mission" data-mission hidden></span></div>' +
+      '<div class="pzt-status"><span class="pzt-turn" data-turn></span><span class="pzt-mission" data-mission hidden></span><span class="pzt-shared" data-shared hidden></span></div>' +
       '<div class="pzt-fbrow"><p class="pzt-feedback" data-feedback role="status" aria-live="polite"></p>' +
       '<button type="button" class="pzt-why" data-why aria-expanded="false" aria-label="' + E(t.why) + '" title="' + E(t.why) + '" hidden>?</button></div>' +
       '<p class="pzt-whybox" data-whybox role="note" aria-live="polite" hidden></p>' +
@@ -240,7 +264,8 @@
       '<button type="button" class="pzx-iconbtn" data-ex-act="redo" title="' + E(t.exRedo) + '" aria-label="' + E(t.exRedo) + '">' + ico("redo") + "</button>" +
       '<label class="pzt-ex__evalsw"><input type="checkbox" class="pzx-switch" data-ex-evalsw><span>' + E(t.exEval) + "</span></label>" +
       "</div>" +
-      '<button type="button" class="pzt-btn pzt-ex__back" data-ex-act="back">' + ico("next") + "<span>" + E(t.exBack) + "</span></button>" +
+      '<div class="pzt-ex__end"><button type="button" class="pzt-btn pzt-ex__back" data-ex-act="back">' + ico("prev") + "<span>" + E(t.exBack) + "</span></button>" +
+      '<button type="button" class="pzt-btn pzt-ex__next is-primary" data-ex-act="next"><span>' + E(t.next) + "</span>" + ico("next") + "</button></div>" +
       "</div>" +
       "</div>" +
       '<div class="pzt-pop pzt-reportpop" data-reportpop role="dialog" aria-label="' + E(t.report) + '" hidden>' +
@@ -264,6 +289,8 @@
       b.addEventListener("click", function () { self.setLevel(b.dataset.level); });
     });
     this.box.querySelector("[data-levelsel]").addEventListener("change", function (e) { self.setLevel(e.target.value); });
+    this.box.querySelector("[data-goalsel]").addEventListener("change", function (e) { self.setGoal(e.target.value); });
+    this.box.querySelector("[data-statsbtn]").addEventListener("click", function () { if (root.QGZStats) root.QGZStats.open(self.ctx.platform); });
     [].forEach.call(this.box.querySelectorAll("[data-act]"), function (b) {
       b.addEventListener("click", function () { self.act(b.dataset.act); });
     });
@@ -287,14 +314,27 @@
     var lv = this.st.level;
     [].forEach.call(this.box.querySelectorAll("[data-level]"), function (b) { b.setAttribute("aria-pressed", b.dataset.level === lv ? "true" : "false"); });
     this.box.querySelector("[data-levelsel]").value = lv;
+    // missions, each only when the chosen level has puzzles for it; "To try again" once there are some
+    var self = this, t = this.t, E = this.Z.esc, sel = this.box.querySelector("[data-goalsel]");
+    var n = this.all.filter(function (p) { return (lv === "all" || p.level === lv) && self.toRetry(p); }).length;
+    sel.innerHTML = '<option value="all">' + E(t.missions) + "</option>" + ["mate", "material", "best", "defence"].map(function (g) { return '<option value="' + g + '">' + E(t.goals[g]) + "</option>"; }).join("") +
+      (n || this.st.goal === "retry" ? '<option value="retry">' + E(fmtT(t.toRetry, { n: n })) + "</option>" : "");
+    sel.value = this.st.goal;
+  };
+  Training.prototype.setGoal = function (g) {
+    if (GOALS.indexOf(g) < 0 || g === this.st.goal) return;
+    this.st.goal = g;
+    this.renderLevel();
+    if (this.p && !this.shared && this.matches(this.p) && !this.ps.done) { this.save(); return; }
+    this.next(true);
   };
 
   Training.prototype.setLevel = function (lv) {
     if (LEVELS.indexOf(lv) < 0 || lv === this.st.level) return;
     this.st.level = lv;
     this.renderLevel();
-    if (this.p && this.matches(this.p) && !this.ps.done) { this.save(); return; }
-    this.next();
+    if (this.p && !this.shared && this.matches(this.p) && !this.ps.done) { this.save(); return; }
+    this.next(true);
   };
 
   /* ---------------- Settings ---------------- */
@@ -354,8 +394,8 @@
 
   /* ---------------- Puzzle flow ---------------- */
   Training.prototype.queue = function () {
-    var self = this, lv = this.st.level;
-    var ids = this.all.filter(function (p) { return lv === "all" || p.level === lv; }).map(function (p) { return p.id; });
+    var self = this, lv = this.st.level + (this.st.goal === "all" ? "" : "/" + this.st.goal);
+    var ids = this.all.filter(function (p) { return self.matches(p); }).map(function (p) { return p.id; });
     var q = this.st.queues[lv];
     if (q && q.order) {
       // puzzles added to the collection later join the current cycle; removed ones drop out
@@ -376,12 +416,33 @@
     return q;
   };
 
-  Training.prototype.next = function () {
+  /* fresh: a new puzzle even after going back (another level or mission was chosen) */
+  Training.prototype.next = function (fresh) {
+    if (this.shared) this.clearShared();
     this.shared = false;
-    var q = this.queue();
-    if (!q.order.length) return;
-    var p = this.byId[q.order[q.pos++]];
+    var h = this.st.hist, at = this.st.at, self = this, p;
+    if (!fresh && at < h.length - 1 && this.byId[h[at + 1].id]) { this.st.at = at + 1; return this.load(this.byId[h[at + 1].id], h[at + 1]); }
+    if (this.st.goal === "retry") {
+      // the ones waiting longest first
+      var cur = this.p && this.p.id, list = this.all.filter(function (x) { return self.matches(x); }).sort(function (a, b) { return (self.st.res[a.id].at || 0) - (self.st.res[b.id].at || 0); });
+      p = list.filter(function (x) { return x.id !== cur; })[0] || list[0];
+      if (!p) { this.st.goal = "all"; this.renderLevel(); this.next(true); return this.feedback(this.t.retryEmpty, "ok"); }
+    } else {
+      var q = this.queue();
+      if (!q.order.length) return;
+      p = this.byId[q.order[q.pos++]];
+    }
+    this.st.at = h.length;                          // a new entry at the end (see store)
     this.load(p, null);
+  };
+  Training.prototype.prev = function () {
+    var h = this.st.hist, at = this.shared ? h.length : this.st.at;
+    while (--at >= 0 && !this.byId[h[at].id]) { /* a puzzle that is no longer in the collection */ }
+    if (at < 0) return;
+    if (this.shared) this.clearShared();
+    this.shared = false;
+    this.st.at = at;
+    this.load(this.byId[h[at].id], h[at]);
   };
 
   /* ps: play state {id, played: [uci...], done, shown, mistakes, hints} */
@@ -414,9 +475,17 @@
     }
     this.redraw();
     this.markLast();
-    this.feedback(this.ps.done ? (this.ps.shown ? this.t.shown : this.t.solved) : this.task(), this.ps.done ? "ok" : "");
+    this.feedback(this.ps.done ? (this.ps.shown ? this.t.shown : this.t.solved) : this.shared ? this.task() + " " + this.t.sharedNote : this.task(), this.ps.done ? "ok" : "");
     this.renderStatus();
     this.store();
+    this.renderPrev();
+  };
+  Training.prototype.renderPrev = function () {
+    var self = this, h = this.st.hist, at = this.shared ? h.length : this.st.at;
+    this.box.querySelector('[data-act="prev"]').disabled = !h.slice(0, at).some(function (x) { return self.byId[x.id]; });
+    var s = this.box.querySelector("[data-shared]");
+    s.hidden = !this.shared;
+    s.textContent = this.shared ? fmtT(this.t.sharedP, { l: this.t.levels[this.p.level] }) : "";
   };
 
   /* What to look for: the puzzle's own mission when "Show puzzle mission" is on */
@@ -428,10 +497,16 @@
     try {
       var u = new URL(root.location.href), id = u.searchParams.get("puzzle");
       if (!id) return null;
+      if (!this.byId[id]) { this.clearShared(); return false; }
+      return this.byId[id];                          // the address keeps it, so a reload shows it again
+    } catch (e) { return null; }
+  };
+  Training.prototype.clearShared = function () {
+    try {
+      var u = new URL(root.location.href);
       u.searchParams.delete("puzzle");
       root.history.replaceState(root.history.state, "", u.pathname + u.search + u.hash);
-      return this.byId[id] || null;
-    } catch (e) { return null; }
+    } catch (e) { /* ignore */ }
   };
   Training.prototype.share = function () {
     if (!this.p) return;
@@ -462,7 +537,15 @@
   };
 
   Training.prototype.store = function () {
-    if (this.shared) return; /* a puzzle opened from a shared link is not saved as progress */ this.st.current = this.ps; this.save(); };
+    if (this.shared) return; /* a puzzle opened from a shared link is not saved as progress */ 
+    this.st.current = this.ps;
+    var h = this.st.hist, at = this.st.at;
+    if (at == null || at > h.length || (h[at] && h[at].id !== this.ps.id)) at = h.length;
+    h[at] = this.ps;
+    if (h.length > HIST) { h.splice(0, h.length - HIST); at = Math.min(at, h.length - 1); }
+    this.st.at = at;
+    this.save();
+  };
   Training.prototype.step = function () { return this.ps.played.length; };
   Training.prototype.expected = function () { return this.p.moves[this.step()]; };
 
@@ -488,10 +571,13 @@
     }
   };
 
+  Training.prototype.renderTurn = function (c) {
+    this.box.querySelector("[data-turn]").innerHTML = '<span class="pzt-dot pzt-dot--' + c + '" aria-hidden="true"></span>' + this.Z.esc(c === "w" ? this.t.white : this.t.black);
+  };
   Training.prototype.renderStatus = function () {
     var t = this.t, s = this.s, p = this.p;
-    var turn = this.box.querySelector("[data-turn]"), mis = this.box.querySelector("[data-mission]");
-    turn.innerHTML = '<span class="pzt-dot pzt-dot--' + this.player + '" aria-hidden="true"></span>' + this.Z.esc(this.player === "w" ? t.white : t.black);
+    var mis = this.box.querySelector("[data-mission]");
+    this.renderTurn(this.ex ? this.ex.chess.turn() : this.player);
     mis.hidden = !s.mission;
     mis.textContent = t.goals[p.goal] || "";
     mis.className = "pzt-mission pzt-mission--" + p.goal;
@@ -523,6 +609,7 @@
     if (!this.p) return;
     if (a === "share") return this.share();
     if (a === "next") return this.next();
+    if (a === "prev") return this.prev();
     if (a === "explore") return this.exStart();
     if (a === "retry") {
       var side = this.board.orientation;
@@ -586,6 +673,10 @@
     }, before);
   };
 
+  Training.prototype.isPromo = function (chess, uci) {
+    var pc = chess.get(uci.slice(0, 2));
+    return !!pc && pc.type === "p" && (uci[3] === "8" || uci[3] === "1");
+  };
   Training.prototype.isRight = function (uci) {
     var e = this.expected();
     if (!e) return false;
@@ -602,8 +693,7 @@
     if (this.ps.done || this.busy) return;
     var legal = this.legalFrom(uci.slice(0, 2)).indexOf(uci.slice(2, 4)) > -1;
     if (!legal) return;
-    var e = this.expected();
-    if (e && e.length === 5 && uci.slice(0, 4) === e.slice(0, 4)) uci = e;  // promotion piece of the solution
+    if (uci.length === 4 && this.isPromo(this.chess, uci)) return this.board.askPromotion(uci, this.t.promo, function (x) { if (x) self.tryMove(uci + x); else self.unselect(); });
     if (!this.isRight(uci)) {
       this.ps.mistakes++;
       if (this.ps.tries.length < 30) this.ps.tries.push(this.step() + ":" + uci);
@@ -625,7 +715,13 @@
       if (self.chess.isCheckmate() || self.step() >= self.p.moves.length) return self.solved();
       self.feedback(self.t.right, "ok");
       self.later(function () {
-        self.play(self.expected(), function () { self.busy = false; self.store(); });
+        var side = self.player === "w" ? "b" : "w";
+        self.play(self.expected(), function () {
+          self.busy = false;
+          var h = self.chess.history();
+          self.feedback(self.t.right + " " + fmtT(self.t.replies[side], { m: self.sanL(h[h.length - 1]) }), "ok");
+          self.store();
+        });
       }, 380);
     });
   };
@@ -642,10 +738,12 @@
     var q = ps.shown ? 0 : Math.max(0, 1 - .5 * ps.mistakes - .25 * help);
     var r = this.st.res[this.p.id] || { n: 0, s: 0 };
     if (!r.n) { r.f = +v.toFixed(2); r.qf = +q.toFixed(3); }
+    if (!r.t0) r.t0 = r.n && r.at || Date.now();             // day it was first finished (yearly summary)
     r.ql = +q.toFixed(3);
     r.n++; r.s = +((r.s || 0) + v).toFixed(2); r.v = +v.toFixed(2); r.l = this.p.level; r.g = this.p.goal; r.at = Date.now();
     this.st.res[this.p.id] = r;
     this.save();
+    this.renderLevel();
   };
 
   Training.prototype.solved = function () {
@@ -727,7 +825,11 @@
         try { r = d.move({ from: a.best.slice(0, 2), to: a.best.slice(2, 4), promotion: a.best[4] || "q" }); } catch (e) { r = null; }
         if (r) out.push(r.captured ? fmtT(t.revDefTakes, { m: san, r: self.sanL(r.san), p: t.pieces[r.captured] }) : fmtT(t.revDef, { m: san, r: self.sanL(r.san) }));
       }
-      if (after) out.push(fmtT(t.revEval, { a: self.whyFmt(after) }));
+      if (after) {
+        var n = whyNum(after);
+        out.push(n >= 300 ? t.revGood : n >= 100 ? t.revSome : t.revHold);
+        out.push(fmtT(t.revEval, { a: self.whyFmt(after) }));
+      }
       return out.join(" ");
     });
     // the wrong moves of this try (each once, at most 3), each from the position where it was played
@@ -738,7 +840,7 @@
     var key = p.id + "|" + this.ps.tries.join(",");
     var html = function (solTxt, rows) {
       return "<strong>" + E(t.revSol) + "</strong><br>" + E(solTxt) +
-        '<span class="pzt-whybox__sep"></span><strong>' + E(t.revYours) + "</strong><br>" +
+        '<span class="pzt-whybox__sep"></span><strong class="pzt-whybox__bad">' + E(t.revYours) + "</strong><br>" +
         (rows.length ? rows.map(function (r) { return "<b>" + E(r.m) + "</b>: " + E(r.text); }).join("<br>") + (more ? "<br>" + E(fmtT(t.revMore, { n: more })) : "") : E(t.revNone));
     };
     sol.then(function (solTxt) {
@@ -803,10 +905,10 @@
     } else if (nb - na < 50) { out.push(t.whyClose); return out.join(" "); }
     // 3. the scores, and what they mean (a mate against you was already said in 1.)
     if (after.mate != null && after.mate < 0) return out.join(" ");
-    out.push(fmtT(t.whyEval, { a: this.whyFmt(after), b: this.whyFmt(best) }));
     if (na <= -150) out.push(nb <= -150 ? t.whyWorse : t.whyLost);
-    else if (na < 100) { if (nb >= 150) out.push(t.whyEqual); }
-    else if (!mateGoal && nb - na >= 150) out.push(t.whyLess);
+    else if (na < 100) out.push(nb >= 150 ? t.whyEqual : t.whySmall);
+    else if (!mateGoal) out.push(nb - na >= 150 ? t.whyLess : t.whySmall);
+    out.push(fmtT(t.whyEval, { a: this.whyFmt(after), b: this.whyFmt(best) }));
     return out.join(" ");
   };
   Training.prototype.whyShow = function (w, a, b) {
@@ -820,8 +922,9 @@
     if (!this.ps.done || this.ex) return;
     this.clearTimers();
     this.unselect();
-    var reached = this.chess.fen();
-    this.ex = { startFen: this.p.fen, reachedFen: reached, base: reached, line: [], pos: 0, mode: "free", eval: false, chess: new root.Chess(reached), sf: this.player === "w" ? "b" : "w", paused: false };
+    // after a mate there is nothing left to play: begin at the start of the puzzle
+    var reached = this.chess.fen(), over = this.chess.isGameOver();
+    this.ex = { startFen: this.p.fen, reachedFen: reached, base: over ? this.p.fen : reached, line: [], pos: 0, mode: "free", eval: false, chess: new root.Chess(over ? this.p.fen : reached), sf: this.player === "w" ? "b" : "w", paused: false };
     this.box.querySelector("[data-ex-evalsw]").checked = false;
     this.root.classList.add("is-exploring");
     this.box.querySelector(".pzt-actions").hidden = true;
@@ -883,6 +986,7 @@
   Training.prototype.exShow = function () {
     var e = this.ex, t = this.t;
     if (!e) return;
+    this.renderTurn(e.chess.turn());
     this.board.setArrows([]);
     this.board.setFen(e.chess.fen());
     this.board.clearMarks("is-last is-check is-hint");
@@ -907,6 +1011,9 @@
   Training.prototype.exMove = function (uci, fromEngine) {
     var e = this.ex;
     if (!e) return;
+    var me = this;
+    if (!fromEngine && uci.length === 4 && this.isPromo(e.chess, uci) && e.chess.moves({ square: uci.slice(0, 2), verbose: true }).some(function (x) { return x.to === uci.slice(2, 4); }))
+      return this.board.askPromotion(uci, this.t.promo, function (x) { if (x) me.exMove(uci + x); });
     var before = e.chess.fen(), m = null;
     try { m = e.chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || "q" }); } catch (err) { m = null; }
     if (!m) return;
@@ -921,6 +1028,7 @@
     var e = this.ex;
     if (!e) return;
     if (a === "back") return this.exStop();
+    if (a === "next") return this.next();
     engine.cancel();
     this.exBusy = false;
     if (a === "pause") { e.paused = !e.paused; return this.exShow(); }
@@ -962,11 +1070,13 @@
       if (self.ex === e && e.chess.fen() === fen) out.textContent = self.exScore(res, white);
     });
   };
+  /* always from the side of the person solving the puzzle, as in the explanations ("?") */
   Training.prototype.exScore = function (res, white) {
-    if (res.mate != null) { var m = white ? res.mate : -res.mate; return (m > 0 ? "+" : "−") + this.t.exMate + Math.abs(m); }
+    var mine = white === (this.player === "w"), t = this.t;
+    if (res.mate != null) { var m = mine ? res.mate : -res.mate; return fmtT(t.exFor, { s: fmtT(m > 0 ? t.exMateFor : t.exMateBy, { n: Math.abs(m) }) }); }
     if (res.cp == null) return "…";
-    var v = (white ? res.cp : -res.cp) / 100;
-    return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
+    var v = Math.round((mine ? res.cp : -res.cp) / 10) / 10;
+    return fmtT(t.exFor, { s: (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) });
   };
 
   /* Stockfish (stockfish.js 18 lite, single thread, GPL-3.0) runs in a Web Worker,
@@ -1143,10 +1253,12 @@
     this.tryMove(from + to);
   };
 
+  /* opened from a skill in the Learning Path: show the puzzles of one mission */
+  Training.prototype.showGoal = function (g) { if (this.p) this.setGoal(g); else if (GOALS.indexOf(g) > -1) this.st.goal = g; };
   Training.prototype.shown = function () { if (this.board) this.board.drawArrows(); };
 
   root.QGZTraining = {
     UI: UI,
-    mount: function (box, ctx) { var t = new Training(box, ctx); t.start(); return { el: box, shown: function () { t.shown(); }, rotate: function () { if (t.board) t.board.rotate(); } }; }
+    mount: function (box, ctx) { var t = new Training(box, ctx); t.start(); return { el: box, goal: function (g) { t.showGoal(g); }, shown: function () { t.shown(); }, rotate: function () { if (t.board) t.board.rotate(); } }; }
   };
 })(window);

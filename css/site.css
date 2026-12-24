@@ -592,3 +592,13 @@ a:hover { color: var(--blue); }
   padding: .8rem 1.1rem; font-size: var(--fs-small); border-radius: var(--radius);
   max-width: calc(100% - 32px);
 }
+
+/* Learning Platform: a short introduction at the end of "Our Chess Club" */
+.learn-band {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem 2.5rem; margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  padding: clamp(1.15rem, 2.5vw, 1.75rem); border: 1px solid var(--rule); border-radius: 18px; background: rgba(255, 255, 255, .55);
+}
+.learn-band h3 { margin: .3rem 0 .4rem; }
+.learn-band p:last-child { margin: 0; max-width: 42rem; }
+.learn-band .btn { flex: none; }
+@media (max-width: 719px) { .learn-band { flex-direction: column; align-items: stretch; } }

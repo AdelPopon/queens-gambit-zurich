@@ -6,7 +6,7 @@ const T = {
         topics: { principles: ["Pawn structure and weak squares", "Prophylaxis", "Positional sacrifices and compensation", "Converting advantages"],
                   tactics: ["Deflection and decoy", "Removing the defender"],
                   endgames: ["King activity and opposition", "Pawn endgames and promotion", "Rook endgames: core principles", "Minor piece endgames", "Practical endgame technique"] } },
-  de: { tracks: ["Alle Pfade", "Prinzipien und Pläne", "Eröffnungen: Verstehen statt auswendig lernen", "Taktik Schritt für Schritt", "Endspiele: Logik statt Theorie"],
+  de: { tracks: ["Alle Pfade", "Prinzipien und Pläne", "Eröffnungen: Verstehen statt auswendig lernen", "Taktik", "Endspiele: Logik statt Theorie"],
         topics: { principles: ["Bauernstruktur und schwache Felder", "Prophylaxe", "Positionelle Opfer und Kompensation", "Vorteile verwerten"],
                   tactics: ["Ablenkung und Hinlenkung", "Beseitigung des Verteidigers"],
                   endgames: ["Königsaktivität und Opposition", "Bauernendspiele und Umwandlung", "Turmendspiele: Grundprinzipien", "Leichtfigurenendspiele", "Praktische Endspieltechnik"] } },

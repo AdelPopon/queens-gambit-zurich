@@ -28,7 +28,7 @@
       levels: ["Easy", "Medium", "Hard"], of: "of", prev: "Previous", next: "Next exercise",
       question: "Ask me a question", questionN: "Question {n} of {t}", hint: "Hint", hintN: "Hint {n} of {t}",
       solution: "Show the solution", again: "Start again", answer: "Answer", think: "Think first",
-      wrong: "Not this one. Look again.", illegal: "That move is not possible here.",
+      wrong: "Not this one. Look again.", notOption: "This move is not one of the answers. Compare the moves offered.", orBoard: "Choose an answer, or play the move on the board.", illegal: "That move is not possible here.",
       wrongSq: "Not this square.", foundSq: "Yes! {n} left.", solved: "Solved!",
       solvedFirst: "Solved at the first try!", shown: "Here is the solution.", shownAgain: "Start again and solve it yourself to complete this exercise.", yourTurn: "Your turn again.",
       reply: "Reply", takeaway: "Remember", moves: "Moves", line: "How we got here",
@@ -59,7 +59,7 @@
       levels: ["Leicht", "Mittel", "Schwer"], of: "von", prev: "Zurück", next: "Nächste Aufgabe",
       question: "Stell mir eine Frage", questionN: "Frage {n} von {t}", hint: "Tipp", hintN: "Tipp {n} von {t}",
       solution: "Lösung zeigen", again: "Neu beginnen", answer: "Antwort", think: "Zuerst denken",
-      wrong: "Nicht dieser. Schau noch einmal.", illegal: "Dieser Zug ist hier nicht möglich.",
+      wrong: "Nicht dieser. Schau noch einmal.", notOption: "Dieser Zug gehört nicht zu den Antworten. Vergleiche die angebotenen Züge.", orBoard: "Wähle eine Antwort oder spiel den Zug auf dem Brett.", illegal: "Dieser Zug ist hier nicht möglich.",
       wrongSq: "Nicht dieses Feld.", foundSq: "Ja! Noch {n}.", solved: "Gelöst!",
       solvedFirst: "Beim ersten Versuch gelöst!", shown: "Hier ist die Lösung.", shownAgain: "Beginne neu und löse sie selbst, um diese Aufgabe abzuschliessen.", yourTurn: "Du bist wieder am Zug.",
       reply: "Antwort", takeaway: "Merke", moves: "Züge", line: "So kam es zu dieser Stellung",
@@ -136,7 +136,7 @@
     if (root.QGZPz) {
       var c = root.QGZPz.Settings.all();
       return { arrows: c.arrows !== false, width: +c.width || DEFAULTS.width, opacity: +c.opacity || DEFAULTS.opacity,
-               legal: c.legal !== false, lastMove: c.lastMove !== false, coords: c.coords !== false, method: c.method || "both", sound: !!c.sound };
+               legal: c.legal !== false, lastMove: c.lastMove !== false, coords: c.coords !== false, method: c.method || "both", sound: !!c.sound, anim: c.anim || "fast" };
     }
     var o = {};
     try { o = JSON.parse(root.localStorage.getItem(SETTINGS_KEY) || "{}") || {}; } catch (e) { o = {}; }
@@ -523,6 +523,7 @@
 
   App.prototype.load = function (p, again) {
     this.clearTimers();
+    if (this.board.stop) this.board.stop();
     this.exploring = null; this.exploreSaved = null;
     if (this.root) this.root.classList.remove("pz--exploring");
     if (this.panel) this.panel.inert = false;
@@ -562,7 +563,7 @@
     var tp = tr && tr.topics.filter(function (x) { return x.id === p.topic; })[0];
     var html = '<div class="pz-meta">' +
       '<span class="pz-meta__topic">' + esc(tp ? this.tx(tp.title) : "") + "</span>" +
-      '<span class="pz-stars" title="' + esc(t.level + " " + p.level) + '">' + "★★★★".slice(0, p.level) + '<span class="pz-stars__off">' + "★★★".slice(Math.min(p.level, 3)) + "</span></span>" +
+      '<span class="pz-stars" title="' + esc(t.level + " " + p.level) + '">' + "★★★★".slice(0, p.level) + '<span class="pz-stars__off">' + (this.opts.platform === "path" ? "★★★★".slice(p.level) : "★★★".slice(Math.min(p.level, 3))) + "</span></span>" +
       (p.activity && t.act ? '<span class="pz-activity">' + esc(t.act[p.activity]) + "</span>" : "") +
       (p.opening ? '<span class="pz-opening">' + esc(this.tx(p.opening)) + "</span>" : "") + "</div>";
     html += '<h2 class="pz-title" tabindex="-1">' + esc(this.tx(p.title)) + "</h2>";
@@ -570,9 +571,10 @@
     if (p.game) html += '<p class="pz-game">' + esc(p.game.white + " – " + p.game.black + (p.game.event ? ", " + p.game.event : "") + " " + p.game.year) + "</p>";
     html += '<p class="pz-task">' + esc(this.tx(p.task)) + "</p>";
     if (p.compare) html += '<figure class="pz-compare"><div class="pz-compare__board" data-compare></div><figcaption><strong>' + esc(t.compareWith) + ":</strong> " + esc(this.tx(p.compare.label)) + "</figcaption></figure>";
-    html += '<p class="pz-turn"><span class="pz-turn__dot pz-turn__dot--' + s.player + '" aria-hidden="true"></span>' + esc(s.player === "w" ? t.white : t.black) + "</p>";
+    if (this.opts.platform !== "path" || p.answer.type !== "squares") html += '<p class="pz-turn"><span class="pz-turn__dot pz-turn__dot--' + s.player + '" aria-hidden="true"></span>' + esc(s.player === "w" ? t.white : t.black) + "</p>";
 
     if (p.answer.type === "choice") {
+      if (this.boardChoice() && !s.done && !this.revealed && !s.picked.length) html += '<p class="pz-orboard">' + esc(t.orBoard) + "</p>";
       html += '<div class="pz-options" role="group">';
       var explore = !!p.answer.explore, last = s.picked[s.picked.length - 1];
       p.answer.options.forEach(function (o) {
@@ -634,6 +636,7 @@
       var cont = P.continuationSan ? P.continuationSan(p) : [];
       if (cont.length) html += '<div class="pz-cont"><p><strong>' + esc(t.contTitle) + ":</strong> " + esc(this.san(cont.map(function (m) { return m.san; }).join(" "))) + '</p><button type="button" class="pz-linkbtn" data-cont>' + esc(t.contPlay) + "</button></div>";
     }
+    var focusKey = this.focusKey();
     this.panel.innerHTML = html;
     this.panel.classList.toggle("is-done", s.done);
     var cmp = this.panel.querySelector("[data-compare]");
@@ -664,8 +667,28 @@
     });
     this.renderActions();
     this.renderBoardBar();
+    this.refocus(focusKey);
     if (this.hShown && this.carried) { this.carried = false; this.showHintMarks(); }
     this.keepAttempt();
+  };
+  /* Keyboard and screen readers (Learning Path): the card is drawn again after every step, so the focus
+     goes back to the same button; if that button is gone, to what has just appeared */
+  App.prototype.focusKey = function () {
+    var a = document.activeElement;
+    if (this.opts.platform !== "path" || !a || !this.root.contains(a) || a.closest(".qb")) return null;
+    var k = ["data-opt", "data-why", "data-act", "data-ans", "data-only"].filter(function (x) { return a.hasAttribute(x); })[0];
+    return k ? { sel: "[" + k + '="' + a.getAttribute(k) + '"]', act: a.getAttribute("data-act") } : a === this.panel.querySelector(".pz-title") ? { sel: ".pz-title" } : null;
+  };
+  App.prototype.refocus = function (k) {
+    if (!k) return;
+    var x = k.act === "next" || k.act === "prev" || k.act === "next2" ? null : this.root.querySelector(k.sel);
+    if (k.act === "next" || k.act === "prev" || k.act === "next2") x = this.panel.querySelector(".pz-title");
+    else if (!x || (x.getAttribute("aria-disabled") === "true" && this.s.done)) {
+      x = this.panel.querySelector(".pz-why.is-active .pz-why__q, .pz-explain") || this.panel.querySelector(".pz-feedback, .pz-asked li:last-child") || this.panel.querySelector(".pz-title");
+    }
+    if (!x) return;
+    if (x.tagName !== "BUTTON") x.setAttribute("tabindex", "-1");
+    x.focus({ preventScroll: true });
   };
   App.prototype.keepAttempt = function () {
     if (!this.opts.onAttempt || this.reported || this.revealed) return;
@@ -707,13 +730,15 @@
       [].forEach.call(this.navRow.querySelectorAll("[data-act]"), function (b) {
         b.addEventListener("click", function () { if (b.getAttribute("aria-disabled") !== "true") self.act(b.dataset.act); });
       });
+      // phones: a second "Next exercise" under the explanation, the one above the card is out of sight by then
+      if (!this.finishAct && (this.s.done || this.revealed) && !this.needWhy() && this.list.length > 1) html += btn("next2", "", t.next, false, null, "btn--primary");
       if (this.finishAct) html += btn("fin", "", this.finishAct.label, false, null, "btn--primary pz-act--finishbtn");
       if (st) {
         var lb = st.kind === "q" ? (this.qShown ? fmt(t.questionN, st) : t.question) : st.kind === "h" ? fmt(t.hintN, st) : t.solution;
         html += btn("help", "", lb, !!this.exploring, null, st.kind === "s" ? "btn--ghost" : this.finishAct ? "btn--ghost" : "btn--primary");
       }
       // under the board: start again (once solved), explore the position; Report a problem stays at the end of that row
-      this.tools.innerHTML = (!st && !this.exploring ? ibtn("r", "", "restart", t.again, false) : "") +
+      this.tools.innerHTML = (!st && !this.exploring ? '<button type="button" class="btn btn--ghost btn--sm pz-act pz-act--r pz-act--again" data-act="r">' + icon("restart") + "<span>" + esc(t.again) + "</span></button>" : "") +
         '<span class="pz-explore-row">' + btn(this.exploring ? "ex" : "e", "", this.exploring ? t.exploreBack : t.explore, !this.exploring && this.timers.length > 0, null, "btn--ghost btn--sm") +
         (this.exploring ? ibtn("u", "", "undo", t.exploreUndo, !this.exploring.history().length, "btn--ghost btn--sm") +
           ibtn("x", "", "restart", t.exploreReset, !this.exploring.history().length, "btn--ghost btn--sm") : "") + "</span>";
@@ -786,6 +811,7 @@
   /* ---------------- Actions ---------------- */
   App.prototype.act = function (a) {
     var p = this.puzzle;
+    if (a === "next2") a = "next";
     if (a === "next") {
       if (this.opts.onEnd && this.index === this.list.length - 1 && this.opts.onEnd()) return;   // the end of the unit: say what is missing
       this.go(this.index + 1); return this.scrollToBoard();
@@ -913,27 +939,51 @@
   };
 
   /* ---------------- Board input ---------------- */
+  /* Learning Path: a choice whose answers are all moves can also be answered on the board */
+  App.prototype.boardChoice = function () {
+    var a = this.puzzle && this.puzzle.answer;
+    return this.opts.platform === "path" && !!a && a.type === "choice" && a.options.every(function (o) { return o.move; });
+  };
+  App.prototype.targetsOf = function (sq) {
+    if (this.exploring) return this.exploreTargets(sq);
+    if (!this.boardChoice()) return P.targets(this.s, sq);
+    if (this.s.done || this.revealed) return [];
+    var c = this.s.chess, seen = {};
+    return c.moves({ square: sq, verbose: true }).map(function (m) { return m.to; }).filter(function (x) { return seen[x] ? false : (seen[x] = true); });
+  };
+  App.prototype.playChoice = function (uci) {
+    var o = this.puzzle.answer.options.filter(function (x) { return x.move.slice(0, 4) === uci.slice(0, 4); })[0];
+    if (o) return this.pick(o.id);
+    this.board.flash(uci.slice(2, 4), "is-bad", 650);
+    this.feedback = { kind: "hint", text: this.t.notOption };
+    this.render();
+  };
   App.prototype.canMoveFrom = function (sq) {
     if (this.classMode && !this.boardInput) return false;
     if (this.exploring) return this.exploreTargets(sq).length > 0;
-    return this.puzzle && this.puzzle.answer.type === "move" && P.targets(this.s, sq).length > 0;
+    return this.puzzle && (this.puzzle.answer.type === "move" || this.boardChoice()) && this.targetsOf(sq).length > 0;
   };
   App.prototype.selectSq = function (sq) {
     var self = this;
     this.selected = sq;
     this.board.clearMarks("is-sel is-dot is-cap");
     this.board.mark(sq, "is-sel");
-    (this.exploring ? this.exploreTargets(sq) : P.targets(this.s, sq)).forEach(function (t) { self.board.mark(t, self.board.pieces[t] ? "is-cap" : "is-dot"); });
+    this.targetsOf(sq).forEach(function (t) { self.board.mark(t, self.board.pieces[t] ? "is-cap" : "is-dot"); });
   };
   App.prototype.unselect = function () { this.selected = null; this.board.clearMarks("is-sel is-dot is-cap"); };
 
   App.prototype.onSquare = function (sq) {
     var a = this.puzzle && this.puzzle.answer;
-    if ((this.settings.method || "both") === "drag" && a && a.type === "move" && !this.exploring) return;
+    if ((this.settings.method || "both") === "drag" && a && (a.type === "move" || this.boardChoice()) && !this.exploring) return;
     if (this.exploring) return this.exploreSquare(sq);
     if (!a || this.s.done) return;
     if (this.classMode && !this.boardInput) return;
     if (a.type === "squares") return this.tapSquare(sq);
+    if (this.boardChoice()) {
+      if (this.selected && this.selected !== sq && this.targetsOf(this.selected).indexOf(sq) > -1) { var f0 = this.selected; this.unselect(); return this.playChoice(f0 + sq); }
+      if (this.selected !== sq && this.canMoveFrom(sq)) return this.selectSq(sq);
+      return this.unselect();
+    }
     if (a.type !== "move") return;
     if (this.selected && this.selected !== sq && P.targets(this.s, this.selected).indexOf(sq) > -1) {
       var from = this.selected; this.unselect();
@@ -945,10 +995,17 @@
   App.prototype.onDrop = function (from, to) {
     this.unselect();
     if (this.exploring) { if (this.exploreTargets(from).indexOf(to) > -1) this.exploreMove(from + to); return; }
+    if (this.boardChoice()) { if (this.targetsOf(from).indexOf(to) > -1) this.playChoice(from + to); return; }
     if (P.targets(this.s, from).indexOf(to) < 0) return;
     this.playMove(from + to + (P.isPromotion(this.s, from, to) ? "q" : ""));
   };
 
+  /* Piece animations (Settings), Learning Path only: the piece glides, then the position is shown */
+  App.prototype.glide = function (uci, fen) {
+    var ms = this.opts.platform === "path" ? { off: 0, fast: 140, normal: 260 }[this.settings.anim] || 0 : 0;
+    this.board.stop();
+    if (ms) this.board.animate(uci, fen, ms); else this.board.setFen(fen);
+  };
   App.prototype.playMove = function (uci, byTeacher) {
     var self = this, t = this.t, p = this.puzzle;
     var before = P.fen(this.s);
@@ -969,7 +1026,7 @@
     // Show the player's move first, the reply a moment later
     var mid = new root.Chess(before);
     mid.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || "q" });
-    this.board.setFen(mid.fen());
+    this.glide(uci, mid.fen());
     this.board.clearMarks("is-hint is-last is-check");
     this.board.mark(uci.slice(0, 2), "is-last"); this.board.mark(uci.slice(2, 4), "is-last");
     this.board.setArrows([]);
@@ -979,7 +1036,7 @@
     this.render();
     if (r.reply) {
       this.later(function () {
-        self.board.setFen(P.fen(self.s));
+        self.glide(r.reply.uci, P.fen(self.s));
         self.markLast(r.reply.uci);
         if (self.settings.sound) tone("move");
         if (!self.s.done) {
@@ -1105,6 +1162,7 @@
     var lp = !this.classMode;
     if (!lp && !this.s.done) return;
     if (lp && this.timers.length) return;           // a move is still being shown
+    this.board.stop();
     if (lp) {
       var marks = {};
       ["is-hint", "is-last", "is-check", "is-good", "is-bad", "is-target"].forEach(function (c) { marks[c] = []; });
@@ -1135,6 +1193,7 @@
     this.root.classList.remove("pz--exploring");
     this.panel.inert = false;
     this.unselect();
+    this.board.stop();
     this.board.setFen(P.fen(this.s));
     if (saved) {
       var self = this;
@@ -1172,7 +1231,7 @@
     var promo = pc && pc.type === "p" && (uci[3] === "8" || uci[3] === "1") ? "q" : undefined;
     try { m = c.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: promo }); } catch (e) { m = null; }
     if (!m) return;
-    this.afterExplore(m.from + m.to);
+    this.afterExplore(m.from + m.to, true);
   };
   App.prototype.exploreUndo = function () {
     if (!this.exploring || !this.exploring.history().length) return;
@@ -1180,9 +1239,9 @@
     var h = this.exploring.history({ verbose: true }), last = h[h.length - 1];
     this.afterExplore(last ? last.from + last.to : null);
   };
-  App.prototype.afterExplore = function (uci) {
+  App.prototype.afterExplore = function (uci, played) {
     var c = this.exploring;
-    this.board.setFen(c.fen());
+    if (played) this.glide(uci, c.fen()); else { this.board.stop(); this.board.setFen(c.fen()); }
     this.board.clearMarks("is-last is-check");
     if (uci) { this.board.mark(uci.slice(0, 2), "is-last"); this.board.mark(uci.slice(2, 4), "is-last"); }
     if (c.inCheck()) {
@@ -1317,10 +1376,11 @@
     }
     else main.insertBefore(row, this.actions.nextSibling);
     function close() { box.hidden = true; box.innerHTML = ""; link.setAttribute("aria-expanded", "false"); }
+    box.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); close(); link.focus(); } });
     link.addEventListener("click", function () {
       if (!box.hidden) return close();
       var opened = Date.now();
-      box.innerHTML = '<p class="pz-reportform__intro">' + esc(R.intro) + "</p>" +
+      box.innerHTML = '<div class="pzt-pop__head"><strong>' + esc(R.title) + '</strong><button type="button" class="pzx-iconbtn" data-rclose aria-label="' + esc(self.t.close) + '">✕</button></div><p class="pz-reportform__intro">' + esc(R.intro) + "</p>" +
         '<label class="pz-reportform__lbl"><span>' + esc(R.what) + '</span><select data-rk>' +
         Object.keys(R.kinds).map(function (k) { return '<option value="' + k + '">' + esc(R.kinds[k]) + "</option>"; }).join("") + "</select></label>" +
         '<label class="pz-reportform__lbl"><span>' + esc(R.comment) + '</span><textarea maxlength="500" rows="3" data-rc></textarea></label>' +
@@ -1329,7 +1389,9 @@
         '<p class="pz-reportform__msg" role="status" aria-live="polite" data-rm></p>';
       box.hidden = false; link.setAttribute("aria-expanded", "true");
       if (self.tools && box.scrollIntoView) box.scrollIntoView({ block: "nearest" });
-      box.querySelector("[data-rx]").addEventListener("click", close);
+      box.querySelector("[data-rx]").addEventListener("click", function () { close(); link.focus(); });
+      box.querySelector("[data-rclose]").addEventListener("click", function () { close(); link.focus(); });
+      box.querySelector("[data-rk]").focus({ preventScroll: true });
       box.querySelector("[data-rs]").addEventListener("click", function () { self.sendReport(box, opened, R); });
     });
     this.closeReport = close;

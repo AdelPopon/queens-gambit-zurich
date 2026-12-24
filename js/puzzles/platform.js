@@ -105,9 +105,10 @@
   var UI = {
     en: {
       eyebrow: "Queen's Gambit Zürich · Puzzles", title: "Chess Puzzles",
-      modes: { puzzles: "Puzzles", path: "Learning Path", "class": "Class Mode" },
+      modes: { puzzles: "Puzzles", path: "Learning Path", "class": "Class Mode", basics: "Chess Fundamentals", assess: "Placement Assessment" },
       // start screen: definitive texts (Adela, 24.12.2026), one description per card and nothing else
       tag: { puzzles: "Challenge yourself with interactive chess puzzles across different difficulty levels.", path: "Develop your chess understanding through structured, progressive lessons.", "class": "Explore chess positions and exercises together in a group learning environment." },
+      retry: "Try again", offLang: "The other language needs an internet connection.",
       resume: "Continue", home: "All modes", back: "Back",
       theme: "Theme", light: "Light", dark: "Dark", system: "System", settings: "Settings", rotate: "Rotate board", appearance: "Appearance", close: "Close", contrast: "Contrast", reset: "Reset",
       loading: "Loading…", error: "The puzzles could not be loaded. Please reload the page.",
@@ -126,14 +127,15 @@
         bad: "Please enter a valid email address.",
         stores: "Stored: your progress, results for review, skills and settings. No name, no tracking.", minors: "Under 16? Please ask a parent before creating an account.",
         privacy: "Privacy policy", signedIn: "Signed in as {e}", synced: "Synced {t}", syncing: "Syncing…", offline: "Offline: saved in this browser, synced later.",
-        syncNow: "Sync now", signOut: "Sign out", del: "Delete account and data", delConfirm: "Delete your account and all saved data? The copy in this browser stays.", deleted: "Account and data deleted.",
+        syncNow: "Sync now", place: "Find your starting point", signOut: "Sign out", del: "Delete account and data", delConfirm: "Delete your account and all saved data? The copy in this browser stays.", deleted: "Account and data deleted.",
         error: "That did not work. Please try again later."
       }
     },
     de: {
       eyebrow: "Queen's Gambit Zürich · Aufgaben", title: "Schachaufgaben",
-      modes: { puzzles: "Puzzles", path: "Lernpfad", "class": "Klassenmodus" },
+      modes: { puzzles: "Puzzles", path: "Lernpfad", "class": "Klassenmodus", basics: "Schachgrundlagen", assess: "Einstufung" },
       tag: { puzzles: "Fordere dich mit interaktiven Schachaufgaben in verschiedenen Schwierigkeitsstufen heraus.", path: "Entwickle dein Schachverständnis mit strukturierten Lektionen, die aufeinander aufbauen.", "class": "Entdecke Schachstellungen und Aufgaben gemeinsam mit anderen in der Gruppe." },
+      retry: "Noch einmal versuchen", offLang: "Für die andere Sprache brauchst du eine Internetverbindung.",
       resume: "Weitermachen", home: "Alle Modi", back: "Zurück",
       theme: "Design", light: "Hell", dark: "Dunkel", system: "System", settings: "Einstellungen", rotate: "Brett drehen", appearance: "Erscheinungsbild", close: "Schliessen", contrast: "Kontrast", reset: "Zurücksetzen",
       loading: "Wird geladen…", error: "Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.",
@@ -152,7 +154,7 @@
         bad: "Bitte gib eine gültige E-Mail-Adresse ein.",
         stores: "Gespeichert werden: dein Fortschritt, Ergebnisse für die Wiederholung, Fähigkeiten und Einstellungen. Kein Name, kein Tracking.", minors: "Unter 16? Frag bitte zuerst deine Eltern, bevor du ein Konto erstellst.",
         privacy: "Datenschutzerklärung", signedIn: "Angemeldet als {e}", synced: "Synchronisiert {t}", syncing: "Wird synchronisiert…", offline: "Offline: in diesem Browser gespeichert, wird später synchronisiert.",
-        syncNow: "Jetzt synchronisieren", signOut: "Abmelden", del: "Konto und Daten löschen", delConfirm: "Dein Konto und alle gespeicherten Daten löschen? Die Kopie in diesem Browser bleibt.", deleted: "Konto und Daten gelöscht.",
+        syncNow: "Jetzt synchronisieren", place: "Deinen Startpunkt finden", signOut: "Abmelden", del: "Konto und Daten löschen", delConfirm: "Dein Konto und alle gespeicherten Daten löschen? Die Kopie in diesem Browser bleibt.", deleted: "Konto und Daten gelöscht.",
         error: "Das hat nicht geklappt. Bitte versuch es später noch einmal."
       }
     }
@@ -160,6 +162,7 @@
 
   var ICON = {
     puzzles: '<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/>',
+    basics: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5v13"/>',
     path: '<circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.8"/>',
     "class": '<rect x="3" y="3.5" width="18" height="12.5" rx="1.6"/><path d="M8 20.5h8M12 16v4.5"/><path d="M8.5 12.5V9M12 12.5V7M15.5 12.5v-2"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
@@ -176,8 +179,54 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
+  /* A window on top of the page: title, close button, Escape, click beside it; Tab stays inside and
+     the focus goes back to where it was. Returns { body, close }. */
+  function dialog(o) {
+    var from = document.activeElement, wrap = el("div", "pzx-dlg " + (o.cls || "")), id = "pzx-dlg-" + (dialog.n = (dialog.n || 0) + 1);
+    var t = UI[o.lang || (document.documentElement.lang || "en").slice(0, 2)] || UI.en;
+    wrap.innerHTML = '<div class="pzx-dlg__in" role="dialog" aria-modal="true" aria-labelledby="' + id + '" tabindex="-1"><div class="pzx-dlg__head"><h2 id="' + id + '">' + esc(o.title) + "</h2>" +
+      '<button type="button" class="pzx-iconbtn" data-x aria-label="' + esc(t.close) + '">✕</button></div><div class="pzx-dlg__body"></div></div>';
+    var box = wrap.firstChild, body = wrap.querySelector(".pzx-dlg__body"), open = true;
+    body.innerHTML = o.html || "";
+    function close() {
+      if (!open) return;
+      open = false; wrap.remove();
+      document.documentElement.classList.remove("pzx-hasdlg");
+      if (from && from.isConnected && from.focus) from.focus({ preventScroll: true });
+      if (o.onClose) o.onClose();
+    }
+    wrap.addEventListener("click", function (e) { e.stopPropagation(); if (e.target === wrap || e.target.closest("[data-x]")) close(); });
+    wrap.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { e.stopPropagation(); return close(); }
+      if (e.key !== "Tab") return;
+      var f = [].filter.call(wrap.querySelectorAll("button, a[href], input, select, [tabindex='0']"), function (x) { return !x.disabled && x.offsetParent; }), a = document.activeElement;
+      if (e.shiftKey && (a === f[0] || a === box)) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+    document.body.appendChild(wrap);
+    document.documentElement.classList.add("pzx-hasdlg");
+    box.focus({ preventScroll: true });
+    return { el: wrap, body: body, close: close };
+  }
+  /* "could not be loaded", with a button to try again */
+  function failBox(box, text, lang, again) {
+    box.innerHTML = '<div class="pzx-fail" role="alert"><p>' + esc(text) + '</p><button type="button" class="pzl-start">' + esc((UI[lang] || UI.en).retry) + "</button></div>";
+    box.querySelector("button").addEventListener("click", again);
+  }
+  /* Choices that behave like radio buttons (Light/Dark/System, Drag/Click/Both ...): arrow keys move */
+  document.addEventListener("keydown", function (e) {
+    var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], r = d && e.target.closest && e.target.closest('[role="radiogroup"] [role="radio"]');
+    if (!r) return;
+    e.preventDefault();
+    var g = r.closest('[role="radiogroup"]'), all = [].slice.call(g.querySelectorAll('[role="radio"]')), i = (all.indexOf(r) + d + all.length) % all.length, label = all[i].textContent + all[i].getAttribute("aria-label");
+    all[i].click();
+    var now = [].filter.call((g.isConnected ? g : document).querySelectorAll('[role="radio"]'), function (x) { return x.textContent + x.getAttribute("aria-label") === label; })[0];
+    if (now) now.focus();
+  });
+
   /* ---------------- Platform ---------------- */
-  var MODES = ["puzzles", "path", "class"];
+  var MODES = ["puzzles", "path", "class"];                        // the three choices of the start screen
+  var VIEWS = MODES.concat(["basics", "assess"]);                  // plus Chess Fundamentals and the Placement Assessment
 
   function Platform(host) {
     this.host = host;
@@ -211,8 +260,8 @@
         return '<button type="button" role="radio" class="pzx-theme__opt" data-theme="' + k + '" title="' + esc(t[k]) + '" aria-label="' + esc(t[k]) + '">' +
           svg(k === "light" ? "sun" : k === "dark" ? "moon" : "auto") + "</button>";
       }).join("") + "</div></div>" +
-      '<label class="pzt-row pzt-row--range pzx-setpop__contrast"><span class="pzx-setpop__ctop"><span>' + esc(t.contrast) + '</span><button type="button" class="pzx-linkbtn" data-contrastreset>' + esc(t.reset) + '</button></span>' +
-      '<input type="range" min="0.4" max="1.6" step="0.05" data-contrast value="' + Settings.all().contrast + '"></label>' +
+      '<div class="pzt-row pzt-row--range pzx-setpop__contrast"><span class="pzx-setpop__ctop"><span>' + esc(t.contrast) + '</span><button type="button" class="pzx-linkbtn" data-contrastreset>' + esc(t.reset) + '</button></span>' +
+      '<input type="range" min="0.4" max="1.6" step="0.05" data-contrast aria-label="' + esc(t.contrast) + '" value="' + Settings.all().contrast + '"></div>' +
       '<div data-modeset></div>' +
       "</div></div>" +
       // Rotate board: only while a board of Puzzles or the Learning Path is open (css); turns the view, nothing else
@@ -273,9 +322,17 @@
 
     // another tab has saved progress: take it over
     root.addEventListener("storage", function (e) {
-      var v = e.key === "qgz-pz-path" && self.views.path;
+      var v = e.key === "qgz-pz-path" ? self.views.path : e.key === "qgz-pz-basics" ? self.views.basics : null;
       if (v && v.external) v.external();
       if (!self.mode && e.key && e.key.indexOf("qgz-pz-") === 0) self.renderResume();
+    });
+    // offline: the other language opens only if its page is stored too (see the service workers below)
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[data-lang-link]");
+      if (!a || root.navigator.onLine !== false || !root.caches) return;
+      e.preventDefault();
+      var url = a.getAttribute("href");
+      root.caches.match(url.split("?")[0]).then(function (hit) { if (hit) root.location.href = url; else root.alert(self.t.offLang); });
     });
     root.addEventListener("popstate", function () { self.fromUrl(true); });
     this.fromUrl(false);
@@ -326,7 +383,10 @@
     pop.addEventListener("focusin", function () { setTimeout(fit, 300); });
     document.addEventListener("click", function (e) { if (!pop.hidden && !self.accInline && e.target.isConnected && !wrap.contains(e.target) && !pop.contains(e.target)) { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
     this.accPop = pop; this.accFit = fit; this.accDot = wrap.querySelector(".pzx-acc__dot");
-    var justIn = false;
+    // just signed in: kept for this tab, because the page may start again in between ("Only my own progress")
+    var IN = "qgz-pz-in", justIn = false;
+    try { justIn = root.sessionStorage.getItem(IN) === "1" && !!S.session(); } catch (e) { /* ignore */ }
+    var entered = function (on) { justIn = on; try { if (on) root.sessionStorage.setItem(IN, "1"); else root.sessionStorage.removeItem(IN); } catch (e) { /* ignore */ } };
     function close(back) { if (pop.hidden || self.accInline) return; pop.hidden = true; self.accView = null; btn.setAttribute("aria-expanded", "false"); if (back) (btn.getClientRects().length || !self.accFrom ? btn : self.accFrom).focus(); }
     this.closeAccount = close;
     pop.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); close(true); } });
@@ -336,15 +396,21 @@
       if (state === "ask" && pop.hidden) { pop.hidden = false; btn.setAttribute("aria-expanded", "true"); fit(); }
       self.accDot.hidden = !S.session();
       self.renderHomeAccount();
-      if (state === "in") justIn = true;
+      if (state === "in") entered(true);
+      if (state === "out") entered(false);
       if (!pop.hidden && !self.accHold) self.renderAccount();
-      if (state === "synced" && justIn) { justIn = false; if (S.changed) self.refreshViews(); }
+      if (state === "synced" && justIn && !S.foreign()) {
+        entered(false);
+        if (S.changed) self.refreshViews();
+        if (root.QGZPlacement) root.QGZPlacement.onboarding(self);       // a new account: how would you like to begin?
+      }
       if (state === "synced" && self.afterSync) self.afterSync();
     });
     this.accDot.hidden = !S.session();
     // back from the sign-in link, or a saved session: sync once at the start
     S.fromUrl().then(function (r) {
       if (r === "handed") { self.handed = true; pop.hidden = false; btn.setAttribute("aria-expanded", "true"); self.renderAccount(); fit(); return false; }
+      if (r) entered(true);
       return S.sync();
     }).then(function (ok) { if (ok && S.changed) self.refreshViews(); });
     // a sign-in link was asked here and not opened yet: keep waiting for it
@@ -458,8 +524,10 @@
     var st = S.state === "syncing" ? a.syncing : S.state === "offline" ? a.offline : when ? a.synced.replace("{t}", when) : "";
     html(head(a.title) + '<p>' + esc(a.signedIn.replace("{e}", s.email || "")) + '</p><p class="pzx-acc__msg" role="status">' + esc(st) + "</p>" +
       '<div class="pzx-acc__row"><button type="button" class="pzl-ghost" data-sync>' + esc(a.syncNow) + '</button><button type="button" class="pzl-ghost" data-out>' + esc(a.signOut) + "</button></div>" +
+      '<p><button type="button" class="pzx-linkbtn" data-place>' + esc(a.place) + "</button></p>" +
       '<button type="button" class="pzx-acc__del" data-del>' + esc(a.del) + '</button><p class="pzx-acc__small"><a href="' + priv + '">' + esc(a.privacy) + "</a></p>");
     pop.querySelector("[data-sync]").addEventListener("click", function () { S.sync().then(function (ok) { if (ok) self.refreshViews(); }); });
+    pop.querySelector("[data-place]").addEventListener("click", function (e) { e.stopPropagation(); if (self.closeAccount) self.closeAccount(); if (root.QGZPlacement) root.QGZPlacement.onboarding(self, true); });
     pop.querySelector("[data-out]").addEventListener("click", function (e) { e.stopPropagation(); self.accView = "out"; self.renderAccount(); });
     pop.querySelector("[data-del]").addEventListener("click", function () {
       if (!root.confirm(a.delConfirm)) return;
@@ -506,8 +574,8 @@
     var legacy = q.get("p");
     if (!m && legacy) m = q.get("class") === "1" ? "class" : "path";
     if (!m && q.get("class") === "1") m = "class";
-    if (MODES.indexOf(m) < 0) m = null;
-    this.show(m, { fromUrl: true, pop: pop, exercise: legacy });
+    if (VIEWS.indexOf(m) < 0) m = null;
+    this.show(m, { fromUrl: true, pop: pop, exercise: legacy, resume: m === "path" || m === "basics" ? q.get("ex") : null });
   };
 
   Platform.prototype.show = function (mode, o) {
@@ -517,6 +585,7 @@
       this.views["class"].destroy();
       delete this.views["class"];
     }
+    if (this.views.assess && (mode !== "assess" || !o.pop)) { this.views.assess.el.remove(); delete this.views.assess; }   // always a new assessment
     this.inlinePanels(null);
     this.mode = mode;
     this.rootEl.setAttribute("data-view", mode || "home");
@@ -528,10 +597,16 @@
     if (this.closeSettings) this.closeSettings();
     Object.keys(this.views).forEach(function (k) { if (self.views[k].el) self.views[k].el.hidden = k !== mode; });
     if (!mode) this.renderResume();
-    if (mode && !this.views[mode]) this.views[mode] = this.mount(mode, o.exercise);
-    else if (mode && this.views[mode].shown) this.views[mode].shown();
-    if (!o.pop) this.setUrl(mode, o.fromUrl);
+    if (mode && !this.views[mode]) this.views[mode] = this.mount(mode, o.exercise, o.resume, o.test);
+    else if (mode) {
+      if (this.views[mode].shown) this.views[mode].shown();
+      if (o.pop && this.views[mode].goTo) this.views[mode].goTo(o.resume);      // browser Back and Forward: map or exercise
+    }
+    if (!o.pop) this.setUrl(mode, o.fromUrl, o.resume || (mode && this.views[mode].exercise && this.views[mode].exercise()));
     this.updateLangLinks();
+    if (o.goal && this.views.puzzles && this.views.puzzles.goal) this.views.puzzles.goal(o.goal);
+    if (o.unit && this.views.path && this.views.path.unit) this.views.path.unit(o.unit);
+    if (o.skills && this.views.path && this.views.path.skills) this.views.path.skills();
     if (!o.fromUrl) {
       var top = this.section ? this.section.getBoundingClientRect().top + root.pageYOffset - 80 : 0;
       if (root.pageYOffset > top) root.scrollTo({ top: Math.max(0, top) });
@@ -565,37 +640,58 @@
     slot.appendChild(node);
   };
   Platform.prototype.emitSettings = function () { /* hook for modes */ };
-  Platform.prototype.mount = function (mode, exercise) {
+  Platform.prototype.mount = function (mode, exercise, resume, test) {
     var self = this, box = el("div", "pzx-view pzx-view--" + mode);
     this.stage.appendChild(box);
-    var ctx = { lang: this.lang, store: Store, settings: Settings, ui: this.t, platform: this, exercise: exercise };
+    var ctx = { lang: this.lang, store: Store, settings: Settings, ui: this.t, platform: this, exercise: exercise, resume: resume, test: test };
     var api = { el: box };
     if (mode === "puzzles" && root.QGZTraining) api = root.QGZTraining.mount(box, ctx) || api;
     if (mode === "puzzles") api.busy = function () { return true; };   // never rebuilt under the player's hands
     if (mode === "path" && root.QGZPath) api = root.QGZPath.mount(box, ctx) || api;
+    if (mode === "basics" && root.QGZBasics) api = root.QGZBasics.mount(box, ctx) || api;
+    if (mode === "assess" && root.QGZPlacement) api = root.QGZPlacement.mount(box, ctx) || api;
     if (mode === "class" && root.QGZPuzzles) api = mountClass(box, ctx, function () { self.show(null); }) || api;
     api.el = api.el || box;
     return api;
   };
 
   /* URL: ?mode=... (keeps old links working, drops their parameters once read) */
-  Platform.prototype.setUrl = function (mode, replace) {
+  Platform.prototype.setUrl = function (mode, replace, ex) {
     try {
       var u = new URL(root.location.href);
-      ["p", "class", "track"].forEach(function (k) { u.searchParams.delete(k); });
+      ["p", "class", "track", "ex"].concat(mode === "puzzles" ? [] : ["puzzle"]).forEach(function (k) { u.searchParams.delete(k); });
       if (mode) u.searchParams.set("mode", mode); else u.searchParams.delete("mode");
+      if (ex) u.searchParams.set("ex", ex);
       var url = u.pathname + u.search + u.hash;
       if (url === root.location.pathname + root.location.search + root.location.hash) return;
       if (replace) root.history.replaceState({ pzx: mode }, "", url);
       else root.history.pushState({ pzx: mode }, "", url);
     } catch (e) { /* ignore */ }
   };
-  /* EN/DE switch keeps the open mode (progress itself is shared by both languages) */
+  /* Learning Path: the open exercise is part of the address (?ex=...), so reloading the page or changing
+     the language comes back to it, and the browser's Back leads from an exercise to the map */
+  Platform.prototype.inExercise = function () { return !!new URLSearchParams(root.location.search).get("ex"); };
+  /* Chess Fundamentals: back from a step to the list of topics */
+  Platform.prototype.leaveExercise = function () {
+    if (root.history.state && root.history.state.run) root.history.back(); else this.exerciseUrl(null);
+  };
+  Platform.prototype.exerciseUrl = function (id, push) {
+    if (this.mode !== "path" && this.mode !== "basics") return;
+    try {
+      var u = new URL(root.location.href), st = root.history.state || {};
+      if (id) u.searchParams.set("ex", id); else u.searchParams.delete("ex");
+      var url = u.pathname + u.search + u.hash;
+      if (push) root.history.pushState({ pzx: this.mode, run: true }, "", url);
+      else root.history.replaceState(id ? st : { pzx: this.mode }, "", url);
+    } catch (e) { /* ignore */ }
+    this.updateLangLinks();
+  };
+  /* EN/DE switch keeps the open mode and exercise (progress itself is shared by both languages) */
   Platform.prototype.updateLangLinks = function () {
-    var mode = this.mode;
+    var mode = this.mode, q = new URLSearchParams(root.location.search), ex = (mode === "path" || mode === "basics") && q.get("ex"), pz = mode === "puzzles" && q.get("puzzle");
     [].forEach.call(document.querySelectorAll("a[data-lang-link]"), function (a) {
       var base = a.getAttribute("href").split("?")[0];
-      a.setAttribute("href", base + (mode ? "?mode=" + mode : ""));
+      a.setAttribute("href", base + (mode ? "?mode=" + mode : "") + (ex ? "&ex=" + encodeURIComponent(ex) : "") + (pz ? "&puzzle=" + encodeURIComponent(pz) : ""));
     });
   };
 
@@ -713,6 +809,7 @@
       var m = platform.mode;
       if (m === "puzzles") return true;
       if (m === "path") return !!document.querySelector(".pzl.is-running");
+      if (m === "basics" || m === "assess") return !!document.querySelector(".pzs");
       return false;
     }
     setInterval(function () {
@@ -727,7 +824,7 @@
     }, TICK);
   }
 
-  root.QGZPz = { Store: Store, Settings: Settings, UI: UI, esc: esc, el: el, applyTheme: applyTheme, dataUrl: dataUrl, Activity: Activity };
+  root.QGZPz = { Store: Store, Settings: Settings, UI: UI, esc: esc, el: el, applyTheme: applyTheme, dataUrl: dataUrl, Activity: Activity, dialog: dialog, failBox: failBox };
 
   function auto() {
     var host = document.querySelector("[data-pz-app]");
@@ -738,7 +835,12 @@
     // Offline support for the installed app (scope: this page's folder)
     if ("serviceWorker" in root.navigator && root.location.protocol === "https:" && /\/$/.test(root.location.pathname)) {
       // after the page has loaded, so that filling the offline copy never slows it down
-      var reg = function () { root.navigator.serviceWorker.register("sw.js").catch(function () { /* offline support unavailable */ }); };
+      var reg = function () { 
+        root.navigator.serviceWorker.register("sw.js").catch(function () { /* offline support unavailable */ });
+        // the page of the other language too, so that EN / DE also works offline
+        var a = document.querySelector("a[data-lang-link]:not([aria-current])"), dir = a && a.getAttribute("href").split("?")[0];
+        if (dir && /\/(aufgaben|puzzles)\/$/.test(dir)) root.navigator.serviceWorker.register(dir + "sw.js").catch(function () { /* not needed online */ });
+      };
       if (document.readyState === "complete") reg(); else root.addEventListener("load", reg);
     }
   }

@@ -13,26 +13,49 @@ each one continues where this browser stopped (localStorage, no account).
 | **Learning Path** | the QGZ teaching exercises below (`data/puzzles.json`, unchanged) as a map of units (one unit per topic), level filter, progress, Continue learning | `js/puzzles/path.js` (exercise player: `app.js`) |
 | **Class Mode** | the group-lesson view described below, unchanged | `js/puzzles/app.js` |
 
+Two more parts open from the Learning Path (and from the choice after creating an account); they are not on the
+start screen, whose texts are fixed (`css/start.css`):
+
+| Part | Content | Code |
+|---|---|---|
+| **Chess Fundamentals** (`?mode=basics`) | the rules of chess for people who have never played: six topics, 74 short lessons and exercises (`data/fundamentals.json`), nothing locked. Not part of the Learning Path, never counted in Skills or exercise statistics | `js/puzzles/basics.js`, player `steps.js` |
+| **Placement Assessment** (`?mode=assess`) | adaptive test, 2 to 9 exercises per category; also the test that opens one locked unit | `js/puzzles/placement.js`, player `steps.js` |
+
+The assessment writes only `un` (units opened, `"track/unit"`: time), `place` (latest result per category: `n` units
+known, `unit` to start with, `lv`, `ask` = exercises asked lately) and `onb` (choice made after creating an account) in
+`qgz-pz-path`. It never touches `done`, `stats` or the skills: an exercise is done only when it is solved in the
+Learning Path. The rules of the test are at the top of `placement.js`.
+
+`fundamentals.json`: `topics[] { id, piece, title, desc, steps[] }`; a step is `learn` (`text`, `marks`, `arrows`), `tap`
+(`squares`, `mode` all/one), `move` (`lines`, `mate`, `prompts` after each reply, `wrong` per move, `wrongAll`) or
+`choice` (`options`), with `task`, `hints` and `why`. Positions may leave the kings out. Step ids never change
+(progress is stored by id).
+
+"Your training" (`js/puzzles/stats.js`): statistics, missions and a summary of each year, worked out from saved data.
+
 Shared: `js/puzzles/platform.js` (start screen, navigation, theme, storage),
 `css/platform.css` (both themes: `html[data-pz-theme="light"|"dark"]`, all colours
 as `--x-*` variables). Theme: Light / Dark / System, saved and the same in all modes.
 Light theme surfaces follow the glass of the home page (`css/atmosphere.css`); Contrast changes them in a
 linear way (never plain white, borders and shadows always visible).
 
-Links: `?mode=puzzles|path|class`. Old links keep working: `?p=<id>` opens that
+Links: `?mode=puzzles|path|class|basics|assess`. The open exercise is in the address (`&ex=<id>`), so reload,
+language and the browser's Back keep the place. Old links keep working: `?p=<id>` opens that
 exercise in the Learning Path, `?p=<id>&class=1` in Class Mode.
 
 Browser storage (never sent anywhere): `qgz-pz-theme`, `qgz-pz-settings` (board
 settings, shared), `qgz-pz-training` (difficulty, cycles, current puzzle and moves),
 `qgz-pz-path` (solved exercises by id, level, path, unit, last exercise),
 `qgz-pz-class` (exercise, board input, board only, flipped), and with an account
-`qgz-pz-session`, `qgz-pz-synced`. Progress is stored by
+`qgz-pz-session`, `qgz-pz-synced`, `qgz-pz-owner` (whose progress this browser holds). Also `qgz-pz-basics`
+(Chess Fundamentals: steps done, last step) and `qgz-pz-activity` (training minutes). Saved progress is always joined with
+what another tab or a sync has stored meanwhile (`Store.join`), never overwritten. Progress is stored by
 exercise id, so EN/DE and every level share it.
 
 Learning Path levels: All; Easy/Medium = level 1; Medium = level 2; Hard = level 3;
 Extra Hard = level 4 (since phase 5, 23.12.2026: 710 exercises in units and checkpoints,
 121 / 271 / 267 / 51, and 100 in the final Review & Practice units). A unit
-opens when the unit before it is complete; an exercise counts as done when it is
+opens when the unit before it is complete, or by the assessment; an exercise counts as done when it is
 solved (not when the solution was shown), exactly as before.
 
 **When the catalogue grows**, nothing already reached is lost: `data/puzzles.json` has a

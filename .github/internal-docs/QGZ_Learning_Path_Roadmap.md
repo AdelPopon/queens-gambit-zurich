@@ -28,6 +28,11 @@ Fasi completate: 5/8
 
 **Prossima attività:** Fase 6, Advanced Insight (note brevi e facoltative, solo dove c'è un'eccezione significativa). Non iniziare senza l'autorizzazione di Adela.
 
+**Fuori da queste otto fasi (24.12.2026, piano della Product Experience Audit):**
+- **Chess Fundamentals** (`?mode=basics`, `data/fundamentals.json`): regole per chi non ha mai giocato, sei argomenti, 74 passi. Sezione autonoma, non è una quinta categoria. I materiali QGZ Kids sono serviti solo come riferimento per argomenti e ordine; testi ed esercizi sono nuovi.
+- **Placement Assessment** (`?mode=assess`): trova il punto di partenza e apre singole unità. Usa in lettura gli esercizi esistenti, prima di tutto `final` e `checkpoint`. Per le Fasi 6-8: se si modificano quegli esercizi, cambia anche ciò che il test propone; ogni argomento deve conservarne alcuni di tipo `move` o `choice`.
+- L'unità finale si chiama ora «Final Review» / «Abschlusswiederholung» (prima «Review & Practice»). Nessun esercizio, ID, livello o metodo delle otto fasi è cambiato.
+
 ## 2. Decisioni didattiche approvate (richiesta di Adela, 22.12.2026)
 
 - Comprensione, ragionamento autonomo e metodo socratico prima della memorizzazione. Niente Elo, classifiche o premi virtuali.
@@ -214,3 +219,4 @@ Ordine proposto: errori e testi generici; `safety` e `defence`; `discovered` e `
 | 22.12.2026 | 3 | Principles and Plans: 71 esercizi riscritti, 36 livelli rivisti, 6 esercizi ambigui corretti, 38 nuovi esercizi. | 667 → 705 |
 | 23.12.2026 | 4 | Openings: 26 esercizi riscritti, 14 livelli rivisti, 59 nuovi esercizi (piani e strutture dopo le prime mosse, aperture insolite). | 705 → 764 |
 | 23.12.2026 | 5 | Endgames: 44 esercizi riscritti, 31 livelli rivisti, 46 nuovi esercizi, nuova unità sui finali di donna con checkpoint, 2 doppioni sostituiti. Revisione indipendente delle Fasi 4 e 5, rilievi corretti. | 764 → 810 |
+| 24.12.2026 | – | Fuori dalle fasi: Chess Fundamentals, Placement Assessment, funzioni della Product Experience Audit. Esercizi del Learning Path invariati. | 810 → 810 |

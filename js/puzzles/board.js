@@ -181,7 +181,42 @@
   };
 
   /* Another position comes on the board: a piece still on its way does not bring the old one back */
-  Board.prototype.stop = function () { this.animTok = (this.animTok || 0) + 1; };
+  Board.prototype.stop = function () { if (this.promo) this.promo(null); this.animTok = (this.animTok || 0) + 1; };
+
+  /* A pawn reaches the last rank: choose the piece. done("q" | "r" | "b" | "n"), or done(null) when closed */
+  Board.prototype.askPromotion = function (uci, label, done) {
+    var self = this, N = NAMES[this.lang] || NAMES.en, to = uci.slice(2, 4), c = to[1] === "8" ? "w" : "b";
+    if (this.promo) this.promo(null);
+    var box = document.createElement("div"), file = FILES.indexOf(to[0]), col = this.orientation === "w" ? file : 7 - file;
+    box.className = "qb__promo" + ((to[1] === "8") === (this.orientation === "w") ? "" : " qb__promo--low");
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-label", label);
+    box.style.left = Math.min(col, 4) * 12.5 + "%";
+    box.innerHTML = ["q", "r", "b", "n"].map(function (p) {
+      return '<button type="button" data-p="' + p + '" aria-label="' + label + ": " + N[p] + '" title="' + N[p] + '"><img alt="" src="' + root.QGZ_PIECES[c + p.toUpperCase()] + '"></button>';
+    }).join("");
+    function end(p) {
+      if (self.promo !== end) return;
+      self.promo = null; box.remove();
+      document.removeEventListener("pointerdown", out, true);
+      done(p);
+    }
+    function out(e) { if (!box.contains(e.target)) end(null); }
+    ["pointerdown", "click", "keydown"].forEach(function (ev) {
+      box.addEventListener(ev, function (e) {
+        e.stopPropagation();
+        if (ev === "click") { var b = e.target.closest("[data-p]"); if (b) end(b.dataset.p); }
+        if (ev !== "keydown") return;
+        var bs = [].slice.call(box.querySelectorAll("button")), i = bs.indexOf(document.activeElement);
+        if (e.key === "Escape") { end(null); self.cells[self.focus].focus(); }
+        else if (e.key === "ArrowRight" || (e.key === "Tab" && !e.shiftKey)) { e.preventDefault(); bs[(i + 1) % 4].focus(); }
+        else if (e.key === "ArrowLeft" || e.key === "Tab") { e.preventDefault(); bs[(i + 3) % 4].focus(); }
+      });
+    });
+    this.promo = end;
+    this.el.appendChild(box);
+    setTimeout(function () { document.addEventListener("pointerdown", out, true); }, 0);
+    box.querySelector("button").focus({ preventScroll: true });
+  };
 
   Board.prototype.mark = function (sq, cls) { if (this.cells[sq]) this.cells[sq].classList.add(cls); };
   Board.prototype.unmark = function (sq, cls) { if (this.cells[sq]) this.cells[sq].classList.remove(cls); };

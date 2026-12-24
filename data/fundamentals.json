@@ -1,0 +1,2670 @@
+{
+ "version": 1,
+ "topics": [
+  {
+   "id": "board",
+   "piece": "R",
+   "title": {
+    "en": "The Chessboard",
+    "de": "Das Schachbrett"
+   },
+   "desc": {
+    "en": "Files, ranks, diagonals and the name of every square.",
+    "de": "Linien, Reihen, Diagonalen und der Name jedes Feldes."
+   },
+   "steps": [
+    {
+     "id": "board-64",
+     "type": "learn",
+     "title": {
+      "en": "The board",
+      "de": "Das Brett"
+     },
+     "text": {
+      "en": "A chessboard has 64 squares, light and dark in turn. Two players sit opposite each other.\nThe board lies the right way when each player has a light square in the corner on the right.",
+      "de": "Ein Schachbrett hat 64 Felder, abwechselnd hell und dunkel. Zwei Personen sitzen sich gegenüber.\nDas Brett liegt richtig, wenn beide rechts vor sich ein helles Eckfeld haben."
+     },
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "marks": [
+      "h1",
+      "a8"
+     ]
+    },
+    {
+     "id": "board-corner",
+     "type": "tap",
+     "title": {
+      "en": "Set the board down",
+      "de": "Das Brett hinlegen"
+     },
+     "task": {
+      "en": "You sit at the bottom, on White's side. Tap the corner that shows that the board lies the right way.",
+      "de": "Du sitzt unten, auf der Seite von Weiss. Tippe das Eckfeld an, das zeigt, dass das Brett richtig liegt."
+     },
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "mode": "all",
+     "squares": [
+      "h1"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Which corner is on your right?",
+        "de": "Welche Ecke liegt rechts von dir?"
+       }
+      },
+      {
+       "text": {
+        "en": "It is this light square.",
+        "de": "Es ist dieses helle Feld."
+       },
+       "squares": [
+        "h1"
+       ]
+      }
+     ],
+     "why": {
+      "en": "A light square on the right: the board lies correctly.",
+      "de": "Rechts ein helles Feld: Das Brett liegt richtig."
+     }
+    },
+    {
+     "id": "board-files",
+     "type": "learn",
+     "title": {
+      "en": "Files",
+      "de": "Linien"
+     },
+     "text": {
+      "en": "The columns that go from you to the other side are called files. Each file has a letter, from a to h.\nHere you see the e-file.",
+      "de": "Die Spalten, die von dir zur anderen Seite führen, heissen Linien. Jede Linie hat einen Buchstaben, von a bis h.\nHier siehst du die e-Linie."
+     },
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "marks": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8"
+     ]
+    },
+    {
+     "id": "board-c-file",
+     "type": "tap",
+     "title": {
+      "en": "Find a file",
+      "de": "Finde eine Linie"
+     },
+     "task": {
+      "en": "Tap any square of the c-file.",
+      "de": "Tippe ein beliebiges Feld der c-Linie an."
+     },
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "mode": "one",
+     "squares": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "The letters stand along the lower edge of the board.",
+        "de": "Die Buchstaben stehen am unteren Rand des Bretts."
+       }
+      },
+      {
+       "text": {
+        "en": "Look here.",
+        "de": "Schau hier."
+       },
+       "squares": [
+        "c1"
+       ]
+      }
+     ],
+     "why": {
+      "en": "Every square of this column belongs to the c-file.",
+      "de": "Alle Felder dieser Spalte gehören zur c-Linie."
+     }
+    },
+    {
+     "id": "board-ranks",
+     "type": "learn",
+     "title": {
+      "en": "Ranks",
+      "de": "Reihen"
+     },
+     "text": {
+      "en": "The rows that go from left to right are called ranks. Each rank has a number, from 1 to 8.\nHere you see the 4th rank.",
+      "de": "Die Zeilen von links nach rechts heissen Reihen. Jede Reihe hat eine Zahl, von 1 bis 8.\nHier siehst du die 4. Reihe."
+     },
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "marks": [
+      "a4",
+      "b4",
+      "c4",
+      "d4",
+      "e4",
+      "f4",
+      "g4",
+      "h4"
+     ]
+    },
+    {
+     "id": "board-rank-7",
+     "type": "tap",
+     "title": {
+      "en": "Find a rank",
+      "de": "Finde eine Reihe"
+     },
+     "task": {
+      "en": "Tap any square of the 7th rank.",
+      "de": "Tippe ein beliebiges Feld der 7. Reihe an."
+     },
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "mode": "one",
+     "squares": [
+      "a7",
+      "b7",
+      "c7",
+      "d7",
+      "e7",
+      "f7",
+      "g7",
+      "h7"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "The numbers stand along the left edge of the board.",
+        "de": "Die Zahlen stehen am linken Rand des Bretts."
+       }
+      },
+      {
+       "text": {
+        "en": "Look here.",
+        "de": "Schau hier."
+       },
+       "squares": [
+        "a7"
+       ]
+      }
+     ],
+     "why": {
+      "en": "The 7th rank is one row below the top edge.",
+      "de": "Die 7. Reihe liegt eine Zeile unter dem oberen Rand."
+     }
+    },
+    {
+     "id": "board-names",
+     "type": "learn",
+     "title": {
+      "en": "Every square has a name",
+      "de": "Jedes Feld hat einen Namen"
+     },
+     "text": {
+      "en": "The name of a square is the letter of its file and the number of its rank, always the letter first.\nThis is e4: file e, rank 4.",
+      "de": "Der Name eines Feldes besteht aus dem Buchstaben der Linie und der Zahl der Reihe, der Buchstabe steht immer zuerst.\nDas hier ist e4: Linie e, Reihe 4."
+     },
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "marks": [
+      "e4"
+     ]
+    },
+    {
+     "id": "board-g5",
+     "type": "tap",
+     "title": {
+      "en": "Where is g5?",
+      "de": "Wo ist g5?"
+     },
+     "task": {
+      "en": "Tap the square g5.",
+      "de": "Tippe das Feld g5 an."
+     },
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "mode": "all",
+     "squares": [
+      "g5"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "First find the g-file, then go up to rank 5.",
+        "de": "Suche zuerst die g-Linie, dann geh hoch bis zur 5. Reihe."
+       }
+      },
+      {
+       "text": {
+        "en": "This is the g-file.",
+        "de": "Das ist die g-Linie."
+       },
+       "squares": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8"
+       ]
+      }
+     ],
+     "why": {
+      "en": "g5: file g, rank 5.",
+      "de": "g5: Linie g, Reihe 5."
+     }
+    },
+    {
+     "id": "board-b6",
+     "type": "tap",
+     "title": {
+      "en": "Where is b6?",
+      "de": "Wo ist b6?"
+     },
+     "task": {
+      "en": "Tap the square b6.",
+      "de": "Tippe das Feld b6 an."
+     },
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "mode": "all",
+     "squares": [
+      "b6"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Letter first, then the number.",
+        "de": "Zuerst der Buchstabe, dann die Zahl."
+       }
+      },
+      {
+       "text": {
+        "en": "This is the b-file.",
+        "de": "Das ist die b-Linie."
+       },
+       "squares": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8"
+       ]
+      }
+     ],
+     "why": {
+      "en": "b6: file b, rank 6. With these names you can write down any game.",
+      "de": "b6: Linie b, Reihe 6. Mit diesen Namen kannst du jede Partie aufschreiben."
+     }
+    },
+    {
+     "id": "board-diagonals",
+     "type": "learn",
+     "title": {
+      "en": "Diagonals",
+      "de": "Diagonalen"
+     },
+     "text": {
+      "en": "A slanting line of squares that touch at the corners is called a diagonal.\nAll squares of a diagonal have the same colour.",
+      "de": "Eine schräge Reihe von Feldern, die sich an den Ecken berühren, heisst Diagonale.\nAlle Felder einer Diagonale haben dieselbe Farbe."
+     },
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "marks": [
+      "a1",
+      "b2",
+      "c3",
+      "d4",
+      "e5",
+      "f6",
+      "g7",
+      "h8"
+     ]
+    },
+    {
+     "id": "board-diagonal",
+     "type": "tap",
+     "title": {
+      "en": "Walk along a diagonal",
+      "de": "Geh eine Diagonale entlang"
+     },
+     "task": {
+      "en": "Tap all the squares of the diagonal that goes from c1 to h6.",
+      "de": "Tippe alle Felder der Diagonale von c1 bis h6 an."
+     },
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "mode": "all",
+     "squares": [
+      "c1",
+      "d2",
+      "e3",
+      "f4",
+      "g5",
+      "h6"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "From c1, always one square to the right and one up.",
+        "de": "Von c1 aus immer ein Feld nach rechts und eines nach oben."
+       }
+      },
+      {
+       "text": {
+        "en": "The first two are c1 and d2.",
+        "de": "Die ersten beiden sind c1 und d2."
+       },
+       "squares": [
+        "c1",
+        "d2"
+       ]
+      }
+     ],
+     "why": {
+      "en": "Six squares, all dark.",
+      "de": "Sechs Felder, alle dunkel."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pieces",
+   "piece": "N",
+   "title": {
+    "en": "Meet the Chess Pieces",
+    "de": "Die Schachfiguren"
+   },
+   "desc": {
+    "en": "Where the pieces start and how each of them moves.",
+    "de": "Wo die Figuren stehen und wie jede von ihnen zieht."
+   },
+   "steps": [
+    {
+     "id": "pieces-teams",
+     "type": "learn",
+     "title": {
+      "en": "Two sides",
+      "de": "Zwei Seiten"
+     },
+     "text": {
+      "en": "Each side has 16 pieces: a king, a queen, two rooks, two bishops, two knights and eight pawns.\nWhite always makes the first move. After that you take turns, one move each.",
+      "de": "Jede Seite hat 16 Figuren: einen König, eine Dame, zwei Türme, zwei Läufer, zwei Springer und acht Bauern.\nWeiss macht immer den ersten Zug. Danach zieht ihr abwechselnd, jeweils einen Zug."
+     },
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+    },
+    {
+     "id": "pieces-setup",
+     "type": "learn",
+     "title": {
+      "en": "The starting position",
+      "de": "Die Grundstellung"
+     },
+     "text": {
+      "en": "From the corner to the middle: rook, knight, bishop. The queen stands on a square of her own colour, the king beside her. The pawns stand in front.\nWhite queen on a light square, black queen on a dark one.",
+      "de": "Von der Ecke zur Mitte: Turm, Springer, Läufer. Die Dame steht auf einem Feld ihrer eigenen Farbe, der König daneben. Davor stehen die Bauern.\nWeisse Dame auf hellem Feld, schwarze Dame auf dunklem."
+     },
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "marks": [
+      "d1",
+      "d8"
+     ]
+    },
+    {
+     "id": "pieces-knights",
+     "type": "tap",
+     "title": {
+      "en": "Find the knights",
+      "de": "Finde die Springer"
+     },
+     "task": {
+      "en": "Tap the two white knights.",
+      "de": "Tippe die beiden weissen Springer an."
+     },
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "mode": "all",
+     "squares": [
+      "b1",
+      "g1"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "They stand next to the rooks.",
+        "de": "Sie stehen neben den Türmen."
+       }
+      },
+      {
+       "text": {
+        "en": "One of them is here.",
+        "de": "Einer steht hier."
+       },
+       "squares": [
+        "b1"
+       ]
+      }
+     ],
+     "why": {
+      "en": "The knights look like horses and stand between rook and bishop.",
+      "de": "Die Springer sehen aus wie Pferde und stehen zwischen Turm und Läufer."
+     }
+    },
+    {
+     "id": "pieces-queen-home",
+     "type": "tap",
+     "title": {
+      "en": "Where does the queen start?",
+      "de": "Wo beginnt die Dame?"
+     },
+     "task": {
+      "en": "The white queen is missing. Tap the square she starts on.",
+      "de": "Die weisse Dame fehlt. Tippe ihr Startfeld an."
+     },
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR w KQkq - 0 1",
+     "mode": "all",
+     "squares": [
+      "d1"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "She starts on a square of her own colour.",
+        "de": "Sie beginnt auf einem Feld ihrer eigenen Farbe."
+       }
+      },
+      {
+       "text": {
+        "en": "A light square in the middle.",
+        "de": "Ein helles Feld in der Mitte."
+       },
+       "squares": [
+        "d1"
+       ]
+      }
+     ],
+     "why": {
+      "en": "The white queen starts on d1, a light square, facing the black queen on d8.",
+      "de": "Die weisse Dame beginnt auf d1, einem hellen Feld, gegenüber der schwarzen Dame auf d8."
+     }
+    },
+    {
+     "id": "pieces-rook",
+     "type": "learn",
+     "title": {
+      "en": "The rook",
+      "de": "Der Turm"
+     },
+     "text": {
+      "en": "The rook moves in straight lines: up, down, left or right, as far as the way is free.\nIt cannot jump over other pieces.",
+      "de": "Der Turm zieht in geraden Linien: nach oben, unten, links oder rechts, so weit der Weg frei ist.\nEr kann nicht über andere Figuren springen."
+     },
+     "fen": "8/8/8/8/3R4/8/8/8 w - - 0 1",
+     "arrows": [
+      "d4d8",
+      "d4d1",
+      "d4a4",
+      "d4h4"
+     ]
+    },
+    {
+     "id": "pieces-rook-go",
+     "type": "tap",
+     "title": {
+      "en": "Where can the rook go?",
+      "de": "Wohin kann der Turm?"
+     },
+     "task": {
+      "en": "Tap all the squares the rook can move to. Your own pawns are in its way.",
+      "de": "Tippe alle Felder an, auf die der Turm ziehen kann. Deine eigenen Bauern stehen im Weg."
+     },
+     "fen": "8/8/8/8/8/P7/8/R2P4 w - - 0 1",
+     "mode": "all",
+     "squares": [
+      "a2",
+      "b1",
+      "c1"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Follow each straight line until a pawn stops you.",
+        "de": "Folge jeder geraden Linie, bis dich ein Bauer aufhält."
+       }
+      },
+      {
+       "text": {
+        "en": "One square up, the others to the right.",
+        "de": "Ein Feld nach oben, die anderen nach rechts."
+       },
+       "squares": [
+        "a2"
+       ]
+      }
+     ],
+     "why": {
+      "en": "The rook stops in front of its own pieces.",
+      "de": "Der Turm bleibt vor den eigenen Figuren stehen."
+     }
+    },
+    {
+     "id": "pieces-bishop",
+     "type": "learn",
+     "title": {
+      "en": "The bishop",
+      "de": "Der Läufer"
+     },
+     "text": {
+      "en": "The bishop moves along the diagonals, as far as the way is free.\nIt stays on the colour it starts on for the whole game.",
+      "de": "Der Läufer zieht auf den Diagonalen, so weit der Weg frei ist.\nEr bleibt die ganze Partie auf der Farbe, auf der er beginnt."
+     },
+     "fen": "8/8/8/8/3B4/8/8/8 w - - 0 1",
+     "arrows": [
+      "d4a7",
+      "d4h8",
+      "d4a1",
+      "d4g1"
+     ]
+    },
+    {
+     "id": "pieces-bishop-go",
+     "type": "tap",
+     "title": {
+      "en": "Where can the bishop go?",
+      "de": "Wohin kann der Läufer?"
+     },
+     "task": {
+      "en": "Tap all the squares the bishop can move to.",
+      "de": "Tippe alle Felder an, auf die der Läufer ziehen kann."
+     },
+     "fen": "8/8/8/6P1/8/8/1P6/2B5 w - - 0 1",
+     "mode": "all",
+     "squares": [
+      "d2",
+      "e3",
+      "f4"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Look at both diagonals. One is closed right away.",
+        "de": "Schau dir beide Diagonalen an. Eine ist sofort versperrt."
+       }
+      },
+      {
+       "text": {
+        "en": "Go this way, up to the pawn.",
+        "de": "Geh hier entlang, bis zum Bauern."
+       },
+       "squares": [
+        "d2"
+       ]
+      }
+     ],
+     "why": {
+      "en": "d2, e3 and f4. The pawn on g5 stops the bishop, the pawn on b2 closes the other diagonal.",
+      "de": "d2, e3 und f4. Der Bauer auf g5 hält den Läufer auf, der Bauer auf b2 versperrt die andere Diagonale."
+     }
+    },
+    {
+     "id": "pieces-queen",
+     "type": "learn",
+     "title": {
+      "en": "The queen",
+      "de": "Die Dame"
+     },
+     "text": {
+      "en": "The queen moves like a rook and like a bishop: straight or diagonally, as far as the way is free.\nShe is the strongest piece.",
+      "de": "Die Dame zieht wie ein Turm und wie ein Läufer: gerade oder diagonal, so weit der Weg frei ist.\nSie ist die stärkste Figur."
+     },
+     "fen": "8/8/8/8/3Q4/8/8/8 w - - 0 1",
+     "arrows": [
+      "d4d8",
+      "d4d1",
+      "d4a4",
+      "d4h4",
+      "d4a7",
+      "d4h8",
+      "d4a1",
+      "d4g1"
+     ]
+    },
+    {
+     "id": "pieces-queen-move",
+     "type": "move",
+     "title": {
+      "en": "One queen move",
+      "de": "Ein Zug mit der Dame"
+     },
+     "task": {
+      "en": "Bring the queen to the marked square b6 in one move.",
+      "de": "Bring die Dame in einem Zug auf das markierte Feld b6."
+     },
+     "fen": "8/8/8/8/3Q4/8/8/8 w - - 0 1",
+     "lines": [
+      [
+       "d4b6"
+      ]
+     ],
+     "marks": [
+      "b6"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Is b6 on a straight line or on a diagonal from d4?",
+        "de": "Liegt b6 von d4 aus auf einer Geraden oder auf einer Diagonale?"
+       }
+      },
+      {
+       "text": {
+        "en": "The way leads over c5.",
+        "de": "Der Weg führt über c5."
+       },
+       "squares": [
+        "c5",
+        "b6"
+       ]
+      }
+     ],
+     "why": {
+      "en": "From d4 over c5 to b6: a diagonal move.",
+      "de": "Von d4 über c5 nach b6: ein diagonaler Zug."
+     }
+    },
+    {
+     "id": "pieces-king",
+     "type": "learn",
+     "title": {
+      "en": "The king",
+      "de": "Der König"
+     },
+     "text": {
+      "en": "The king moves one square in any direction.\nHe is the most important piece: if he can no longer be saved, the game is over.",
+      "de": "Der König zieht ein Feld weit in jede Richtung.\nEr ist die wichtigste Figur: Kann er nicht mehr gerettet werden, ist die Partie zu Ende."
+     },
+     "fen": "8/8/8/8/3K4/8/8/8 w - - 0 1",
+     "marks": [
+      "c3",
+      "c4",
+      "c5",
+      "d3",
+      "d5",
+      "e3",
+      "e4",
+      "e5"
+     ]
+    },
+    {
+     "id": "pieces-king-go",
+     "type": "tap",
+     "title": {
+      "en": "Small steps",
+      "de": "Kleine Schritte"
+     },
+     "task": {
+      "en": "The king stands at the edge. Tap all the squares he can move to.",
+      "de": "Der König steht am Rand. Tippe alle Felder an, auf die er ziehen kann."
+     },
+     "fen": "8/8/8/8/8/8/8/4K3 w - - 0 1",
+     "mode": "all",
+     "squares": [
+      "d1",
+      "d2",
+      "e2",
+      "f2",
+      "f1"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "One step, in every direction that is on the board.",
+        "de": "Ein Schritt, in jede Richtung, die auf dem Brett liegt."
+       }
+      },
+      {
+       "text": {
+        "en": "There are five squares. Two are beside him.",
+        "de": "Es sind fünf Felder. Zwei liegen neben ihm."
+       },
+       "squares": [
+        "d1",
+        "f1"
+       ]
+      }
+     ],
+     "why": {
+      "en": "Five squares at the edge, eight in the middle of the board.",
+      "de": "Fünf Felder am Rand, acht in der Mitte des Bretts."
+     }
+    },
+    {
+     "id": "pieces-knight",
+     "type": "learn",
+     "title": {
+      "en": "The knight",
+      "de": "Der Springer"
+     },
+     "text": {
+      "en": "The knight moves in the shape of an L: two squares straight, then one to the side.\nIt is the only piece that can jump over others.",
+      "de": "Der Springer zieht in Form eines L: zwei Felder gerade, dann eines zur Seite.\nEr ist die einzige Figur, die über andere springen kann."
+     },
+     "fen": "8/8/8/8/3N4/8/8/8 w - - 0 1",
+     "marks": [
+      "b3",
+      "b5",
+      "c2",
+      "c6",
+      "e2",
+      "e6",
+      "f3",
+      "f5"
+     ]
+    },
+    {
+     "id": "pieces-knight-corner",
+     "type": "tap",
+     "title": {
+      "en": "A knight in the corner",
+      "de": "Ein Springer in der Ecke"
+     },
+     "task": {
+      "en": "Tap all the squares the knight can jump to.",
+      "de": "Tippe alle Felder an, auf die der Springer springen kann."
+     },
+     "fen": "8/8/8/8/8/8/8/N7 w - - 0 1",
+     "mode": "all",
+     "squares": [
+      "b3",
+      "c2"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Two straight, one to the side. What stays on the board?",
+        "de": "Zwei gerade, eines zur Seite. Was bleibt auf dem Brett?"
+       }
+      },
+      {
+       "text": {
+        "en": "One of them is b3.",
+        "de": "Eines davon ist b3."
+       },
+       "squares": [
+        "b3"
+       ]
+      }
+     ],
+     "why": {
+      "en": "Only two squares. In the middle of the board it would have eight.",
+      "de": "Nur zwei Felder. In der Mitte des Bretts hätte er acht."
+     }
+    },
+    {
+     "id": "pieces-knight-jump",
+     "type": "tap",
+     "title": {
+      "en": "Over the pawns",
+      "de": "Über die Bauern"
+     },
+     "task": {
+      "en": "The game has just started. Tap all the squares the knight on g1 can jump to.",
+      "de": "Die Partie hat gerade begonnen. Tippe alle Felder an, auf die der Springer von g1 springen kann."
+     },
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "mode": "all",
+     "squares": [
+      "f3",
+      "h3"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "The pawns are not in its way: it jumps over them.",
+        "de": "Die Bauern stören ihn nicht: Er springt darüber."
+       }
+      },
+      {
+       "text": {
+        "en": "Two up, one to the side.",
+        "de": "Zwei nach oben, eines zur Seite."
+       },
+       "squares": [
+        "f3"
+       ]
+      }
+     ],
+     "why": {
+      "en": "f3 and h3. On e2 there is a pawn of your own.",
+      "de": "f3 und h3. Auf e2 steht ein eigener Bauer."
+     }
+    },
+    {
+     "id": "pieces-pawn",
+     "type": "learn",
+     "title": {
+      "en": "The pawn",
+      "de": "Der Bauer"
+     },
+     "text": {
+      "en": "A pawn moves straight forward, one square at a time. From its starting square it may also go two squares.\nIt never moves backwards.",
+      "de": "Ein Bauer zieht geradeaus nach vorn, ein Feld weit. Von seinem Startfeld aus darf er auch zwei Felder gehen.\nEr zieht nie rückwärts."
+     },
+     "fen": "8/8/8/8/8/1P6/4P3/8 w - - 0 1",
+     "arrows": [
+      "b3b4",
+      "e2e4"
+     ]
+    },
+    {
+     "id": "pieces-pawn-first",
+     "type": "tap",
+     "title": {
+      "en": "The first step",
+      "de": "Der erste Schritt"
+     },
+     "task": {
+      "en": "The pawn stands on its starting square. Tap all the squares it can move to.",
+      "de": "Der Bauer steht auf seinem Startfeld. Tippe alle Felder an, auf die er ziehen kann."
+     },
+     "fen": "8/8/8/8/8/8/4P3/8 w - - 0 1",
+     "mode": "all",
+     "squares": [
+      "e3",
+      "e4"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "On its first move a pawn may choose.",
+        "de": "Beim ersten Zug darf ein Bauer wählen."
+       }
+      },
+      {
+       "text": {
+        "en": "One square or two.",
+        "de": "Ein Feld oder zwei."
+       },
+       "squares": [
+        "e3"
+       ]
+      }
+     ],
+     "why": {
+      "en": "e3 or e4. After the first move it is one square only.",
+      "de": "e3 oder e4. Nach dem ersten Zug ist es nur noch ein Feld."
+     }
+    },
+    {
+     "id": "pieces-who",
+     "type": "choice",
+     "title": {
+      "en": "Who am I?",
+      "de": "Wer bin ich?"
+     },
+     "task": {
+      "en": "I can jump over other pieces, and every time I move I change the colour of my square.",
+      "de": "Ich kann über andere Figuren springen, und bei jedem Zug wechsle ich die Farbe meines Feldes."
+     },
+     "fen": "8/8/8/2B5/8/8/2R2N2/8 w - - 0 1",
+     "options": [
+      {
+       "id": "rook",
+       "label": {
+        "en": "The rook",
+        "de": "Der Turm"
+       },
+       "ok": false,
+       "why": {
+        "en": "The rook needs a free way.",
+        "de": "Der Turm braucht einen freien Weg."
+       }
+      },
+      {
+       "id": "bishop",
+       "label": {
+        "en": "The bishop",
+        "de": "Der Läufer"
+       },
+       "ok": false,
+       "why": {
+        "en": "The bishop always stays on one colour.",
+        "de": "Der Läufer bleibt immer auf einer Farbe."
+       }
+      },
+      {
+       "id": "knight",
+       "label": {
+        "en": "The knight",
+        "de": "Der Springer"
+       },
+       "ok": true,
+       "why": {
+        "en": "Yes, the L leads from light to dark and from dark to light.",
+        "de": "Ja, das L führt von Hell nach Dunkel und von Dunkel nach Hell."
+       }
+      }
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Only one piece can jump.",
+        "de": "Nur eine Figur kann springen."
+       }
+      },
+      {
+       "text": {
+        "en": "It moves in the shape of an L.",
+        "de": "Sie zieht in Form eines L."
+       },
+       "squares": [
+        "f2"
+       ]
+      }
+     ],
+     "why": {
+      "en": "The knight is the only piece that jumps.",
+      "de": "Der Springer ist die einzige Figur, die springt."
+     }
+    }
+   ]
+  },
+  {
+   "id": "capture",
+   "piece": "Q",
+   "title": {
+    "en": "Capturing and Defending",
+    "de": "Schlagen und Verteidigen"
+   },
+   "desc": {
+    "en": "How to capture, what the pieces are worth and how to protect them.",
+    "de": "Wie du schlägst, was die Figuren wert sind und wie du sie schützt."
+   },
+   "steps": [
+    {
+     "id": "capture-how",
+     "type": "learn",
+     "title": {
+      "en": "Capturing",
+      "de": "Schlagen"
+     },
+     "text": {
+      "en": "If a piece of the other side stands on a square you can move to, you may capture it: your piece takes its place and it leaves the board.\nYou never capture your own pieces, and you do not have to capture.",
+      "de": "Steht eine Figur der anderen Seite auf einem Feld, auf das du ziehen kannst, darfst du sie schlagen: Deine Figur nimmt ihren Platz ein und sie verlässt das Brett.\nEigene Figuren schlägst du nie, und du musst nicht schlagen."
+     },
+     "fen": "8/8/3n4/8/8/8/8/3R4 w - - 0 1",
+     "arrows": [
+      "d1d6"
+     ]
+    },
+    {
+     "id": "capture-rook",
+     "type": "move",
+     "title": {
+      "en": "Your first capture",
+      "de": "Dein erster Schlagzug"
+     },
+     "task": {
+      "en": "Capture a black piece with the rook.",
+      "de": "Schlage mit dem Turm eine schwarze Figur."
+     },
+     "fen": "8/4b3/1n6/8/8/8/4R3/8 w - - 0 1",
+     "lines": [
+      [
+       "e2e7"
+      ]
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Which black piece stands on a straight line from the rook?",
+        "de": "Welche schwarze Figur steht vom Turm aus auf einer geraden Linie?"
+       }
+      },
+      {
+       "text": {
+        "en": "Look up the e-file.",
+        "de": "Schau die e-Linie hinauf."
+       },
+       "squares": [
+        "e7"
+       ]
+      }
+     ],
+     "why": {
+      "en": "The rook goes up the free file and takes the bishop.",
+      "de": "Der Turm geht die freie Linie hinauf und schlägt den Läufer."
+     }
+    },
+    {
+     "id": "capture-pawn",
+     "type": "learn",
+     "title": {
+      "en": "How pawns capture",
+      "de": "So schlagen Bauern"
+     },
+     "text": {
+      "en": "Pawns move straight ahead, but they capture diagonally: one square forward to the left or right.\nA piece right in front of a pawn blocks it.",
+      "de": "Bauern ziehen geradeaus, aber sie schlagen schräg: ein Feld nach vorn links oder rechts.\nEine Figur direkt vor einem Bauern versperrt ihm den Weg."
+     },
+     "fen": "8/8/8/3n1n2/4P3/8/8/8 w - - 0 1",
+     "arrows": [
+      "e4d5",
+      "e4f5"
+     ]
+    },
+    {
+     "id": "capture-pawn-move",
+     "type": "move",
+     "title": {
+      "en": "A pawn captures",
+      "de": "Ein Bauer schlägt"
+     },
+     "task": {
+      "en": "Capture with your pawn.",
+      "de": "Schlage mit deinem Bauern."
+     },
+     "fen": "8/8/8/3pp3/4P3/8/8/8 w - - 0 1",
+     "lines": [
+      [
+       "e4d5"
+      ]
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Straight ahead the pawn cannot capture.",
+        "de": "Geradeaus kann der Bauer nicht schlagen."
+       }
+      },
+      {
+       "text": {
+        "en": "Forward and to the side.",
+        "de": "Nach vorn und zur Seite."
+       },
+       "squares": [
+        "d5"
+       ]
+      }
+     ],
+     "why": {
+      "en": "The pawn takes diagonally on d5. The pawn on e5 only blocks the way.",
+      "de": "Der Bauer schlägt schräg auf d5. Der Bauer auf e5 versperrt nur den Weg."
+     }
+    },
+    {
+     "id": "capture-values",
+     "type": "learn",
+     "title": {
+      "en": "What the pieces are worth",
+      "de": "Was die Figuren wert sind"
+     },
+     "text": {
+      "en": "Players count with points: pawn 1, knight 3, bishop 3, rook 5, queen 9.\nThe king has no value in points: without him there is no game. The points help you decide whether an exchange is good.",
+      "de": "Man rechnet mit Punkten: Bauer 1, Springer 3, Läufer 3, Turm 5, Dame 9.\nDer König hat keinen Punktwert: Ohne ihn gibt es keine Partie. Die Punkte helfen dir zu entscheiden, ob sich ein Tausch lohnt."
+     },
+     "fen": "8/8/8/8/1P1N1B2/2R1Q3/8/8 w - - 0 1"
+    },
+    {
+     "id": "capture-best",
+     "type": "move",
+     "title": {
+      "en": "Take the more valuable piece",
+      "de": "Schlage die wertvollere Figur"
+     },
+     "task": {
+      "en": "The bishop can capture two pieces. Nobody protects them. Take the one that is worth more.",
+      "de": "Der Läufer kann zwei Figuren schlagen. Niemand schützt sie. Nimm die, die mehr wert ist."
+     },
+     "fen": "8/6r1/8/n7/8/2B5/8/8 w - - 0 1",
+     "lines": [
+      [
+       "c3g7"
+      ]
+     ],
+     "wrong": {
+      "c3a5": {
+       "en": "That wins 3 points. There is something bigger.",
+       "de": "Das bringt 3 Punkte. Es gibt etwas Grösseres."
+      }
+     },
+     "hints": [
+      {
+       "text": {
+        "en": "How many points is a knight, how many a rook?",
+        "de": "Wie viele Punkte hat ein Springer, wie viele ein Turm?"
+       }
+      },
+      {
+       "text": {
+        "en": "The rook stands on this diagonal.",
+        "de": "Der Turm steht auf dieser Diagonale."
+       },
+       "squares": [
+        "g7"
+       ]
+      }
+     ],
+     "why": {
+      "en": "Five points for the rook, three for the knight.",
+      "de": "Fünf Punkte für den Turm, drei für den Springer."
+     }
+    },
+    {
+     "id": "capture-protected",
+     "type": "learn",
+     "title": {
+      "en": "Protected pieces",
+      "de": "Gedeckte Figuren"
+     },
+     "text": {
+      "en": "A piece is protected when another piece of its side could take back on that square.\nIf the rook takes this knight, the pawn takes the rook.",
+      "de": "Eine Figur ist gedeckt, wenn eine andere Figur ihrer Seite auf diesem Feld zurückschlagen könnte.\nSchlägt der Turm diesen Springer, schlägt der Bauer den Turm."
+     },
+     "fen": "8/8/4p3/3n4/8/8/8/3R4 w - - 0 1",
+     "marks": [
+      "d5"
+     ],
+     "arrows": [
+      "e6d5"
+     ]
+    },
+    {
+     "id": "capture-worth",
+     "type": "choice",
+     "title": {
+      "en": "Is it worth it?",
+      "de": "Lohnt es sich?"
+     },
+     "task": {
+      "en": "Should the white rook capture the knight on d5?",
+      "de": "Soll der weisse Turm den Springer auf d5 schlagen?"
+     },
+     "fen": "8/8/4p3/3n4/8/8/8/3R4 w - - 0 1",
+     "options": [
+      {
+       "id": "yes",
+       "label": {
+        "en": "Yes, a piece for free",
+        "de": "Ja, eine Figur umsonst"
+       },
+       "ok": false,
+       "why": {
+        "en": "Not for free: the pawn on e6 takes back.",
+        "de": "Nicht umsonst: Der Bauer auf e6 schlägt zurück."
+       }
+      },
+      {
+       "id": "no",
+       "label": {
+        "en": "No, the pawn would take back",
+        "de": "Nein, der Bauer würde zurückschlagen"
+       },
+       "ok": true,
+       "why": {
+        "en": "Right: you would give 5 points for 3.",
+        "de": "Richtig: Du gäbst 5 Punkte für 3."
+       }
+      }
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "What happens on the next move?",
+        "de": "Was passiert im nächsten Zug?"
+       }
+      },
+      {
+       "text": {
+        "en": "Look at this pawn.",
+        "de": "Schau auf diesen Bauern."
+       },
+       "squares": [
+        "e6"
+       ]
+      }
+     ],
+     "why": {
+      "en": "Before you capture, ask who can take back.",
+      "de": "Frag dich vor dem Schlagen, wer zurückschlagen kann."
+     }
+    },
+    {
+     "id": "capture-unprotected",
+     "type": "tap",
+     "title": {
+      "en": "Without protection",
+      "de": "Ohne Deckung"
+     },
+     "task": {
+      "en": "Bishop or knight: tap the black piece that nobody protects.",
+      "de": "Läufer oder Springer: Tippe die schwarze Figur an, die niemand deckt."
+     },
+     "fen": "8/1p6/2b5/8/6n1/8/8/8 w - - 0 1",
+     "mode": "all",
+     "squares": [
+      "g4"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Which one could be taken back?",
+        "de": "Bei welcher könnte zurückgeschlagen werden?"
+       }
+      },
+      {
+       "text": {
+        "en": "The pawn on b7 protects the bishop.",
+        "de": "Der Bauer auf b7 deckt den Läufer."
+       },
+       "squares": [
+        "b7",
+        "c6"
+       ]
+      }
+     ],
+     "why": {
+      "en": "The knight stands alone. Unprotected pieces are easy to lose, so look for them on both sides.",
+      "de": "Der Springer steht allein. Ungedeckte Figuren verliert man leicht. Achte auf sie, auf beiden Seiten."
+     }
+    },
+    {
+     "id": "capture-answers",
+     "type": "learn",
+     "title": {
+      "en": "Your piece is attacked",
+      "de": "Deine Figur ist angegriffen"
+     },
+     "text": {
+      "en": "You can move it away, protect it, capture the attacker, or put something in between.\nHere the black rook attacks your knight.",
+      "de": "Du kannst sie wegziehen, sie decken, den Angreifer schlagen oder etwas dazwischenstellen.\nHier greift der schwarze Turm deinen Springer an."
+     },
+     "fen": "4r3/8/8/8/4N3/8/3P1P2/8 w - - 0 1",
+     "marks": [
+      "e4"
+     ],
+     "arrows": [
+      "e8e4"
+     ]
+    },
+    {
+     "id": "capture-protect",
+     "type": "move",
+     "title": {
+      "en": "Protect the knight",
+      "de": "Decke den Springer"
+     },
+     "task": {
+      "en": "The rook attacks your knight. Protect it with a pawn.",
+      "de": "Der Turm greift deinen Springer an. Decke ihn mit einem Bauern."
+     },
+     "fen": "4r3/8/8/8/4N3/8/3P1P2/8 w - - 0 1",
+     "lines": [
+      [
+       "d2d3"
+      ],
+      [
+       "f2f3"
+      ]
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Pawns protect diagonally forward, just as they capture.",
+        "de": "Bauern decken schräg nach vorn, so wie sie schlagen."
+       }
+      },
+      {
+       "text": {
+        "en": "A pawn on one of these squares protects e4.",
+        "de": "Ein Bauer auf einem dieser Felder deckt e4."
+       },
+       "squares": [
+        "d3",
+        "f3"
+       ]
+      }
+     ],
+     "why": {
+      "en": "Now a pawn takes back if the rook captures the knight: 5 points for 3.",
+      "de": "Jetzt schlägt ein Bauer zurück, wenn der Turm den Springer nimmt: 5 Punkte für 3."
+     }
+    },
+    {
+     "id": "capture-attacker",
+     "type": "move",
+     "title": {
+      "en": "Capture the attacker",
+      "de": "Schlage den Angreifer"
+     },
+     "task": {
+      "en": "The bishop on g4 attacks your queen. Capture it in the best way.",
+      "de": "Der Läufer auf g4 greift deine Dame an. Schlage ihn auf die beste Art."
+     },
+     "fen": "8/8/8/7p/6b1/7P/8/3Q4 w - - 0 1",
+     "lines": [
+      [
+       "h3g4"
+      ]
+     ],
+     "wrong": {
+      "d1g4": {
+       "en": "Then the pawn on h5 takes your queen. Which other piece can capture?",
+       "de": "Dann schlägt der Bauer auf h5 deine Dame. Welche andere Figur kann schlagen?"
+      }
+     },
+     "hints": [
+      {
+       "text": {
+        "en": "Two of your pieces can take. Who would take back?",
+        "de": "Zwei deiner Figuren können schlagen. Wer würde zurückschlagen?"
+       }
+      },
+      {
+       "text": {
+        "en": "Let the pawn do it.",
+        "de": "Lass es den Bauern machen."
+       },
+       "squares": [
+        "h3"
+       ]
+      }
+     ],
+     "why": {
+      "en": "The pawn takes. If Black takes back, you have given one point for three.",
+      "de": "Der Bauer schlägt. Schlägt Schwarz zurück, hast du einen Punkt für drei gegeben."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mate",
+   "piece": "K",
+   "title": {
+    "en": "Check, Checkmate and Stalemate",
+    "de": "Schach, Schachmatt und Patt"
+   },
+   "desc": {
+    "en": "The aim of the game and how a game ends.",
+    "de": "Das Ziel des Spiels und wie eine Partie endet."
+   },
+   "steps": [
+    {
+     "id": "mate-check",
+     "type": "learn",
+     "title": {
+      "en": "Check",
+      "de": "Schach"
+     },
+     "text": {
+      "en": "When a piece attacks the king, he is in check. He must get out of check at once: no other move is allowed.\nA king may never move to a square that is attacked.",
+      "de": "Greift eine Figur den König an, steht er im Schach. Er muss sofort aus dem Schach: Ein anderer Zug ist nicht erlaubt.\nEin König darf nie auf ein angegriffenes Feld ziehen."
+     },
+     "fen": "4k3/8/8/8/8/8/8/4R1K1 b - - 0 1",
+     "arrows": [
+      "e1e8"
+     ]
+    },
+    {
+     "id": "mate-give-check",
+     "type": "move",
+     "title": {
+      "en": "Give check",
+      "de": "Gib Schach"
+     },
+     "task": {
+      "en": "Give check to the black king with your rook.",
+      "de": "Gib dem schwarzen König mit dem Turm Schach."
+     },
+     "fen": "4k3/8/8/8/8/8/8/R5K1 w - - 0 1",
+     "lines": [
+      [
+       "a1a8"
+      ],
+      [
+       "a1e1"
+      ]
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "From which squares does the rook look at the king?",
+        "de": "Von welchen Feldern aus sieht der Turm den König?"
+       }
+      },
+      {
+       "text": {
+        "en": "From the same rank or from the same file.",
+        "de": "Von derselben Reihe oder von derselben Linie."
+       },
+       "squares": [
+        "a8",
+        "e1"
+       ]
+      }
+     ],
+     "why": {
+      "en": "From a8 along the rank or from e1 along the file: both are check.",
+      "de": "Von a8 über die Reihe oder von e1 über die Linie: Beides ist Schach."
+     }
+    },
+    {
+     "id": "mate-three-ways",
+     "type": "learn",
+     "title": {
+      "en": "Three ways out of check",
+      "de": "Drei Wege aus dem Schach"
+     },
+     "text": {
+      "en": "Move the king away. Capture the piece that gives check. Or put a piece in between.\nAgainst a knight nothing can be put in between, because it jumps.",
+      "de": "Mit dem König wegziehen. Die Figur schlagen, die Schach gibt. Oder eine Figur dazwischenstellen.\nGegen einen Springer hilft Dazwischenstellen nicht, denn er springt."
+     },
+     "fen": "6k1/5ppp/8/8/8/3B4/5PPP/4r1K1 w - - 0 1",
+     "arrows": [
+      "e1g1"
+     ]
+    },
+    {
+     "id": "mate-run",
+     "type": "tap",
+     "title": {
+      "en": "Move away",
+      "de": "Wegziehen"
+     },
+     "task": {
+      "en": "The rook gives check. Tap all the squares the king can go to.",
+      "de": "Der Turm gibt Schach. Tippe alle Felder an, auf die der König gehen kann."
+     },
+     "fen": "6k1/8/8/8/4r3/8/8/4K3 w - - 0 1",
+     "mode": "all",
+     "squares": [
+      "d1",
+      "d2",
+      "f1",
+      "f2"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "The rook attacks the whole e-file.",
+        "de": "Der Turm greift die ganze e-Linie an."
+       }
+      },
+      {
+       "text": {
+        "en": "e2 is attacked. Look left and right.",
+        "de": "e2 ist angegriffen. Schau nach links und rechts."
+       },
+       "squares": [
+        "d1",
+        "f1"
+       ]
+      }
+     ],
+     "why": {
+      "en": "Four squares. On e2 he would still be in check.",
+      "de": "Vier Felder. Auf e2 stünde er weiter im Schach."
+     }
+    },
+    {
+     "id": "mate-block",
+     "type": "move",
+     "title": {
+      "en": "Put something in between",
+      "de": "Etwas dazwischenstellen"
+     },
+     "task": {
+      "en": "The king is in check and cannot move away. Save him with the bishop.",
+      "de": "Der König steht im Schach und kann nicht wegziehen. Rette ihn mit dem Läufer."
+     },
+     "fen": "6k1/5ppp/8/8/8/3B4/5PPP/4r1K1 w - - 0 1",
+     "lines": [
+      [
+       "d3f1"
+      ]
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Which square lies between the rook and the king?",
+        "de": "Welches Feld liegt zwischen Turm und König?"
+       }
+      },
+      {
+       "text": {
+        "en": "The bishop can reach it along the diagonal.",
+        "de": "Der Läufer erreicht es auf der Diagonale."
+       },
+       "squares": [
+        "f1"
+       ]
+      }
+     ],
+     "why": {
+      "en": "The bishop stands in the way and the check is over.",
+      "de": "Der Läufer steht im Weg, das Schach ist vorbei."
+     }
+    },
+    {
+     "id": "mate-capture",
+     "type": "move",
+     "title": {
+      "en": "Capture the piece that gives check",
+      "de": "Die Figur schlagen, die Schach gibt"
+     },
+     "task": {
+      "en": "The black rook gives check. Capture it.",
+      "de": "Der schwarze Turm gibt Schach. Schlage ihn."
+     },
+     "fen": "6k1/5ppp/8/8/8/8/5PPP/R3r1K1 w - - 0 1",
+     "lines": [
+      [
+       "a1e1"
+      ]
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Which of your pieces stands on the same rank?",
+        "de": "Welche deiner Figuren steht auf derselben Reihe?"
+       }
+      },
+      {
+       "text": {
+        "en": "Your rook has a free way.",
+        "de": "Dein Turm hat freien Weg."
+       },
+       "squares": [
+        "a1",
+        "e1"
+       ]
+      }
+     ],
+     "why": {
+      "en": "The attacker is gone, and you have won a rook.",
+      "de": "Der Angreifer ist weg, und du hast einen Turm gewonnen."
+     }
+    },
+    {
+     "id": "mate-mate",
+     "type": "learn",
+     "title": {
+      "en": "Checkmate",
+      "de": "Schachmatt"
+     },
+     "text": {
+      "en": "If the king is in check and there is no way out, it is checkmate. The game is over and the side that gave check has won.\nHere the black king's own pawns take away his squares.",
+      "de": "Steht der König im Schach und gibt es keinen Ausweg, ist es Schachmatt. Die Partie ist zu Ende, und wer Schach gegeben hat, hat gewonnen.\nHier nehmen die eigenen Bauern dem schwarzen König die Felder."
+     },
+     "fen": "4R1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+     "marks": [
+      "f7",
+      "g7",
+      "h7"
+     ],
+     "arrows": [
+      "e8g8"
+     ]
+    },
+    {
+     "id": "mate-back-rank",
+     "type": "move",
+     "title": {
+      "en": "Checkmate in one move",
+      "de": "Matt in einem Zug"
+     },
+     "task": {
+      "en": "Find the checkmate.",
+      "de": "Finde das Matt."
+     },
+     "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+     "lines": [
+      [
+       "d1d8"
+      ]
+     ],
+     "mate": true,
+     "hints": [
+      {
+       "text": {
+        "en": "Where can the black king go if you give check on the last rank?",
+        "de": "Wohin kann der schwarze König, wenn du auf der letzten Reihe Schach gibst?"
+       }
+      },
+      {
+       "text": {
+        "en": "The d-file is free.",
+        "de": "Die d-Linie ist frei."
+       },
+       "squares": [
+        "d8"
+       ]
+      }
+     ],
+     "why": {
+      "en": "Check along the 8th rank, and the pawns close the way out.",
+      "de": "Schach auf der 8. Reihe, und die Bauern versperren den Ausweg."
+     }
+    },
+    {
+     "id": "mate-queen",
+     "type": "move",
+     "title": {
+      "en": "The king helps",
+      "de": "Der König hilft mit"
+     },
+     "task": {
+      "en": "Give checkmate with the queen. Your king protects her.",
+      "de": "Setze mit der Dame matt. Dein König deckt sie."
+     },
+     "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+     "lines": [
+      [
+       "g1g7"
+      ]
+     ],
+     "mate": true,
+     "hints": [
+      {
+       "text": {
+        "en": "Bring the queen right in front of the king, but only where she is protected.",
+        "de": "Bring die Dame direkt vor den König, aber nur dorthin, wo sie gedeckt ist."
+       }
+      },
+      {
+       "text": {
+        "en": "Your king protects this square.",
+        "de": "Dein König deckt dieses Feld."
+       },
+       "squares": [
+        "g7"
+       ]
+      }
+     ],
+     "why": {
+      "en": "The black king cannot take the queen, because your king protects her.",
+      "de": "Der schwarze König kann die Dame nicht schlagen, denn dein König deckt sie."
+     }
+    },
+    {
+     "id": "mate-two-rooks",
+     "type": "move",
+     "title": {
+      "en": "Two rooks",
+      "de": "Zwei Türme"
+     },
+     "task": {
+      "en": "One rook already closes the 7th rank. Find the checkmate.",
+      "de": "Ein Turm sperrt schon die 7. Reihe. Finde das Matt."
+     },
+     "fen": "k7/7R/8/8/8/8/8/K5R1 w - - 0 1",
+     "lines": [
+      [
+       "g1g8"
+      ]
+     ],
+     "mate": true,
+     "hints": [
+      {
+       "text": {
+        "en": "Which rank is left for the king?",
+        "de": "Welche Reihe bleibt dem König?"
+       }
+      },
+      {
+       "text": {
+        "en": "The other rook takes it.",
+        "de": "Der andere Turm nimmt sie ihm."
+       },
+       "squares": [
+        "g8"
+       ]
+      }
+     ],
+     "why": {
+      "en": "One rook holds the 7th rank, the other gives check on the 8th.",
+      "de": "Ein Turm hält die 7. Reihe, der andere gibt auf der 8. Schach."
+     }
+    },
+    {
+     "id": "mate-stalemate",
+     "type": "learn",
+     "title": {
+      "en": "Stalemate",
+      "de": "Patt"
+     },
+     "text": {
+      "en": "The side to move is not in check but has no legal move: that is stalemate. The game ends in a draw, nobody wins.\nBlack to move: every square around the king is attacked.",
+      "de": "Die Seite am Zug steht nicht im Schach, hat aber keinen erlaubten Zug: Das ist Patt. Die Partie endet unentschieden, niemand gewinnt.\nSchwarz am Zug: Jedes Feld um den König ist angegriffen."
+     },
+     "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+     "marks": [
+      "g8",
+      "g7",
+      "h7"
+     ]
+    },
+    {
+     "id": "mate-or-stalemate-1",
+     "type": "choice",
+     "title": {
+      "en": "Checkmate or stalemate?",
+      "de": "Matt oder Patt?"
+     },
+     "task": {
+      "en": "Black is to move. What is it?",
+      "de": "Schwarz ist am Zug. Was ist es?"
+     },
+     "fen": "k7/2Q5/8/8/8/8/8/4K3 b - - 0 1",
+     "options": [
+      {
+       "id": "mate",
+       "label": {
+        "en": "Checkmate",
+        "de": "Schachmatt"
+       },
+       "ok": false,
+       "why": {
+        "en": "For checkmate the king must be in check. Nobody attacks a8.",
+        "de": "Für Matt muss der König im Schach stehen. Niemand greift a8 an."
+       }
+      },
+      {
+       "id": "stalemate",
+       "label": {
+        "en": "Stalemate",
+        "de": "Patt"
+       },
+       "ok": true,
+       "why": {
+        "en": "Yes: no check, and no legal move.",
+        "de": "Ja: kein Schach und kein erlaubter Zug."
+       }
+      },
+      {
+       "id": "none",
+       "label": {
+        "en": "Neither, the game goes on",
+        "de": "Weder noch, die Partie geht weiter"
+       },
+       "ok": false,
+       "why": {
+        "en": "Look for a square for the king: a7, b7 and b8 are attacked.",
+        "de": "Such ein Feld für den König: a7, b7 und b8 sind angegriffen."
+       }
+      }
+     ],
+     "turn": "b",
+     "hints": [
+      {
+       "text": {
+        "en": "First question: is the king in check?",
+        "de": "Erste Frage: Steht der König im Schach?"
+       }
+      },
+      {
+       "text": {
+        "en": "Second question: is there a legal move?",
+        "de": "Zweite Frage: Gibt es einen erlaubten Zug?"
+       },
+       "squares": [
+        "a7",
+        "b7",
+        "b8"
+       ]
+      }
+     ],
+     "why": {
+      "en": "Not in check and no legal move: stalemate, a draw.",
+      "de": "Nicht im Schach und kein erlaubter Zug: Patt, also unentschieden."
+     }
+    },
+    {
+     "id": "mate-or-stalemate-2",
+     "type": "choice",
+     "title": {
+      "en": "And here?",
+      "de": "Und hier?"
+     },
+     "task": {
+      "en": "Black is to move. What is it?",
+      "de": "Schwarz ist am Zug. Was ist es?"
+     },
+     "fen": "k7/1Q6/1K6/8/8/8/8/8 b - - 0 1",
+     "options": [
+      {
+       "id": "mate",
+       "label": {
+        "en": "Checkmate",
+        "de": "Schachmatt"
+       },
+       "ok": true,
+       "why": {
+        "en": "Yes: check, and the queen is protected.",
+        "de": "Ja: Schach, und die Dame ist gedeckt."
+       }
+      },
+      {
+       "id": "stalemate",
+       "label": {
+        "en": "Stalemate",
+        "de": "Patt"
+       },
+       "ok": false,
+       "why": {
+        "en": "The queen attacks the king: he is in check.",
+        "de": "Die Dame greift den König an: Er steht im Schach."
+       }
+      },
+      {
+       "id": "none",
+       "label": {
+        "en": "Neither, the king takes the queen",
+        "de": "Weder noch, der König schlägt die Dame"
+       },
+       "ok": false,
+       "why": {
+        "en": "He may not: the white king protects her.",
+        "de": "Das darf er nicht: Der weisse König deckt sie."
+       }
+      }
+     ],
+     "turn": "b",
+     "hints": [
+      {
+       "text": {
+        "en": "Is the king in check?",
+        "de": "Steht der König im Schach?"
+       }
+      },
+      {
+       "text": {
+        "en": "Who protects the queen?",
+        "de": "Wer deckt die Dame?"
+       },
+       "squares": [
+        "b6"
+       ]
+      }
+     ],
+     "why": {
+      "en": "Check without a way out: checkmate.",
+      "de": "Schach ohne Ausweg: Schachmatt."
+     }
+    },
+    {
+     "id": "mate-not-stalemate",
+     "type": "move",
+     "title": {
+      "en": "Win, and avoid stalemate",
+      "de": "Gewinnen und Patt vermeiden"
+     },
+     "task": {
+      "en": "White to move. Give checkmate, and be careful: one move is stalemate.",
+      "de": "Weiss am Zug. Setze matt, und pass auf: Ein Zug ist Patt."
+     },
+     "fen": "7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",
+     "lines": [
+      [
+       "f1f8"
+      ]
+     ],
+     "mate": true,
+     "wrong": {
+      "f1f7": {
+       "en": "Careful: now Black has no legal move and is not in check. That is stalemate.",
+       "de": "Achtung: Jetzt hat Schwarz keinen erlaubten Zug und steht nicht im Schach. Das ist Patt."
+      }
+     },
+     "hints": [
+      {
+       "text": {
+        "en": "A move without check leaves Black without a move.",
+        "de": "Ein Zug ohne Schach lässt Schwarz keinen Zug mehr."
+       }
+      },
+      {
+       "text": {
+        "en": "Give check on the last rank.",
+        "de": "Gib auf der letzten Reihe Schach."
+       },
+       "squares": [
+        "f8"
+       ]
+      }
+     ],
+     "why": {
+      "en": "Check on the 8th rank, and your king guards g7 and h7.",
+      "de": "Schach auf der 8. Reihe, und dein König bewacht g7 und h7."
+     }
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "piece": "P",
+   "title": {
+    "en": "Special Chess Rules",
+    "de": "Besondere Regeln"
+   },
+   "desc": {
+    "en": "Castling, promotion, en passant and draws.",
+    "de": "Rochade, Umwandlung, En passant und Remis."
+   },
+   "steps": [
+    {
+     "id": "special-castling",
+     "type": "learn",
+     "title": {
+      "en": "Castling",
+      "de": "Die Rochade"
+     },
+     "text": {
+      "en": "Once in a game you may move two pieces at the same time: the king goes two squares towards a rook, and the rook jumps to the other side of him.\nThe king is safer, and the rook comes into play.",
+      "de": "Einmal pro Partie darfst du zwei Figuren gleichzeitig ziehen: Der König geht zwei Felder auf einen Turm zu, und der Turm springt auf seine andere Seite.\nDer König steht sicherer, und der Turm kommt ins Spiel."
+     },
+     "fen": "4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1",
+     "arrows": [
+      "e1g1",
+      "h1f1"
+     ]
+    },
+    {
+     "id": "special-castle-short",
+     "type": "move",
+     "title": {
+      "en": "Castle on the short side",
+      "de": "Rochiere kurz"
+     },
+     "task": {
+      "en": "Castle: move the king two squares towards the rook.",
+      "de": "Rochiere: Zieh den König zwei Felder zum Turm hin."
+     },
+     "fen": "4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1",
+     "lines": [
+      [
+       "e1g1"
+      ]
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Always move the king first. The rook follows by itself.",
+        "de": "Zieh immer zuerst den König. Der Turm folgt von selbst."
+       }
+      },
+      {
+       "text": {
+        "en": "The king goes here.",
+        "de": "Der König geht hierhin."
+       },
+       "squares": [
+        "g1"
+       ]
+      }
+     ],
+     "why": {
+      "en": "King on g1, rook on f1. This is short castling, written O-O.",
+      "de": "König auf g1, Turm auf f1. Das ist die kurze Rochade, geschrieben O-O."
+     }
+    },
+    {
+     "id": "special-castling-rules",
+     "type": "learn",
+     "title": {
+      "en": "When may you castle?",
+      "de": "Wann darfst du rochieren?"
+     },
+     "text": {
+      "en": "King and rook have not moved yet. There is no piece between them.\nThe king is not in check, does not pass over an attacked square and does not end up on one.",
+      "de": "König und Turm haben noch nicht gezogen. Zwischen ihnen steht keine Figur.\nDer König steht nicht im Schach, überquert kein angegriffenes Feld und landet auch auf keinem."
+     },
+     "fen": "4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1",
+     "marks": [
+      "f1",
+      "g1"
+     ]
+    },
+    {
+     "id": "special-castle-allowed",
+     "type": "choice",
+     "title": {
+      "en": "Is castling allowed?",
+      "de": "Ist die Rochade erlaubt?"
+     },
+     "task": {
+      "en": "King and rook have not moved. May White castle now?",
+      "de": "König und Turm haben noch nicht gezogen. Darf Weiss jetzt rochieren?"
+     },
+     "fen": "4k3/8/b7/8/8/8/5PPP/4K2R w K - 0 1",
+     "options": [
+      {
+       "id": "yes",
+       "label": {
+        "en": "Yes, nothing is in the way",
+        "de": "Ja, nichts steht im Weg"
+       },
+       "ok": false,
+       "why": {
+        "en": "The way is free, but one square on it is attacked.",
+        "de": "Der Weg ist frei, aber ein Feld darauf ist angegriffen."
+       }
+      },
+      {
+       "id": "no",
+       "label": {
+        "en": "No, the king would pass over an attacked square",
+        "de": "Nein, der König würde ein angegriffenes Feld überqueren"
+       },
+       "ok": true,
+       "why": {
+        "en": "Right: the bishop on a6 attacks f1.",
+        "de": "Richtig: Der Läufer auf a6 greift f1 an."
+       }
+      }
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Look at the squares the king passes over.",
+        "de": "Schau dir die Felder an, über die der König geht."
+       }
+      },
+      {
+       "text": {
+        "en": "Follow the bishop's diagonal.",
+        "de": "Folge der Diagonale des Läufers."
+       },
+       "squares": [
+        "a6",
+        "f1"
+       ]
+      }
+     ],
+     "why": {
+      "en": "Not now. Once the bishop no longer attacks f1, White may castle.",
+      "de": "Jetzt nicht. Sobald der Läufer f1 nicht mehr angreift, darf Weiss rochieren."
+     }
+    },
+    {
+     "id": "special-castle-long",
+     "type": "move",
+     "title": {
+      "en": "Castle on the long side",
+      "de": "Rochiere lang"
+     },
+     "task": {
+      "en": "Castle to the side of the queen.",
+      "de": "Rochiere auf die Damenseite."
+     },
+     "fen": "4k3/8/8/8/8/8/PPP5/R3K3 w Q - 0 1",
+     "lines": [
+      [
+       "e1c1"
+      ]
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Here too the king goes two squares.",
+        "de": "Auch hier geht der König zwei Felder."
+       }
+      },
+      {
+       "text": {
+        "en": "The king goes here.",
+        "de": "Der König geht hierhin."
+       },
+       "squares": [
+        "c1"
+       ]
+      }
+     ],
+     "why": {
+      "en": "King on c1, rook on d1. This is long castling, written O-O-O.",
+      "de": "König auf c1, Turm auf d1. Das ist die lange Rochade, geschrieben O-O-O."
+     }
+    },
+    {
+     "id": "special-promotion",
+     "type": "learn",
+     "title": {
+      "en": "Promotion",
+      "de": "Die Umwandlung"
+     },
+     "text": {
+      "en": "A pawn that reaches the last rank becomes a new piece at once: queen, rook, bishop or knight, whichever you choose.\nMost of the time you take a queen, even if your first one is still on the board.",
+      "de": "Erreicht ein Bauer die letzte Reihe, wird er sofort zu einer neuen Figur: Dame, Turm, Läufer oder Springer, ganz nach deiner Wahl.\nMeistens nimmt man eine Dame, auch wenn die erste noch auf dem Brett steht."
+     },
+     "fen": "8/4P3/8/1k6/8/8/8/6K1 w - - 0 1",
+     "arrows": [
+      "e7e8"
+     ]
+    },
+    {
+     "id": "special-promote",
+     "type": "move",
+     "title": {
+      "en": "Promote your pawn",
+      "de": "Wandle deinen Bauern um"
+     },
+     "task": {
+      "en": "Bring the pawn to the last rank and choose the strongest piece.",
+      "de": "Bring den Bauern auf die letzte Reihe und wähle die stärkste Figur."
+     },
+     "fen": "8/4P3/8/1k6/8/8/8/6K1 w - - 0 1",
+     "lines": [
+      [
+       "e7e8q"
+      ]
+     ],
+     "wrong": {
+      "e7e8r": {
+       "en": "Allowed, but there is a stronger piece.",
+       "de": "Erlaubt, aber es gibt eine stärkere Figur."
+      },
+      "e7e8b": {
+       "en": "Allowed, but there is a stronger piece.",
+       "de": "Erlaubt, aber es gibt eine stärkere Figur."
+      },
+      "e7e8n": {
+       "en": "Allowed, but there is a stronger piece.",
+       "de": "Erlaubt, aber es gibt eine stärkere Figur."
+      }
+     },
+     "hints": [
+      {
+       "text": {
+        "en": "One step forward, then choose.",
+        "de": "Ein Schritt nach vorn, dann wählst du."
+       }
+      },
+      {
+       "text": {
+        "en": "The queen is worth 9 points.",
+        "de": "Die Dame ist 9 Punkte wert."
+       },
+       "squares": [
+        "e8"
+       ]
+      }
+     ],
+     "why": {
+      "en": "A pawn has become a queen. That is why every pawn is precious.",
+      "de": "Aus einem Bauern ist eine Dame geworden. Darum ist jeder Bauer wertvoll."
+     }
+    },
+    {
+     "id": "special-en-passant",
+     "type": "learn",
+     "title": {
+      "en": "En passant",
+      "de": "En passant"
+     },
+     "text": {
+      "en": "Black has just moved a pawn two squares, from d7 to d5, and it now stands right beside your pawn.\nYou may capture it as if it had moved only one square. This is possible only on the very next move.",
+      "de": "Schwarz hat gerade einen Bauern zwei Felder gezogen, von d7 nach d5. Er steht jetzt direkt neben deinem Bauern.\nDu darfst ihn schlagen, als wäre er nur ein Feld gegangen. Das geht nur im unmittelbar nächsten Zug."
+     },
+     "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+     "marks": [
+      "d7",
+      "d5"
+     ],
+     "arrows": [
+      "e5d6"
+     ]
+    },
+    {
+     "id": "special-en-passant-move",
+     "type": "move",
+     "title": {
+      "en": "Capture en passant",
+      "de": "Schlage en passant"
+     },
+     "task": {
+      "en": "Black has just played the pawn from d7 to d5. Capture it en passant.",
+      "de": "Schwarz hat gerade den Bauern von d7 nach d5 gezogen. Schlage ihn en passant."
+     },
+     "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+     "lines": [
+      [
+       "e5d6"
+      ]
+     ],
+     "marks": [
+      "d7",
+      "d5"
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Your pawn goes to the square the black pawn has skipped.",
+        "de": "Dein Bauer zieht auf das Feld, das der schwarze Bauer übersprungen hat."
+       }
+      },
+      {
+       "text": {
+        "en": "This square.",
+        "de": "Dieses Feld."
+       },
+       "squares": [
+        "d6"
+       ]
+      }
+     ],
+     "why": {
+      "en": "Your pawn stands on d6 and the black pawn has left the board.",
+      "de": "Dein Bauer steht auf d6, und der schwarze Bauer hat das Brett verlassen."
+     }
+    },
+    {
+     "id": "special-draws",
+     "type": "learn",
+     "title": {
+      "en": "Draws",
+      "de": "Remis"
+     },
+     "text": {
+      "en": "Not every game has a winner. It is a draw by stalemate, when both players agree, or when there are not enough pieces left to give checkmate.\nIt is also a draw if you ask for one when the same position appears for the third time, or after 50 moves by each side without a capture or a pawn move.",
+      "de": "Nicht jede Partie hat eine Siegerin oder einen Sieger. Remis ist es bei Patt, wenn sich beide einig sind oder wenn zu wenige Figuren übrig sind, um matt zu setzen.\nRemis kannst du auch verlangen, wenn dieselbe Stellung zum dritten Mal vorkommt oder nach 50 Zügen beider Seiten ohne Schlagen und ohne Bauernzug."
+     },
+     "fen": "8/8/4k3/8/8/4K3/8/8 w - - 0 1"
+    },
+    {
+     "id": "special-two-kings",
+     "type": "choice",
+     "title": {
+      "en": "Only the kings are left",
+      "de": "Nur noch die Könige"
+     },
+     "task": {
+      "en": "Every other piece has been captured. How does the game end?",
+      "de": "Alle anderen Figuren sind geschlagen. Wie endet die Partie?"
+     },
+     "fen": "8/8/4k3/8/8/4K3/8/8 w - - 0 1",
+     "options": [
+      {
+       "id": "white",
+       "label": {
+        "en": "White wins, because it is White's move",
+        "de": "Weiss gewinnt, weil Weiss am Zug ist"
+       },
+       "ok": false,
+       "why": {
+        "en": "Being on move is not enough to win.",
+        "de": "Am Zug zu sein reicht nicht zum Gewinnen."
+       }
+      },
+      {
+       "id": "draw",
+       "label": {
+        "en": "It is a draw",
+        "de": "Es ist remis"
+       },
+       "ok": true,
+       "why": {
+        "en": "Yes: a king alone can never give check.",
+        "de": "Ja: Ein König allein kann nie Schach geben."
+       }
+      },
+      {
+       "id": "on",
+       "label": {
+        "en": "They play on until someone gives up",
+        "de": "Sie spielen weiter, bis jemand aufgibt"
+       },
+       "ok": false,
+       "why": {
+        "en": "No checkmate is possible any more, so the game is over.",
+        "de": "Es ist kein Matt mehr möglich, also ist die Partie zu Ende."
+       }
+      }
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Could one of them still give checkmate?",
+        "de": "Könnte noch jemand matt setzen?"
+       }
+      },
+      {
+       "text": {
+        "en": "A king may never stand next to the other king.",
+        "de": "Ein König darf nie neben dem anderen König stehen."
+       }
+      }
+     ],
+     "why": {
+      "en": "Without pieces that can give checkmate the game is a draw.",
+      "de": "Ohne Figuren, die matt setzen können, ist die Partie remis."
+     }
+    }
+   ]
+  },
+  {
+   "id": "game",
+   "piece": "B",
+   "title": {
+    "en": "Your First Game",
+    "de": "Deine erste Partie"
+   },
+   "desc": {
+    "en": "Three simple rules for a good start and your first guided game.",
+    "de": "Drei einfache Regeln für einen guten Anfang und deine erste geführte Partie."
+   },
+   "steps": [
+    {
+     "id": "game-rules",
+     "type": "learn",
+     "title": {
+      "en": "Three rules for the start",
+      "de": "Drei Regeln für den Anfang"
+     },
+     "text": {
+      "en": "Take the centre with a pawn. Bring out knights and bishops. Bring your king to safety by castling.\nWith these three rules you start every game well.",
+      "de": "Besetze mit einem Bauern das Zentrum. Bring Springer und Läufer ins Spiel. Bring deinen König mit der Rochade in Sicherheit.\nMit diesen drei Regeln beginnst du jede Partie gut."
+     },
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "marks": [
+      "d4",
+      "e4",
+      "d5",
+      "e5"
+     ]
+    },
+    {
+     "id": "game-first-move",
+     "type": "move",
+     "title": {
+      "en": "Your first move",
+      "de": "Dein erster Zug"
+     },
+     "task": {
+      "en": "Move a pawn two squares into the centre.",
+      "de": "Zieh einen Bauern zwei Felder weit ins Zentrum."
+     },
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "lines": [
+      [
+       "e2e4"
+      ],
+      [
+       "d2d4"
+      ]
+     ],
+     "wrongAll": {
+      "en": "That is a legal move. For now, choose a pawn that lands in the centre: d4 or e4.",
+      "de": "Das ist ein erlaubter Zug. Wähle für den Anfang einen Bauern, der im Zentrum landet: d4 oder e4."
+     },
+     "hints": [
+      {
+       "text": {
+        "en": "The centre is made of the four squares in the middle.",
+        "de": "Das Zentrum sind die vier Felder in der Mitte."
+       }
+      },
+      {
+       "text": {
+        "en": "One of these two squares.",
+        "de": "Eines dieser beiden Felder."
+       },
+       "squares": [
+        "e4",
+        "d4"
+       ]
+      }
+     ],
+     "why": {
+      "en": "The pawn takes a centre square and opens the way for your bishop and your queen.",
+      "de": "Der Bauer besetzt ein Zentrumsfeld und öffnet deinem Läufer und deiner Dame den Weg."
+     }
+    },
+    {
+     "id": "game-questions",
+     "type": "learn",
+     "title": {
+      "en": "Three questions before every move",
+      "de": "Drei Fragen vor jedem Zug"
+     },
+     "text": {
+      "en": "What does the other side want? Can I give check, capture or attack something? Is my move safe?\nTake your time for these questions: they prevent most mistakes.",
+      "de": "Was will die andere Seite? Kann ich Schach geben, schlagen oder etwas angreifen? Ist mein Zug sicher?\nNimm dir Zeit für diese Fragen: Sie verhindern die meisten Fehler."
+     },
+     "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+    },
+    {
+     "id": "game-guided",
+     "type": "move",
+     "title": {
+      "en": "Play the opening",
+      "de": "Spiel die Eröffnung"
+     },
+     "task": {
+      "en": "You have White. Start with the king's pawn: two squares forward.",
+      "de": "Du hast Weiss. Beginne mit dem Königsbauern: zwei Felder nach vorn."
+     },
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "lines": [
+      [
+       "e2e4",
+       "e7e5",
+       "g1f3",
+       "b8c6",
+       "f1c4",
+       "f8c5",
+       "e1g1"
+      ]
+     ],
+     "prompts": [
+      {
+       "en": "Black answers in the centre. Bring out a knight that attacks the pawn on e5.",
+       "de": "Schwarz antwortet im Zentrum. Bring einen Springer ins Spiel, der den Bauern auf e5 angreift."
+      },
+      {
+       "en": "Black protects the pawn. Bring your bishop to c4: it looks at f7, a weak point near the king.",
+       "de": "Schwarz deckt den Bauern. Bring deinen Läufer nach c4: Er schaut auf f7, einen schwachen Punkt beim König."
+      },
+      {
+       "en": "Now the way is free. Bring your king to safety.",
+       "de": "Jetzt ist der Weg frei. Bring deinen König in Sicherheit."
+      }
+     ],
+     "wrongAll": {
+      "en": "In a game that would be allowed. Here, follow the task: it shows one good way to start.",
+      "de": "In einer Partie wäre das erlaubt. Folge hier der Aufgabe: Sie zeigt einen guten Weg für den Anfang."
+     },
+     "hints": [
+      {
+       "text": {
+        "en": "Think of the three rules: centre, pieces, king.",
+        "de": "Denk an die drei Regeln: Zentrum, Figuren, König."
+       }
+      }
+     ],
+     "why": {
+      "en": "Centre, knight, bishop, castling: your pieces are ready and your king is safe.",
+      "de": "Zentrum, Springer, Läufer, Rochade: Deine Figuren sind bereit, und dein König ist sicher."
+     }
+    },
+    {
+     "id": "game-free-piece",
+     "type": "move",
+     "title": {
+      "en": "Is something free?",
+      "de": "Gibt es etwas umsonst?"
+     },
+     "task": {
+      "en": "Black has just brought the queen to h4. Look closely: what can you do?",
+      "de": "Schwarz hat gerade die Dame nach h4 gebracht. Schau genau hin: Was kannst du tun?"
+     },
+     "fen": "rnb1kbnr/pppp1ppp/8/4p3/4P2q/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+     "lines": [
+      [
+       "f3h4"
+      ]
+     ],
+     "hints": [
+      {
+       "text": {
+        "en": "Is the black queen protected? Does one of your pieces attack her?",
+        "de": "Ist die schwarze Dame gedeckt? Greift eine deiner Figuren sie an?"
+       }
+      },
+      {
+       "text": {
+        "en": "Think of the knight's L.",
+        "de": "Denk an das L des Springers."
+       },
+       "squares": [
+        "f3",
+        "h4"
+       ]
+      }
+     ],
+     "why": {
+      "en": "Nine points for nothing. Look at every move of the other side: sometimes it is a gift.",
+      "de": "Neun Punkte umsonst. Schau dir jeden Zug der anderen Seite an: Manchmal ist er ein Geschenk."
+     }
+    },
+    {
+     "id": "game-threat",
+     "type": "move",
+     "title": {
+      "en": "What does White want?",
+      "de": "Was will Weiss?"
+     },
+     "task": {
+      "en": "Now you have Black. White wants to take on f7 and give checkmate. Find a move that prevents it.",
+      "de": "Jetzt hast du Schwarz. Weiss will auf f7 schlagen und matt setzen. Finde einen Zug, der das verhindert."
+     },
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+     "lines": [
+      [
+       "g7g6"
+      ],
+      [
+       "d8e7"
+      ],
+      [
+       "d8f6"
+      ],
+      [
+       "g8h6"
+      ]
+     ],
+     "wrong": {
+      "g8f6": {
+       "en": "That attacks the queen, but she takes on f7 first and it is checkmate.",
+       "de": "Das greift die Dame an, aber sie schlägt zuerst auf f7, und es ist matt."
+      },
+      "d8g5": {
+       "en": "The white queen simply takes yours.",
+       "de": "Die weisse Dame schlägt einfach deine."
+      },
+      "d8h4": {
+       "en": "The white queen simply takes yours.",
+       "de": "Die weisse Dame schlägt einfach deine."
+      },
+      "e8e7": {
+       "en": "The bishop protects the queen, so she can still take on f7. Then your king is driven out into the open.",
+       "de": "Der Läufer deckt die Dame, deshalb kann sie trotzdem auf f7 schlagen. Dann wird dein König ins Freie getrieben."
+      },
+      "d7d5": {
+       "en": "That blocks the bishop, but f7 still falls with check. Protect f7 or close the queen's way.",
+       "de": "Das versperrt dem Läufer den Weg, aber f7 fällt trotzdem mit Schach. Decke f7 oder schliesse der Dame den Weg."
+      }
+     },
+     "wrongAll": {
+      "en": "After that the queen takes on f7 and it is checkmate. How can you guard f7?",
+      "de": "Danach schlägt die Dame auf f7, und es ist matt. Wie kannst du f7 schützen?"
+     },
+     "hints": [
+      {
+       "text": {
+        "en": "Queen and bishop both look at f7. Block one of them, or protect f7 once more.",
+        "de": "Dame und Läufer schauen beide auf f7. Versperr einer Figur den Weg oder decke f7 noch einmal."
+       }
+      },
+      {
+       "text": {
+        "en": "A pawn can close the queen's diagonal.",
+        "de": "Ein Bauer kann die Diagonale der Dame schliessen."
+       },
+       "squares": [
+        "g7",
+        "f7"
+       ]
+      }
+     ],
+     "why": {
+      "en": "The threat is stopped. A good move often begins with the question what the other side wants.",
+      "de": "Die Drohung ist abgewehrt. Ein guter Zug beginnt oft mit der Frage, was die andere Seite will."
+     }
+    },
+    {
+     "id": "game-finish",
+     "type": "move",
+     "title": {
+      "en": "Finish the game",
+      "de": "Beende die Partie"
+     },
+     "task": {
+      "en": "You have White again. Black did not see the threat. Give checkmate.",
+      "de": "Du hast wieder Weiss. Schwarz hat die Drohung nicht gesehen. Setze matt."
+     },
+     "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+     "lines": [
+      [
+       "h5f7"
+      ]
+     ],
+     "mate": true,
+     "hints": [
+      {
+       "text": {
+        "en": "Which square do your queen and your bishop attack together?",
+        "de": "Welches Feld greifen Dame und Läufer gemeinsam an?"
+       }
+      },
+      {
+       "text": {
+        "en": "The bishop protects the queen there.",
+        "de": "Dort deckt der Läufer die Dame."
+       },
+       "squares": [
+        "f7"
+       ]
+      }
+     ],
+     "why": {
+      "en": "Checkmate: the king cannot take the queen, because the bishop protects her.",
+      "de": "Schachmatt: Der König kann die Dame nicht schlagen, denn der Läufer deckt sie."
+     }
+    },
+    {
+     "id": "game-ready",
+     "type": "learn",
+     "title": {
+      "en": "You are ready",
+      "de": "Du bist bereit"
+     },
+     "text": {
+      "en": "Before a game you shake hands or greet each other, and afterwards you thank each other for the game.\nPlay, make mistakes and look at them together: that is how everybody learns.",
+      "de": "Vor einer Partie gibt man sich die Hand oder grüsst sich, danach bedankt man sich für das Spiel.\nSpiel, mach Fehler und schaut sie euch gemeinsam an: So lernen alle."
+     },
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+    }
+   ]
+  }
+ ]
+}
