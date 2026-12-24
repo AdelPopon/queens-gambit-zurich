@@ -1,0 +1,206 @@
+// Chess Skills Assessment (?mode=assess), the test for one unit, onboarding.
+const { test, expect, BASE, PAGES } = require("./fixtures");
+const DATA = require("../../data/puzzles.json");
+const POOL = require("../../data/assessment.json").items;
+const byId = Object.fromEntries(DATA.puzzles.map(p => [p.id, p]));
+const store = (page, k) => page.evaluate(key => JSON.parse(localStorage.getItem(key)), k);
+const put = (page, k, v) => page.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [k, v]);
+const sq = (page, s) => page.locator(`.pzs .qb__sq[data-sq="${s}"]`);
+const cur = async (page, slot = "run") => byId[(await store(page, "qgz-pz-assess"))[slot].cur];
+const units = t => DATA.tracks.find(x => x.id === t).topics.map(x => x.id);
+async function move(page, u) {
+  await sq(page, u.slice(0, 2)).click(); await sq(page, u.slice(2, 4)).click();
+  if (await page.locator(".qb__promo").count()) await page.locator(`.qb__promo [data-p="${u[4] || "q"}"]`).click();
+}
+/* answers the test on the page until it ends; ok(puzzle, number) says whether to answer right */
+async function answer(page, ok, stop, slot) {
+  for (let n = 0; n < 60; n++) {
+    await page.locator(".pzs-task, .pza-card").first().waitFor();
+    if (!await page.locator(".pzs").count()) return n;
+    if (stop === n) return n;
+    const p = await cur(page, slot);
+    expect(POOL[p.id]).toBeTruthy();
+    if (!ok(p, n)) await page.waitForTimeout(620);                // the double click guard
+    if (ok(p, n)) {
+      if (p.answer.type === "choice") await page.locator(`[data-opt="${p.answer.options.find(o => o.ok).id}"]`).click(); else await move(page, p.answer.lines[0][0]);
+      // nothing says right or wrong, no help, no explanation
+      await expect(page.locator(".pzs .is-right, .pzs .is-wrong, .pzs-msg.is-ok, .pzs-msg.is-bad, .pzs-why, .pzs-hint, [data-help], .pzs-title")).toHaveCount(0);
+      await page.locator("[data-commit]").click();
+    } else await page.locator("[data-dunno]").click();
+  }
+}
+const only = async (page, keep) => { for (const v of ["principles", "tactics", "endgames", "openings"]) if (!keep.includes(v)) await page.locator(`.pza-pick input[value="${v}"]`).uncheck(); };
+const REC = { tries: 1, alone: 1, help: 0, shown: 0, box: 1, sum: 1, v: 1, f: 1, qf: 1, ql: 1, last: 5, due: 5 };
+const PATH = { level: "all", track: "principles", done: { "centre-squares": 1 }, stats: { "centre-squares": REC }, checks: { "principles/centre": { at: 3, n: 1, t: 2 } }, un: { "endgames/rook-endings": 3 }, last: { id: "centre-squares", track: "principles", unit: "centre" } };
+
+test("Assessment: result first, nothing opened until it is used; progress, skills and statistics untouched", async ({ page }) => {
+  test.setTimeout(120000);
+  await page.goto(BASE + PAGES.en);
+  await put(page, "qgz-pz-path", PATH);
+  await page.goto(BASE + PAGES.en + "?mode=path");
+  const skills = await page.locator(".pzl-dev").innerText();
+  const before = await store(page, "qgz-pz-path"), act = await store(page, "qgz-pz-activity");
+  await page.locator("[data-place]").click();
+  await expect(page.locator(".pza-title")).toHaveText("Find your starting point");
+  await only(page, ["principles", "tactics"]);
+  await page.locator("[data-start]").click();
+  const n = await answer(page, p => p.track === "principles");       // knows Principles and Plans, not Tactics
+  expect(n).toBeGreaterThanOrEqual(10); expect(n).toBeLessThanOrEqual(24);
+  const res = page.locator(".pza-res li");
+  await expect(res).toHaveCount(2);
+  await expect(res.nth(0)).toContainText("Suggested start: unit"); await expect(res.nth(1)).toContainText("the first unit");
+  let st = await store(page, "qgz-pz-path"); const own = await store(page, "qgz-pz-assess");
+  expect(st).toEqual(before);
+  expect(own.run).toBeUndefined(); expect(own.res.principles.n).toBeGreaterThanOrEqual(6); expect(own.res.tactics.n).toBe(0);
+  // from the beginning: still nothing opened
+  await page.locator("[data-beg]").click();
+  await expect(page.locator(".pzl-map")).toBeVisible();
+  expect((await store(page, "qgz-pz-path")).un).toEqual(PATH.un);
+  // the result is still there and can be used later
+  await page.locator("[data-place]").click(); await page.locator("[data-last]").click();
+  await page.locator("[data-use]").click();
+  const start = units("principles")[own.res.principles.n];
+  await expect(page.locator(`[data-unit="${start}"].is-open`)).toBeVisible();
+  st = await store(page, "qgz-pz-path");
+  for (const k of ["done", "stats", "checks", "last"]) expect(st[k]).toEqual(before[k]);
+  expect(Object.keys(st.un).filter(k => k.startsWith("principles/")).length).toBe(own.res.principles.n + 1);
+  expect(st.un["endgames/rook-endings"]).toBe(3);
+  await expect(page.locator(".pzl-unit.is-completed")).toHaveCount(0);
+  expect(await page.locator(".pzl-dev").innerText()).toBe(skills);
+  expect(await store(page, "qgz-pz-activity")).toEqual(act);
+  await page.locator("[data-continue]").click();
+  await expect(page.locator(".pz-meta__topic")).toHaveText(DATA.tracks.find(t => t.id === "principles").topics[own.res.principles.n].title.en);
+  // a worse result later locks nothing
+  await page.goto(BASE + PAGES.en + "?mode=assess");
+  await only(page, ["principles"]); await page.locator("[data-start]").click();
+  await answer(page, () => false);
+  await expect(page.locator("[data-use]")).toHaveCount(0);
+  await page.locator("[data-beg]").click();
+  expect((await store(page, "qgz-pz-path")).un).toEqual(st.un);
+});
+
+test("Assessment: pause, reload and the other language go on with the same exercise; answers can be changed", async ({ page }) => {
+  await page.goto(BASE + PAGES.en + "?mode=assess");
+  await only(page, ["openings", "endgames"]);
+  await page.locator("[data-start]").click();
+  await answer(page, () => true, 3);
+  const p = await cur(page);
+  await page.locator("[data-pause]").click();
+  await expect(page.locator(".pza-paused")).toContainText("Endgames, exercise 4");
+  await page.goto(BASE + PAGES.de + "?mode=assess");
+  await expect(page.locator(".pza-paused")).toContainText("Aufgabe 4");
+  await page.locator("[data-goon]").click();
+  await expect(page.locator(".pzs-task")).toHaveText(p.task.de);
+  expect((await cur(page)).id).toBe(p.id);
+  // an answer waits for "Weiter"
+  if (p.answer.type === "choice") {
+    await page.locator("[data-opt]").nth(0).click(); await page.locator("[data-opt]").nth(1).click();
+    await expect(page.locator(".pzs-opt.is-picked")).toHaveCount(1);
+  } else {
+    await move(page, p.answer.lines[0][0]);
+    await page.locator("[data-again]").click();
+    await expect(page.locator("[data-commit]")).toBeDisabled();
+  }
+  expect((await store(page, "qgz-pz-assess")).run.ans.length).toBe(3);
+  await page.locator("[data-pause]").click();
+  await page.locator("[data-again]").click();
+  await expect(page.locator(".pza-pick")).toBeVisible();
+  const o = await store(page, "qgz-pz-assess");
+  const m = await page.evaluate(() => window.QGZSync.merge({ "qgz-pz-assess": { _t: 2, ended: [5], run: { at: 9, ans: [1] } } }, { "qgz-pz-assess": { _t: 1, run: { at: 5, ans: [1, 2] }, res: { tactics: { at: 4 } } }, "qgz-pz-later": { a: 1 } }));
+  expect([m["qgz-pz-assess"].run.at, m["qgz-pz-assess"].res.tactics.at, m["qgz-pz-later"].a]).toEqual([9, 4, 1]);
+  expect([!!o.run, o.ended.length, Object.keys(o.res).length]).toEqual([false, 1, 0]);
+});
+
+test("Test for one unit: only earlier units, opens it and those before; failing changes nothing", async ({ page }) => {
+  await page.goto(BASE + PAGES.de + "?mode=path");
+  const open = async () => { await page.locator('[data-unit="activity"] .pzl-node').click(); await page.locator("[data-unittest]").click(); await page.locator("[data-start]").click(); };
+  const asked = [], early = units("principles").slice(0, 3);
+  await open();
+  expect(await answer(page, p => { asked.push(p.topic); return false; }, undefined, "urun")).toBeLessThanOrEqual(8);
+  await expect(page.locator(".pza-title")).toHaveText("Noch nicht");
+  expect((await store(page, "qgz-pz-path") || {}).un || {}).toEqual({});
+  await page.locator(".pza-acts [data-path]").click();
+  await page.reload();
+  await open();
+  const n = await answer(page, p => { asked.push(p.topic); return true; }, undefined, "urun");
+  expect(n).toBeGreaterThanOrEqual(4);
+  expect(asked.every(x => early.includes(x))).toBe(true);
+  await expect(page.locator(".pza-title")).toHaveText("Einheit geöffnet");
+  await page.locator(".pza-acts [data-unit]").click();
+  await expect(page.locator('[data-unit="activity"].is-open [data-start]')).toBeEnabled();
+  await expect(page.locator('[data-unit="plans"]')).toHaveClass(/is-locked/);
+  expect((await store(page, "qgz-pz-path")).done || {}).toEqual({});
+  expect((await store(page, "qgz-pz-assess")).res).toEqual({});
+});
+
+test("Two tests at once, two tabs, no training time, storage blocked", async ({ page, context }) => {
+  test.setTimeout(120000);
+  await page.goto(BASE + PAGES.en + "?mode=assess");
+  await only(page, ["tactics", "endgames"]); await page.locator("[data-start]").click();
+  await answer(page, () => true, 2);
+  // a test for one unit does not touch the paused one
+  await page.goto(BASE + PAGES.en + "?mode=path");
+  await page.locator('[data-unit="development"] .pzl-node').click(); await page.locator("[data-unittest]").click(); await page.locator("[data-start]").click();
+  await page.locator(".pzs-task").waitFor();
+  let o = await store(page, "qgz-pz-assess");
+  expect([o.run.ans.length, o.urun.ans.length]).toEqual([2, 0]);
+  // the same test in two tabs: the one behind follows the one ahead
+  await page.goto(BASE + PAGES.en + "?mode=assess"); await page.locator("[data-goon]").click(); await page.locator(".pzs-task").waitFor();
+  const tab = await context.newPage(); await tab.goto(BASE + PAGES.en + "?mode=assess"); await tab.locator("[data-goon]").click();
+  await answer(tab, () => true, 2);
+  expect((await store(page, "qgz-pz-assess")).run.ans.length).toBe(4);
+  await page.waitForTimeout(620); await page.locator("[data-dunno]").click();
+  await expect(page.locator("[data-n]")).toContainText("Exercise 5");
+  expect((await store(page, "qgz-pz-assess")).run.ans.length).toBe(4);
+  // ended in one tab: the other one stops
+  await tab.locator("[data-pause]").click(); await tab.locator("[data-again]").click();
+  await page.waitForTimeout(620); await page.locator("[data-dunno]").click();
+  await expect(page.locator(".pza-pick")).toBeVisible();
+  expect((await store(page, "qgz-pz-assess")).run).toBeUndefined();
+  await tab.close();
+  // blocked storage: the result still comes
+  await page.addInitScript(() => { for (const f of ["setItem", "getItem"]) { const old = Storage.prototype[f]; Storage.prototype[f] = function (k) { if (/^qgz/.test(k)) throw new Error("blocked"); return old.apply(this, arguments); }; } });
+  await page.goto(BASE + PAGES.en + "?mode=assess");
+  await only(page, ["tactics", "endgames"]); await page.locator("[data-start]").click();
+  for (let n = 0; n < 24 && !await page.locator(".pza-res").count(); n++) { await page.waitForTimeout(650); await page.locator("[data-dunno]").click(); }
+  await expect(page.locator(".pza-res li")).toHaveCount(2);
+});
+
+test("Assessment does not count as training time", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-24T10:00:05") });
+  await page.goto(BASE + PAGES.en + "?mode=assess");
+  await page.locator("[data-start]").click(); await page.locator(".pzs-task").waitFor();
+  for (let i = 0; i < 20; i++) { await page.mouse.move(100 + i, 200); await page.clock.runFor(5000); }
+  expect((await store(page, "qgz-pz-activity") || {}).days || {}).toEqual({});
+  expect(JSON.stringify(await store(page, "qgz-pz-activity") || "")).not.toContain("2026-12-24");
+});
+
+test("Onboarding: four choices, asked once, kept when two copies are joined", async ({ page }) => {
+  await page.goto(BASE + PAGES.en);
+  await page.evaluate(() => { window.__P = { lang: "en", views: {}, show(m) { window.__went = m; } }; return window.QGZPlacement.onboarding(window.__P); });
+  const d = page.getByRole("dialog", { name: "How would you like to begin?" });
+  await expect(d.locator("[data-on]")).toHaveCount(4);
+  await d.getByText("I'm completely new to chess").click();
+  await expect(d).toBeHidden();
+  expect(await page.evaluate(() => window.__went)).toBe("basics");
+  expect((await store(page, "qgz-pz-path")).onb.c).toBe("basics");
+  expect(await page.evaluate(() => window.QGZPlacement.onboarding(window.__P))).toBe(false);
+  const m = await page.evaluate(() => window.QGZSync.mergePath({ done: {}, onb: { at: 1, c: "later" }, un: { "tactics/fork": 1 }, place: { tactics: { at: 5, n: 2 } }, _t: 1 }, { done: { a: 1 }, place: { tactics: { at: 3, n: 1 } }, _t: 2 }));
+  expect([m.onb.c, m.un["tactics/fork"], m.place.tactics.n, m.done.a]).toEqual(["later", 1, 2, 1]);
+});
+
+test("Assessment on phones: no sideways scrolling, in the test and in the result", async ({ browser }) => {
+  for (const [w, h] of [[320, 640], [375, 740], [844, 390]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true });
+    await require("../helpers").serveRepo(ctx);
+    const page = await ctx.newPage();
+    const wide = () => page.evaluate(() => [...document.querySelectorAll(".pzx *")].some(e => e.offsetParent && getComputedStyle(e).position !== "fixed" && e.getBoundingClientRect().right > innerWidth + 1));
+    await page.goto(BASE + PAGES.de + "?mode=assess");
+    await page.locator(".pza").waitFor(); expect(await wide()).toBe(false);
+    await page.locator("[data-start]").click(); await page.locator(".pzs-task").waitFor(); expect(await wide()).toBe(false);
+    await put(page, "qgz-pz-assess", { res: Object.fromEntries(["principles", "tactics", "endgames", "openings"].map((t, i) => [t, { at: 5, n: i * 2, unit: units(t)[i * 2 % units(t).length], lv: i, q: 7, sure: .6, good: units(t).slice(0, 2), bad: units(t).slice(2, 4) }])) });
+    await page.reload(); await page.locator("[data-last]").click();
+    await expect(page.locator(".pza-res li")).toHaveCount(4); expect(await wide()).toBe(false);
+    await ctx.close();
+  }
+});

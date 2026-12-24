@@ -30,7 +30,7 @@ Fasi completate: 5/8
 
 **Fuori da queste otto fasi (24.12.2026, piano della Product Experience Audit):**
 - **Chess Fundamentals** (`?mode=basics`, `data/fundamentals.json`): dalla scacchiera alla prima partita, per chi non ha mai giocato: sei argomenti, 30 lezioni più 6 checkpoint, 157 passi (i 74 della prima versione hanno mantenuto il loro ID). Metodo: Discover, Understand, Practise, Play, Remember. Sezione autonoma, non è una quinta categoria; si apre dal Learning Path e alla fine porta a Principles and Plans. Non conta per le Skills. I materiali QGZ Kids sono serviti solo come riferimento per argomenti e ordine; testi ed esercizi sono nuovi.
-- **Placement Assessment** (`?mode=assess`): trova il punto di partenza e apre singole unità. Usa in lettura gli esercizi esistenti, prima di tutto `final` e `checkpoint`. Per le Fasi 6-8: se si modificano quegli esercizi, cambia anche ciò che il test propone; ogni argomento deve conservarne alcuni di tipo `move` o `choice`.
+- **Chess Skills Assessment** (`?mode=assess`, prima versione «Placement Assessment»): valutazione adattiva per categoria, da 5 a 12 esercizi, con pausa e ripresa; il risultato si applica solo se la persona lo sceglie. Lo stesso metodo apre una singola unità. Metodo e soglie: in testa a `js/puzzles/placement.js`. Usa in lettura gli esercizi esistenti scelti da `tools/assessment/build.py`. Per le Fasi 6-8: dopo ogni modifica agli esercizi eseguire `python3 tools/assessment/build.py --scan`; ogni argomento deve conservarne almeno 6 adatti al test.
 - L'unità finale si chiama ora «Final Review» / «Abschlusswiederholung» (prima «Review & Practice»). Nessun esercizio, ID, livello o metodo delle otto fasi è cambiato.
 
 ## 2. Decisioni didattiche approvate (richiesta di Adela, 22.12.2026)
@@ -221,3 +221,4 @@ Ordine proposto: errori e testi generici; `safety` e `defence`; `discovered` e `
 | 23.12.2026 | 5 | Endgames: 44 esercizi riscritti, 31 livelli rivisti, 46 nuovi esercizi, nuova unità sui finali di donna con checkpoint, 2 doppioni sostituiti. Revisione indipendente delle Fasi 4 e 5, rilievi corretti. | 764 → 810 |
 | 24.12.2026 | – | Fuori dalle fasi: Chess Fundamentals, Placement Assessment, funzioni della Product Experience Audit. Esercizi del Learning Path invariati. | 810 → 810 |
 | 24.12.2026 | – | Fuori dalle fasi: Chess Fundamentals ampliato a percorso completo (lezioni, mini-giochi, riepiloghi, checkpoint, schermata finale). Esercizi del Learning Path invariati. | 810 → 810 |
+| 24.12.2026 | – | Fuori dalle fasi: Chess Skills Assessment (nuovo metodo di valutazione al posto del Placement Assessment). Esercizi del Learning Path invariati. | 810 → 810 |

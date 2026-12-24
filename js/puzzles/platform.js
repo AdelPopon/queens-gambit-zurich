@@ -105,7 +105,7 @@
   var UI = {
     en: {
       eyebrow: "Queen's Gambit Zürich · Puzzles", title: "Chess Puzzles",
-      modes: { puzzles: "Puzzles", path: "Learning Path", "class": "Class Mode", basics: "Chess Fundamentals", assess: "Placement Assessment" },
+      modes: { puzzles: "Puzzles", path: "Learning Path", "class": "Class Mode", basics: "Chess Fundamentals", assess: "Chess Skills Assessment" },
       // start screen: definitive texts (Adela, 24.12.2026), one description per card and nothing else
       tag: { puzzles: "Challenge yourself with interactive chess puzzles across different difficulty levels.", path: "Develop your chess understanding through structured, progressive lessons.", "class": "Explore chess positions and exercises together in a group learning environment." },
       retry: "Try again", offLang: "The other language needs an internet connection.",
@@ -133,7 +133,7 @@
     },
     de: {
       eyebrow: "Queen's Gambit Zürich · Aufgaben", title: "Schachaufgaben",
-      modes: { puzzles: "Puzzles", path: "Lernpfad", "class": "Klassenmodus", basics: "Schachgrundlagen", assess: "Einstufung" },
+      modes: { puzzles: "Puzzles", path: "Lernpfad", "class": "Klassenmodus", basics: "Schachgrundlagen", assess: "Schachkenntnisse einschätzen" },
       tag: { puzzles: "Fordere dich mit interaktiven Schachaufgaben in verschiedenen Schwierigkeitsstufen heraus.", path: "Entwickle dein Schachverständnis mit strukturierten Lektionen, die aufeinander aufbauen.", "class": "Entdecke Schachstellungen und Aufgaben gemeinsam mit anderen in der Gruppe." },
       retry: "Noch einmal versuchen", offLang: "Für die andere Sprache brauchst du eine Internetverbindung.",
       resume: "Weitermachen", home: "Alle Modi", back: "Zurück",
@@ -226,7 +226,7 @@
 
   /* ---------------- Platform ---------------- */
   var MODES = ["puzzles", "path", "class"];                        // the three choices of the start screen
-  var VIEWS = MODES.concat(["basics", "assess"]);                  // plus Chess Fundamentals and the Placement Assessment
+  var VIEWS = MODES.concat(["basics", "assess"]);                  // plus Chess Fundamentals and the Chess Skills Assessment
 
   function Platform(host) {
     this.host = host;
@@ -809,7 +809,7 @@
       var m = platform.mode;
       if (m === "puzzles") return true;
       if (m === "path") return !!document.querySelector(".pzl.is-running");
-      if (m === "basics" || m === "assess") return !!document.querySelector(".pzs");
+      if (m === "basics") return !!document.querySelector(".pzs");
       return false;
     }
     setInterval(function () {
