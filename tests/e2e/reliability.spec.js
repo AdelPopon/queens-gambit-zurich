@@ -188,6 +188,7 @@ test("shared computer: signing out can remove the progress, and two accounts nev
   await give(page, "centre-squares");
   await page.goto(link("ada"));
   await expect.poll(() => done("ada")).toEqual(["centre-squares"]);
+  await page.keyboard.press("Escape");                            // "How would you like to begin?": decide later
   // sign out, keep the copy; the session is closed on the server for this device only
   await page.locator(".pzx-acc__btn").click();
   await page.locator("[data-out]").click();
@@ -203,7 +204,8 @@ test("shared computer: signing out can remove the progress, and two accounts nev
   expect(done("berta")).toEqual([]);
   expect(done("ada")).toEqual(["centre-squares"]);
   // sign out and remove: saved in the account, gone from the browser
-  await expect(page.locator(".pzx-acc__btn")).toBeVisible();
+  await expect(page.locator('[data-on="later"]')).toBeVisible();   // Berta is asked too, after the page has started again
+  await page.locator('[data-on="later"]').click();
   await give(page, "centre-first-move");
   await page.goto(BASE + PAGES.en + "?mode=path");
   await page.locator(".pzx-acc__btn").click();
@@ -212,4 +214,25 @@ test("shared computer: signing out can remove the progress, and two accounts nev
   await expect.poll(() => page.evaluate(() => localStorage.getItem("qgz-pz-session")).catch(() => "x")).toBeNull();
   await expect.poll(() => done("berta")).toEqual(["centre-first-move"]);
   await expect.poll(async () => Object.keys(((await store(page, "qgz-pz-path").catch(() => null)) || {}).done || {})).toEqual([]);
+});
+
+test("after creating an account: how would you like to begin, once, on any device", async ({ page, browser }) => {
+  const db = await supabase(page);
+  await page.goto(link("carla"));
+  const d = page.getByRole("dialog", { name: "How would you like to begin?" });
+  await expect(d).toBeVisible();
+  await d.getByText("Assess my chess skills").click();
+  await expect(page.locator(".pza-title")).toHaveText("Find your starting point");
+  await expect.poll(() => ((db.rows.carla || {})["qgz-pz-path"] || {}).onb && db.rows.carla["qgz-pz-path"].onb.c, { timeout: 15000 }).toBe("assess");
+  // signed in again in an empty browser: not asked a second time
+  await page.evaluate(() => localStorage.clear());
+  await page.goto("about:blank");
+  await page.goto(link("carla"));
+  await expect.poll(() => page.evaluate(() => !!(JSON.parse(localStorage.getItem("qgz-pz-path")) || {}).onb)).toBe(true);
+  await page.waitForTimeout(400);
+  await expect(d).toBeHidden();
+  // the choice stays available in the account panel
+  await page.locator(".pzx-acc__btn").click();
+  await page.locator(".pzx-acc__pop [data-place]").click();
+  await expect(d).toBeVisible();
 });

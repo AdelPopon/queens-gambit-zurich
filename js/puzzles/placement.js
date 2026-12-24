@@ -89,6 +89,7 @@
   /* Reads and changes the saved Learning Path progress, also while the Learning Path is open in the page */
   function change(P, fn) {
     var S = root.QGZPz.Store, st = S.get(KEY, null) || {};
+    st.done = st.done || {}; st.stats = st.stats || {};
     fn(st);
     S.set(KEY, st);
     if (P.views.path && P.views.path.external) P.views.path.external();

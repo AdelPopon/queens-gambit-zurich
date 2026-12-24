@@ -383,7 +383,10 @@
     pop.addEventListener("focusin", function () { setTimeout(fit, 300); });
     document.addEventListener("click", function (e) { if (!pop.hidden && !self.accInline && e.target.isConnected && !wrap.contains(e.target) && !pop.contains(e.target)) { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
     this.accPop = pop; this.accFit = fit; this.accDot = wrap.querySelector(".pzx-acc__dot");
-    var justIn = false;
+    // just signed in: kept for this tab, because the page may start again in between ("Only my own progress")
+    var IN = "qgz-pz-in", justIn = false;
+    try { justIn = root.sessionStorage.getItem(IN) === "1" && !!S.session(); } catch (e) { /* ignore */ }
+    var entered = function (on) { justIn = on; try { if (on) root.sessionStorage.setItem(IN, "1"); else root.sessionStorage.removeItem(IN); } catch (e) { /* ignore */ } };
     function close(back) { if (pop.hidden || self.accInline) return; pop.hidden = true; self.accView = null; btn.setAttribute("aria-expanded", "false"); if (back) (btn.getClientRects().length || !self.accFrom ? btn : self.accFrom).focus(); }
     this.closeAccount = close;
     pop.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); close(true); } });
@@ -393,10 +396,11 @@
       if (state === "ask" && pop.hidden) { pop.hidden = false; btn.setAttribute("aria-expanded", "true"); fit(); }
       self.accDot.hidden = !S.session();
       self.renderHomeAccount();
-      if (state === "in") justIn = true;
+      if (state === "in") entered(true);
+      if (state === "out") entered(false);
       if (!pop.hidden && !self.accHold) self.renderAccount();
       if (state === "synced" && justIn && !S.foreign()) {
-        justIn = false;
+        entered(false);
         if (S.changed) self.refreshViews();
         if (root.QGZPlacement) root.QGZPlacement.onboarding(self);       // a new account: how would you like to begin?
       }
@@ -406,6 +410,7 @@
     // back from the sign-in link, or a saved session: sync once at the start
     S.fromUrl().then(function (r) {
       if (r === "handed") { self.handed = true; pop.hidden = false; btn.setAttribute("aria-expanded", "true"); self.renderAccount(); fit(); return false; }
+      if (r) entered(true);
       return S.sync();
     }).then(function (ok) { if (ok && S.changed) self.refreshViews(); });
     // a sign-in link was asked here and not opened yet: keep waiting for it
