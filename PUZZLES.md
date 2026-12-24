@@ -31,6 +31,9 @@ Learning Path. The rules of the test are at the top of `placement.js`.
 `choice` (`options`), with `task`, `hints` and `why`. Positions may leave the kings out. Step ids never change
 (progress is stored by id).
 
+Puzzles, second filter: the four missions, "Endgames" (positions with at most 13 points of pieces a side, `isEndgame()` in
+`training.js`: 119 of the 500, each keeps its own mission) and "To try again".
+
 "Your training" (`js/puzzles/stats.js`): statistics, missions and a summary of each year, worked out from saved data.
 
 Shared: `js/puzzles/platform.js` (start screen, navigation, theme, storage),
