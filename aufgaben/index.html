@@ -25,17 +25,18 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/favicon-192.png">
 
-<link rel="preload" href="/assets/fonts/archivo-black-latin-400-normal.woff2?v=20261224-1203" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/fonts.css?v=20261224-1203">
-<link rel="stylesheet" href="/css/site.css?v=20261224-1203">
-<link rel="stylesheet" href="/css/glass.css?v=20261224-1203">
-<link rel="stylesheet" href="/css/atmosphere.css?v=20261224-1203">
-<link rel="stylesheet" href="/css/features.css?v=20261224-1203">
-<link rel="stylesheet" href="/css/board.css?v=20261224-1203">
-<link rel="stylesheet" href="/css/type.css?v=20261224-1203">
-<link rel="stylesheet" href="/css/interaction.css?v=20261224-1203">
-<link rel="stylesheet" href="/css/puzzles.css?v=20261224-1203">
-<link rel="stylesheet" href="/css/platform.css?v=20261224-1203">
+<link rel="preload" href="/assets/fonts/archivo-black-latin-400-normal.woff2?v=20261224-1206" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css?v=20261224-1206">
+<link rel="stylesheet" href="/css/site.css?v=20261224-1206">
+<link rel="stylesheet" href="/css/glass.css?v=20261224-1206">
+<link rel="stylesheet" href="/css/atmosphere.css?v=20261224-1206">
+<link rel="stylesheet" href="/css/features.css?v=20261224-1206">
+<link rel="stylesheet" href="/css/board.css?v=20261224-1206">
+<link rel="stylesheet" href="/css/type.css?v=20261224-1206">
+<link rel="stylesheet" href="/css/interaction.css?v=20261224-1206">
+<link rel="stylesheet" href="/css/puzzles.css?v=20261224-1206">
+<link rel="stylesheet" href="/css/platform.css?v=20261224-1206">
+<link rel="stylesheet" href="/css/start.css?v=20261224-1206">
 <link rel="preload" href="/data/puzzles-index.json?v=7c8602a81f" as="fetch" crossorigin>
 <link rel="manifest" href="/aufgaben/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/brand/puzzles-apple-touch-180.png">
@@ -133,12 +134,12 @@
       <header class="pzp__head">
         <p class="eyebrow">Queen's Gambit Zürich · Aufgaben</p>
         <h1 class="pzp__title" id="pzp-title">Schachaufgaben</h1>
+        <p class="pzp__lead">Lerne, übe und verbessere dein Schach in deinem eigenen Tempo.</p>
       </header>
       <div data-pz-app data-pz-index="/data/puzzles-index.json?v=7c8602a81f" data-pz-data="/data/puzzles.json?v=4983201556" data-pz-training="/data/training-puzzles.json?v=44a597d402" data-pz-basics="/data/fundamentals.json?v=8b9432ad4a">
         <p class="pzx-loading" role="status">Wird geladen…</p>
         <noscript><style>[data-pz-app] > .pzx-loading { display: none; }</style><p class="pz-empty">Die Aufgaben brauchen JavaScript.</p></noscript>
       </div>
-      <p class="pzp__credit">Schachfiguren: Colin M.L. Burnett (BSD-Lizenz). Zugregeln: chess.js (BSD-Lizenz).</p>
     </div>
   </section>
 </main>
@@ -188,31 +189,32 @@
       <p>© 2026 QGZ | Queen's Gambit Zürich</p>
       <a class="text-link" href="#top-of-page">Nach oben</a>
     </div>
+    <p class="pzp__credit">Schachfiguren: Colin M.L. Burnett (BSD-Lizenz). Zugregeln: chess.js (BSD-Lizenz).</p>
   </div>
 </footer>
 
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
 
-<script src="/data/config.js?v=20261224-1203"></script>
-<script src="/js/i18n.js?v=20261224-1203"></script>
-<script src="/data/events.js?v=20261224-1203"></script>
-<script src="/js/event-schema.js?v=20261224-1203"></script>
-<script src="/js/site.js?v=20261224-1203"></script>
-<script src="/js/puzzles/pieces.js?v=20261224-1203"></script>
-<script src="/js/puzzles/board.js?v=20261224-1203"></script>
-<script src="/js/hero-board.js?v=20261224-1203"></script>
-<script src="/js/newsletter.js?v=20261224-1203"></script>
-<script src="/js/vendor/chess.js?v=20261224-1203"></script>
-<script src="/js/puzzles/core.js?v=20261224-1203"></script>
-<script src="/js/puzzles/app.js?v=20261224-1203"></script>
-<script src="/js/puzzles/training.js?v=20261224-1203"></script>
-<script src="/js/puzzles/path.js?v=20261224-1203"></script>
-<script src="/js/puzzles/steps.js?v=20261224-1203"></script>
-<script src="/js/puzzles/basics.js?v=20261224-1203"></script>
-<script src="/js/puzzles/placement.js?v=20261224-1203"></script>
-<script src="/js/puzzles/stats.js?v=20261224-1203"></script>
-<script src="/js/puzzles/sync.js?v=20261224-1203"></script>
-<script src="/js/puzzles/install.js?v=20261224-1203"></script>
-<script src="/js/puzzles/platform.js?v=20261224-1203"></script>
+<script src="/data/config.js?v=20261224-1206"></script>
+<script src="/js/i18n.js?v=20261224-1206"></script>
+<script src="/data/events.js?v=20261224-1206"></script>
+<script src="/js/event-schema.js?v=20261224-1206"></script>
+<script src="/js/site.js?v=20261224-1206"></script>
+<script src="/js/puzzles/pieces.js?v=20261224-1206"></script>
+<script src="/js/puzzles/board.js?v=20261224-1206"></script>
+<script src="/js/hero-board.js?v=20261224-1206"></script>
+<script src="/js/newsletter.js?v=20261224-1206"></script>
+<script src="/js/vendor/chess.js?v=20261224-1206"></script>
+<script src="/js/puzzles/core.js?v=20261224-1206"></script>
+<script src="/js/puzzles/app.js?v=20261224-1206"></script>
+<script src="/js/puzzles/training.js?v=20261224-1206"></script>
+<script src="/js/puzzles/path.js?v=20261224-1206"></script>
+<script src="/js/puzzles/steps.js?v=20261224-1206"></script>
+<script src="/js/puzzles/basics.js?v=20261224-1206"></script>
+<script src="/js/puzzles/placement.js?v=20261224-1206"></script>
+<script src="/js/puzzles/stats.js?v=20261224-1206"></script>
+<script src="/js/puzzles/sync.js?v=20261224-1206"></script>
+<script src="/js/puzzles/install.js?v=20261224-1206"></script>
+<script src="/js/puzzles/platform.js?v=20261224-1206"></script>
 </body>
 </html>

@@ -30,7 +30,7 @@
       title: "Learning Path", lead: "A structured and progressive way to improve your chess understanding.",
       chooseLevel: "Choose level", levels: { all: "Mixed", l1: "Easy", l2: "Medium", l3: "Hard", l4: "Extra Hard" },
       paths: "Paths", complete: "complete", unit: "Unit", exercises: "Exercises", questions: "Guiding questions", hints: "Hints", explanation: "Explanation",
-      start: "Start unit", cont: "Continue unit", review: "Review", locked: "Locked", lockedTxt: "Complete the unit before to open this one.", unitTest: "Take a test to open this unit", placeQ: "Not sure where to start?", placeBtn: "Assess my chess skills",
+      start: "Start unit", cont: "Continue unit", review: "Review", locked: "Locked", lockedTxt: "Complete the unit before to open this one.", unitTest: "Take a test to open this unit", newQ: "New to chess?", newBtn: "Chess Fundamentals", placeQ: "Not sure where to start?", placeBtn: "Assess my chess skills",
       contLearning: "Continue learning", startLearning: "Start learning", map: "Map", of: "of",
       finishUnit: "Finish unit", finishCheck: "Finish checkpoint", finishReview: "Finish review",
       unitDone: "Unit complete!", unitDoneTxt: "Well done: you finished “{u}”.", nextUnit: "Next unit", backMap: "Back to the map",
@@ -69,7 +69,7 @@
       title: "Lernpfad", lead: "Strukturiert und Schritt für Schritt zu einem besseren Schachverständnis.",
       chooseLevel: "Stufe wählen", levels: { all: "Gemischt", l1: "Leicht", l2: "Mittel", l3: "Schwer", l4: "Extra schwer" },
       paths: "Pfade", complete: "abgeschlossen", unit: "Einheit", exercises: "Aufgaben", questions: "Leitfragen", hints: "Tipps", explanation: "Erklärung",
-      start: "Einheit starten", cont: "Einheit fortsetzen", review: "Wiederholen", locked: "Gesperrt", lockedTxt: "Schliesse zuerst die Einheit davor ab.", unitTest: "Mit einem Test diese Einheit öffnen", placeQ: "Unsicher, wo du beginnen sollst?", placeBtn: "Schachkenntnisse einschätzen",
+      start: "Einheit starten", cont: "Einheit fortsetzen", review: "Wiederholen", locked: "Gesperrt", lockedTxt: "Schliesse zuerst die Einheit davor ab.", unitTest: "Mit einem Test diese Einheit öffnen", newQ: "Neu im Schach?", newBtn: "Schachgrundlagen", placeQ: "Unsicher, wo du beginnen sollst?", placeBtn: "Schachkenntnisse einschätzen",
       contLearning: "Weiterlernen", startLearning: "Loslegen", map: "Karte", of: "von",
       finishUnit: "Einheit abschliessen", finishCheck: "Checkpoint abschliessen", finishReview: "Wiederholung abschliessen",
       unitDone: "Einheit abgeschlossen!", unitDoneTxt: "Gut gemacht: Du hast „{u}“ abgeschlossen.", nextUnit: "Nächste Einheit", backMap: "Zurück zur Karte",
@@ -500,7 +500,7 @@
       '<div class="pzl-body">' +
       '<section class="pzl-mapcard" aria-label="' + E(t.title) + '"><div class="pzl-mapmain">' +
       '<div class="pzl-acts"><button type="button" class="pzl-act pzl-act--go" data-continue></button><button type="button" class="pzl-act pzl-act--review" data-review></button></div>' +
-      '<p class="pzl-place">' + E(t.placeQ) + ' <button type="button" class="pzx-linkbtn" data-place>' + E(t.placeBtn) + "</button></p>" +
+      '<p class="pzl-place"><span>' + E(t.newQ) + ' <button type="button" class="pzx-linkbtn" data-basics>' + E(t.newBtn) + '</button></span> <span>' + E(t.placeQ) + ' <button type="button" class="pzx-linkbtn" data-place>' + E(t.placeBtn) + "</button></span></p>" +
       '<div data-mapcard></div></div>' +
       '<div class="pzl-more" data-more></div>' +
       '<aside class="pzl-side"><div class="pzl-mapprog" data-prog></div>' +
@@ -527,6 +527,7 @@
     [].forEach.call(this.box.querySelectorAll("[data-lv]"), function (b) { b.addEventListener("click", function () { setLevel(b.dataset.lv); }); });
     this.box.querySelector("[data-lvsel]").addEventListener("change", function (e) { setLevel(e.target.value); });
     this.box.querySelector("[data-continue]").addEventListener("click", function () { self.continueLearning(); });
+    this.box.querySelector("[data-basics]").addEventListener("click", function () { self.ctx.platform.show("basics"); });
     this.box.querySelector("[data-place]").addEventListener("click", function () { self.ctx.platform.show("assess"); });
     this.box.querySelector("[data-review]").addEventListener("click", function () { self.openReview(); });
     // phones: category picker and bottom navigation

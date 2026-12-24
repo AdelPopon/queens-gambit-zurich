@@ -39,8 +39,8 @@ for (const topic of F.topics) test(`Fundamentals, every step can be done: ${topi
 });
 
 test("Fundamentals: start screen, hints, wrong answers, solution, Back, reload, language", async ({ page }) => {
-  await page.goto(BASE + PAGES.en);
-  await page.locator(".pzx-new").click();
+  await page.goto(BASE + PAGES.en + "?mode=path");
+  await page.locator("[data-basics]").click();
   await expect(page.locator(".pzb-topic")).toHaveCount(6);
   await page.locator(".pzb-topic").nth(0).click();
   await page.locator("[data-next]").click();
@@ -58,9 +58,6 @@ test("Fundamentals: start screen, hints, wrong answers, solution, Back, reload, 
   await expect(page.locator(".pzs-title")).toHaveText("Das Brett hinlegen");
   await page.locator("[data-list]").click();
   await expect(page.locator(".pzb-topic").first()).toContainText("2 von 11");
-  await page.goBack().catch(() => {});
-  await page.goto(BASE + PAGES.en);
-  await expect(page.locator(".pzx-new [data-resume]")).toBeVisible();
 });
 
 test("Fundamentals: the solution of a longer line is played to the end; a wrong move gets its own explanation", async ({ page }) => {

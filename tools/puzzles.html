@@ -3,12 +3,14 @@
      i18n/de.json, into /aufgaben/. Three modes (see PUZZLES.md):
      Puzzles (data/training-puzzles.json), Learning Path and Class Mode
      (data/puzzles.json). Behaviour: js/puzzles/platform.js, training.js,
-     path.js, app.js, core.js. Styles: css/platform.css, css/puzzles.css. -->
+     path.js, app.js, core.js. Styles: css/platform.css, css/puzzles.css,
+     css/start.css. tools/build.py moves the credits line into the footer. -->
   <section class="section pzp" id="top-of-page" aria-labelledby="pzp-title" data-pzx-view="home">
     <div class="container">
       <header class="pzp__head">
         <p class="eyebrow">Queen's Gambit Zürich · Puzzles</p>
         <h1 class="pzp__title" id="pzp-title">Chess puzzles</h1>
+        <p class="pzp__lead">Learn, practise and develop your chess skills at your own pace.</p>
       </header>
       <div data-pz-app data-pz-index="/data/puzzles-index.json" data-pz-data="/data/puzzles.json" data-pz-training="/data/training-puzzles.json" data-pz-basics="/data/fundamentals.json">
         <p class="pzx-loading" role="status">Loading…</p>

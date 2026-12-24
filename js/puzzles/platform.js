@@ -106,16 +106,15 @@
     en: {
       eyebrow: "Queen's Gambit Zürich · Puzzles", title: "Chess Puzzles",
       modes: { puzzles: "Puzzles", path: "Learning Path", "class": "Class Mode", basics: "Chess Fundamentals", assess: "Placement Assessment" },
-      basicsTag: "New to chess? Start here.", basicsDesc: "Learn the rules step by step, from the board to your first game.",
-      tag: { puzzles: "Free training", path: "Step by step", "class": "Teach a group" },
-      desc: { puzzles: "Solve one position after another. You choose the difficulty and the mission.", path: "Understand why a move is good: questions and hints help you find the answer yourself.", "class": "For coaches: work on an exercise together, on a big screen." },
-      free: "Free of charge. You can start right away, without an account.", retry: "Try again", offLang: "The other language needs an internet connection.",
+      // start screen: definitive texts (Adela, 24.12.2026), one description per card and nothing else
+      tag: { puzzles: "Challenge yourself with interactive chess puzzles across different difficulty levels.", path: "Develop your chess understanding through structured, progressive lessons.", "class": "Explore chess positions and exercises together in a group learning environment." },
+      retry: "Try again", offLang: "The other language needs an internet connection.",
       resume: "Continue", home: "All modes", back: "Back",
       theme: "Theme", light: "Light", dark: "Dark", system: "System", settings: "Settings", rotate: "Rotate board", appearance: "Appearance", close: "Close", contrast: "Contrast", reset: "Reset",
       loading: "Loading…", error: "The puzzles could not be loaded. Please reload the page.",
       credit: "Chess pieces: Colin M.L. Burnett (BSD licence). Move rules: chess.js (BSD licence).",
       acc: {
-        title: "Account (optional)", btn: "Account", intro: "Without an account your progress stays in this browser. With an account it is saved and available on all your devices.",
+        title: "Account (optional)", btn: "Account", create: "Create free account", createLong: "Create your free account", mine: "My account", intro: "Without an account your progress stays in this browser. With an account it is saved and available on all your devices.",
         email: "Email", send: "Send sign-in link", sent: "Check your inbox and open the link, on this device or any other. This page signs in by itself.",
         have: "Already have an account? Enter the same email: you sign in and get your saved progress.",
         login: "Log in", signup: "Sign up", choose: "Log in or sign up", loginIntro: "You already have an account: enter its email.", signupIntro: "New here? Create a free account with your email.",
@@ -135,16 +134,14 @@
     de: {
       eyebrow: "Queen's Gambit Zürich · Aufgaben", title: "Schachaufgaben",
       modes: { puzzles: "Puzzles", path: "Lernpfad", "class": "Klassenmodus", basics: "Schachgrundlagen", assess: "Einstufung" },
-      basicsTag: "Neu im Schach? Beginne hier.", basicsDesc: "Lerne die Regeln Schritt für Schritt, vom Brett bis zu deiner ersten Partie.",
-      tag: { puzzles: "Freies Training", path: "Schritt für Schritt", "class": "In der Gruppe unterrichten" },
-      desc: { puzzles: "Löse eine Stellung nach der anderen. Schwierigkeit und Aufgabe wählst du selbst.", path: "Verstehe, warum ein Zug gut ist: Fragen und Tipps helfen dir, selbst auf die Lösung zu kommen.", "class": "Für Trainerinnen und Trainer: Löst eine Aufgabe gemeinsam am grossen Bildschirm." },
-      free: "Kostenlos. Du kannst sofort loslegen, auch ohne Konto.", retry: "Noch einmal versuchen", offLang: "Für die andere Sprache brauchst du eine Internetverbindung.",
+      tag: { puzzles: "Fordere dich mit interaktiven Schachaufgaben in verschiedenen Schwierigkeitsstufen heraus.", path: "Entwickle dein Schachverständnis mit strukturierten Lektionen, die aufeinander aufbauen.", "class": "Entdecke Schachstellungen und Aufgaben gemeinsam mit anderen in der Gruppe." },
+      retry: "Noch einmal versuchen", offLang: "Für die andere Sprache brauchst du eine Internetverbindung.",
       resume: "Weitermachen", home: "Alle Modi", back: "Zurück",
       theme: "Design", light: "Hell", dark: "Dunkel", system: "System", settings: "Einstellungen", rotate: "Brett drehen", appearance: "Erscheinungsbild", close: "Schliessen", contrast: "Kontrast", reset: "Zurücksetzen",
       loading: "Wird geladen…", error: "Die Aufgaben konnten nicht geladen werden. Bitte lade die Seite neu.",
       credit: "Schachfiguren: Colin M.L. Burnett (BSD-Lizenz). Zugregeln: chess.js (BSD-Lizenz).",
       acc: {
-        title: "Konto (freiwillig)", btn: "Konto", intro: "Ohne Konto bleibt dein Fortschritt in diesem Browser. Mit Konto wird er gespeichert und ist auf all deinen Geräten verfügbar.",
+        title: "Konto (freiwillig)", btn: "Konto", create: "Gratis registrieren", createLong: "Kostenloses Konto erstellen", mine: "Mein Konto", intro: "Ohne Konto bleibt dein Fortschritt in diesem Browser. Mit Konto wird er gespeichert und ist auf all deinen Geräten verfügbar.",
         email: "E-Mail", send: "Anmeldelink senden", sent: "Schau in dein Postfach und öffne den Link, auf diesem oder einem anderen Gerät. Diese Seite meldet dich von selbst an.",
         have: "Du hast schon ein Konto? Gib dieselbe E-Mail ein: Du wirst angemeldet und erhältst deinen gespeicherten Fortschritt.",
         login: "Anmelden", signup: "Registrieren", choose: "Anmelden oder registrieren", loginIntro: "Du hast schon ein Konto: Gib seine E-Mail-Adresse ein.", signupIntro: "Neu hier? Erstelle mit deiner E-Mail ein kostenloses Konto.",
@@ -295,8 +292,9 @@
     });
     this.renderTheme();
 
-    // start screen: three equal choices
+    // start screen: account buttons (phones), three equal choices, install section (phones and tablets)
     this.home = el("div", "pzx-home");
+    this.buildHomeAccount();
     var grid = el("div", "pzx-modes");
     MODES.forEach(function (m) {
       var b = el("button", "pzx-mode pzx-mode--" + m);
@@ -305,18 +303,11 @@
       b.innerHTML = '<span class="pzx-mode__icon">' + svg(m) + "</span>" +
         '<span class="pzx-mode__name">' + esc(t.modes[m]) + "</span>" +
         '<span class="pzx-mode__tag">' + esc(t.tag[m]) + "</span>" +
-        '<span class="pzx-mode__desc">' + esc(t.desc[m]) + "</span>" +
         '<span class="pzx-mode__resume" data-resume hidden>' + esc(t.resume) + "</span>";
       b.addEventListener("click", function () { self.show(m); });
       grid.appendChild(b);
     });
-    // Chess Fundamentals: a section of its own above the three modes, for people who have never played
-    var nb = el("button", "pzx-new", '<span class="pzx-new__ico">' + svg("basics") + '</span><span class="pzx-new__tag">' + esc(t.basicsTag) + '</span><strong class="pzx-new__name">' + esc(t.modes.basics) + '</strong><span class="pzx-new__desc">' + esc(t.basicsDesc) + '</span><span class="pzx-mode__resume" data-resume hidden>' + esc(t.resume) + "</span>");
-    nb.type = "button"; nb.dataset.mode = "basics";
-    nb.addEventListener("click", function () { self.show("basics"); });
-    this.home.appendChild(nb);
     this.home.appendChild(grid);
-    this.home.appendChild(el("p", "pzx-home__free", esc(t.free)));
     this.rootEl.appendChild(this.home);
     // Installable app: a section under the modes on phones and tablets, a button in the top bar on computers
     if (root.QGZInstall && root.QGZInstall.mobile()) root.QGZInstall.mount(this.home, this.lang, root.QGZPuzzles && root.QGZPuzzles.nativeInstall);
@@ -380,7 +371,8 @@
       if (pop.hidden || self.accInline) { pop.style.top = pop.style.maxHeight = ""; return; }
       if (!phone()) { pop.style.top = pop.style.maxHeight = ""; return; }
       var vTop = vv ? vv.offsetTop : 0, vH = vv ? vv.height : root.innerHeight;
-      var top = Math.max(vTop + 8, Math.min(btn.getBoundingClientRect().bottom + 8, vTop + vH - 160));
+      var from = btn.getClientRects().length || !self.homeAcc ? btn : self.homeAcc;   // phones, start screen: under the account buttons
+      var top = Math.max(vTop + 8, Math.min(from.getBoundingClientRect().bottom + 8, vTop + vH - 160));
       pop.style.top = Math.round(top) + "px";
       pop.style.maxHeight = Math.max(140, Math.round(vTop + vH - top - 8)) + "px";
     }
@@ -392,7 +384,7 @@
     document.addEventListener("click", function (e) { if (!pop.hidden && !self.accInline && e.target.isConnected && !wrap.contains(e.target) && !pop.contains(e.target)) { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
     this.accPop = pop; this.accFit = fit; this.accDot = wrap.querySelector(".pzx-acc__dot");
     var justIn = false;
-    function close(back) { if (pop.hidden || self.accInline) return; pop.hidden = true; self.accView = null; btn.setAttribute("aria-expanded", "false"); if (back) btn.focus(); }
+    function close(back) { if (pop.hidden || self.accInline) return; pop.hidden = true; self.accView = null; btn.setAttribute("aria-expanded", "false"); if (back) (btn.getClientRects().length || !self.accFrom ? btn : self.accFrom).focus(); }
     this.closeAccount = close;
     pop.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); close(true); } });
     btn.addEventListener("keydown", function (e) { if (e.key === "Escape") close(true); });
@@ -400,6 +392,7 @@
       if (state === "cleared") return root.location.reload();      // the progress of this browser was taken off: start again
       if (state === "ask" && pop.hidden) { pop.hidden = false; btn.setAttribute("aria-expanded", "true"); fit(); }
       self.accDot.hidden = !S.session();
+      self.renderHomeAccount();
       if (state === "in") justIn = true;
       if (!pop.hidden && !self.accHold) self.renderAccount();
       if (state === "synced" && justIn && !S.foreign()) {
@@ -418,12 +411,42 @@
     // a sign-in link was asked here and not opened yet: keep waiting for it
     if (S.waiting()) S.waitHandoff();
   };
-  /* Opens the account panel (invitation after the first unit, onboarding) */
+  /* Opens the account panel, on Sign up or Log in when nobody is signed in */
   Platform.prototype.openAccount = function (mode) {
     var b = this.bar.querySelector(".pzx-acc__btn"), self = this;
     if (!b) return;
-    this.accMode = mode || this.accMode;
-    setTimeout(function () { if (self.accPop.hidden) b.click(); root.scrollTo({ top: 0 }); }, 0);
+    if (mode) this.accMode = mode;
+    setTimeout(function () { if (self.accPop.hidden) b.click(); else self.renderAccount(); }, 0);
+  };
+  /* Start screen: Create free account and Log in between the heading and the cards (phones), or My
+     account when signed in; on wider screens one button beside the account icon. */
+  Platform.prototype.buildHomeAccount = function () {
+    var S = root.QGZSync, self = this;
+    if (!S || !S.enabled || !this.accPop) return;
+    this.homeAcc = el("div", "pzx-home__acc pzx-pair");
+    this.home.appendChild(this.homeAcc);
+    this.homeCreate = el("button", "pzx-create", '<span class="pzx-create__l">' + esc(this.t.acc.createLong) + '</span><span class="pzx-create__s">' + esc(this.t.acc.create) + "</span>");
+    this.homeCreate.type = "button";
+    this.homeCreate.addEventListener("click", function () { self.openAccount("signup"); });
+    this.bar.insertBefore(this.homeCreate, this.bar.querySelector(".pzx-acc"));
+    this.homeAcc.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-acc]");
+      if (!b) return;
+      self.accFrom = b;
+      self.openAccount(b.dataset.acc === "mine" ? null : b.dataset.acc);
+    });
+    this.renderHomeAccount();
+  };
+  Platform.prototype.renderHomeAccount = function () {
+    if (!this.homeAcc) return;
+    var a = this.t.acc, on = !!root.QGZSync.session();
+    this.homeCreate.hidden = on;
+    if (this.homeAcc.dataset.on === String(on)) return;
+    this.homeAcc.dataset.on = on;
+    this.homeAcc.classList.toggle("pzx-pair--one", on);
+    this.homeAcc.innerHTML = on ? '<button type="button" class="pzx-inst__btn" data-acc="mine">' + esc(a.mine) + "</button>" :
+      '<button type="button" class="pzx-inst__btn pzx-inst__btn--main" data-acc="signup">' + esc(a.create) + '</button><button type="button" class="pzx-inst__btn" data-acc="login">' + esc(a.login) + "</button>";
+    this.accFrom = this.homeAcc.querySelector("button");
   };
   Platform.prototype.renderAccount = function () {
     var self = this, S = root.QGZSync, a = this.t.acc, pop = this.accPop, s = S.session();
@@ -533,8 +556,7 @@
     var has = {
       puzzles: !!(Store.get("qgz-pz-training", null) || {}).current,
       path: !!(Store.get("qgz-pz-path", null) || {}).last,
-      "class": !!(Store.get("qgz-pz-class", null) || {}).id,
-      basics: !!(Store.get("qgz-pz-basics", null) || {}).last
+      "class": !!(Store.get("qgz-pz-class", null) || {}).id
     };
     [].forEach.call(this.home.querySelectorAll("[data-mode]"), function (b) {
       b.querySelector("[data-resume]").hidden = !has[b.dataset.mode];
@@ -575,13 +597,6 @@
       if (this.views[mode].shown) this.views[mode].shown();
       if (o.pop && this.views[mode].goTo) this.views[mode].goTo(o.resume);      // browser Back and Forward: map or exercise
     }
-    this.alignCredit();
-    if (!this.creditWatch) {
-      this.creditWatch = true;
-      var again = function () { self.alignCredit(); };
-      if (root.ResizeObserver) new root.ResizeObserver(again).observe(this.stage);
-      root.addEventListener("resize", again);
-    }
     if (!o.pop) this.setUrl(mode, o.fromUrl, o.resume || (mode && this.views[mode].exercise && this.views[mode].exercise()));
     this.updateLangLinks();
     if (o.goal && this.views.puzzles && this.views.puzzles.goal) this.views.puzzles.goal(o.goal);
@@ -620,17 +635,6 @@
     slot.appendChild(node);
   };
   Platform.prototype.emitSettings = function () { /* hook for modes */ };
-  /* Desktop: the licence line starts at the left edge of the chessboard */
-  Platform.prototype.alignCredit = function () {
-    var c = this.section && this.section.querySelector(".pzp__credit");
-    if (!c) return;
-    c.style.marginLeft = "";
-    if (!this.mode || !root.matchMedia || !root.matchMedia("(min-width: 900px)").matches) return;
-    var v = this.views[this.mode], b = v && v.el && v.el.querySelector(".qb");
-    if (!b) return;
-    var d = b.getBoundingClientRect().left - c.getBoundingClientRect().left;
-    if (d > 0) c.style.marginLeft = Math.round(d) + "px";
-  };
   Platform.prototype.mount = function (mode, exercise, resume, test) {
     var self = this, box = el("div", "pzx-view pzx-view--" + mode);
     this.stage.appendChild(box);

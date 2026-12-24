@@ -9,7 +9,6 @@
 .pzp__title { font-size: clamp(1.9rem, 4vw + .6rem, 2.8rem); line-height: 1; letter-spacing: var(--track-tight); text-transform: uppercase; }
 .pzp__lead { font-size: clamp(1rem, .4vw + .95rem, 1.15rem); color: var(--muted); }
 .pzp__note { font-size: var(--fs-small); color: var(--muted); max-width: 42rem; }
-.pzp__credit { margin-top: clamp(1.5rem, 4vw, 2.5rem); font-size: var(--fs-label); color: var(--muted); }
 
 .pz { --pz-navy: var(--qgz-navy, #101D40); --pz-lime: var(--qgz-lime, #C6F500); --pz-ok: #23764F; --pz-bad: #B23A34; --pz-hint: #B7791F; }
 .pz-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

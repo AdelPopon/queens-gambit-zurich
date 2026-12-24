@@ -12,12 +12,6 @@ const current = async page => byT[(await store(page, "qgz-pz-training")).current
 const phone = { viewport: { width: 375, height: 740 }, isMobile: true, hasTouch: true };
 const turn = page => expect(page.locator("[data-turn]")).not.toBeEmpty();
 
-test("start screen: every mode is explained, free and without an account", async ({ page }) => {
-  await page.goto(BASE + PAGES.de);
-  await expect(page.locator(".pzx-mode__desc")).toHaveCount(3);
-  await expect(page.locator(".pzx-home__free")).toContainText("Kostenlos");
-});
-
 test("Puzzles: mission filter with difficulty, Previous puzzle, To try again", async ({ page }) => {
   await page.goto(PZ); await turn(page);
   await page.locator('[data-level="easy"]').click();

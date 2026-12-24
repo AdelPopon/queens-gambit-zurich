@@ -863,7 +863,7 @@ def puzzle_data():
 
 def puzzle_pages(home_html, lang):
     data_urls = puzzle_data()
-    styles, scripts, header, footer = shell(home_html, lang, ("puzzles", "platform"))
+    styles, scripts, header, footer = shell(home_html, lang, ("puzzles", "platform", "start"))
     v = re.search(r"\?v=([0-9-]+)", home_html).group(1)
     scripts += "".join(f'\n<script src="/js/{name}?v={v}"></script>' for name in PUZZLE_SCRIPTS)
     src = (ROOT / "tools" / "puzzles.html").read_text()
@@ -873,6 +873,12 @@ def puzzle_pages(home_html, lang):
         src, missing = translate_html(src, data["strings"], set(data["_keep"]))
         if missing:
             sys.exit("Missing German translations in i18n/de.json (tools/puzzles.html):\n  - " + "\n  - ".join(missing))
+    # The credits (piece and rules licences) stand at the end of the footer
+    credit = re.search(r'\n\s*(<p class="pzp__credit">.*?</p>)', src, re.S)
+    src = src.replace(credit.group(0), "", 1)
+    end = "    </div>\n  </div>\n</footer>"
+    assert footer.count(end) == 1
+    footer = footer.replace(end, f"    </div>\n    {credit.group(1)}\n  </div>\n</footer>")
     # Phones (css/platform.css): inside a mode the site header gives way to the board;
     # the platform's own bar leads back to the start screen, where the header returns.
     template = KIDS_PAGE.replace("(Kids Chess registration page) from tools/kids_registration.html",
