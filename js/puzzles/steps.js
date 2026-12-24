@@ -1,6 +1,7 @@
 /* QGZ Chess Puzzles: a small player for one step at a time, on one board. Used by
      Chess Fundamentals (js/puzzles/basics.js): lessons and first exercises, with hints and solution,
-     Placement Assessment (js/puzzles/placement.js): test = true, one answer, no help.
+     Chess Skills Assessment (js/puzzles/placement.js): test = true, one answer, no help and no word about right or
+     wrong; the answer can be changed until "Next".
    Steps (data/fundamentals.json, see PUZZLES.md):
      learn   a text next to a position with marked squares and arrows
      tap     tap the right square(s): mode "all" or "one"
@@ -20,12 +21,12 @@
       found: "Good. {n} to go.", found1: "Good. One more.", from: "This is where the piece stands. Where can it go?", shown: "This is the solution.", again: "Do it again", white: "White to move", black: "Black to move", board: "Chessboard",
       demo: "Watch it on the board", demo2: "Watch again", back: "Put it back", reset: "Start again", moves: "Moves: {n}", left: "{n} to go", best: "Done in {n} moves. The shortest way takes {m}.", bestOk: "Done in {n} moves. There is no shorter way.",
       win: "You did it!", lost: "Black got there first. Protect your pawns and try again.", drawn: "The side to move has no move left: a draw. Try again and keep a way open.", stale: "Stalemate: the king is not in check and cannot move. That is only a draw. Try again and leave him a square.", rook: "The king has taken a rook. Try again and keep your rooks at a distance.", long: "This takes long. Start again: one rook closes a rank, the other gives check on the next one.", skip: "Skip the game", checkok: "White is to move.",
-      phase: { discover: "Discover", understand: "Understand", practise: "Practise", play: "Play", remember: "Remember" }, dunno: "I don't know", tRight: "Right.", tWrong: "Not the best answer.", tDunno: "No problem, that helps to find your starting point.", promote: "Promote to", task: "Your task" },
+      phase: { discover: "Discover", understand: "Understand", practise: "Practise", play: "Play", remember: "Remember" }, dunno: "I don't know", tHeld: "Your answer is marked. You can still change it.", tMove: "Your move is on the board. You can still take it back.", tBack: "Take it back", promote: "Promote to", task: "Your task" },
     de: { next: "Weiter", got: "Verstanden", hint: "Gib mir einen Tipp", hint2: "Noch ein Tipp", solution: "Zeig mir die Lösung", right: "Richtig!", wrong: "Noch nicht. Versuch es noch einmal.", wrongSq: "Nicht dieses Feld. Versuch es noch einmal.",
       found: "Gut. Noch {n}.", found1: "Gut. Noch eines.", from: "Hier steht die Figur selbst. Wohin kann sie ziehen?", shown: "Das ist die Lösung.", again: "Noch einmal machen", white: "Weiss am Zug", black: "Schwarz am Zug", board: "Schachbrett",
       demo: "Auf dem Brett anschauen", demo2: "Noch einmal anschauen", back: "Zurückstellen", reset: "Neu beginnen", moves: "Züge: {n}", left: "Noch {n}", best: "In {n} Zügen geschafft. Der kürzeste Weg braucht {m}.", bestOk: "In {n} Zügen geschafft. Kürzer geht es nicht.",
       win: "Geschafft!", lost: "Schwarz war schneller. Decke deine Bauern und versuch es noch einmal.", drawn: "Wer am Zug ist, kann nicht mehr ziehen: unentschieden. Versuch es noch einmal und halte einen Weg offen.", stale: "Patt: Der König steht nicht im Schach und kann nicht ziehen. Das ist nur ein Remis. Versuch es noch einmal und lass ihm ein Feld.", rook: "Der König hat einen Turm geschlagen. Versuch es noch einmal und halte deine Türme auf Abstand.", long: "Das dauert lange. Beginne neu: Ein Turm sperrt eine Reihe, der andere gibt auf der nächsten Schach.", skip: "Spiel überspringen", checkok: "Weiss ist am Zug.",
-      phase: { discover: "Entdecken", understand: "Verstehen", practise: "Üben", play: "Spielen", remember: "Merken" }, dunno: "Ich weiss es nicht", tRight: "Richtig.", tWrong: "Nicht die beste Antwort.", tDunno: "Kein Problem, das hilft, deinen Startpunkt zu finden.", promote: "Umwandeln in", task: "Deine Aufgabe" }
+      phase: { discover: "Entdecken", understand: "Verstehen", practise: "Üben", play: "Spielen", remember: "Merken" }, dunno: "Ich weiss es nicht", tHeld: "Deine Antwort ist markiert. Du kannst sie noch ändern.", tMove: "Dein Zug ist auf dem Brett. Du kannst ihn noch zurücknehmen.", tBack: "Zurücknehmen", promote: "Umwandeln in", task: "Deine Aufgabe" }
   };
   function pos(fen) { return new root.Chess(fen, { skipValidation: true }); }
   function uci(m) { return m.from + m.to + (m.promotion || ""); }
@@ -92,7 +93,7 @@
   Player.prototype.later = function (fn, ms) { var self = this, n = this.run; setTimeout(function () { if (self.run === n && self.step && self.el.isConnected) fn(); }, ms); };
 
   Player.prototype.show = function (step, again) {
-    this.step = step; this.run = (this.run || 0) + 1; this.missed = false;       // run: timers of an earlier step or try do nothing
+    this.step = step; this.run = (this.run || 0) + 1; this.missed = false; this.held = null; this.since = Date.now();       // run: timers of an earlier step or try do nothing
     this.c = pos(step.fen); this.me = this.c.turn(); this.ply = 0;
     this.lines = (step.lines || []).slice();
     this.found = []; this.picked = []; this.hints = 0; this.mist = 0; this.done = false; this.busy = false; this.msg = null; this.prompt = null; this.sel = null; this.gaveUp = false; this.i = 0; this.n = 0; this.over = null; this.demoed = false;
@@ -231,10 +232,10 @@
     var probe = pos(this.c.fen()), m = probe.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
     var keep = this.lines.filter(function (l) { return l[ply] && same(l[ply], uci(m)); }), mate = s.mate && probe.isCheckmate();
     if (this.o.test) {
-      // a test: the first move is the answer
+      // a test: the first move is the answer; it can be taken back
       this.busy = true;
       this.glide(uci(m), probe.fen());
-      return this.finish(keep.length > 0 || mate || (s.good || []).some(function (g) { return same(g, uci(m)); }));
+      return this.hold(keep.length > 0 || mate || (s.good || []).some(function (g) { return same(g, uci(m)); }));
     }
     if (!keep.length && !mate) {
       this.mist++;
@@ -269,8 +270,8 @@
   Player.prototype.choose = function (id) {
     var o = this.step.options.filter(function (x) { return x.id === id; })[0];
     if (this.done || this.picked.indexOf(id) > -1) return;
+    if (this.o.test) { this.picked = [id]; return this.hold(!!o.ok); }
     this.picked.push(id);
-    if (this.o.test) return this.finish(!!o.ok);
     if (o.ok) return this.finish(true);
     this.mist++; this.msg = null;
     this.render();
@@ -298,7 +299,13 @@
     this.render();
     (function next() { self.later(function () { var last = k === s.line.length - 1; self.busy = !last; self.free(s.line[k++]); if (!last) next(); }, 900); })();
   };
-  Player.prototype.dunno = function () { if (!this.done) { this.gaveUp = true; this.finish(false); } };
+  /* test: the answer waits for "Next" */
+  Player.prototype.hold = function (ok) { this.held = { ok: ok }; this.render(); };
+  Player.prototype.commit = function (ok) {
+    if (this.done || Date.now() - this.since < 250) return;       // a double click does not answer the next exercise too
+    this.done = true;
+    this.o.onDone({ step: this.step, ok: ok });
+  };
   Player.prototype.finish = function (own) {
     this.done = true; this.busy = false; this.ok = own;
     this.unselect();
@@ -328,12 +335,12 @@
     }
     if (s.type === "choice") h += '<div class="pzs-opts" role="group">' + s.options.map(function (o) {
       var on = self.picked.indexOf(o.id) > -1, cls = !on || test ? (on ? " is-picked" : "") : o.ok ? " is-right" : " is-wrong";
-      return '<button type="button" class="pzs-opt' + cls + '" data-opt="' + E(o.id) + '"' + (on || self.done ? ' aria-disabled="true"' : "") + "><span>" + E(self.tx(o.label)) + "</span>" +
+      return '<button type="button" class="pzs-opt' + cls + '" data-opt="' + E(o.id) + '"' + (test ? ' aria-pressed="' + on + '"' : "") + (!test && (on || self.done) ? ' aria-disabled="true"' : "") + "><span>" + E(self.tx(o.label)) + "</span>" +
         (on && !test && o.why ? '<span class="pzs-opt__why">' + E(self.tx(o.why)) + "</span>" : "") + "</button>";
     }).join("") + "</div>";
     if (!test && !this.done) (s.hints || []).slice(0, this.hints).forEach(function (x) { h += '<p class="pzs-hint">' + E(self.tx(x.text)) + "</p>"; });
     h += '<div role="status" aria-live="polite">';
-    if (this.done && test) h += '<p class="pzs-msg is-' + this.kind() + '">' + E(this.gaveUp ? t.tDunno : this.ok ? t.tRight : t.tWrong) + "</p>";
+    if (test) h += '<p class="pzs-msg is-info">' + E(this.held ? (s.type === "move" ? t.tMove : t.tHeld) : "") + "</p>";
     else if (this.done) h += '<div class="pzs-why"><strong>' + E(this.gaveUp ? t.shown : s.type === "play" ? t.win : t.right) + "</strong>" + (s.type === "collect" && !this.gaveUp ? "<p>" + E(this.score) + "</p>" : "") + paras(s.why) + "</div>";
     else if (this.over) h += '<p class="pzs-msg is-bad">' + E(this.over) + "</p>";
     else if (this.msg) h += '<p class="pzs-msg is-' + this.msg[0] + '">' + E(this.msg[1]) + "</p>";
@@ -341,8 +348,8 @@
     if (s.demo) h += '<button type="button" class="pzl-ghost" data-demo' + (this.busy ? " disabled" : "") + ">" + E(this.demoed ? t.demo2 : t.demo) + "</button>";
     if (s.try && this.n) h += '<button type="button" class="pzl-ghost" data-again>' + E(t.back) + "</button>";
     if (this.over) h += '<button type="button" class="pzl-start" data-again>' + E(t.reset) + "</button>";
-    if (s.type === "learn" || s.type === "recap" || this.done) h += '<button type="button" class="pzl-start" data-next>' + E(this.o.nextLabel ? this.o.nextLabel(s) || t.next : t.next) + "</button>";
-    else if (test) h += '<button type="button" class="pzl-ghost" data-dunno>' + E(t.dunno) + "</button>";
+    if (test) h += '<button type="button" class="pzl-start" data-commit' + (this.held ? "" : " disabled") + ">" + E(t.next) + "</button>" + (this.held && s.type === "move" ? '<button type="button" class="pzl-ghost" data-again>' + E(t.tBack) + "</button>" : '<button type="button" class="pzl-ghost" data-dunno>' + E(t.dunno) + "</button>");
+    else if (s.type === "learn" || s.type === "recap" || this.done) h += '<button type="button" class="pzl-start" data-next>' + E(this.o.nextLabel ? this.o.nextLabel(s) || t.next : t.next) + "</button>";
     else if (!(s.type === "play" && this.hints >= s.hints.length)) h += '<button type="button" class="pzl-ghost" data-help' + (this.busy ? " disabled" : "") + ">" + E(this.ply || this.hints >= (s.hints || []).length ? t.solution : this.hints ? t.hint2 : t.hint) + "</button>";
     if (game && !this.done && !this.over && this.n && !this.busy) h += '<button type="button" class="pzl-ghost" data-again>' + E(t.reset) + "</button>";
     if (game && !this.done && this.o.onSkip) h += '<button type="button" class="pzx-linkbtn pzs-skip" data-skip>' + E(t.skip) + "</button>";
@@ -351,7 +358,8 @@
     function on(q, fn) { [].forEach.call(self.card.querySelectorAll(q), function (b) { b.addEventListener("click", function () { fn(b); }); }); }
     on("[data-opt]", function (b) { self.choose(b.dataset.opt); });
     on("[data-help]", function () { self.help(); });
-    on("[data-dunno]", function () { self.dunno(); });
+    on("[data-dunno]", function () { self.commit(false); });
+    on("[data-commit]", function () { self.commit(self.held.ok); });
     on("[data-next]", function () { if (self.o.onNext) self.o.onNext(s); });
     on("[data-demo]", function () { self.demo(); });
     on("[data-skip]", function () { self.o.onSkip(s); });
@@ -361,7 +369,6 @@
     if (k) k.focus({ preventScroll: true });
     else if (fresh || inside) { var f = this.card.querySelector(".pzs-title, .pzs-task"); if (f) f.focus({ preventScroll: true }); }
   };
-  Player.prototype.kind = function () { return this.gaveUp ? "info" : this.ok ? "ok" : "bad"; };
   Player.prototype.destroy = function () { this.board.stop(); this.step = null; this.el.remove(); };
 
   root.QGZSteps = { Player: Player, UI: UI };

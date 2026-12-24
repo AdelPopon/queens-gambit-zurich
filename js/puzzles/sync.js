@@ -10,7 +10,7 @@
    Auth and REST endpoints are called with fetch.
 
    Synced keys: qgz-pz-path, qgz-pz-training, qgz-pz-class, qgz-pz-settings,
-   qgz-pz-theme, qgz-pz-activity (training minutes: joined as a set), qgz-pz-basics
+   qgz-pz-theme, qgz-pz-activity (training minutes: joined as a set), qgz-pz-basics, qgz-pz-assess (placement.js)
    (Chess Fundamentals). Merge, never overwrite: solved exercises are joined, results
    per exercise keep the record with more tries, everything else takes the newer
    copy (each saved value carries its time "_t"). If Supabase cannot be reached,
@@ -18,9 +18,9 @@
 (function (root) {
   "use strict";
   var cfg = (root.QGZ_CONFIG && root.QGZ_CONFIG.supabase) || {};
-  var KEYS = ["qgz-pz-path", "qgz-pz-training", "qgz-pz-class", "qgz-pz-settings", "qgz-pz-theme", "qgz-pz-activity", "qgz-pz-basics"];
+  var KEYS = ["qgz-pz-path", "qgz-pz-training", "qgz-pz-class", "qgz-pz-settings", "qgz-pz-theme", "qgz-pz-activity", "qgz-pz-basics", "qgz-pz-assess"];
   /* what a person has learnt or trained (settings and theme belong to the browser) */
-  var LEARN = ["qgz-pz-path", "qgz-pz-training", "qgz-pz-class", "qgz-pz-activity", "qgz-pz-basics"];
+  var LEARN = ["qgz-pz-path", "qgz-pz-training", "qgz-pz-class", "qgz-pz-activity", "qgz-pz-basics", "qgz-pz-assess"];
   // the account whose progress this browser holds (kept after signing out)
   var OWNER = "qgz-pz-owner";
   var SESSION = "qgz-pz-session", SYNCED = "qgz-pz-synced", PAIR = "qgz-pz-pair";
@@ -68,8 +68,8 @@
     base.from = Math.min(a.from || 1, b.from || 1);
     base.finals = Object.assign({}, a.finals || {});   // final Review & Practice units: the latest result
     Object.keys(b.finals || {}).forEach(function (k) { var x = base.finals[k], y = b.finals[k]; base.finals[k] = !x || (y.at || 0) > (x.at || 0) ? y : x; });
-    base.un = Object.assign({}, b.un || {}, a.un || {});   // units opened by the Placement Assessment stay open
-    base.place = Object.assign({}, a.place || {});          // latest assessment of each category
+    base.un = Object.assign({}, b.un || {}, a.un || {});   // units opened by an assessment stay open
+    base.place = Object.assign({}, a.place || {});          // starting point chosen last in each category
     Object.keys(b.place || {}).forEach(function (k) { var x = base.place[k], y = b.place[k]; base.place[k] = !x || (y.at || 0) > (x.at || 0) ? y : x; });
     if (!base.onb && (a.onb || b.onb)) base.onb = a.onb || b.onb;   // "How would you like to begin?" is asked once
     // exercises started but not finished (mistakes and help so far): the copy with more of them; none once there is a newer result
@@ -119,7 +119,7 @@
     var out = {};
     KEYS.forEach(function (k) {
       var a = local[k], b = remote[k];
-      out[k] = k === "qgz-pz-path" ? mergePath(a, b) : k === "qgz-pz-training" ? mergeTraining(a, b) : k === "qgz-pz-activity" ? mergeActivity(a, b) : k === "qgz-pz-basics" ? mergeBasics(a, b) : (a && typeof a === "object" && b && typeof b === "object") ? newer(a, b)
+      out[k] = k === "qgz-pz-path" ? mergePath(a, b) : k === "qgz-pz-training" ? mergeTraining(a, b) : k === "qgz-pz-activity" ? mergeActivity(a, b) : k === "qgz-pz-basics" ? mergeBasics(a, b) : k === "qgz-pz-assess" && root.QGZPlacement ? root.QGZPlacement.merge(a, b) : (a && typeof a === "object" && b && typeof b === "object") ? newer(a, b)
         : (b && b.v !== undefined && a && a.v !== undefined) ? newer(a, b) : (a != null ? a : b);
     });
     return out;

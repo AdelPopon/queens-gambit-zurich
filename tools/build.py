@@ -858,7 +858,7 @@ def puzzle_data():
     text = json.dumps({**col, "puzzles": light}, ensure_ascii=False, separators=(",", ":")) + "\n"
     (ROOT / "data" / "puzzles-index.json").write_text(text)
     return {f"/data/{n}.json": f"/data/{n}.json?v=" + hashlib.md5((ROOT / "data" / f"{n}.json").read_bytes()).hexdigest()[:10]
-            for n in ("puzzles-index", "puzzles", "training-puzzles", "fundamentals")}
+            for n in ("puzzles-index", "puzzles", "training-puzzles", "fundamentals", "assessment")}
 
 
 def puzzle_pages(home_html, lang):
