@@ -756,9 +756,6 @@ html[data-pz-theme="dark"] .pzl-check.is-available .pzl-cnode { border: 0; backg
 .pzx:not([data-view="home"]) .pzx-install { display: none; }
 .pzx-install .pz-install__btn { min-height: 40px; padding: .3rem .8rem; border-color: var(--x-border-2); background: var(--x-surface-2); color: var(--x-text); box-shadow: var(--x-shadow); }
 .pzx-install .pz-install__btn span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
-.pzx-install .pz-install__tip { right: auto; left: 0; }
-@media (max-width: 719px) { .pzx-install .pz-install__tip { left: auto; right: 0; } }
-html[data-pz-theme="dark"] .pzx-install .pz-install__tip { background: #14243B; border: 1px solid rgba(120, 190, 235, .2); }
 
 /* Puzzles: the settings button stands out on phones (neon lime, soft glow) */
 @media (max-width: 899px) {
@@ -853,7 +850,7 @@ html[data-pz-theme="dark"] .pz--path .pz-why.is-done { background: transparent; 
   html:not([data-pz-theme="dark"]) .pzt-gear:hover,
   html:not([data-pz-theme="dark"]) .pzt-gear[aria-expanded="true"] { background: var(--x-electric); color: #fff; border-color: var(--x-lime); box-shadow: 0 0 12px var(--x-lime-glow); }
 }
-/* Install app: a round icon button like the others in the tools row; the steps open inside the screen */
+/* Install app (computers): a round icon button like the others in the tools row */
 .pzx-install .pz-install__btn {
   display: inline-grid; place-items: center; width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%;
   border: 1px solid var(--x-border-2); background: var(--x-surface-2); color: var(--x-text); box-shadow: var(--x-shadow);
@@ -863,14 +860,6 @@ html[data-pz-theme="dark"] .pz--path .pz-why.is-done { background: transparent; 
 .pzx-install .pz-install__btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .pzx-install .pz-install__btn:hover { border-color: var(--x-accent); }
 @media (max-width: 400px) { .pzx-install .pz-install__btn { width: 36px; height: 36px; } }
-@media (max-width: 719px) {
-  .pzx-install { position: static; }
-  .pzx-install .pz-install { position: static; }
-  .pzx-install .pz-install__tip {
-    position: fixed; left: .75rem; right: .75rem; top: auto; width: auto; max-width: none; z-index: 80;
-    margin-top: .5rem;
-  }
-}
 /* Account: Log in / Sign up */
 .pzx-acc__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border-radius: 999px; border: 1px solid var(--x-border-2); background: var(--x-surface-2); }
 .pzx-acc__tabs button { min-height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--x-muted); font: 700 .9rem/1 var(--font-body); cursor: pointer; transition: background-color .2s ease, color .2s ease; }
@@ -882,8 +871,8 @@ html[data-pz-theme="dark"] .pzx-acc__tabs button[aria-checked="true"] { box-shad
 .pzx-acc__msg strong.pzx-acc__ok { display: block; margin-bottom: .2rem; color: var(--x-text); font-size: .95rem; }
 .pzx-acc__msg:has(.pzx-acc__ok) { padding: .7rem .8rem; border-radius: 12px; border: 1px solid var(--x-lime); background: rgba(198, 245, 0, .12); color: var(--x-text); font-weight: 500; }
 html[data-pz-theme="dark"] .pzx-acc__msg:has(.pzx-acc__ok) { background: rgba(198, 245, 0, .08); }
-/* open panels (account, install steps) stay above the footer on phones */
-.pzp:has(.pzx-acc__pop:not([hidden])), .pzp:has(.pz-install__tip:not([hidden])) { position: relative; z-index: 90; }
+/* the open account panel stays above the footer on phones */
+.pzp:has(.pzx-acc__pop:not([hidden])) { position: relative; z-index: 90; }
 /* Settings in the top bar (Appearance + settings of the open mode); Report puzzle next to the difficulty */
 .pzx-set { position: relative; }
 .pzx-setpop { top: calc(100% + 8px); right: 0; z-index: 70; }
@@ -1590,3 +1579,51 @@ html[data-pz-theme="dark"] .pzx .qb__sq--dark .qb__coord { color: #FFFFFF; }
   .pz.pz--path .pz-tools .btn:not(.pz-act--icon) { padding-inline: .35rem; }
 }
 @media (max-width: 359px) { .pz.pz--path .pz-tools .btn:not(.pz-act--icon) { white-space: normal; } .pz.pz--path .pz-tools .pz-explore-row { flex: 0 1 auto; } }
+
+/* ======================= Install section (start screen, phones and tablets) =======================
+   js/puzzles/install.js. Not a fourth mode: a tinted band without lift, with its own buttons. */
+.pzx-inst {
+  display: grid; gap: .95rem; margin-top: 1.5rem; padding: 1.1rem; border-radius: var(--x-radius); color: var(--x-text);
+  border: 1px solid rgba(25, 211, 197, .45);
+  background: linear-gradient(135deg, rgba(25, 211, 197, .16), rgba(20, 121, 255, .12) 60%, rgba(57, 73, 171, .1));
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+}
+html[data-pz-theme="dark"] .pzx-inst { border-color: rgba(25, 211, 197, .35); background: linear-gradient(135deg, rgba(25, 211, 197, .14), rgba(20, 121, 255, .14) 60%, rgba(18, 34, 56, .5)); }
+.pzx-inst__head { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: center; }
+.pzx-inst__ico { display: grid; place-items: center; width: 44px; color: #0B7E76; }
+html[data-pz-theme="dark"] .pzx-inst__ico { color: var(--x-turq); }
+.pzx-inst__ico .pzx-ico { width: 40px; height: 40px; stroke-width: 1.5; }
+.pzx-inst h2, .pzx-guide h2 { margin: 0; font: 800 1.08rem/1.25 var(--font-body); letter-spacing: -.01em; text-transform: none; color: var(--x-text); }
+.pzx-inst p, .pzx-guide__head p { margin: .2rem 0 0; font: 400 .9rem/1.4 var(--font-body); color: var(--x-muted); }
+.pzx-inst__btns { display: flex; flex-wrap: wrap; gap: .6rem; }
+.pzx-inst__btns .pzx-inst__btn { flex: 1 1 auto; white-space: nowrap; }
+.pzx-inst__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 46px; padding: .5rem .8rem; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--x-border-2); background: var(--x-surface-2); color: var(--x-text); font: 700 .95rem/1.15 var(--font-body);
+}
+.pzx-inst__btn--main { border-color: transparent; background: linear-gradient(180deg, #1A6FE6, #0B5FD6); color: #fff; }
+.pzx-inst__btn .pzx-ico { flex: 0 0 auto; width: 20px; height: 20px; stroke-width: 2.1; }
+@media (min-width: 720px) {
+  .pzx-inst { grid-template-columns: 1fr auto; align-items: center; padding: 1.1rem 1.4rem; }
+  .pzx-inst__btn { padding-inline: 1.2rem; }
+}
+/* The guide: a panel at the bottom on phones, in the middle on tablets */
+.pzx-guide {
+  width: min(100%, 460px); max-width: 100%; max-height: 88vh; max-height: 88dvh; margin: auto auto 0; padding: 0; border: 0; overflow: auto; overscroll-behavior: contain;
+  border-radius: 22px 22px 0 0; background: var(--x-solid); color: var(--x-text); box-shadow: var(--x-shadow-lg);
+}
+.pzx-guide::backdrop { background: rgba(16, 20, 38, .5); }
+.pzx-guide__in { display: grid; gap: 1.1rem; padding: 1.2rem 1.1rem calc(1.2rem + env(safe-area-inset-bottom, 0px)); }
+.pzx-guide__head { display: grid; grid-template-columns: 1fr auto; gap: .8rem; align-items: start; }
+.pzx-guide h2 { font-size: 1.25rem; }
+.pzx-guide .pzx-iconbtn { width: 44px; height: 44px; }
+.pzx-guide__steps { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; }
+.pzx-guide__steps li { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: center; margin: 0; font: 400 1rem/1.4 var(--font-body); }
+.pzx-guide__ico { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(20, 121, 255, .1); color: #0B5FD6; }
+html[data-pz-theme="dark"] .pzx-guide__ico { background: rgba(25, 211, 197, .13); color: var(--x-turq); }
+.pzx-guide__ico .pzx-ico { width: 25px; height: 25px; stroke-width: 1.9; }
+.pzx-guide__n { position: absolute; top: -6px; left: -6px; display: grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; background: var(--x-navy); color: #fff; font: 700 .74rem/1 var(--font-body); }
+html[data-pz-theme="dark"] .pzx-guide__n { background: #EAF3FF; color: #101D40; }
+.pzx-guide button:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; }
+@media (min-width: 720px) { .pzx-guide { margin: auto; border-radius: 22px; } }
+@media (prefers-reduced-motion: no-preference) { .pzx-guide[open] { animation: pzl-up .25s ease; } }
