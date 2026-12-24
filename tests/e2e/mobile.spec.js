@@ -161,3 +161,74 @@ for (const lang of ["en", "de"]) for (const width of [390, 320]) {
     expect(await row()).toEqual(["ex", "u", "x"]);
   });
 }
+
+// Install section of the start screen (js/puzzles/install.js): phones and tablets only, never in the installed app
+const UA = {
+  safari: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+  chromeIos: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/140.0.0.0 Mobile/15E148 Safari/604.1",
+  instagram: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 400.0.0.0",
+  chrome: "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36",
+  samsung: "Mozilla/5.0 (Linux; Android 15; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/28.0 Chrome/130.0.0.0 Mobile Safari/537.36",
+  firefox: "Mozilla/5.0 (Android 15; Mobile; rv:140.0) Gecko/140.0 Firefox/140.0"
+};
+const GUIDE = {
+  en: { safari: ["Safari on iPhone", "Add to Home Screen"], chromeIos: ["Chrome on iPhone", "address bar"], instagram: ["inside another app", "Open in Safari"], chrome: ["Chrome on Android", "Install app"], samsung: ["Samsung Internet", "Add page to"], firefox: ["Firefox on Android", "Add to Home screen"] },
+  de: { safari: ["Safari auf dem iPhone", "Zum Home-Bildschirm"], chromeIos: ["Chrome auf dem iPhone", "Adressleiste"], instagram: ["in einer anderen App", "In Safari öffnen"], chrome: ["Chrome auf Android", "App installieren"], samsung: ["Samsung Internet", "Seite hinzufügen zu"], firefox: ["Firefox auf Android", "Zum Startbildschirm hinzufügen"] }
+};
+for (const lang of ["en", "de"]) {
+  for (const [name, ua] of Object.entries(UA)) {
+    test.describe(`install guide ${name} (${lang})`, () => {
+      test.use({ userAgent: ua, viewport: { width: 375, height: 812 } });
+      test("section under the modes, steps for this browser, closes with button, Esc and outside", async ({ page }) => {
+        await page.goto(BASE + (lang === "de" ? "/aufgaben/" : "/en/puzzles/"));
+        const s = page.locator(".pzx-inst"), g = page.locator(".pzx-guide");
+        await expect(s).toBeVisible();
+        await expect(page.locator(".pzx-install")).toHaveCount(0);
+        await expect(g).toHaveCount(0);
+        expect((await s.boundingBox()).y).toBeGreaterThan((await page.locator(".pzx-mode--class").boundingBox()).y);
+        expect((await s.boundingBox()).y).toBeLessThan((await page.locator(".pzp__credit").boundingBox()).y);
+        await s.locator("[data-how]").click();
+        for (const x of GUIDE[lang][name]) await expect(g).toContainText(x);
+        await page.keyboard.press("Escape");
+        await expect(g).toHaveCount(0);
+        await expect(s.locator("[data-how]")).toBeFocused();
+        await s.locator("[data-install]").click();          // no native installation here: the guide
+        await expect(g).toBeVisible();
+        await page.mouse.click(180, 20);
+        await expect(g).toHaveCount(0);
+        await s.locator("[data-how]").click();
+        await g.locator("[data-ok]").click();
+        await expect(g).toHaveCount(0);
+        await page.locator(".pzx-mode--path").click();
+        await expect(s).toBeHidden();
+      });
+    });
+  }
+}
+test.describe("install section", () => {
+  test.use({ userAgent: UA.chrome, viewport: { width: 390, height: 844 } });
+  test("the browser's own installation is used when it is offered, and the section goes away once installed", async ({ page }) => {
+    await page.goto(BASE + "/en/puzzles/");
+    await page.evaluate(() => { const e = new Event("beforeinstallprompt"); e.prompt = () => { window.__asked = (window.__asked || 0) + 1; }; e.userChoice = Promise.resolve({ outcome: "dismissed" }); window.dispatchEvent(e); });
+    await page.locator("[data-install]").click();
+    expect(await page.evaluate(() => window.__asked)).toBe(1);
+    await expect(page.locator(".pzx-guide")).toHaveCount(0);
+    await page.locator("[data-install]").click();            // the offer is used up: the guide
+    await expect(page.locator(".pzx-guide")).toBeVisible();
+    await page.evaluate(() => window.dispatchEvent(new Event("appinstalled")));
+    await expect(page.locator(".pzx-guide")).toHaveCount(0);
+    await expect(page.locator(".pzx-inst")).toBeHidden();
+  });
+  test("not in the installed app", async ({ page }) => {
+    await page.addInitScript(() => { const mm = window.matchMedia.bind(window); window.matchMedia = q => q.includes("display-mode: standalone") ? { matches: true, media: q, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} } : mm(q); });
+    await page.goto(BASE + "/en/puzzles/");
+    await expect(page.locator(".pzx-mode")).toHaveCount(3);
+    await expect(page.locator(".pzx-inst")).toHaveCount(0);
+  });
+});
+test("install section: not on a computer, even in a narrow window", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(BASE + "/en/puzzles/");
+  await expect(page.locator(".pzx-mode")).toHaveCount(3);
+  await expect(page.locator(".pzx-inst")).toHaveCount(0);
+});

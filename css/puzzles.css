@@ -90,11 +90,6 @@
 .pz-install__btn { display: inline-flex; align-items: center; gap: .35rem; min-height: 36px; padding: .3rem .7rem; border-radius: 999px; border: 1px solid rgba(16, 29, 64, .2); background: rgba(255, 255, 255, .85); color: #101D40; font: 600 .8rem/1 var(--font-body); cursor: pointer; }
 .pz-install__btn[hidden] { display: none; }
 .pz-install__btn svg { width: 16px; height: 16px; }
-.pz-install__tip { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 40; width: min(260px, 80vw); display: grid; grid-template-columns: auto 1fr; gap: .4rem .6rem; align-items: start; padding: .75rem .85rem; border-radius: 12px; background: #101D40; color: #fff; font-size: .85rem; line-height: 1.4; box-shadow: 0 12px 30px rgba(16, 29, 64, .3); }
-.pz-install__tip[hidden] { display: none; }
-.pz-install__tip svg { width: 22px; height: 22px; }
-.pz-install__tip p { margin: 0; }
-.pz-install__tip .pz-linkbtn { grid-column: 2; color: #C6F500; }
 
 /* ---------- Main layout: board, actions, panel ---------- */
 .pz-main { display: grid; gap: .6rem clamp(.75rem, 2vw, 1.5rem); align-items: start; }
