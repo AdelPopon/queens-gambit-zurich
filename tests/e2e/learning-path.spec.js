@@ -256,6 +256,8 @@ test("account: sign-in link, merge local and remote progress, delete account", a
   expect(Object.keys(local.done).sort()).toEqual(["centre-squares", "dev-knights-first"]);   // merged, nothing lost
   expect(Object.keys(db.row.data["qgz-pz-path"].done).sort()).toEqual(["centre-squares", "dev-knights-first"]);
   expect(page.url()).not.toContain("access_token");
+  // the first sign-in asks how to begin: decide later
+  await page.locator('[data-on="later"]').click();
   // delete account and data
   page.once("dialog", d => d.accept());
   await page.locator(".pzx-acc__btn").click();
