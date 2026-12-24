@@ -37,6 +37,25 @@ test("Puzzles: mission filter with difficulty, Previous puzzle, To try again", a
   expect((await current(page)).id).toBe(b.id);
 });
 
+test("Puzzles: Endgames filter shows only endgames, in both languages", async ({ page }) => {
+  const pts = (f, up) => f.split(" ")[0].split("").filter(c => /[nbrq]/i.test(c) && (c === c.toUpperCase()) === up).reduce((s, c) => s + { n: 3, b: 3, r: 5, q: 9 }[c.toLowerCase()], 0);
+  for (const [lang, name] of [["en", "Endgames"], ["de", "Endspiele"]]) {
+    await page.goto(BASE + PAGES[lang] + "?mode=puzzles"); await turn(page);
+    await expect(page.locator('[data-goalsel] option[value="endgame"]')).toHaveText(name);
+    await page.locator('[data-level="easy"]').click();
+    await page.locator("[data-goalsel]").selectOption("endgame");
+    const seen = new Set();
+    for (let i = 0; i < 6; i++) {
+      const p = await current(page);
+      seen.add(p.id);
+      expect(p.level).toBe("easy");
+      expect(Math.max(pts(p.fen, true), pts(p.fen, false))).toBeLessThanOrEqual(13);
+      await page.locator('[data-act="next"]').click();
+    }
+    expect(seen.size).toBe(6);
+  }
+});
+
 test("Puzzles: promotion asks for the piece", async ({ page }) => {
   await page.goto(BASE + PAGES.en + "?mode=puzzles&puzzle=qp-d1034a55"); await turn(page);
   const p = byT["qp-d1034a55"], i = p.moves.findIndex((u, k) => k % 2 === 0 && u.length === 5);

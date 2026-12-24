@@ -12,13 +12,13 @@
   var KEY = "qgz-pz-training";
   var LEVELS = ["all", "easy", "medium", "hard"];
   /* mission filter: all, one mission, or the puzzles whose latest try was not solved alone */
-  var GOALS = ["all", "mate", "material", "best", "defence", "retry"], HIST = 30;
+  var GOALS = ["all", "mate", "material", "best", "defence", "endgame", "retry"], HIST = 30;
 
   var UI = {
     en: {
       difficulty: "Difficulty", levels: { all: "All", easy: "Easy", medium: "Medium", hard: "Hard" },
       white: "White to move", black: "Black to move",
-      goals: { mate: "Checkmate", material: "Win material", best: "Best move", defence: "Defence" },
+      goals: { mate: "Checkmate", material: "Win material", best: "Best move", defence: "Defence", endgame: "Endgames" },
       hint: "Hint", solution: "Solution", retry: "Retry", next: "Next puzzle",
       find: "Find the best move.",
       tasks: { mate: "Find the checkmate.", material: "Find the move that wins material.", best: "Find the best move.", defence: "Find the best defence." },
@@ -62,7 +62,7 @@
     de: {
       difficulty: "Schwierigkeit", levels: { all: "Alle", easy: "Leicht", medium: "Mittel", hard: "Schwer" },
       white: "Weiss am Zug", black: "Schwarz am Zug",
-      goals: { mate: "Schachmatt", material: "Material gewinnen", best: "Bester Zug", defence: "Verteidigung" },
+      goals: { mate: "Schachmatt", material: "Material gewinnen", best: "Bester Zug", defence: "Verteidigung", endgame: "Endspiele" },
       hint: "Tipp", solution: "Lösung", retry: "Nochmal", next: "Nächstes Puzzle",
       find: "Finde den besten Zug.",
       tasks: { mate: "Finde das Schachmatt.", material: "Finde den Zug, der Material gewinnt.", best: "Finde den besten Zug.", defence: "Finde die beste Verteidigung." },
@@ -144,6 +144,13 @@
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
+  /* Endgames in the mission filter: a kind of position, not a fifth goal (a puzzle keeps its own mission).
+     Each side has at most 13 points of pieces, kings and pawns not counted. */
+  function isEndgame(p) {
+    var w = 0, b = 0, V = { n: 3, b: 3, r: 5, q: 9 };
+    p.fen.split(" ")[0].split("").forEach(function (c) { var v = V[c.toLowerCase()] || 0; if (c === c.toLowerCase()) b += v; else w += v; });
+    return Math.max(w, b) <= 13;
+  }
   /* Mix the four goals: no goal three times in a row when it can be avoided */
   function mixGoals(ids, byId) {
     for (var i = 2; i < ids.length; i++) {
@@ -205,7 +212,7 @@
 
   Training.prototype.matches = function (p) {
     var g = this.st.goal;
-    return (this.st.level === "all" || p.level === this.st.level) && (g === "all" || (g === "retry" ? this.toRetry(p) : p.goal === g));
+    return (this.st.level === "all" || p.level === this.st.level) && (g === "all" || (g === "retry" ? this.toRetry(p) : g === "endgame" ? isEndgame(p) : p.goal === g));
   };
   /* the latest try was not solved alone at the first go (mistakes, help or the solution shown) */
   Training.prototype.toRetry = function (p) {
@@ -317,7 +324,7 @@
     // missions, each only when the chosen level has puzzles for it; "To try again" once there are some
     var self = this, t = this.t, E = this.Z.esc, sel = this.box.querySelector("[data-goalsel]");
     var n = this.all.filter(function (p) { return (lv === "all" || p.level === lv) && self.toRetry(p); }).length;
-    sel.innerHTML = '<option value="all">' + E(t.missions) + "</option>" + ["mate", "material", "best", "defence"].map(function (g) { return '<option value="' + g + '">' + E(t.goals[g]) + "</option>"; }).join("") +
+    sel.innerHTML = '<option value="all">' + E(t.missions) + "</option>" + ["mate", "material", "best", "defence", "endgame"].map(function (g) { return '<option value="' + g + '">' + E(t.goals[g]) + "</option>"; }).join("") +
       (n || this.st.goal === "retry" ? '<option value="retry">' + E(fmtT(t.toRetry, { n: n })) + "</option>" : "");
     sel.value = this.st.goal;
   };
