@@ -185,7 +185,7 @@ for (const lang of ["en", "de"]) {
         await expect(s).toBeVisible();
         await expect(page.locator(".pzx-install")).toHaveCount(0);
         await expect(g).toHaveCount(0);
-        expect((await s.boundingBox()).y).toBeGreaterThan((await page.locator(".pzx-mode--class").boundingBox()).y);
+        expect((await s.boundingBox()).y).toBeGreaterThan((await page.locator(".pzx-begin").boundingBox()).y);
         expect((await s.boundingBox()).y).toBeLessThan((await page.locator(".pzp__credit").boundingBox()).y);
         await s.locator("[data-how]").click();
         for (const x of GUIDE[lang][name]) await expect(g).toContainText(x);
@@ -227,18 +227,27 @@ test.describe("install section", () => {
   });
 });
 // Start screen: account buttons on phones, icon and one button on wider screens (texts and layout: Adela, 24.12.2026)
-for (const [lang, url, T] of [["en", "/en/puzzles/", ["Create free account", "Log in", "My account", "Create your free account", "at your own pace"]], ["de", "/aufgaben/", ["Gratis registrieren", "Anmelden", "Mein Konto", "Kostenloses Konto erstellen", "in deinem eigenen Tempo"]]]) {
+for (const [lang, url, T] of [["en", "/en/puzzles/", ["Create free account", "Log in", "My account", "Create your free account"]], ["de", "/aufgaben/", ["Gratis registrieren", "Anmelden", "Mein Konto", "Kostenloses Konto erstellen"]]]) {
   test(`start screen, account on phones and computers (${lang})`, async ({ page }) => {
     await page.route("https://*.supabase.co/**", r => r.fulfill({ status: 200, contentType: "application/json", body: "[]", headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" } }));
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(BASE + url);
-    await expect(page.locator(".pzp__lead")).toContainText(T[4]);
+    await expect(page.locator(".pzp__lead")).toHaveCount(0);
     const b = page.locator(".pzx-home__acc button"), pop = page.locator(".pzx-acc__pop");
     await expect(b).toHaveText([T[0], T[1]]);
     await expect(page.locator(".pzx-acc__btn")).toBeHidden();
     await expect(page.locator(".pzx-setbtn")).toBeVisible();
     const r = await b.evaluateAll(x => x.map(e => { const q = e.getBoundingClientRect(); return [Math.round(q.width), Math.round(q.height), Math.round(q.top)]; }));
     expect(r[0]).toEqual(r[1]);
+    const row = await Promise.all([".pzx-home__acc", ".pzx-setbtn", ".pzx-modes"].map(s => page.locator(s).boundingBox()));
+    expect(row[1].x, "Settings at the right of the account buttons").toBeGreaterThan(row[0].x + row[0].width);
+    expect([Math.round(row[0].x), Math.round(row[1].x + row[1].width)], "aligned with the cards").toEqual([Math.round(row[2].x), Math.round(row[2].x + row[2].width)]);
+    expect(row[2].y, "one row above the cards").toBeGreaterThan(row[0].y + row[0].height);
+    expect(row[1].y + row[1].height).toBeLessThanOrEqual(row[0].y + row[0].height);
+    await page.locator(".pzx-setbtn").click();
+    const sp = await page.locator(".pzx-setpop").boundingBox();
+    expect(sp.y, "Settings open under their button").toBeLessThan(row[0].y + row[0].height + 20); expect(sp.x).toBeGreaterThanOrEqual(0); expect(sp.x + sp.width).toBeLessThanOrEqual(375);
+    await page.locator("[data-setclose]").click();
     for (const [i, mode] of [[0, "signup"], [1, "login"]]) {
       await b.nth(i).click();
       await expect(pop).toBeVisible();
@@ -268,6 +277,26 @@ for (const [lang, url, T] of [["en", "/en/puzzles/", ["Create free account", "Lo
     await expect(page.locator(".pzx-create")).toBeHidden();
   });
 }
+test("start screen, Find your starting point: two equal cards, information on demand, both functions open", async ({ page }) => {
+  for (const [w, h, url, ends] of [[1280, 900, "/en/puzzles/", ["from the beginning.", "your starting level."]], [820, 1100, "/aufgaben/", ["von Anfang an.", "Einstiegsniveau heraus."]], [375, 740, "/en/puzzles/", ["from the beginning.", "your starting level."]], [320, 640, "/aufgaben/", ["von Anfang an.", "Einstiegsniveau heraus."]]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto(BASE + url);
+    const box = s => page.locator(s).evaluateAll(x => x.map(e => { const q = e.getBoundingClientRect(); return [Math.round(q.top), Math.round(q.width), Math.round(q.height)]; }));
+    for (const s of [".pzx-start", ".pzx-start__go", ".pzx-start__i"]) { const b = await box(s); expect(b.length).toBe(2); expect(b[0], s + " at " + w).toEqual(b[1]); }
+    const pop = page.locator(".pzx-start__pop"), info = page.locator("[data-info]");
+    for (const i of [0, 1]) {
+      await info.nth(i).click();
+      await expect(pop.nth(i)).toBeVisible(); await expect(pop.nth(1 - i)).toBeHidden();
+      await expect(pop.nth(i)).toContainText(ends[i]);
+      const b = await pop.nth(i).boundingBox();
+      expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(w); expect(b.y).toBeGreaterThanOrEqual(0);
+    }
+    await page.keyboard.press("Escape");
+    await expect(pop.nth(1)).toBeHidden(); await expect(info.nth(1)).toBeFocused();
+    await info.nth(0).click(); await expect(pop.nth(0)).toBeVisible(); await page.locator(".site-footer").click({ position: { x: 2, y: 2 } });
+    await expect(pop.nth(0)).toBeHidden();
+  }
+});
 test("install section: not on a computer, even in a narrow window", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(BASE + "/en/puzzles/");

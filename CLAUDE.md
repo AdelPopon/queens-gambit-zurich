@@ -36,7 +36,7 @@ Never edit a generated file by hand. Edit the source, then run `python3 tools/bu
 | Puzzle page | `tools/puzzles.html` | `aufgaben/`, `en/puzzles/`, their `sw.js` and manifest |
 | Chess Fundamentals (rules for beginners) | `data/fundamentals.json` (format in `PUZZLES.md`), then the build; code `js/puzzles/basics.js`, `steps.js` | page stamps |
 | Chess Skills Assessment, onboarding | `js/puzzles/placement.js`; exercises used: `tools/assessment/build.py` (`--scan` after changing teaching exercises) | `data/assessment.json` |
-| Start screen of the Learning Platform | `css/start.css`, texts in `js/puzzles/platform.js` (`tag`): fixed by Adela, no further texts | |
+| Start screen of the Learning Platform | `css/start.css`, texts in `js/puzzles/platform.js` (`tag`, `begin`): fixed by Adela, no further texts | |
 | Puzzle editor | `tools/puzzle_editor_src.html` | `tools/puzzle-editor.html` |
 | Teaching exercises | `tools/puzzle-gen/content/` (see its README), then `npm run puzzles:build` | `data/puzzles.json` |
 | Training puzzles | `tools/training-puzzles/` (see its README) | `data/training-puzzles.json` |

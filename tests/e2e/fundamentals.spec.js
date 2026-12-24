@@ -83,10 +83,9 @@ for (const topic of F.topics) test(`Fundamentals, every step can be done: ${topi
   expect(await store(page, "qgz-pz-path")).toBeNull();           // nothing of it reaches the Learning Path
 });
 
-test("Fundamentals: found in the Learning Path; hints, wrong answers, solution, Back, reload, language", async ({ page }) => {
-  await page.goto(BASE + PAGES.en + "?mode=path");
-  await expect(page.locator(".pzl-fund")).toContainText("Start");
-  await page.locator("[data-basics]").click();
+test("Fundamentals: found on the start screen and in the Learning Path; hints, wrong answers, solution, Back, reload, language", async ({ page }) => {
+  await page.goto(BASE + PAGES.en);
+  await page.locator('[data-begin="basics"]').click();
   await expect(page.locator(".pzb-topic")).toHaveCount(6);
   await page.locator(".pzb-main [data-go]").click();
   await page.locator('[data-opt="diff"]').click(); await page.locator("[data-next]").click();
@@ -110,14 +109,13 @@ test("Fundamentals: found in the Learning Path; hints, wrong answers, solution, 
   await expect(page.locator(".pzb-main [data-go]")).toContainText("Linien und Reihen");
   // browser Back from a step leads to the list, and from there to the Learning Path
   await page.goto(BASE + PAGES.en + "?mode=path");
-  await expect(page.locator(".pzl-fund")).toContainText("Continue");
   await page.locator("[data-basics]").click();
   await page.locator(".pzb-main [data-go]").click();
   await expect(page.locator(".pzs")).toBeVisible();
   await page.goBack();
   await expect(page.locator(".pzb-topic")).toHaveCount(6);
   await page.goBack();
-  await expect(page.locator(".pzl-fund")).toBeVisible();
+  await expect(page.locator(".pzl-entry")).toBeVisible();
 });
 
 test("Fundamentals: checkpoint with a mistake shows what to look at again; repeating it counts anew; copies are joined", async ({ page }) => {
@@ -165,7 +163,6 @@ test("Fundamentals: the last screen, with the two ways on", async ({ page }) => 
     await expect(page.locator(".pzl-map")).toBeVisible();
     if (check) expect((await store(page, "qgz-pz-path")).track).toBe(check);
   }
-  await expect(page.locator(".pzl-fund")).toContainText("Completed");
   await page.goto(BASE + PAGES.de + "?mode=basics&ex=complete");
   await expect(page.locator(".pzb-title")).toContainText("Herzlichen Glückwunsch");
 });
@@ -222,7 +219,7 @@ test("phone and landscape: no sideways scrolling, board and button in reach", as
     const page = await ctx.newPage();
     for (const u of ["?mode=basics", "?mode=basics&ex=pieces", "?mode=basics&ex=pieces-rook-go", "?mode=basics&ex=board-place", "?mode=basics&ex=special-recap", "?mode=path", "?mode=assess"]) {
       await page.goto(BASE + PAGES.de + u);
-      await page.locator(".pzb, .pza, .pzl-fund").first().waitFor();
+      await page.locator(".pzb, .pza, .pzl-map").first().waitFor();
       expect(await page.evaluate(() => [...document.querySelectorAll(".pzx *")].some(e => e.offsetParent && getComputedStyle(e).position !== "fixed" && e.getBoundingClientRect().right > innerWidth + 1))).toBe(false);
     }
     await ctx.close();
