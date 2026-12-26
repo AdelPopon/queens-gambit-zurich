@@ -64,7 +64,7 @@ html[data-pz-theme="dark"] .pzx-start__ico { background: rgba(95, 165, 255, .14)
 /* above its card, so that the name and the button stay readable; never past the edge of the screen */
 @media (max-width: 599px) { .pzx-start:first-child .pzx-start__pop { right: auto; left: 0; } }
 .pzx-start__pop[hidden] { display: none; }
-.pzx-start__go { grid-column: 1 / -1; min-height: 44px; padding: .4rem .5rem; font-size: .9rem; color: #0070B4; }
+.pzx-start__go { grid-column: 1 / -1; min-height: 44px; padding: .2rem .5rem; font-size: .9rem; line-height: 1.2;   /* two lines still fit into 44 px */ color: #0070B4; }
 .pzx-start__go:hover { border-color: #0070B4; }
 html[data-pz-theme="dark"] .pzx-start__go { color: #9CC8FF; }
 

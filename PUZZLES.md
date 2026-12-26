@@ -30,10 +30,23 @@ answers after each one; the next exercise comes from the unit that matters most 
 the starting point is the first unit not known, and every unit before it has been asked. `node tools/assessment/simulate.js 1000` tries it out with simulated learners
 (beginners, people in the middle, strong ones, one gap, guessing; it shows consistency, not proof with real people); the limits are in
 `tests/data/assessment.test.js`.
+- Result screen: overall level, competency profile with one percentage for each category, details that open. The percentage
+  (`Model.score`) estimates the share of the whole category, all units and all four levels counting the same, that the
+  person would solve today by knowing. It uses the answers of the test only (right or wrong, difficulty, how well they fit
+  together, topics asked), never the Skills or the progress, and changes nothing about which units open. `lo` and `hi`: the
+  range that holds the true value in about 8 of 10 simulated cases. Simulated learners: correlation about 0.9, mean error
+  about 9 points, the same person tested twice about 0.8; less when answers follow ability more loosely (range right in 7 to 8 of 10).
+  Endgames has fewer units and a shorter test, so very strong results stay about 3 points lower there. The difficulty steps
+  between levels are an assumption, not measured with real people. `mix`: units with right and wrong answers. `ans`: the
+  answers, so that a better method can work out the result again. Results from before 26.12.2026 have no `p` and show none.
+- **No Elo estimate.** The exercises have no rating and no rated player has taken the test, so any number would be made up.
+  Tests that do estimate Elo (Amsterdam Chess Test, Elometer) were first solved by many rated players. What it would take
+  here: results (`ans`) of some hundred players with a known rating, given with their consent; then fit the
+  difficulty of each exercise, check the estimate on players not used for the fit, and show a range.
 - Exercises: `data/assessment.json`, a choice from the existing exercises with their kind of thinking, made by
   `tools/assessment/build.py` (rules there; `--scan` evaluates new or changed exercises with Stockfish, numbers in `scan.json`).
   **After changing exercises run `python3 tools/assessment/build.py --scan`**, otherwise the changed ones are left out.
-- Saved apart from the progress: `qgz-pz-assess` `{ res: {category: { at, n, unit, lv, q, sure, more, good, bad, use }}, run, urun, ended, asked }`
+- Saved apart from the progress: `qgz-pz-assess` `{ res: {category: { at, n, unit, lv, q, sure, more, good, bad, mix, p, lo, hi, ans, use }}, run, urun, ended, asked }`
   (results, the tests being done, tests that are over, exercises asked). In `qgz-pz-path` only `un` (units opened, `"track/unit"`: time),
   `place` (starting point chosen per category) and `onb` (choice made after creating an account) are written, and `un` and `place`
   only when the person uses the result or passes the test for a unit. `done`, `stats` and the Skills are never touched.

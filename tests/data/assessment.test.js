@@ -1,7 +1,7 @@
 // Chess Skills Assessment: the exercises chosen and the method, tried out with simulated learners.
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { report, run, col, pool } = require("../../tools/assessment/simulate.js");
+const { report, percent, run, col, pool } = require("../../tools/assessment/simulate.js");
 const { merge, Model } = globalThis.QGZPlacement;
 const by = Object.fromEntries(col.puzzles.map(p => [p.id, p]));
 
@@ -51,6 +51,33 @@ test("method: all right reaches the end, all wrong stays at the first unit, one 
   }
   // the test for one unit asks only about the units right before it
   for (let u = 1; u < 8; u++) assert.ok(run("tactics", u, { at: Array(9).fill(3) }).log.every(([it]) => it.u < u && it.u >= u - 3));
+});
+test("percentages: follow what a simulated learner can do, keep to their range, guessing stays low", () => {
+  for (const [k, x] of Object.entries(percent(250))) {
+    const s = k + " " + JSON.stringify(x), flat = /flat/.test(k);
+    assert.ok(x.correlation >= (flat ? .72 : .84) && x.sameTestAgain >= (flat ? .55 : .7) && x.meanError <= (flat ? 14 : 12.5) && x.insideRange >= (flat ? 66 : 72) && x.guessing <= 20 && x.values >= 80, s);
+  }
+});
+test("percentages: a right answer never counts less than a wrong one, difficulty and fit matter, order does not", () => {
+  const make = (n, a) => { const m = new Model(n); a.forEach(([u, lv, ok, g]) => m.answer({ u, lv, k: "x", g: g || .05 }, ok)); return m.score(); };
+  for (const n of [6, 8, 9]) {
+    for (let r = 0; r < 60; r++) {
+      const a = Array.from({ length: 5 + r % 8 }, () => [Math.floor(Math.random() * n), 1 + Math.floor(Math.random() * 4), Math.random() < .6, Math.random() < .5 ? .05 : .25]), i = Math.floor(Math.random() * a.length);
+      const up = a.map((x, j) => j === i ? [x[0], x[1], true, x[3]] : x), down = a.map((x, j) => j === i ? [x[0], x[1], false, x[3]] : x), s = make(n, a);
+      assert.ok(make(n, up).p > make(n, down).p || make(n, up).p === 0);
+      assert.ok(Math.abs(make(n, a.slice().reverse()).p - s.p) < .11);
+      assert.ok(s.p >= 0 && s.p <= 100 && s.lo <= s.p && s.p <= s.hi, JSON.stringify(s));
+    }
+    const all = (lv, ok) => [0, 1, 2, 3, 4, 5].map(u => [u, lv, ok]);
+    assert.ok(make(n, all(1, true)).p < make(n, all(2, true)).p && make(n, all(2, true)).p < make(n, all(3, true)).p);
+    assert.equal(make(n, all(2, false)).p, 0); assert.ok(make(n, all(4, true)).p < 100);
+    // the same number right: Easy and Medium right beside Hard wrong is worth no less than the odd way round is worth more than Easy alone
+    const fits = make(n, [[0, 1, 1], [1, 1, 1], [2, 2, 1], [3, 2, 1], [4, 3, 0], [5, 3, 0]]), odd = make(n, [[0, 1, 0], [1, 1, 0], [2, 2, 1], [3, 2, 1], [4, 3, 1], [5, 3, 1]]);
+    assert.ok(odd.p < make(n, [[0, 1, 1], [1, 1, 1], [2, 2, 1], [3, 2, 1], [4, 3, 1], [5, 3, 1]]).p && fits.p > 0);
+    // fewer topics asked: wider range
+    const few = make(n, [[0, 2, 1], [0, 3, 1], [0, 2, 0], [0, 3, 0], [0, 2, 1], [0, 3, 0]]), many = make(n, [[0, 2, 1], [1, 3, 1], [2, 2, 0], [3, 3, 0], [4, 2, 1], [5, 3, 0]]);
+    assert.ok(few.hi - few.lo > many.hi - many.lo);
+  }
 });
 test("two copies are joined: newest result of each category, the longer test, none that has ended", () => {
   const a = { _t: 5, res: { tactics: { at: 9, n: 3 }, openings: { at: 1, n: 1, use: 4 } }, asked: { tactics: ["a", "b"] }, run: { at: 20, queue: ["tactics"], i: 0, ans: [1, 2] } };

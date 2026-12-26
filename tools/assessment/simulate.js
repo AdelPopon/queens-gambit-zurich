@@ -26,6 +26,22 @@ const person = (n, th, rough, gaps = [], low = -1) => Array.from({ length: n }, 
 /* the unit such a person should start with: the first one not known */
 const right = at => { const n = at.length; let s = 0; while (s < n - 1 && at[s] >= need(s, n)) s++; return s; };
 
+/* the percentage of a category: against the share such a person would really solve (all units, all levels) */
+const real = (at, steep) => { const n = at.length; let s = 0; at.forEach((a, u) => [1, 2, 3, 4].forEach(lv => { s += 1 / (1 + Math.exp(-(steep || 1.6) * (a - diff(u, lv, n)))); })); return 25 * s / n; };
+function percent(N) {
+  const out = {}, avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+  for (const t of col.tracks) for (const steep of [1.6, 1]) {
+    const T = [], P = [], again = []; let inside = 0;
+    for (let i = 0; i < N; i++) {
+      const at = person(t.topics.length, -.5 + 5.5 * i / N, .8), x = real(at, steep), s = run(t.id, null, { at, steep }).m.score();
+      T.push(x); P.push(s.p); again.push(run(t.id, null, { at, steep }).m.score().p); if (x >= s.lo && x <= s.hi) inside++;
+    }
+    const cor = (a, b) => { const A = avg(a), B = avg(b), v = (x, m) => avg(x.map(y => (y - m) ** 2)); return +(avg(a.map((x, i) => (x - A) * (b[i] - B))) / Math.sqrt(v(a, A) * v(b, B))).toFixed(2); };
+    out[t.id + (steep === 1 ? " (flat)" : "")] = { correlation: cor(T, P), sameTestAgain: cor(P, again), meanError: +avg(T.map((x, i) => Math.abs(x - P[i]))).toFixed(1), insideRange: Math.round(100 * inside / N), guessing: +avg(Array.from({ length: 40 }, () => run(t.id, null, { guess: 1 }).m.score().p)).toFixed(1), values: new Set(P).size };
+  }
+  return out;
+}
+
 function report(N) {
   const out = {}, pc = x => Math.round(1000 * x / N) / 10;
   for (const t of col.tracks) {
@@ -64,5 +80,6 @@ function report(N) {
   }
   return out;
 }
-module.exports = { report, run, person, col, pool };
+module.exports = { report, percent, run, person, col, pool };
+if (require.main === module) { console.log("\nPercentages"); for (const [k, v] of Object.entries(percent(+process.argv[2] || 500))) console.log("  " + k.padEnd(28), JSON.stringify(v)); }
 if (require.main === module) for (const [k, x] of Object.entries(report(+process.argv[2] || 500))) { console.log("\n" + k); for (const [c, v] of Object.entries(x)) console.log("  " + c.padEnd(28), JSON.stringify(v)); }
