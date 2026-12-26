@@ -203,6 +203,8 @@ test("Result: from before the percentages, mixed answers, everything on one phon
   const page = await ctx.newPage(); await page.goto(BASE + PAGES.de);
   const make = pc => ({ res: Object.fromEntries(["principles", "tactics", "endgames", "openings"].map((t, i) => [t, Object.assign({ at: 5, n: 2, unit: units(t)[2], lv: 2, q: 9, sure: 0, more: [], good: units(t).slice(0, 2), bad: units(t).slice(2, 5) }, pc ? { p: 60 + i / 10, lo: 45, hi: 74, mix: [units(t)[2]] } : {})])) });
   await put(page, "qgz-pz-assess", make(true)); await page.goto(BASE + PAGES.de + "?mode=assess"); await page.locator("[data-last]").click();
+  await page.waitForFunction(() => scrollY === 0 || new Promise(r => { const y = scrollY; setTimeout(() => r(scrollY === y), 250); }));
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); await page.waitForTimeout(150); expect(await page.evaluate(() => scrollY)).toBe(0);
   expect(await page.locator(".pza-final").evaluate(e => e.getBoundingClientRect().bottom)).toBeLessThanOrEqual(667);
   await expect(page.locator(".pza-over__lv")).toHaveText("Mittelstufe");
   await page.locator("[data-cat]").first().click();
@@ -214,6 +216,16 @@ test("Result: from before the percentages, mixed answers, everything on one phon
   await page.locator("[data-cat]").first().click(); await expect(page.locator(".pza-cat__d").first()).toContainText("Wiederhole den Test");
   expect(await store(page, "qgz-pz-assess")).toEqual(make(false));
   await expect(page.locator("[data-use]")).toBeVisible();
+  // a test begun before the change and finished now: the category done before gets its percentage from its answers
+  const ex = DATA.puzzles.filter(p => POOL[p.id] && p.track === "principles" && p.level === 2).slice(0, 6), last = DATA.puzzles.filter(p => POOL[p.id] && p.track === "tactics" && p.topic === "safety").slice(0, 5);
+  await put(page, "qgz-pz-assess", { res: { principles: { at: 60, n: 1, unit: units("principles")[1], lv: 2, q: 6, sure: 0, more: [], good: [ex[0].topic], bad: [] } }, run: { at: 50, queue: ["principles", "tactics"], i: 1, unit: null, ans: ex.map((p, i) => ({ t: "principles", id: p.id, ok: i % 2 })).concat(last.map(p => ({ t: "tactics", id: p.id, ok: 0 }))) } });
+  await page.reload(); await page.locator("[data-goon]").click();
+  await answer(page, () => false);
+  await expect(page.locator(".pza-cat__p").nth(0)).toHaveText(/^[1-9]\d?%$/); await expect(page.locator(".pza-cat__p").nth(1)).toHaveText("0%");
+  await page.locator("[data-cat]").nth(1).click(); await expect(page.locator(".pza-cat__d").nth(1)).toContainText("noch keine Antwort richtig");
+  // damaged data: no page full of "undefined"
+  await put(page, "qgz-pz-assess", { res: { tactics: { at: 5 }, endgames: { at: 5, q: 4, n: 0, p: 5 } } }); await page.goto(BASE + PAGES.de + "?mode=assess"); await page.locator("[data-last]").click();
+  await expect(page.locator(".pza-res li")).toHaveCount(1); await page.locator("[data-cat]").click(); await expect(page.locator(".pza")).not.toContainText(/undefined|NaN/);
   await ctx.close();
 });
 

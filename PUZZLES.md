@@ -35,7 +35,8 @@ the starting point is the first unit not known, and every unit before it has bee
   person would solve today by knowing. It uses the answers of the test only (right or wrong, difficulty, how well they fit
   together, topics asked), never the Skills or the progress, and changes nothing about which units open. `lo` and `hi`: the
   range that holds the true value in about 8 of 10 simulated cases. Simulated learners: correlation about 0.9, mean error
-  about 9 points, the same person tested twice about 0.8; less when answers follow ability more loosely. The difficulty steps
+  about 9 points, the same person tested twice about 0.8; less when answers follow ability more loosely (range right in 7 to 8 of 10).
+  Endgames has fewer units and a shorter test, so very strong results stay about 3 points lower there. The difficulty steps
   between levels are an assumption, not measured with real people. `mix`: units with right and wrong answers. `ans`: the
   answers, so that a better method can work out the result again. Results from before 26.12.2026 have no `p` and show none.
 - **No Elo estimate.** The exercises have no rating and no rated player has taken the test, so any number would be made up.

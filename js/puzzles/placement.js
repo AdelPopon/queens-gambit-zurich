@@ -27,14 +27,17 @@
 
    RESULT IN PERCENT (Model.score), one for each category, apart from the Skills and from the starting point
    The share of the whole category that the person would solve today by knowing (guessing does not count): the
-   average over all units and the four levels, each counting the same. So 25% is about everything Easy, 50% also
-   Medium, 75% also Hard. It follows from the same probabilities as above, that is from
+   average over all units and the four levels, each counting the same. Roughly, Easy / Medium / Hard / Extra
+   Hard solved: 25% = 67 / 26 / 6 / 1 of 100, 50% = 93 / 70 / 30 / 7, 75% = 99 / 94 / 74 / 33. It follows from the same probabilities as above, that is from
    - right and wrong answers; - their difficulty (a right Hard answer raises it more, a wrong Easy one lowers it more);
    - how well they fit together (a right Hard answer beside wrong Easy ones counts partly as luck, a wrong Easy one
      beside right Hard ones partly as a slip); - which units were asked (the others are estimated from the general
      ability, which widens the range).
-   No right answer at all = 0%. 100% is never reached with 5 to 12 exercises. The range holds the true value in about
-   8 of 10 simulated cases. Overall level = the average of the categories: under 25, 50, 75, from 75 on. It is no Elo:
+   No right answer at all = 0%, a rule: nothing was shown (the estimate itself would be about 6%). 100% is never reached
+   with 5 to 12 exercises, and a shorter test stays more careful: everything right gives about 92% in Endgames (6 units,
+   fewer exercises) and 95 to 97% elsewhere. The range holds the true value in about
+   8 of 10 simulated cases. Overall level = the average of the categories tested, cut
+   at 25, 50 and 75 (a convention; about 4 of 5 simulated learners get the level that is right for them, the others the next one). It is no Elo:
    that would need the results of players with a known rating (see PUZZLES.md).
 
    WHAT IS SAVED, each apart:
@@ -55,9 +58,9 @@
       uh: "Test for unit {n}: {u}", ulead: "Show that you know what this unit builds on, and it opens at once.", up1: "4 to 8 exercises from the units right before it. If you pass, the units before it open too.",
       resH: "Assessment results", overall: "Overall level", elo: "Estimated Elo", none: "Not available", levels: ["Beginner", "Elementary", "Intermediate", "Advanced"], ex: ["{n} exercise", "{n} exercises"], cats: ["{n} category", "{n} categories"],
       profile: "Competency profile", how: "What the percentages mean", unit: "Unit {n} · {u}", noPc: "no percentage",
-      howP: ["The percentage estimates how much of a category you would solve today, from easy to extra hard. It takes into account which answers were right, how difficult the exercises were, how well your answers fit together and how many topics were tested.", "It is a first assessment, not a grade, and separate from your Skills and your progress.", "An Elo estimate is not available yet: it needs test results from players with a known rating."],
+      howP: ["The percentage estimates how much of a category you would solve today, from easy to extra hard. It takes into account which answers were right, how difficult the exercises were, how well your answers fit together and how many topics were tested.", "It is a first assessment, not a grade, and separate from your Skills and your progress. A short test is not exact: open a category to see the likely range. Small differences between categories mean little.", "The overall level is the average of the categories tested: Elementary from 25%, Intermediate from 50%, Advanced from 75%.", "An Elo estimate is not available yet: it needs test results from players with a known rating."],
       good: "Shown", mix: "Partly shown", mixD: "Some answers were right, others not.", train: "To strengthen", basis: "Based on", basisD: "{q} from {a} of {n} topics", range: "Likely range", rangeD: "{a} to {b}%", open: "Your answers were mixed, so the suggested unit is a careful choice.",
-      same: "You solved what was asked in unit {n}, but that is not enough to skip it.", sameEnd: "You solved what was asked in unit {n} too. It is the last unit of this category, so the path goes on there.", before: "If you apply the path, the units before unit {n} open too. They are not marked as done.", also: "These later units open too: {x}.",
+      same: "You solved what was asked in unit {n}, but that is not enough to skip it.", sameEnd: "You solved what was asked in unit {n} too. It is the last unit of this category, so the path goes on there.", before: "If you apply the path, the units before unit {n} open too. They are not marked as done.", also: "These later units open too, because your answers there were strong enough: {x}.", weakBefore: "Still worth repeating before unit {n}: {x}. Your answers as a whole were strong enough to go on.", zero: "There was no right answer in this category yet, so it shows 0%.",
       old: "This result is from before the percentages were introduced. Take the assessment again to see them.",
       lv: ["A good base comes first", "Solid with easy exercises", "Solid up to Medium", "Solid up to Hard", "Solid up to Extra Hard"],
       use: "Apply personalised learning path", used: "In use since {d}", beg: "Start from the beginning", begTxt: "Whatever you choose, all units open now stay open.", all: "To the Learning Path", redo: "Take it again", retake: "Retake assessment", beginner: "If some rules are still new to you, begin with Chess Fundamentals.", fund: "Open Chess Fundamentals",
@@ -74,9 +77,9 @@
       uh: "Test für Einheit {n}: {u}", ulead: "Zeig, dass du kennst, worauf diese Einheit aufbaut, und sie öffnet sich sofort.", up1: "4 bis 8 Aufgaben aus den Einheiten direkt davor. Wenn du bestehst, öffnen sich auch die Einheiten davor.",
       resH: "Testergebnis", overall: "Gesamtniveau", elo: "Geschätzte Elo", none: "Nicht verfügbar", levels: ["Einstieg", "Grundstufe", "Mittelstufe", "Fortgeschritten"], ex: ["{n} Aufgabe", "{n} Aufgaben"], cats: ["{n} Kategorie", "{n} Kategorien"],
       profile: "Kompetenzprofil", how: "Was die Prozentwerte bedeuten", unit: "Einheit {n} · {u}", noPc: "kein Prozentwert",
-      howP: ["Der Prozentwert schätzt, wie viel einer Kategorie du heute lösen würdest, von leicht bis extra schwer. Er berücksichtigt, welche Antworten richtig waren, wie schwierig die Aufgaben waren, wie gut deine Antworten zusammenpassen und wie viele Themen geprüft wurden.", "Er ist eine erste Einschätzung, keine Note, und unabhängig von deinen Fähigkeiten im Lernpfad und deinem Fortschritt.", "Eine Elo-Schätzung ist noch nicht verfügbar: Dafür braucht es Testergebnisse von Spielerinnen und Spielern mit bekannter Wertungszahl."],
+      howP: ["Der Prozentwert schätzt, wie viel einer Kategorie du heute lösen würdest, von leicht bis extra schwer. Er berücksichtigt, welche Antworten richtig waren, wie schwierig die Aufgaben waren, wie gut deine Antworten zusammenpassen und wie viele Themen geprüft wurden.", "Er ist eine erste Einschätzung, keine Note, und unabhängig von deinen Fähigkeiten im Lernpfad und deinem Fortschritt. Ein kurzer Test ist nicht genau: Öffne eine Kategorie, um die Spanne zu sehen. Kleine Unterschiede zwischen den Kategorien sagen wenig aus.", "Das Gesamtniveau ist der Durchschnitt der geprüften Kategorien: Grundstufe ab 25%, Mittelstufe ab 50%, Fortgeschritten ab 75%.", "Eine Elo-Schätzung ist noch nicht verfügbar: Dafür braucht es Testergebnisse von Spielerinnen und Spielern mit bekannter Wertungszahl."],
       good: "Gezeigt", mix: "Teilweise gezeigt", mixD: "Einige Antworten waren richtig, andere nicht.", train: "Zu festigen", basis: "Grundlage", basisD: "{q} aus {a} von {n} Themen", range: "Spanne", rangeD: "{a} bis {b}%", open: "Deine Antworten waren gemischt, deshalb ist die vorgeschlagene Einheit vorsichtig gewählt.",
-      same: "In Einheit {n} hast du alles Gefragte gelöst, aber das reicht noch nicht, um sie zu überspringen.", sameEnd: "Auch in Einheit {n} hast du alles Gefragte gelöst. Sie ist die letzte dieser Kategorie, deshalb geht der Lernpfad dort weiter.", before: "Wenn du den Lernpfad verwendest, öffnen sich auch die Einheiten vor Einheit {n}. Sie gelten nicht als erledigt.", also: "Auch diese späteren Einheiten öffnen sich: {x}.",
+      same: "In Einheit {n} hast du alles Gefragte gelöst, aber das reicht noch nicht, um sie zu überspringen.", sameEnd: "Auch in Einheit {n} hast du alles Gefragte gelöst. Sie ist die letzte dieser Kategorie, deshalb geht der Lernpfad dort weiter.", before: "Wenn du den Lernpfad verwendest, öffnen sich auch die Einheiten vor Einheit {n}. Sie gelten nicht als erledigt.", also: "Auch diese späteren Einheiten öffnen sich, weil deine Antworten dort gut genug waren: {x}.", weakBefore: "Vor Einheit {n} lohnt sich eine Wiederholung: {x}. Insgesamt waren deine Antworten gut genug, um weiterzugehen.", zero: "In dieser Kategorie war noch keine Antwort richtig, deshalb steht hier 0%.",
       old: "Dieses Ergebnis stammt aus der Zeit vor den Prozentwerten. Wiederhole den Test, um sie zu sehen.",
       lv: ["Zuerst eine gute Grundlage", "Sicher bei leichten Aufgaben", "Sicher bis Mittel", "Sicher bis Schwer", "Sicher bis Extra schwer"],
       use: "Persönlichen Lernpfad verwenden", used: "In Verwendung seit {d}", beg: "Von vorn beginnen", begTxt: "Egal wofür du dich entscheidest: Alle schon geöffneten Einheiten bleiben offen.", all: "Zum Lernpfad", redo: "Noch einmal machen", retake: "Test wiederholen", beginner: "Falls dir einige Regeln noch neu sind, beginne mit den Schachgrundlagen.", fund: "Schachgrundlagen öffnen",
@@ -314,7 +317,7 @@
     if (k < 1) this.test = u = null;
     var run = this.valid(u ? o.urun : o.run);
     if (run && u && !(run.unit === k && run.queue[0] === u.track)) run = null;      // the test for another unit gives way
-    var has = !u && ORDER.filter(function (x) { return o.res[x] && self.track(x); }), fresh = run && has && has.some(function (x) { return o.res[x].at >= run.at; });
+    var has = !u && ORDER.filter(function (x) { return o.res[x] && o.res[x].q > 0 && self.track(x); }), fresh = run && has && has.some(function (x) { return o.res[x].at >= run.at; });
     this.page('<h2 class="pza-title" tabindex="-1">' + E(u ? fmt(t.uh, { n: k + 1, u: this.tx(tr.topics[k].title) }) : t.h) + '</h2><p class="pza-lead">' + E(u ? t.ulead : t.lead) + "</p>" +
       (run ? '<p class="pza-paused" role="status">' + E(fmt(t.paused, { c: this.name(run.queue[run.i]), n: this.mine(run).length + 1 })) + '</p><div class="pza-acts"><button type="button" class="pzl-start" data-goon>' + E(t.goOn) + '</button><button type="button" class="pzl-ghost" data-again>' + E(t.again) + "</button></div>" : "") +
       '<ul class="pza-points">' + [u ? t.up1 : t.p1, t.p2, t.p3, t.p4].map(function (x) { return "<li>" + E(x) + "</li>"; }).join("") + "</ul>" +
@@ -413,7 +416,23 @@
       if (last) over(o, "run", r.at); else { r.i++; o.run = r; }
     });
     if (!last) return this.category();
+    this.fill(r);
     this.summary(r.queue);
+  };
+  /* categories of this test finished before there were percentages (26.12.2026): worked out from their answers, still in the test */
+  Assess.prototype.fill = function (r) {
+    var self = this;
+    keepOwn(function (o) {
+      r.queue.forEach(function (id) {
+        var x = o.res[id], tr = self.track(id), m = new Model(tr.topics.length), by = {}, mine = r.ans.filter(function (a) { return a.t === id; });
+        if (!x || pct(x) || !(x.at >= r.at) || mine.length !== x.q) return;
+        items(self.col, self.pool, tr).forEach(function (it) { by[it.id] = it; });
+        if (!mine.every(function (a) { return by[a.id]; })) return;
+        mine.forEach(function (a) { m.answer(by[a.id], a.ok); });
+        var s = m.score(), ids = function (ok) { return m.log.filter(function (l) { return l.ok === ok; }).map(function (l) { return tr.topics[l.u].id; }); };
+        x.p = s.p; x.lo = s.lo; x.hi = s.hi; x.mix = x.bad.filter(function (u) { return ids(true).indexOf(u) > -1; }); x.ans = mine.map(function (a) { return [a.id, a.ok]; });
+      });
+    });
   };
   /* opens the units up to number s (from 0) and those in more; with start: s is the starting point from now on */
   Assess.prototype.open = function (tr, s, more, start) {
@@ -435,10 +454,10 @@
   };
 
   /* results from before 26.12.2026 have no percentage: shown as they are, nothing is made up */
-  function pct(r) { return typeof r.p === "number"; }
+  function pct(r) { return [r.p, r.lo, r.hi].every(function (x) { return typeof x === "number"; }); }
   Assess.prototype.summary = function (ids) {
     var self = this, t = this.t, E = this.E, o = own();
-    ids = ORDER.filter(function (x) { return ids.indexOf(x) > -1 && o.res[x]; });
+    ids = ORDER.filter(function (x) { return ids.indexOf(x) > -1 && o.res[x] && o.res[x].q > 0; });
     if (!ids.length) return this.intro();
     var R = ids.map(function (id) { var tr = self.track(id), r = o.res[id], k = self.index(tr, r.unit); return { id: id, tr: tr, r: r, s: k < 0 ? 0 : k }; });
     var ahead = R.some(function (x) { return x.s > 0 || (x.r.more || []).length; }), used = R.every(function (x) { return x.r.use; }), weak = R.every(function (x) { return x.s === 0 && x.r.lv < 2; });
@@ -448,8 +467,8 @@
     var date = used && new Date(Math.max.apply(null, R.map(function (x) { return x.r.use; }))).toLocaleDateString(this.lang === "de" ? "de-CH" : "en-GB");
     var known = R.every(function (x) { return pct(x.r); }), avg = known && R.reduce(function (a, x) { return a + x.r.p; }, 0) / R.length;
     function cat(x, i) {
-      var r = x.r, has = pct(r), n = x.s + 1, mix = r.mix || [], bad = (r.bad || []).filter(function (u) { return mix.indexOf(u) < 0; }), asked = (r.good || []).concat(r.bad || []), here = x.tr.topics[x.s].id;
-      var notes = [(r.good || []).indexOf(here) > -1 ? fmt(n === x.tr.topics.length ? t.sameEnd : t.same, { n: n }) : "", x.s ? fmt(t.before, { n: n }) : "", (r.more || []).length ? fmt(t.also, { x: names(x.tr, r.more) }) : "", has ? "" : t.lv[r.lv] ? t.lv[r.lv] + ". " + t.old : t.old].filter(Boolean);
+      var r = x.r, has = pct(r), n = x.s + 1, mix = r.mix || [], bad = (r.bad || []).filter(function (u) { return mix.indexOf(u) < 0; }), asked = (r.good || []).concat(r.bad || []), weak = bad.filter(function (u) { return self.index(x.tr, u) < x.s; }), here = x.tr.topics[x.s].id;
+      var notes = [(r.good || []).indexOf(here) > -1 ? fmt(n === x.tr.topics.length ? t.sameEnd : t.same, { n: n }) : "", x.s ? fmt(t.before, { n: n }) : "", weak.length ? fmt(t.weakBefore, { n: n, x: names(x.tr, weak) }) : "", has && !r.p ? t.zero : "", (r.more || []).length ? fmt(t.also, { x: names(x.tr, r.more) }) : "", has ? "" : t.lv[r.lv] ? t.lv[r.lv] + ". " + t.old : t.old].filter(Boolean);
       return '<li class="pza-cat"><h4><button type="button" aria-expanded="false" aria-controls="pza-d' + i + '" data-cat>' +
         '<span class="pza-cat__n">' + E(self.name(x.id)) + '</span><span class="pza-cat__p"' + (has ? ">" + Math.round(r.p) + "%" : '><span aria-hidden="true">–</span><span class="visually-hidden">' + E(t.noPc) + "</span>") + "</span>" +
         '<span class="pza-cat__bar" aria-hidden="true"><i style="width:' + (has ? r.p : 0) + '%"></i></span>' +
