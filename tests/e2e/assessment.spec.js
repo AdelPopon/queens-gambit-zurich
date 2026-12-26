@@ -49,10 +49,17 @@ test("Assessment: result first, nothing opened until it is used; progress, skill
   expect(n).toBeGreaterThanOrEqual(10); expect(n).toBeLessThanOrEqual(24);
   const res = page.locator(".pza-res li");
   await expect(res).toHaveCount(2);
-  await expect(res.nth(0)).toContainText("Suggested start: unit"); await expect(res.nth(1)).toContainText("the first unit");
+  await expect(page.locator(".pza-over__lv")).toBeVisible(); await expect(page.locator(".pza-over")).toContainText(`${n} exercises · 2 categories`); await expect(page.locator(".pza-over")).toContainText("Not available");
+  await expect(res.nth(1)).toContainText("Unit 1 ·"); await expect(res.nth(1).locator(".pza-cat__p")).toHaveText("0%");
+  // details closed at first; a topic is in one group only
+  await expect(page.locator(".pza-cat__d:visible, .pza-how:visible")).toHaveCount(0);
+  await res.nth(0).locator("[data-cat]").click();
+  await expect(res.nth(0).locator(".pza-cat__d")).toContainText("Shown"); await expect(res.nth(0).locator(".pza-cat__d")).toContainText("Likely range");
+  await page.locator("[data-how]").click(); await expect(page.locator(".pza-how")).toContainText("Elo");
   let st = await store(page, "qgz-pz-path"); const own = await store(page, "qgz-pz-assess");
   expect(st).toEqual(before);
   expect(own.run).toBeUndefined(); expect(own.res.principles.n).toBeGreaterThanOrEqual(6); expect(own.res.tactics.n).toBe(0);
+  expect(own.res.principles.p).toBeGreaterThan(75); expect(own.res.principles.p).toBeLessThan(100); expect(own.res.principles.ans.length).toBe(own.res.principles.q);
   // from the beginning: still nothing opened
   await page.locator("[data-beg]").click();
   await expect(page.locator(".pzl-map")).toBeVisible();
@@ -190,6 +197,26 @@ test("Onboarding: four choices, asked once, kept when two copies are joined", as
   expect([m.onb.c, m.un["tactics/fork"], m.place.tactics.n, m.done.a]).toEqual(["later", 1, 2, 1]);
 });
 
+test("Result: from before the percentages, mixed answers, everything on one phone screen", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true });
+  await require("../helpers").serveRepo(ctx);
+  const page = await ctx.newPage(); await page.goto(BASE + PAGES.de);
+  const make = pc => ({ res: Object.fromEntries(["principles", "tactics", "endgames", "openings"].map((t, i) => [t, Object.assign({ at: 5, n: 2, unit: units(t)[2], lv: 2, q: 9, sure: 0, more: [], good: units(t).slice(0, 2), bad: units(t).slice(2, 5) }, pc ? { p: 60 + i / 10, lo: 45, hi: 74, mix: [units(t)[2]] } : {})])) });
+  await put(page, "qgz-pz-assess", make(true)); await page.goto(BASE + PAGES.de + "?mode=assess"); await page.locator("[data-last]").click();
+  expect(await page.locator(".pza-final").evaluate(e => e.getBoundingClientRect().bottom)).toBeLessThanOrEqual(667);
+  await expect(page.locator(".pza-over__lv")).toHaveText("Mittelstufe");
+  await page.locator("[data-cat]").first().click();
+  const rows = await page.locator(".pza-cat__d").first().locator("dl > div").allInnerTexts(), name = DATA.tracks.find(t => t.id === "principles").topics[2].title.de;
+  expect(rows.filter(r => r.includes(name)).length).toBe(1); expect(rows.find(r => r.includes(name))).toContain("Teilweise gezeigt");
+  // an older result stays as it is: shown, usable, no number made up
+  await put(page, "qgz-pz-assess", make(false)); await page.reload(); await page.locator("[data-last]").click();
+  await expect(page.locator(".pza-res")).not.toContainText("%"); await expect(page.locator(".pza-over__lv")).toHaveCount(0);
+  await page.locator("[data-cat]").first().click(); await expect(page.locator(".pza-cat__d").first()).toContainText("Wiederhole den Test");
+  expect(await store(page, "qgz-pz-assess")).toEqual(make(false));
+  await expect(page.locator("[data-use]")).toBeVisible();
+  await ctx.close();
+});
+
 test("Assessment on phones: no sideways scrolling, in the test and in the result", async ({ browser }) => {
   for (const [w, h] of [[320, 640], [375, 740], [844, 390]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true });
@@ -201,7 +228,7 @@ test("Assessment on phones: no sideways scrolling, in the test and in the result
     await page.locator("[data-start]").click(); await page.locator(".pzs-task").waitFor(); expect(await wide()).toBe(false);
     await put(page, "qgz-pz-assess", { res: Object.fromEntries(["principles", "tactics", "endgames", "openings"].map((t, i) => [t, { at: 5, n: i * 2, unit: units(t)[i * 2 % units(t).length], lv: i, q: 7, sure: .6, good: units(t).slice(0, 2), bad: units(t).slice(2, 4) }])) });
     await page.reload(); await page.locator("[data-last]").click();
-    await expect(page.locator(".pza-res li")).toHaveCount(4); expect(await wide()).toBe(false);
+    await expect(page.locator(".pza-res li")).toHaveCount(4); for (const b of await page.locator("[data-cat], [data-how]").all()) await b.click(); expect(await wide()).toBe(false);
     await ctx.close();
   }
 });

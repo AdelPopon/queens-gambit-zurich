@@ -25,6 +25,18 @@
    - Test for one unit: exercises from the (up to) three units right before it, at least two from the last one.
      Passed when each of them is known with 55% and the last one with 65%; from 4 exercises on, 8 at most.
 
+   RESULT IN PERCENT (Model.score), one for each category, apart from the Skills and from the starting point
+   The share of the whole category that the person would solve today by knowing (guessing does not count): the
+   average over all units and the four levels, each counting the same. So 25% is about everything Easy, 50% also
+   Medium, 75% also Hard. It follows from the same probabilities as above, that is from
+   - right and wrong answers; - their difficulty (a right Hard answer raises it more, a wrong Easy one lowers it more);
+   - how well they fit together (a right Hard answer beside wrong Easy ones counts partly as luck, a wrong Easy one
+     beside right Hard ones partly as a slip); - which units were asked (the others are estimated from the general
+     ability, which widens the range).
+   No right answer at all = 0%. 100% is never reached with 5 to 12 exercises. The range holds the true value in about
+   8 of 10 simulated cases. Overall level = the average of the categories: under 25, 50, 75, from 75 on. It is no Elo:
+   that would need the results of players with a known rating (see PUZZLES.md).
+
    WHAT IS SAVED, each apart:
    qgz-pz-assess  { res: {category: result}, run, urun: tests being done, ended: [..], asked: {category: [ids]} }
    qgz-pz-path    un (units opened), place (starting point chosen), onb (onboarding). Units are opened only when the person
@@ -41,10 +53,14 @@
       goOn: "Continue the test", again: "Start again", paused: "Your test is paused: {c}, exercise {n}.", last: "See your last result", seeNow: "See the result so far",
       q: "Exercise {n}", max: "5 to 12 exercises", max1: "4 to 8 exercises", pause: "Pause",
       uh: "Test for unit {n}: {u}", ulead: "Show that you know what this unit builds on, and it opens at once.", up1: "4 to 8 exercises from the units right before it. If you pass, the units before it open too.",
-      resH: "Your result", resLead: "This is a first assessment of what you know today, not a grade. It is kept apart from your progress in the Learning Path.",
-      startAt: "Suggested start: unit {n}, {u}", first: "Suggested start: the first unit, {u}", earlier: "The {n} units before it open too. They are not marked as done.", earlier1: "The unit before it opens too. It is not marked as done.", also: "Also open, because you know them: {x}",
-      lv: ["A good base comes first", "Solid with easy exercises", "Solid up to Medium", "Solid up to Hard", "Solid up to Extra Hard"], good: "You showed: {x}", train: "Worth a second look: {x}", basis: "Based on {n} exercises", open: "Your answers were mixed, so the suggestion is careful.",
-      use: "Use this starting point", used: "In use since {d}", beg: "Start from the beginning", begTxt: "Whatever you choose, all units open now stay open.", all: "To the Learning Path", redo: "Take it again", beginner: "If some rules are still new to you, begin with Chess Fundamentals.", fund: "Open Chess Fundamentals",
+      resH: "Assessment results", overall: "Overall level", elo: "Estimated Elo", none: "Not available", levels: ["Beginner", "Elementary", "Intermediate", "Advanced"], ex: ["{n} exercise", "{n} exercises"], cats: ["{n} category", "{n} categories"],
+      profile: "Competency profile", how: "What the percentages mean", unit: "Unit {n} · {u}", noPc: "no percentage",
+      howP: ["The percentage estimates how much of a category you would solve today, from easy to extra hard. It takes into account which answers were right, how difficult the exercises were, how well your answers fit together and how many topics were tested.", "It is a first assessment, not a grade, and separate from your Skills and your progress.", "An Elo estimate is not available yet: it needs test results from players with a known rating."],
+      good: "Shown", mix: "Partly shown", mixD: "Some answers were right, others not.", train: "To strengthen", basis: "Based on", basisD: "{q} from {a} of {n} topics", range: "Likely range", rangeD: "{a} to {b}%", open: "Your answers were mixed, so the suggested unit is a careful choice.",
+      same: "You solved what was asked in unit {n}, but that is not enough to skip it.", sameEnd: "You solved what was asked in unit {n} too. It is the last unit of this category, so the path goes on there.", before: "If you apply the path, the units before unit {n} open too. They are not marked as done.", also: "These later units open too: {x}.",
+      old: "This result is from before the percentages were introduced. Take the assessment again to see them.",
+      lv: ["A good base comes first", "Solid with easy exercises", "Solid up to Medium", "Solid up to Hard", "Solid up to Extra Hard"],
+      use: "Apply personalised learning path", used: "In use since {d}", beg: "Start from the beginning", begTxt: "Whatever you choose, all units open now stay open.", all: "To the Learning Path", redo: "Take it again", retake: "Retake assessment", beginner: "If some rules are still new to you, begin with Chess Fundamentals.", fund: "Open Chess Fundamentals",
       passH: "Unit opened", pass: "You know what this unit builds on. Unit {n}, {u}, is open, and so are the units before it. They are not marked as done.", go: "Go to this unit", failH: "Not yet", fail: "The earlier units will help you with this one. Nothing has changed in your progress, and you can try again with other exercises.", failAt: "Go on with unit {n}: {u}",
       onH: "How would you like to begin?", onLead: "Your account is ready. You can change your mind at any time.", oNew: "I'm completely new to chess", oNewD: "Learn the rules step by step in Chess Fundamentals.", oTest: "Assess my chess skills", oTestD: "A few exercises find the right starting point in each category.",
       oStart: "Start from the beginning", oStartD: "Open the Learning Path at the first unit.", oLater: "Decide later", oLaterD: "You will find everything in the Learning Path and in your account."
@@ -56,10 +72,14 @@
       goOn: "Test fortsetzen", again: "Neu beginnen", paused: "Dein Test ist unterbrochen: {c}, Aufgabe {n}.", last: "Letztes Ergebnis ansehen", seeNow: "Bisheriges Ergebnis ansehen",
       q: "Aufgabe {n}", max: "5 bis 12 Aufgaben", max1: "4 bis 8 Aufgaben", pause: "Pause",
       uh: "Test für Einheit {n}: {u}", ulead: "Zeig, dass du kennst, worauf diese Einheit aufbaut, und sie öffnet sich sofort.", up1: "4 bis 8 Aufgaben aus den Einheiten direkt davor. Wenn du bestehst, öffnen sich auch die Einheiten davor.",
-      resH: "Dein Ergebnis", resLead: "Das ist eine erste Einschätzung dessen, was du heute kannst, keine Note. Sie bleibt getrennt von deinem Fortschritt im Lernpfad.",
-      startAt: "Vorgeschlagener Start: Einheit {n}, {u}", first: "Vorgeschlagener Start: die erste Einheit, {u}", earlier: "Die {n} Einheiten davor öffnen sich ebenfalls. Sie gelten nicht als erledigt.", earlier1: "Die Einheit davor öffnet sich ebenfalls. Sie gilt nicht als erledigt.", also: "Ebenfalls offen, weil du sie kennst: {x}",
-      lv: ["Zuerst eine gute Grundlage", "Sicher bei leichten Aufgaben", "Sicher bis Mittel", "Sicher bis Schwer", "Sicher bis Extra schwer"], good: "Das hast du gezeigt: {x}", train: "Lohnt einen zweiten Blick: {x}", basis: "Beruht auf {n} Aufgaben", open: "Deine Antworten waren gemischt, deshalb ist der Vorschlag vorsichtig.",
-      use: "Diesen Startpunkt verwenden", used: "In Verwendung seit {d}", beg: "Von vorn beginnen", begTxt: "Egal wofür du dich entscheidest: Alle schon geöffneten Einheiten bleiben offen.", all: "Zum Lernpfad", redo: "Noch einmal machen", beginner: "Falls dir einige Regeln noch neu sind, beginne mit den Schachgrundlagen.", fund: "Schachgrundlagen öffnen",
+      resH: "Testergebnis", overall: "Gesamtniveau", elo: "Geschätzte Elo", none: "Nicht verfügbar", levels: ["Einstieg", "Grundstufe", "Mittelstufe", "Fortgeschritten"], ex: ["{n} Aufgabe", "{n} Aufgaben"], cats: ["{n} Kategorie", "{n} Kategorien"],
+      profile: "Kompetenzprofil", how: "Was die Prozentwerte bedeuten", unit: "Einheit {n} · {u}", noPc: "kein Prozentwert",
+      howP: ["Der Prozentwert schätzt, wie viel einer Kategorie du heute lösen würdest, von leicht bis extra schwer. Er berücksichtigt, welche Antworten richtig waren, wie schwierig die Aufgaben waren, wie gut deine Antworten zusammenpassen und wie viele Themen geprüft wurden.", "Er ist eine erste Einschätzung, keine Note, und unabhängig von deinen Fähigkeiten im Lernpfad und deinem Fortschritt.", "Eine Elo-Schätzung ist noch nicht verfügbar: Dafür braucht es Testergebnisse von Spielerinnen und Spielern mit bekannter Wertungszahl."],
+      good: "Gezeigt", mix: "Teilweise gezeigt", mixD: "Einige Antworten waren richtig, andere nicht.", train: "Zu festigen", basis: "Grundlage", basisD: "{q} aus {a} von {n} Themen", range: "Spanne", rangeD: "{a} bis {b}%", open: "Deine Antworten waren gemischt, deshalb ist die vorgeschlagene Einheit vorsichtig gewählt.",
+      same: "In Einheit {n} hast du alles Gefragte gelöst, aber das reicht noch nicht, um sie zu überspringen.", sameEnd: "Auch in Einheit {n} hast du alles Gefragte gelöst. Sie ist die letzte dieser Kategorie, deshalb geht der Lernpfad dort weiter.", before: "Wenn du den Lernpfad verwendest, öffnen sich auch die Einheiten vor Einheit {n}. Sie gelten nicht als erledigt.", also: "Auch diese späteren Einheiten öffnen sich: {x}.",
+      old: "Dieses Ergebnis stammt aus der Zeit vor den Prozentwerten. Wiederhole den Test, um sie zu sehen.",
+      lv: ["Zuerst eine gute Grundlage", "Sicher bei leichten Aufgaben", "Sicher bis Mittel", "Sicher bis Schwer", "Sicher bis Extra schwer"],
+      use: "Persönlichen Lernpfad verwenden", used: "In Verwendung seit {d}", beg: "Von vorn beginnen", begTxt: "Egal wofür du dich entscheidest: Alle schon geöffneten Einheiten bleiben offen.", all: "Zum Lernpfad", redo: "Noch einmal machen", retake: "Test wiederholen", beginner: "Falls dir einige Regeln noch neu sind, beginne mit den Schachgrundlagen.", fund: "Schachgrundlagen öffnen",
       passH: "Einheit geöffnet", pass: "Du kennst, worauf diese Einheit aufbaut. Einheit {n}, {u}, ist offen, ebenso die Einheiten davor. Sie gelten nicht als erledigt.", go: "Zu dieser Einheit", failH: "Noch nicht", fail: "Die früheren Einheiten helfen dir bei dieser. An deinem Fortschritt hat sich nichts geändert, und du kannst es mit anderen Aufgaben noch einmal versuchen.", failAt: "Weiter mit Einheit {n}: {u}",
       onH: "Wie möchtest du beginnen?", onLead: "Dein Konto ist bereit. Du kannst dich jederzeit anders entscheiden.", oNew: "Schach ist ganz neu für mich", oNewD: "Lerne die Regeln Schritt für Schritt in den Schachgrundlagen.", oTest: "Meine Schachkenntnisse einschätzen", oTestD: "Ein paar Aufgaben finden den passenden Startpunkt in jeder Kategorie.",
       oStart: "Von vorn beginnen", oStartD: "Öffne den Lernpfad bei der ersten Einheit.", oLater: "Später entscheiden", oLaterD: "Du findest alles im Lernpfad und in deinem Konto."
@@ -78,6 +98,8 @@
   })();
   function diff(u, lv, n) { return UNIT * u / Math.max(1, n - 1) + LEVEL * (lv - 1); }
   function chance(th, it, n) { return it.g + (1 - SLIP - it.g) / (1 + Math.exp(-A * (th - diff(it.u, it.lv, n)))); }
+  /* share of the exercises of unit u, the four levels counting the same, that somebody with this ability solves by knowing */
+  function share(th, u, n) { return [1, 2, 3, 4].reduce(function (s, lv) { return s + 1 / (1 + Math.exp(-A * (th - diff(u, lv, n)))); }, 0) / 4; }
   /* ability needed in unit u for it to count as known */
   function need(u, n) { return diff(u, 2.15, n) + .5; }
   function Model(n, unit) {
@@ -93,6 +115,7 @@
     var W = this.L.map(function (L) { return L.map(function (row) { return row.reduce(function (a, l, d) { return a + l * DW[d]; }, 0); }); });
     var p = TH.map(function (_, i) { return self.prior[i] * W.reduce(function (a, w) { return a * w[i]; }, 1); }), s = p.reduce(function (a, b) { return a + b; }, 0);
     p = p.map(function (x) { return x / s; });
+    this.post = p;
     this.mean = p.reduce(function (a, x, i) { return a + x * TH[i]; }, 0);
     this.at = []; this.known = [];
     for (var u = 0; u < n; u++) {
@@ -144,6 +167,27 @@
     var self = this, out = 0;
     [1, 2, 3, 4].forEach(function (lv) { if (self.log.some(function (x) { return x.ok && x.lv === lv; }) && self.mean >= diff((self.n - 1) / 2, lv, self.n) + .3) out = lv; });
     return out;
+  };
+  /* The percentage of the category (see RESULT IN PERCENT above): value, and the range in which it lies in about 8 of
+     10 cases. Worked out from the same probabilities as everything else, so from all answers and nothing but them. */
+  Model.prototype.score = function () {
+    var self = this, n = this.n, some = this.log.some(function (x) { return x.ok; }), v = [], sum = 0, sq = 0;
+    TH.forEach(function (th, i) {
+      var e = 0, va = 0;
+      for (var u = 0; u < n; u++) {
+        var a = 0, b = 0, w = 0;
+        DL.forEach(function (d, j) { var p = self.L[u][i][j] * DW[j], s = share(th + d, u, n); w += p; a += p * s; b += p * s * s; });
+        a /= w; e += a / n; va += (b / w - a * a) / (n * n);
+      }
+      v.push([e, va]);
+    });
+    // starts out almost open (standard deviation 2.5 instead of 1.5): the answers decide, not what is usual
+    var post = this.post.map(function (p, i) { return p / self.prior[i] * Math.exp(-(TH[i] - 1.8) * (TH[i] - 1.8) / 12.5); }), tot = post.reduce(function (a, b) { return a + b; }, 0);
+    post = post.map(function (p) { return p / tot; });
+    post.forEach(function (p, i) { sum += p * v[i][0]; });
+    post.forEach(function (p, i) { sq += p * (v[i][1] + (v[i][0] - sum) * (v[i][0] - sum)); });
+    var r = 1.28 * Math.sqrt(sq), pc = function (x) { return Math.round(1000 * Math.max(0, Math.min(1, x))) / 10; };
+    return { p: some ? pc(sum) : 0, lo: some ? pc(sum - r) : 0, hi: pc(sum + r) };
   };
   /* How much the units matter for the next exercise */
   Model.prototype.weights = function () {
@@ -360,11 +404,12 @@
       if (ok) this.open(tr, r.unit);
       return this.unitEnd(ok, r.unit);
     }
-    var good = {}, bad = {};
+    var good = {}, bad = {}, pc = m.score();
     m.log.forEach(function (x) { (x.ok ? good : bad)[tr.topics[x.u].id] = 1; });
     var s = Math.max(m.start(), through(this.col, tr)), last = r.i + 1 >= r.queue.length;
     keepOwn(function (o) {
-      o.res[tr.id] = { at: now, n: s, unit: tr.topics[s].id, lv: m.level(), q: m.log.length, sure: m.sure() ? 1 : 0, more: m.extra().filter(function (u) { return u > s; }).map(function (u) { return tr.topics[u].id; }), good: Object.keys(good).filter(function (x) { return !bad[x]; }), bad: Object.keys(bad) };
+      o.res[tr.id] = { at: now, n: s, unit: tr.topics[s].id, lv: m.level(), q: m.log.length, sure: m.sure() ? 1 : 0, more: m.extra().filter(function (u) { return u > s; }).map(function (u) { return tr.topics[u].id; }), good: Object.keys(good).filter(function (x) { return !bad[x]; }), bad: Object.keys(bad),
+        mix: Object.keys(bad).filter(function (x) { return good[x]; }), p: pc.p, lo: pc.lo, hi: pc.hi, ans: self.mine(r).map(function (a) { return [a.id, a.ok]; }) };
       if (last) over(o, "run", r.at); else { r.i++; o.run = r; }
     });
     if (!last) return this.category();
@@ -389,23 +434,39 @@
     this.top();
   };
 
+  /* results from before 26.12.2026 have no percentage: shown as they are, nothing is made up */
+  function pct(r) { return typeof r.p === "number"; }
   Assess.prototype.summary = function (ids) {
     var self = this, t = this.t, E = this.E, o = own();
     ids = ORDER.filter(function (x) { return ids.indexOf(x) > -1 && o.res[x]; });
     if (!ids.length) return this.intro();
     var R = ids.map(function (id) { var tr = self.track(id), r = o.res[id], k = self.index(tr, r.unit); return { id: id, tr: tr, r: r, s: k < 0 ? 0 : k }; });
     var ahead = R.some(function (x) { return x.s > 0 || (x.r.more || []).length; }), used = R.every(function (x) { return x.r.use; }), weak = R.every(function (x) { return x.s === 0 && x.r.lv < 2; });
-    function names(tr, list) { return tr.topics.filter(function (x) { return (list || []).indexOf(x.id) > -1; }).map(function (x) { return self.tx(x.title); }).join(", "); }
+    function names(tr, list) { return tr.topics.filter(function (x) { return (list || []).indexOf(x.id) > -1; }).map(function (x) { return self.tx(x.title); }).join(" · "); }
+    function count(a, n) { return fmt(a[n === 1 ? 0 : 1], { n: n }); }
+    function row(k, v, more) { return v ? "<div><dt>" + E(k) + "</dt><dd>" + E(v) + (more ? "<small>" + E(more) + "</small>" : "") + "</dd></div>" : ""; }
     var date = used && new Date(Math.max.apply(null, R.map(function (x) { return x.r.use; }))).toLocaleDateString(this.lang === "de" ? "de-CH" : "en-GB");
-    this.page('<h2 class="pza-title" tabindex="-1">' + E(t.resH) + '</h2><p class="pza-lead">' + E(t.resLead) + '</p><ul class="pza-res">' + R.map(function (x) {
-      var u = self.tx(x.tr.topics[x.s].title), g = names(x.tr, x.r.good), b = names(x.tr, x.r.bad);
-      return "<li><h3>" + E(self.name(x.id)) + '</h3><p class="pza-res__lv">' + E(t.lv[x.r.lv]) + '</p><p class="pza-res__at">' + E(x.s ? fmt(t.startAt, { n: x.s + 1, u: u }) : fmt(t.first, { u: u })) + "</p>" +
-        (x.s ? "<p>" + E(x.s === 1 ? t.earlier1 : fmt(t.earlier, { n: x.s })) + "</p>" : "") + ((x.r.more || []).length ? "<p>" + E(fmt(t.also, { x: names(x.tr, x.r.more) })) + "</p>" : "") + (g ? "<p>" + E(fmt(t.good, { x: g })) + "</p>" : "") + (b ? "<p>" + E(fmt(t.train, { x: b })) + "</p>" : "") +
-        '<p class="pza-res__q">' + E(fmt(t.basis, { n: x.r.q }) + ".") + (!x.r.sure ? " " + E(t.open) : "") + "</p></li>";
-    }).join("") + "</ul>" + (weak ? '<p class="pza-weak">' + E(t.beginner) + ' <button type="button" class="pzx-linkbtn" data-fund>' + E(t.fund) + "</button></p>" : "") +
-      (used ? '<p class="pza-paused">' + E(fmt(t.used, { d: date })) + "</p>" : "") +
-      '<div class="pza-acts">' + (used ? '<button type="button" class="pzl-start" data-path>' + E(t.all) + '</button><button type="button" class="pzl-ghost" data-beg>' + E(t.beg) + "</button>" : ahead ? '<button type="button" class="pzl-start" data-use>' + E(t.use) + '</button><button type="button" class="pzl-ghost" data-beg>' + E(t.beg) + "</button>" : '<button type="button" class="pzl-start" data-beg>' + E(t.beg) + "</button>") +
-      '<button type="button" class="pzl-ghost" data-redo>' + E(t.redo) + "</button></div>" + (used || !ahead ? "" : '<p class="pza-note">' + E(t.begTxt) + "</p>"));
+    var known = R.every(function (x) { return pct(x.r); }), avg = known && R.reduce(function (a, x) { return a + x.r.p; }, 0) / R.length;
+    function cat(x, i) {
+      var r = x.r, has = pct(r), n = x.s + 1, mix = r.mix || [], bad = (r.bad || []).filter(function (u) { return mix.indexOf(u) < 0; }), asked = (r.good || []).concat(r.bad || []), here = x.tr.topics[x.s].id;
+      var notes = [(r.good || []).indexOf(here) > -1 ? fmt(n === x.tr.topics.length ? t.sameEnd : t.same, { n: n }) : "", x.s ? fmt(t.before, { n: n }) : "", (r.more || []).length ? fmt(t.also, { x: names(x.tr, r.more) }) : "", has ? "" : t.lv[r.lv] ? t.lv[r.lv] + ". " + t.old : t.old].filter(Boolean);
+      return '<li class="pza-cat"><h4><button type="button" aria-expanded="false" aria-controls="pza-d' + i + '" data-cat>' +
+        '<span class="pza-cat__n">' + E(self.name(x.id)) + '</span><span class="pza-cat__p"' + (has ? ">" + Math.round(r.p) + "%" : '><span aria-hidden="true">–</span><span class="visually-hidden">' + E(t.noPc) + "</span>") + "</span>" +
+        '<span class="pza-cat__bar" aria-hidden="true"><i style="width:' + (has ? r.p : 0) + '%"></i></span>' +
+        '<span class="pza-cat__u">' + E(fmt(t.unit, { n: n, u: self.tx(x.tr.topics[x.s].title) })) + '</span><svg class="pza-cat__v" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button></h4>' +
+        '<div class="pza-cat__d" id="pza-d' + i + '" hidden><dl>' + row(t.good, names(x.tr, r.good)) + row(t.mix, names(x.tr, mix), t.mixD) + row(t.train, names(x.tr, bad)) +
+        row(t.basis, fmt(t.basisD, { q: count(t.ex, r.q), a: asked.length, n: x.tr.topics.length })) + (has ? row(t.range, fmt(t.rangeD, { a: Math.round(r.lo), b: Math.round(r.hi) }), r.sure ? "" : t.open) : "") + "</dl>" + notes.map(function (s) { return "<p>" + E(s) + "</p>"; }).join("") + "</div></li>";
+    }
+    this.page('<header class="pza-head"><button type="button" class="pza-back" data-path aria-label="' + E(t.back) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><h2 class="pza-title" tabindex="-1">' + E(t.resH) + "</h2></header>" +
+      '<section class="pza-over"><dl><div><dt>' + E(t.overall) + '</dt><dd class="' + (known ? "pza-over__lv" : "pza-over__no") + '">' + E(known ? t.levels[Math.min(3, Math.floor(avg / 25))] : t.none) + "</dd></div><div><dt>" + E(t.elo) + '</dt><dd class="pza-over__no">' + E(t.none) + "</dd></div></dl>" +
+      "<p>" + E(count(t.ex, R.reduce(function (a, x) { return a + x.r.q; }, 0)) + " · " + count(t.cats, R.length) + (used ? " · " + fmt(t.used, { d: date }) : "")) + "</p></section>" +
+      '<section class="pza-prof"><div class="pza-prof__h"><h3>' + E(t.profile) + '</h3><button type="button" class="pza-info" aria-expanded="false" aria-controls="pza-how" aria-label="' + E(t.how) + '" data-how><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button></div>' +
+      '<div class="pza-how" id="pza-how" hidden>' + t.howP.concat(used || !ahead ? [] : t.begTxt).map(function (s) { return "<p>" + E(s) + "</p>"; }).join("") + "</div>" +
+      '<ul class="pza-res">' + R.map(cat).join("") + "</ul></section>" +
+      (weak ? '<p class="pza-weak">' + E(t.beginner) + ' <button type="button" class="pzx-linkbtn" data-fund>' + E(t.fund) + "</button></p>" : "") +
+      '<div class="pza-final">' + (used ? '<button type="button" class="pzl-start" data-path>' + E(t.all) + "</button>" : ahead ? '<button type="button" class="pzl-start" data-use>' + E(t.use) + "</button>" : '<button type="button" class="pzl-start" data-beg>' + E(t.beg) + "</button>") +
+      (used || ahead ? '<button type="button" class="pza-text" data-beg>' + E(t.beg) + "</button>" : "") + '<button type="button" class="pza-text" data-redo>' + E(t.retake) + "</button></div>", " pza--res");
+    this.on("[data-cat], [data-how]", function (b) { var open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", open); document.getElementById(b.getAttribute("aria-controls")).hidden = !open; });
     this.on("[data-use]", function () {
       R.forEach(function (x) { self.open(x.tr, x.s, x.r.more, true); });
       keepOwn(function (o) { R.forEach(function (x) { o.res[x.id].use = Date.now(); }); });
