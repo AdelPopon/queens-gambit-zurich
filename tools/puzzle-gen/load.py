@@ -42,5 +42,7 @@ def load():
     c_rev_openings.apply(h.P)
     import c_rev_endgames
     c_rev_endgames.apply(h.P)
+    import c_lang
+    c_lang.apply(h.P)
     from tracks import TRACKS
     return {"version": 2, "catalogue": CATALOGUE, "tracks": TRACKS, "puzzles": h.P}, owner
