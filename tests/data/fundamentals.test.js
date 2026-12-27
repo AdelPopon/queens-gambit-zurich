@@ -89,6 +89,21 @@ test("move steps: solutions are legal, mates are mates, wrong moves with a text 
     Object.keys(s.wrong || {}).forEach(u => { assert.ok(legal.includes(u), s.id + u); assert.ok(!s.lines.some(l => l[0] === u)); });
   }
 });
+test("reading moves: the notation taught is the notation of the moves on the board, in English and German", () => {
+  const by = Object.fromEntries(steps.map(x => [x[1].id, x[1]])), DE = { K: "K", Q: "D", R: "T", B: "L", N: "S" };
+  const de = s => s.replace(/[KQRBN]/g, x => DE[x]);
+  const san = (f, line) => { const c = at(f); return line.map(u => { const p = c.get(u.slice(0, 2)); assert.equal(p.color, c.turn()); return c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san; }); };
+  const has = (o, s, id) => { assert.ok(o.en.includes(s), id + " " + s); assert.ok(o.de.includes(de(s)), id + " " + de(s)); };
+  for (const [id, s] of Object.entries(by).filter(x => /^note-/.test(x[0]))) {
+    if (s.type === "learn" && s.demo && id !== "note-promo") san(s.fen, s.demo).forEach(m => has(s.text, m, id));
+    if (s.type === "move") { const all = san(s.fen, s.lines[0]); has(s.task, all[0], id); (s.prompts || []).forEach((p, i) => { has(p, `${i + 1}...${all[2 * i + 1]}`, id); has(p, `${i + 2}.${all[2 * i + 2]}`, id); }); }
+  }
+  has(by["note-write"].options.find(o => o.ok).label, san(by["note-write"].fen, by["note-write"].arrows)[0], "note-write");
+  by["note-find"].items.forEach(x => { const p = at(by["note-find"].fen).get(x.squares[0]).type.toUpperCase(); has(x.ask, p, "note-find"); });
+  assert.deepEqual(at(by["note-two"].fen).moves({ verbose: true }).filter(m => m.piece === "n" && m.to === "d2").map(m => m.san).sort(), ["Nbd2", "Nfd2"]);
+  const q = at(by["note-check-q"].fen); assert.ok(q.inCheck() && !q.isCheckmate() && q.moves().includes("Kh7"));
+  assert.ok(at(by["note-think"].fen).moves().includes("f3")); assert.ok(at(by["note-exd5"].fen).moves().includes("Nxd5"));
+});
 test("the squares asked for are exactly the squares the piece can reach", () => {
   const by = Object.fromEntries(steps.map(x => [x[1].id, x[1]]));
   for (const [id, from] of [["pieces-rook-go", "a1"], ["pieces-bishop-go", "c1"], ["pieces-king-go", "e1"], ["pieces-knight-corner", "a1"], ["pieces-knight-jump", "g1"], ["pieces-pawn-first", "e2"], ["mate-run", "e1"], ["pawn-later", "c3"], ["pieces-c1", "a1"], ["pieces-c2", "d1"]])

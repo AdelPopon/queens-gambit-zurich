@@ -6152,8 +6152,8 @@
     "de": "Deine erste Partie"
    },
    "desc": {
-    "en": "Set up the board, follow simple principles and play a whole game.",
-    "de": "Stell das Brett auf, folge einfachen Prinzipien und spiel eine ganze Partie."
+    "en": "Set up the board, play a whole game and learn to read chess moves.",
+    "de": "Stell das Brett auf, spiel eine ganze Partie und lerne, Schachzüge zu lesen."
    },
    "lessons": [
     {
@@ -6903,6 +6903,916 @@
        },
        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
        "phase": "understand"
+      }
+     ]
+    },
+    {
+     "id": "game-l5",
+     "title": {
+      "en": "Reading chess moves",
+      "de": "Schachzüge lesen"
+     },
+     "steps": [
+      {
+       "id": "note-think",
+       "type": "choice",
+       "title": {
+        "en": "A move on paper",
+        "de": "Ein Zug auf Papier"
+       },
+       "task": {
+        "en": "The knight goes to f3. You want to write this down. Which short note is clear?",
+        "de": "Der Springer zieht nach f3. Du willst das aufschreiben. Welche kurze Notiz ist klar?"
+       },
+       "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+       "options": [
+        {
+         "id": "sq",
+         "label": {
+          "en": "f3",
+          "de": "f3"
+         },
+         "ok": false,
+         "why": {
+          "en": "This names only the square. A pawn could go to f3 too.",
+          "de": "Das nennt nur das Feld. Auch ein Bauer könnte nach f3 ziehen."
+         }
+        },
+        {
+         "id": "pc",
+         "label": {
+          "en": "Knight",
+          "de": "Springer"
+         },
+         "ok": false,
+         "why": {
+          "en": "Which square does it go to? That is missing.",
+          "de": "Auf welches Feld zieht er? Das fehlt."
+         }
+        },
+        {
+         "id": "both",
+         "label": {
+          "en": "Knight f3",
+          "de": "Springer f3"
+         },
+         "ok": true,
+         "why": {
+          "en": "Yes. Now we know the piece and the square.",
+          "de": "Ja. Jetzt kennen wir die Figur und das Feld."
+         }
+        }
+       ],
+       "hints": [
+        {
+         "text": {
+          "en": "Two things must be clear: which piece, and which square.",
+          "de": "Zwei Dinge müssen klar sein: welche Figur und welches Feld."
+         }
+        }
+       ],
+       "why": {
+        "en": "Piece and square: that is enough. Chess players write it even shorter.",
+        "de": "Figur und Feld: Das genügt. Beim Schach schreibt man es noch kürzer."
+       },
+       "phase": "discover",
+       "arrows": [
+        "g1f3"
+       ]
+      },
+      {
+       "id": "note-letters",
+       "type": "learn",
+       "title": {
+        "en": "A letter for each piece",
+        "de": "Ein Buchstabe für jede Figur"
+       },
+       "text": {
+        "en": "From left to right:\nK is the king. Q is the queen. R is the rook. B is the bishop. N is the knight.\nKing and knight both begin with K. That is why the knight has an N.",
+        "de": "Von links nach rechts:\nK ist der König. D ist die Dame. T ist der Turm. L ist der Läufer. S ist der Springer.\nEs ist immer der erste Buchstabe des Namens."
+       },
+       "fen": "8/8/8/8/1KQRBN2/8/8/8 w - - 0 1",
+       "phase": "understand"
+      },
+      {
+       "id": "note-find",
+       "type": "seq",
+       "title": {
+        "en": "Find the piece",
+        "de": "Finde die Figur"
+       },
+       "task": {
+        "en": "Read the letter and tap the piece.",
+        "de": "Lies den Buchstaben und tippe die Figur an."
+       },
+       "fen": "8/8/8/8/1KQRBN2/8/8/8 w - - 0 1",
+       "items": [
+        {
+         "ask": {
+          "en": "Tap R.",
+          "de": "Tippe T an."
+         },
+         "squares": [
+          "d4"
+         ]
+        },
+        {
+         "ask": {
+          "en": "Tap N.",
+          "de": "Tippe S an."
+         },
+         "squares": [
+          "f4"
+         ]
+        },
+        {
+         "ask": {
+          "en": "Tap Q.",
+          "de": "Tippe D an."
+         },
+         "squares": [
+          "c4"
+         ]
+        },
+        {
+         "ask": {
+          "en": "Tap B.",
+          "de": "Tippe L an."
+         },
+         "squares": [
+          "e4"
+         ]
+        },
+        {
+         "ask": {
+          "en": "Tap K.",
+          "de": "Tippe K an."
+         },
+         "squares": [
+          "b4"
+         ]
+        }
+       ],
+       "why": {
+        "en": "You know all five letters.",
+        "de": "Du kennst alle fünf Buchstaben."
+       },
+       "hints": [],
+       "wrongAll": {
+        "en": "Not this one. K is the king, Q the queen, R the rook, B the bishop, N the knight.",
+        "de": "Nicht diese. K ist der König, D die Dame, T der Turm, L der Läufer, S der Springer."
+       },
+       "phase": "practise"
+      },
+      {
+       "id": "note-move",
+       "type": "learn",
+       "title": {
+        "en": "Piece and square",
+        "de": "Figur und Feld"
+       },
+       "text": {
+        "en": "First comes the letter of the piece. Then comes the square it moves to.\nBc4 means: the bishop moves to c4.",
+        "de": "Zuerst kommt der Buchstabe der Figur. Dann kommt das Feld, auf das sie zieht.\nLc4 heisst: Der Läufer zieht nach c4."
+       },
+       "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+       "phase": "understand",
+       "arrows": [
+        "f1c4"
+       ],
+       "demo": [
+        "f1c4"
+       ]
+      },
+      {
+       "id": "note-nf3",
+       "type": "move",
+       "title": {
+        "en": "Read and play",
+        "de": "Lesen und ziehen"
+       },
+       "task": {
+        "en": "Play Nf3.",
+        "de": "Spiel Sf3."
+       },
+       "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+       "lines": [
+        [
+         "g1f3"
+        ]
+       ],
+       "wrongAll": {
+        "en": "Read it again: N is the knight, f3 is the square.",
+        "de": "Lies noch einmal: S ist der Springer, f3 ist das Feld."
+       },
+       "hints": [
+        {
+         "text": {
+          "en": "N is the knight. Which knight can reach f3?",
+          "de": "S ist der Springer. Welcher Springer kommt nach f3?"
+         }
+        },
+        {
+         "text": {
+          "en": "From here to here.",
+          "de": "Von hier nach hier."
+         },
+         "squares": [
+          "g1",
+          "f3"
+         ]
+        }
+       ],
+       "why": {
+        "en": "Nf3: the knight moves to f3.",
+        "de": "Sf3: Der Springer zieht nach f3."
+       },
+       "phase": "practise",
+       "wrong": {
+        "f2f3": {
+         "en": "That is a pawn on f3. The N asks for the knight.",
+         "de": "Das ist ein Bauer auf f3. Das S verlangt den Springer."
+        }
+       }
+      },
+      {
+       "id": "note-pawn",
+       "type": "learn",
+       "title": {
+        "en": "The pawn has no letter",
+        "de": "Der Bauer hat keinen Buchstaben"
+       },
+       "text": {
+        "en": "For a pawn we write only the square.\ne4 means: a pawn moves to e4.",
+        "de": "Beim Bauern schreiben wir nur das Feld.\ne4 heisst: Ein Bauer zieht nach e4."
+       },
+       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+       "phase": "understand",
+       "arrows": [
+        "e2e4"
+       ],
+       "demo": [
+        "e2e4"
+       ]
+      },
+      {
+       "id": "note-d4",
+       "type": "move",
+       "title": {
+        "en": "No letter in front",
+        "de": "Kein Buchstabe davor"
+       },
+       "task": {
+        "en": "Play d4.",
+        "de": "Spiel d4."
+       },
+       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+       "lines": [
+        [
+         "d2d4"
+        ]
+       ],
+       "wrongAll": {
+        "en": "There is no letter in front, so a pawn moves. It goes to d4.",
+        "de": "Davor steht kein Buchstabe, also zieht ein Bauer. Er geht nach d4."
+       },
+       "hints": [
+        {
+         "text": {
+          "en": "Look for the pawn on the d-file.",
+          "de": "Suche den Bauern auf der d-Linie."
+         }
+        },
+        {
+         "text": {
+          "en": "This pawn moves two squares.",
+          "de": "Dieser Bauer zieht zwei Felder."
+         },
+         "squares": [
+          "d2",
+          "d4"
+         ]
+        }
+       ],
+       "why": {
+        "en": "d4: a pawn moves to d4.",
+        "de": "d4: Ein Bauer zieht nach d4."
+       },
+       "phase": "practise",
+       "wrong": {
+        "d2d3": {
+         "en": "That is d3. Go one square further.",
+         "de": "Das ist d3. Zieh ein Feld weiter."
+        }
+       }
+      },
+      {
+       "id": "note-write",
+       "type": "choice",
+       "title": {
+        "en": "Now you write",
+        "de": "Jetzt schreibst du"
+       },
+       "task": {
+        "en": "Look at the arrow. How do we write this move?",
+        "de": "Schau auf den Pfeil. Wie schreiben wir diesen Zug?"
+       },
+       "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+       "options": [
+        {
+         "id": "b5",
+         "label": {
+          "en": "b5",
+          "de": "b5"
+         },
+         "ok": false,
+         "why": {
+          "en": "Without a letter it is a pawn move.",
+          "de": "Ohne Buchstaben ist es ein Bauernzug."
+         }
+        },
+        {
+         "id": "bb5",
+         "label": {
+          "en": "Bb5",
+          "de": "Lb5"
+         },
+         "ok": true,
+         "why": {
+          "en": "Yes: B for the bishop, b5 for the square.",
+          "de": "Ja: L für den Läufer, b5 für das Feld."
+         }
+        },
+        {
+         "id": "bf1",
+         "label": {
+          "en": "Bf1",
+          "de": "Lf1"
+         },
+         "ok": false,
+         "why": {
+          "en": "The bishop comes from f1. We write the square it goes to.",
+          "de": "Von f1 kommt der Läufer. Wir schreiben das Feld, auf das er zieht."
+         }
+        }
+       ],
+       "hints": [
+        {
+         "text": {
+          "en": "Which piece moves? Where does the arrow end?",
+          "de": "Welche Figur zieht? Wo endet der Pfeil?"
+         }
+        }
+       ],
+       "why": {
+        "en": "The letter of the piece, then the new square: Bb5.",
+        "de": "Der Buchstabe der Figur, dann das neue Feld: Lb5."
+       },
+       "phase": "practise",
+       "arrows": [
+        "f1b5"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "game-l6",
+     "title": {
+      "en": "Captures, check and other signs",
+      "de": "Schlagen, Schach und andere Zeichen"
+     },
+     "steps": [
+      {
+       "id": "note-takes",
+       "type": "learn",
+       "title": {
+        "en": "x means: captures",
+        "de": "x heisst: schlägt"
+       },
+       "text": {
+        "en": "Nxe5 means: the knight captures on e5.",
+        "de": "Sxe5 heisst: Der Springer schlägt auf e5."
+       },
+       "fen": "rnbqkbnr/1ppp1ppp/p7/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+       "phase": "understand",
+       "arrows": [
+        "f3e5"
+       ],
+       "demo": [
+        "f3e5"
+       ]
+      },
+      {
+       "id": "note-pawn-takes",
+       "type": "learn",
+       "title": {
+        "en": "When a pawn captures",
+        "de": "Wenn ein Bauer schlägt"
+       },
+       "text": {
+        "en": "A pawn has no letter. So we write the file it comes from.\nexd5 means: the pawn from the e-file captures on d5.",
+        "de": "Ein Bauer hat keinen Buchstaben. Darum schreiben wir die Linie, von der er kommt.\nexd5 heisst: Der Bauer von der e-Linie schlägt auf d5."
+       },
+       "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+       "phase": "understand",
+       "arrows": [
+        "e4d5"
+       ],
+       "demo": [
+        "e4d5"
+       ]
+      },
+      {
+       "id": "note-exd5",
+       "type": "move",
+       "title": {
+        "en": "Who captures?",
+        "de": "Wer schlägt?"
+       },
+       "task": {
+        "en": "Your pawn and your knight can both capture on d5. Play exd5.",
+        "de": "Dein Bauer und dein Springer können beide auf d5 schlagen. Spiel exd5."
+       },
+       "fen": "rnbqkbnr/1pp1pppp/p7/3p4/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3",
+       "lines": [
+        [
+         "e4d5"
+        ]
+       ],
+       "wrongAll": {
+        "en": "The x means: captures. The e in front means: the pawn from the e-file.",
+        "de": "Das x heisst: schlägt. Das e davor heisst: der Bauer von der e-Linie."
+       },
+       "hints": [
+        {
+         "text": {
+          "en": "Find the pawn on the e-file.",
+          "de": "Suche den Bauern auf der e-Linie."
+         }
+        },
+        {
+         "text": {
+          "en": "It captures here.",
+          "de": "Er schlägt hier."
+         },
+         "squares": [
+          "e4",
+          "d5"
+         ]
+        }
+       ],
+       "why": {
+        "en": "exd5: the pawn captures. The knight's move would be Nxd5.",
+        "de": "exd5: Der Bauer schlägt. Mit dem Springer wäre es Sxd5."
+       },
+       "phase": "practise",
+       "wrong": {
+        "c3d5": {
+         "en": "That is Nxd5, with the knight. The small e means the pawn from the e-file.",
+         "de": "Das ist Sxd5, mit dem Springer. Das kleine e meint den Bauern von der e-Linie."
+        },
+        "e4e5": {
+         "en": "That is e5. The x is missing: capture on d5.",
+         "de": "Das ist e5. Das x fehlt: Schlag auf d5."
+        }
+       }
+      },
+      {
+       "id": "note-check",
+       "type": "learn",
+       "title": {
+        "en": "Check and checkmate",
+        "de": "Schach und Schachmatt"
+       },
+       "text": {
+        "en": "A sign at the end tells you more.\n+ means check.\n# means checkmate.\nQxf7# means: the queen captures on f7, and it is checkmate.",
+        "de": "Ein Zeichen am Ende sagt dir mehr.\n+ heisst Schach.\n# heisst Schachmatt.\nDxf7# heisst: Die Dame schlägt auf f7, und es ist matt."
+       },
+       "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+       "phase": "understand",
+       "arrows": [
+        "h5f7"
+       ],
+       "demo": [
+        "h5f7"
+       ]
+      },
+      {
+       "id": "note-check-q",
+       "type": "choice",
+       "title": {
+        "en": "Read the sign",
+        "de": "Lies das Zeichen"
+       },
+       "task": {
+        "en": "White has played Ra8+. What does it mean?",
+        "de": "Weiss hat Ta8+ gespielt. Was heisst das?"
+       },
+       "fen": "R5k1/5pp1/7p/8/8/8/5PPP/6K1 b - - 1 1",
+       "options": [
+        {
+         "id": "take",
+         "label": {
+          "en": "The rook captures on a8",
+          "de": "Der Turm schlägt auf a8"
+         },
+         "ok": false,
+         "why": {
+          "en": "A capture has an x.",
+          "de": "Beim Schlagen steht ein x."
+         }
+        },
+        {
+         "id": "check",
+         "label": {
+          "en": "The rook moves to a8 and gives check",
+          "de": "Der Turm zieht nach a8 und gibt Schach"
+         },
+         "ok": true,
+         "why": {
+          "en": "Yes. The + means check.",
+          "de": "Ja. Das + heisst Schach."
+         }
+        },
+        {
+         "id": "mate",
+         "label": {
+          "en": "The rook moves to a8 and it is checkmate",
+          "de": "Der Turm zieht nach a8, und es ist matt"
+         },
+         "ok": false,
+         "why": {
+          "en": "Checkmate has a #. Here the king can still go to h7.",
+          "de": "Beim Matt steht ein #. Hier kann der König noch nach h7."
+         }
+        }
+       ],
+       "hints": [
+        {
+         "text": {
+          "en": "R is the rook. What does + mean?",
+          "de": "T ist der Turm. Was heisst +?"
+         }
+        }
+       ],
+       "why": {
+        "en": "Ra8+: rook, square, check.",
+        "de": "Ta8+: Turm, Feld, Schach."
+       },
+       "phase": "practise",
+       "turn": "b",
+       "last": "a1a8"
+      },
+      {
+       "id": "note-castle",
+       "type": "move",
+       "title": {
+        "en": "Castling",
+        "de": "Die Rochade"
+       },
+       "task": {
+        "en": "O-O is short castling. O-O-O is long castling. Play O-O-O.",
+        "de": "O-O ist die kurze Rochade. O-O-O ist die lange Rochade. Spiel O-O-O."
+       },
+       "fen": "4k3/8/8/8/8/8/PPP2PPP/R3K2R w KQ - 0 1",
+       "lines": [
+        [
+         "e1c1"
+        ]
+       ],
+       "wrongAll": {
+        "en": "That is not castling. Move the king two squares towards the rook on a1.",
+        "de": "Das ist keine Rochade. Zieh den König zwei Felder auf den Turm a1 zu."
+       },
+       "hints": [
+        {
+         "text": {
+          "en": "Long castling goes to the side of the queen.",
+          "de": "Die lange Rochade geht auf die Damenseite."
+         }
+        },
+        {
+         "text": {
+          "en": "The king goes here.",
+          "de": "Der König geht hierhin."
+         },
+         "squares": [
+          "c1"
+         ]
+        }
+       ],
+       "why": {
+        "en": "O-O-O: the king is on c1, the rook on d1.",
+        "de": "O-O-O: Der König steht auf c1, der Turm auf d1."
+       },
+       "phase": "practise",
+       "wrong": {
+        "e1g1": {
+         "en": "That is O-O, short castling. Three O mean the long side.",
+         "de": "Das ist O-O, die kurze Rochade. Drei O heissen: die lange Seite."
+        }
+       }
+      },
+      {
+       "id": "note-promo",
+       "type": "learn",
+       "title": {
+        "en": "A pawn becomes a queen",
+        "de": "Ein Bauer wird zur Dame"
+       },
+       "text": {
+        "en": "e8=Q means: the pawn moves to e8 and becomes a queen.\nThe letter after = shows the new piece.",
+        "de": "e8=D heisst: Der Bauer zieht nach e8 und wird zur Dame.\nDer Buchstabe nach dem = zeigt die neue Figur."
+       },
+       "fen": "8/4P3/8/1k6/8/8/8/6K1 w - - 0 1",
+       "phase": "understand",
+       "arrows": [
+        "e7e8"
+       ],
+       "demo": [
+        "e7e8q"
+       ]
+      },
+      {
+       "id": "note-two",
+       "type": "learn",
+       "title": {
+        "en": "Two knights, one square",
+        "de": "Zwei Springer, ein Feld"
+       },
+       "text": {
+        "en": "Here both knights can go to d2. So we add one more letter: the file the knight comes from.\nNbd2 means: the knight from the b-file moves to d2.",
+        "de": "Hier können beide Springer nach d2. Darum schreiben wir noch einen Buchstaben: die Linie, von der der Springer kommt.\nSbd2 heisst: Der Springer von der b-Linie zieht nach d2."
+       },
+       "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P4/4PN2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+       "phase": "understand",
+       "arrows": [
+        "b1d2"
+       ],
+       "demo": [
+        "b1d2"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "game-l7",
+     "title": {
+      "en": "Reading a game",
+      "de": "Eine Partie lesen"
+     },
+     "steps": [
+      {
+       "id": "note-numbers",
+       "type": "learn",
+       "title": {
+        "en": "Move numbers",
+        "de": "Zugnummern"
+       },
+       "text": {
+        "en": "The moves of a game have numbers. White's move comes first, then Black's.\n1.e4 e5 is the first move of both sides.\n2.Nf3 Nc6 is the second.",
+        "de": "Die Züge einer Partie haben Nummern. Zuerst steht der Zug von Weiss, dann der von Schwarz.\n1.e4 e5 ist der erste Zug beider Seiten.\n2.Sf3 Sc6 ist der zweite."
+       },
+       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+       "phase": "understand",
+       "demo": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6"
+       ]
+      },
+      {
+       "id": "note-dots",
+       "type": "learn",
+       "title": {
+        "en": "Three dots: a move by Black",
+        "de": "Drei Punkte: ein Zug von Schwarz"
+       },
+       "text": {
+        "en": "Sometimes we write only Black's move. Then three dots stand in front.\n...Nc6 means: Black's knight moves to c6.\nWith a number it looks like this: 2...Nc6.",
+        "de": "Manchmal schreiben wir nur den Zug von Schwarz. Dann stehen drei Punkte davor.\n...Sc6 heisst: Der schwarze Springer zieht nach c6.\nMit Nummer sieht es so aus: 2...Sc6."
+       },
+       "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+       "phase": "understand",
+       "arrows": [
+        "b8c6"
+       ],
+       "demo": [
+        "b8c6"
+       ]
+      },
+      {
+       "id": "note-who",
+       "type": "choice",
+       "title": {
+        "en": "Who moved?",
+        "de": "Wer hat gezogen?"
+       },
+       "task": {
+        "en": "You read: 3...Bc5. What happened?",
+        "de": "Du liest: 3...Lc5. Was ist passiert?"
+       },
+       "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+       "options": [
+        {
+         "id": "w",
+         "label": {
+          "en": "White moved a bishop to c5",
+          "de": "Weiss hat einen Läufer nach c5 gezogen"
+         },
+         "ok": false,
+         "why": {
+          "en": "Look at the three dots. They stand for Black.",
+          "de": "Schau auf die drei Punkte. Sie stehen für Schwarz."
+         }
+        },
+        {
+         "id": "b",
+         "label": {
+          "en": "Black moved a bishop to c5",
+          "de": "Schwarz hat einen Läufer nach c5 gezogen"
+         },
+         "ok": true,
+         "why": {
+          "en": "Yes. It was Black's third move.",
+          "de": "Ja. Es war der dritte Zug von Schwarz."
+         }
+        },
+        {
+         "id": "three",
+         "label": {
+          "en": "Black moved three pieces",
+          "de": "Schwarz hat drei Figuren gezogen"
+         },
+         "ok": false,
+         "why": {
+          "en": "The 3 is the number of the move. Each side moves one piece.",
+          "de": "Die 3 ist die Nummer des Zuges. Jede Seite zieht eine Figur."
+         }
+        }
+       ],
+       "hints": [
+        {
+         "text": {
+          "en": "What do the three dots mean?",
+          "de": "Was heissen die drei Punkte?"
+         }
+        }
+       ],
+       "why": {
+        "en": "3...Bc5: move 3, Black, bishop to c5.",
+        "de": "3...Lc5: Zug 3, Schwarz, Läufer nach c5."
+       },
+       "phase": "practise",
+       "last": "f8c5"
+      },
+      {
+       "id": "note-game",
+       "type": "move",
+       "title": {
+        "en": "Your first game, written down",
+        "de": "Deine erste Partie, aufgeschrieben"
+       },
+       "task": {
+        "en": "You know this game already. Now read the moves and play White. Begin with 1.e4.",
+        "de": "Diese Partie kennst du schon. Lies jetzt die Züge und spiel Weiss. Beginne mit 1.e4."
+       },
+       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+       "lines": [
+        [
+         "e2e4",
+         "e7e5",
+         "g1f3",
+         "b8c6",
+         "f1c4",
+         "c6d4",
+         "f3d4",
+         "e5d4",
+         "e1g1"
+        ]
+       ],
+       "wrongAll": {
+        "en": "Read the move again: which piece, and which square?",
+        "de": "Lies den Zug noch einmal: welche Figur und welches Feld?"
+       },
+       "hints": [
+        {
+         "text": {
+          "en": "No letter: a pawn. N is the knight, B the bishop, x means captures, O-O is short castling.",
+          "de": "Kein Buchstabe: ein Bauer. S ist der Springer, L der Läufer, x heisst schlägt, O-O ist die kurze Rochade."
+         }
+        }
+       ],
+       "why": {
+        "en": "You have read and played five moves. Games in chess books are written like this too.",
+        "de": "Du hast fünf Züge gelesen und gespielt. So stehen Partien auch in Schachbüchern."
+       },
+       "phase": "play",
+       "prompts": [
+        {
+         "en": "Black played 1...e5. Now play 2.Nf3.",
+         "de": "Schwarz hat 1...e5 gespielt. Spiel jetzt 2.Sf3."
+        },
+        {
+         "en": "Black played 2...Nc6. Now play 3.Bc4.",
+         "de": "Schwarz hat 2...Sc6 gespielt. Spiel jetzt 3.Lc4."
+        },
+        {
+         "en": "Black played 3...Nd4. Now play 4.Nxd4.",
+         "de": "Schwarz hat 3...Sd4 gespielt. Spiel jetzt 4.Sxd4."
+        },
+        {
+         "en": "Black played 4...exd4. Now play 5.O-O.",
+         "de": "Schwarz hat 4...exd4 gespielt. Spiel jetzt 5.O-O."
+        }
+       ]
+      },
+      {
+       "id": "note-marks",
+       "type": "learn",
+       "title": {
+        "en": "Good move, bad move",
+        "de": "Guter Zug, schlechter Zug"
+       },
+       "text": {
+        "en": "Two more signs can follow a move.\n! means: a strong move.\n? means: a mistake.\nHere Black played 2...f6? White answers 3.Nxe5!",
+        "de": "Nach einem Zug können noch zwei Zeichen stehen.\n! heisst: ein starker Zug.\n? heisst: ein Fehler.\nHier hat Schwarz 2...f6? gespielt. Weiss antwortet 3.Sxe5!"
+       },
+       "fen": "rnbqkbnr/pppp2pp/5p2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+       "phase": "understand",
+       "arrows": [
+        "f3e5"
+       ],
+       "last": "f7f6",
+       "demo": [
+        "f3e5"
+       ]
+      },
+      {
+       "id": "note-path",
+       "type": "choice",
+       "title": {
+        "en": "Ready for the Learning Path",
+        "de": "Bereit für den Lernpfad"
+       },
+       "task": {
+        "en": "In the Learning Path you read sentences like this: “After 2.Nf3 Black plays ...Nc6 and protects e5.” What does Black do?",
+        "de": "Im Lernpfad liest du Sätze wie diesen: «Nach 2.Sf3 spielt Schwarz ...Sc6 und deckt e5.» Was macht Schwarz?"
+       },
+       "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+       "options": [
+        {
+         "id": "n",
+         "label": {
+          "en": "The knight goes to c6. Now it protects the pawn on e5",
+          "de": "Der Springer geht nach c6. Jetzt deckt er den Bauern auf e5"
+         },
+         "ok": true,
+         "why": {
+          "en": "Yes. You can read chess moves.",
+          "de": "Ja. Du kannst Schachzüge lesen."
+         }
+        },
+        {
+         "id": "cap",
+         "label": {
+          "en": "The knight goes to c6 and captures the pawn on e5",
+          "de": "Der Springer geht nach c6 und schlägt den Bauern auf e5"
+         },
+         "ok": false,
+         "why": {
+          "en": "There is no x. The knight only protects the pawn.",
+          "de": "Da steht kein x. Der Springer deckt den Bauern nur."
+         }
+        },
+        {
+         "id": "p",
+         "label": {
+          "en": "A pawn goes to c6",
+          "de": "Ein Bauer geht nach c6"
+         },
+         "ok": false,
+         "why": {
+          "en": "N is the knight. A pawn has no letter.",
+          "de": "S ist der Springer. Ein Bauer hat keinen Buchstaben."
+         }
+        }
+       ],
+       "hints": [
+        {
+         "text": {
+          "en": "Read bit by bit: three dots, N, c6.",
+          "de": "Lies Stück für Stück: drei Punkte, S, c6."
+         }
+        }
+       ],
+       "why": {
+        "en": "If you read many moves in a row, play them in your head one by one. Take your time.",
+        "de": "Wenn du viele Züge hintereinander liest, spiel sie im Kopf einen nach dem anderen. Lass dir Zeit."
+       },
+       "phase": "practise",
+       "last": "b8c6"
       },
       {
        "id": "game-recap",
@@ -6928,6 +7838,10 @@
         {
          "en": "The aim is checkmate. Watch out for stalemate.",
          "de": "Das Ziel ist das Matt. Achte auf das Patt."
+        },
+        {
+         "en": "Reading moves: the letter of the piece, then the square. x captures, + check, # checkmate.",
+         "de": "Züge lesen: der Buchstabe der Figur, dann das Feld. x schlägt, + Schach, # Matt."
         }
        ],
        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
