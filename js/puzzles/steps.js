@@ -32,7 +32,7 @@
   function uci(m) { return m.from + m.to + (m.promotion || ""); }
   function turn(fen, side) { var f = fen.split(" "); f[1] = side; f[3] = "-"; return f.join(" "); }
   function noEp(c) { var f = c.fen().split(" "); f[3] = "-"; return pos(f.join(" ")); }        // the pawn race knows no en passant: it comes later
-  /* A reply in words: the notation is not taught here */
+  /* A reply in words: the notation comes only in the last topic */
   var WHO = { en: { w: "White", b: "Black", p: "pawn", n: "knight", b_: "bishop", r: "rook", q: "queen", k: "king" },
     de: { w: "Weiss", b: "Schwarz", p: "Bauern", n: "Springer", b_: "Läufer", r: "Turm", q: "Dame", k: "König" } };
   function said(m, lang) {

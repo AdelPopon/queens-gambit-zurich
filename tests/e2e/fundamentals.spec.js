@@ -147,6 +147,27 @@ test("Fundamentals: checkpoint with a mistake shows what to look at again; repea
   expect([m.done, m.end, m.checks.board.r.x, !!m.checks.mate]).toEqual([{ a: 1, b: 1 }, 1, 1, true]);
 });
 
+test("Fundamentals: whoever had finished before the notation lessons keeps everything and only does the new ones", async ({ page }) => {
+  await page.goto(BASE + PAGES.de);
+  const game = F.topics.at(-1), old = F.topics.flatMap(steps).filter(s => !s.id.startsWith("note-")), r = Object.fromEntries(game.lessons.at(-1).steps.map(s => [s.id, 1]));
+  await put(page, "qgz-pz-basics", { done: Object.fromEntries(old.map(s => [s.id, 1])), last: "game-c5", end: 1, checks: { game: { at: 5, r } } });
+  await page.goto(BASE + PAGES.de + "?mode=basics");
+  await expect(page.locator(".pzb-topic.is-done")).toHaveCount(5);
+  await expect(page.locator(".pzb-main [data-go]")).toContainText("Schachzüge lesen");
+  await page.locator(".pzb-main [data-go]").click();
+  for (const s of steps(game).filter(s => s.id.startsWith("note-"))) {
+    await expect(page.locator(".pzs-title")).toHaveText(s.title.de);
+    if (s.type === "learn") { await page.locator("[data-next]").click(); continue; }
+    if (s.type === "choice") await page.locator(`[data-opt="${s.options.find(o => o.ok).id}"]`).click();
+    if (s.type === "seq") for (const x of s.items) await sq(page, x.squares[0]).click();
+    if (s.type === "move") for (let i = 0; i < s.lines[0].length; i += 2) { await move(page, s.lines[0][i]); if (s.lines[0][i + 1]) await expect(page.locator(".pzs-msg.is-info")).toContainText(s.prompts[i / 2].de); }
+    await expect(page.locator(".pzs-why")).toBeVisible(); await page.locator("[data-next]").click();
+  }
+  await expect(page.locator(".pzs-title")).toHaveText("Merk dir"); await page.locator("[data-next]").click();
+  await expect(page.locator(".pzb-lesson.is-done")).toHaveCount(game.lessons.length);
+  const b = await store(page, "qgz-pz-basics"); expect([b.end, b.checks.game.r]).toEqual([1, r]);
+});
+
 test("Fundamentals: the last screen, with the two ways on", async ({ page }) => {
   await page.goto(BASE + PAGES.en);
   const done = Object.fromEntries(F.topics.flatMap(steps).map(s => [s.id, 1])); delete done["game-c5"];
