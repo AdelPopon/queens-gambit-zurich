@@ -60,7 +60,7 @@ def auto(p, r):
             o["why"] = T(why_en, why_de)
     elif a.get("whyBest"):
         ok, win, lose = a["whyBest"]["options"]
-        ok["label"] = T(*r["why"])
+        ok["label"] = T(*(x.lstrip(".") for x in r["why"]))   # "d5 ...", as in the question above it
         best = [win["label"][x].split(" ")[0] for x in ("en", "de")]
         other = [lose["label"][x].split(" ")[0] for x in ("en", "de")]
         win["label"] = T(f"{best[0]} wins a piece at once.", f"{best[1]} gewinnt sofort eine Figur.")

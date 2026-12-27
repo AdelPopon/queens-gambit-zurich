@@ -41571,8 +41571,8 @@
       {
        "id": "a",
        "label": {
-        "en": "...d5 attacks the pawn on e4 and opens lines at once.",
-        "de": "...d5 greift den Bauern e4 an und öffnet sofort Linien."
+        "en": "d5 attacks the pawn on e4 and opens lines at once.",
+        "de": "d5 greift den Bauern e4 an und öffnet sofort Linien."
        },
        "ok": true
       },
@@ -46276,8 +46276,8 @@
       {
        "id": "a",
        "label": {
-        "en": "...Bb7 brings out a new piece, and the rook on a8 is protected.",
-        "de": "...Lb7 bringt eine neue Figur heraus, und der Turm a8 ist gedeckt."
+        "en": "Bb7 brings out a new piece, and the rook on a8 is protected.",
+        "de": "Lb7 bringt eine neue Figur heraus, und der Turm a8 ist gedeckt."
        },
        "ok": true
       },
@@ -50938,8 +50938,8 @@
       {
        "id": "a",
        "label": {
-        "en": "...Nf6 saves the knight and attacks the pawn on e4.",
-        "de": "...Sf6 rettet den Springer und greift den Bauern e4 an."
+        "en": "Nf6 saves the knight and attacks the pawn on e4.",
+        "de": "Sf6 rettet den Springer und greift den Bauern e4 an."
        },
        "ok": true
       },
@@ -53759,8 +53759,8 @@
       {
        "id": "a",
        "label": {
-        "en": "...Nf5 leaves the danger on h6 and attacks d4.",
-        "de": "...Sf5 verlässt die Gefahr auf h6 und greift d4 an."
+        "en": "Nf5 leaves the danger on h6 and attacks d4.",
+        "de": "Sf5 verlässt die Gefahr auf h6 und greift d4 an."
        },
        "ok": true
       },
@@ -53971,8 +53971,8 @@
       {
        "id": "a",
        "label": {
-        "en": "...d6 protects the knight on e5 and frees the bishop on c8.",
-        "de": "...d6 deckt den Springer e5 und befreit den Läufer c8."
+        "en": "d6 protects the knight on e5 and frees the bishop on c8.",
+        "de": "d6 deckt den Springer e5 und befreit den Läufer c8."
        },
        "ok": true
       },
