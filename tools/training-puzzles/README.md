@@ -41,6 +41,26 @@ python3 select_puzzles.py ../../data/training-puzzles.json classified.jsonl
 python3 validate.py ../../data/training-puzzles.json validation-report.json 1500000
 ```
 
+## Explanations
+
+After a puzzle, "Explain this puzzle" shows why the solution works. These texts are written by hand,
+one for each puzzle, in `explanations/*.txt` (goal by goal, easy to hard): three lines per puzzle,
+the id without `qp-`, the English text, the German text. `python3 tools/build.py` turns them into
+`data/training-explanations.json` (`explanations.py`) and stops when one is missing. The page loads
+this file only when the first explanation is opened.
+
+- Say why the move works, not only what happens: which square is guarded, which piece is pinned,
+  who protects whom. Name the theme (fork, pin, deflection ...) when it helps, and end harder
+  puzzles with the idea to remember.
+- Easy: one idea, about 30 words. Medium: the idea and why another move fails, about 45.
+  Hard: step by step with the principle, about 60.
+- Simple words and short sentences, also for children, without a childish tone. The chess stays
+  exact. Moves of Black start with `...`, except inside a line that began with a move of White.
+- A new puzzle needs its explanation before the build passes; `npm run test:data` checks the rest.
+
+The texts about a wrong move are composed on the page (`whyText` in `js/puzzles/training.js`) from
+what Stockfish finds.
+
 ## Data format
 
 ```json

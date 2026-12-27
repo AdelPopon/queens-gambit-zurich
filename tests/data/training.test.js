@@ -40,3 +40,38 @@ test("legal positions, legal moves, lines start and end with the learner", () =>
     else assert.ok(!c.isGameOver(), p.id + " game not over");
   }
 });
+
+// The written explanations (tools/training-puzzles/explanations/): one for every puzzle, in both
+// languages, short for the easy puzzles, with the same moves in English and German.
+const X = require(path.join(ROOT, "data/training-explanations.json")).texts;
+
+test("every puzzle has its own explanation in English and German", () => {
+  assert.deepStrictEqual(Object.keys(X), P.map(p => p.id));
+  for (const l of ["en", "de"]) {
+    const all = P.map(p => X[p.id][l]);
+    assert.strictEqual(new Set(all).size, all.length, l + ": no text twice");
+    all.forEach((t, i) => {
+      assert.ok(t.length > 60, P[i].id + " " + l);
+      assert.doesNotMatch(t, /[ß—–]|\s\s/, P[i].id + " " + l);
+    });
+  }
+});
+
+test("explanations: length and sentences fit the level", () => {
+  const words = t => t.split(/\s+/).length, MAX = { easy: 45, medium: 70, hard: 85 }, SENT = { easy: 21, medium: 23, hard: 25 };
+  for (const p of P) for (const l of ["en", "de"]) {
+    const t = X[p.id][l].replace(/\.\.\./g, "…");
+    assert.ok(words(t) <= MAX[p.level], `${p.id} ${l}: ${words(t)} words`);
+    t.split(/(?<=[.!?:]) +/).forEach(x => assert.ok(words(x) <= SENT[p.level], `${p.id} ${l}: long sentence: ${x}`));
+  }
+});
+
+test("explanations name the same moves in English and German", () => {
+  const EN = /(?<![\w.])(\.\.\.)?((?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8])(?:=[QRBN])?[+#]?)(?!\w)/g;
+  const DE = /(?<![\w.])(\.\.\.)?((?:[KDTLS][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8])(?:=[DTLS])?[+#]?)(?!\w)/g;
+  const back = { D: "Q", T: "R", L: "B", S: "N" };
+  for (const p of P) {
+    const en = X[p.id].en.match(EN) || [], de = (X[p.id].de.match(DE) || []).map(m => m.replace(/[DTLS]/g, x => back[x]));
+    assert.deepStrictEqual(de.sort(), en.sort(), p.id);
+  }
+});

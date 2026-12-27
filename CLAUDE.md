@@ -40,6 +40,7 @@ Never edit a generated file by hand. Edit the source, then run `python3 tools/bu
 | Puzzle editor | `tools/puzzle_editor_src.html` | `tools/puzzle-editor.html` |
 | Teaching exercises | `tools/puzzle-gen/content/` (see its README), then `npm run puzzles:build` | `data/puzzles.json` |
 | Training puzzles | `tools/training-puzzles/` (see its README) | `data/training-puzzles.json` |
+| Explanations of the training puzzles | `tools/training-puzzles/explanations/*.txt`, then the build | `data/training-explanations.json` |
 | Puzzle code and styles | `js/puzzles/*.js`, `css/platform.css`, `css/puzzles.css` | |
 | Registration backends | the `Code.gs` files under `registration/` (deployed by hand in Google, see each README) | |
 | Accounts and reports | `tools/supabase/` (SQL is run by hand in Supabase, see its README) | |

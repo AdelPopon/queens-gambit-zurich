@@ -2,6 +2,7 @@
 // Puzzles mode, Learning Path, Class Mode, EN/DE, layouts.
 const { test, expect, BASE, PAGES } = require("./fixtures");
 const TRAIN = require("../../data/training-puzzles.json");
+const EXPLAIN = require("../../data/training-explanations.json").texts;
 const DATA = require("../../data/puzzles.json");
 
 const NAMES = { en: ["Puzzles", "Learning Path", "Class Mode"], de: ["Puzzles", "Lernpfad", "Klassenmodus"] };
@@ -132,6 +133,7 @@ test("Puzzles: optional explanation of a wrong move (Stockfish), counted as help
     await expect(page.locator("[data-whybox]")).toBeHidden();
     await why.click();
     await expect(box).toContainText(lang === "en" ? "Why the solution works" : "Warum die Lösung funktioniert");
+    await expect(box).toContainText(EXPLAIN[p0.id][lang]);   // the written explanation of this puzzle
     await expect(box).toContainText(lang === "en" ? "Your wrong moves" : "Deine falschen Züge", { timeout: 30000 });
     const wsan = await page.evaluate(([fen, u]) => { const c = new Chess(fen); return c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: "q" }).san; }, [p0.fen, wrong]);
     const wl = lang === "de" ? wsan.replace(/[QRBN]/g, x => ({ Q: "D", R: "T", B: "L", N: "S" })[x]) : wsan;
