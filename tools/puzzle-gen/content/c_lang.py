@@ -2,7 +2,7 @@
 "Simplify the language, not the learning." Applied last in load.py, so these texts win over all others.
 c_lang_auto(2).py: the 146 exercises whose texts were made by a formula. c_lang_easy.py: the Easy exercises.
 Only texts change: ids, positions, moves, answers, option labels and levels stay as they are."""
-import re
+import copy, re
 from h import T
 from c_lang_auto import AUTO, SHARED
 from c_lang_auto2 import AFTER
@@ -10,6 +10,9 @@ from c_lang_easy import EASY
 
 
 def apply(puzzles):
+    for p in puzzles:   # some exercises share one question object: a change must reach only its own exercise
+        if p["id"] in AUTO or p["id"] in EASY:
+            p.update({k: copy.deepcopy(p[k]) for k in ("questions", "hints", "answer") if k in p})
     by = {p["id"]: p for p in puzzles}
     for pid, r in AUTO.items():
         auto(by[pid], r)

@@ -20175,12 +20175,12 @@
    "questions": [
     {
      "q": {
-      "en": "Which pawn push does White prepare?",
-      "de": "Welchen Bauernvorstoss bereitet Weiss vor?"
+      "en": "Which pawn move opens the centre here?",
+      "de": "Welcher Bauernzug öffnet hier das Zentrum?"
      },
      "a": {
-      "en": "e3-e4. It opens the centre.",
-      "de": "e3-e4. Er öffnet das Zentrum."
+      "en": "e3-e4. It also opens lines towards Black's king.",
+      "de": "e3-e4. Er öffnet auch Linien zum schwarzen König."
      }
     },
     {
@@ -20525,12 +20525,12 @@
    "questions": [
     {
      "q": {
-      "en": "Which pawn push does White prepare?",
-      "de": "Welchen Bauernvorstoss bereitet Weiss vor?"
+      "en": "Which pawn break is White preparing?",
+      "de": "Welchen Bauernhebel bereitet Weiss vor?"
      },
      "a": {
-      "en": "e3-e4. It opens the centre.",
-      "de": "e3-e4. Er öffnet das Zentrum."
+      "en": "e3-e4: it opens the centre for the pieces aimed at Black's king.",
+      "de": "e3-e4: Er öffnet das Zentrum für die Figuren, die auf den schwarzen König zielen."
      }
     },
     {
@@ -52964,8 +52964,8 @@
       "ok": true,
       "move": "e4g5",
       "why": {
-       "en": "Right: safe, and it attacks the bishop on e6.",
-       "de": "Richtig: sicher, und er greift den Läufer e6 an."
+       "en": "Right: the pawn no longer attacks it, and it attacks the pawn on e6.",
+       "de": "Richtig: Der Bauer greift ihn nicht mehr an, und er greift den Bauern e6 an."
       }
      },
      {
@@ -52984,8 +52984,8 @@
     ]
    },
    "explanation": {
-    "en": "The pawn on f5 attacks your knight on e4. Neg5! moves it forward, not back: now it attacks the bishop on e6. If Black trades there, your bishop on c4 gets strong. If the knight steps back, Black wins time with ...b5.",
-    "de": "Der Bauer f5 greift deinen Springer e4 an. Seg5! zieht ihn nach vorne, nicht zurück: Jetzt greift er den Läufer e6 an. Tauscht Schwarz dort, wird dein Läufer c4 stark. Geht der Springer zurück, gewinnt Schwarz mit ...b5 Zeit."
+    "en": "The pawn on f5 attacks your knight on e4. Neg5! moves it forward, not back: now it attacks the pawn on e6, together with your bishop on c4. If the knight steps back, Black wins time with ...b5.",
+    "de": "Der Bauer f5 greift deinen Springer e4 an. Seg5! zieht ihn nach vorne, nicht zurück: Jetzt greift er zusammen mit deinem Läufer c4 den Bauern e6 an. Geht der Springer zurück, gewinnt Schwarz mit ...b5 Zeit."
    },
    "takeaway": {
     "en": "Can the attacked piece go forward and attack something?",

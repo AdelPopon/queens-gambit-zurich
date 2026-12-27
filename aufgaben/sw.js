@@ -3,7 +3,7 @@ const CACHE = "qgz-puzzles-aufgaben-20261227-2110";
 const PRECACHE = [
  "/aufgaben/",
  "/data/puzzles-index.json?v=7c8602a81f",
- "/data/puzzles.json?v=51b92960c0",
+ "/data/puzzles.json?v=1e9fa818b7",
  "/data/training-puzzles.json?v=44a597d402",
  "/data/fundamentals.json?v=f07218a915",
  "/data/assessment.json?v=c9dbaacb28",
