@@ -18,7 +18,7 @@ then run the build. It needs Python 3 and Node.js (for the event data). It write
 The build stops if any English text in en/index.html has no German translation.
 """
 import hashlib
-import json, pathlib, re, sys
+import json, pathlib, re, runpy, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -857,8 +857,10 @@ def puzzle_data():
         light.append(q)
     text = json.dumps({**col, "puzzles": light}, ensure_ascii=False, separators=(",", ":")) + "\n"
     (ROOT / "data" / "puzzles-index.json").write_text(text)
+    # the explanations of the Puzzles mode, loaded only when one is opened (training.js)
+    runpy.run_path(str(ROOT / "tools" / "training-puzzles" / "explanations.py"))["build"]()
     return {f"/data/{n}.json": f"/data/{n}.json?v=" + hashlib.md5((ROOT / "data" / f"{n}.json").read_bytes()).hexdigest()[:10]
-            for n in ("puzzles-index", "puzzles", "training-puzzles", "fundamentals", "assessment")}
+            for n in ("puzzles-index", "puzzles", "training-puzzles", "training-explanations", "fundamentals", "assessment")}
 
 
 def puzzle_pages(home_html, lang):

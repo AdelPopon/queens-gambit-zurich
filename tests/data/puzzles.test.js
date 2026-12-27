@@ -166,7 +166,7 @@ test("web app files: manifests, icons, service worker precache", () => {
     m.icons.forEach(i => assert.ok(fs.existsSync(path.join(ROOT, i.src)), `icon ${i.src} exists`));
     const sw = fs.readFileSync(path.join(ROOT, slug, "sw.js"), "utf8");
     const list = JSON.parse(sw.match(/PRECACHE = (\[[\s\S]*?\]);/)[1]);
-    ["puzzles", "puzzles-index", "training-puzzles"].forEach(n => assert.ok(list.some(u => u.startsWith(`/data/${n}.json?v=`)), n));
+    ["puzzles", "puzzles-index", "training-puzzles", "training-explanations"].forEach(n => assert.ok(list.some(u => u.startsWith(`/data/${n}.json?v=`)), n));
     list.forEach(u => {
       const f = path.join(ROOT, u.split("?")[0], u.endsWith("/") ? "index.html" : "");
       assert.ok(fs.existsSync(f), `precached ${u} exists`);

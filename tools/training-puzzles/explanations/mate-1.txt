@@ -1,0 +1,150 @@
+1542b02c
+Rxe7+ takes the queen with check. The king cannot take back, because your own queen protects the rook. On d8 it is trapped: the rook guards the seventh rank, and Qxf8 is mate.
+Txe7+ schlägt die Dame mit Schach. Der König kann nicht zurückschlagen, denn deine Dame deckt den Turm. Auf d8 ist er gefangen: Der Turm bewacht die siebte Reihe, und Dxf8 ist matt.
+1f51c9d9
+...Rxe1+ takes a rook with check and pushes the king to g2. Then ...Rg1 is mate. The queen protects the rook along the long diagonal, and she guards f2 as well.
+...Txe1+ schlägt einen Turm mit Schach und treibt den König nach g2. Dann ist ...Tg1 matt. Die Dame deckt den Turm auf der langen Diagonale, und sie bewacht auch f2.
+21013f55
+Qxh4+ takes the queen with check. Black can only put the rook on h5 in between, and Qxh5 is mate. Your rook on g1 guards the whole g-file, so the king cannot leave.
+Dxh4+ schlägt die Dame mit Schach. Schwarz kann nur den Turm nach h5 dazwischenstellen, und Dxh5 ist matt. Dein Turm g1 bewacht die ganze g-Linie, darum kommt der König nicht weg.
+24fdcfe6
+Qd8 is mate because the bishop on e7 protects the queen. The king cannot take her. The knight on e5 guards f7, and Black's own pawn blocks d7.
+Dd8 ist matt, weil der Läufer e7 die Dame deckt. Der König kann sie nicht schlagen. Der Springer e5 bewacht f7, und der eigene schwarze Bauer versperrt d7.
+2aeb3056
+This is a back-rank mate. Ra8+ attacks the king along the last row. The bishop can block on c8 for only one move. The knight on e5 guards d7 and f7, so the king cannot escape.
+Das ist ein Grundreihenmatt. Ta8+ greift den König auf der letzten Reihe an. Der Läufer kann auf c8 nur einen Zug lang blocken. Der Springer e5 bewacht d7 und f7, darum kann der König nicht fliehen.
+2b44092b
+Rxe7+ takes a knight and pulls the king out into the open. The queen on f8 protects the rook, so the king must go to c6. There your pawns guard the squares around it, and Qf3 is mate from far away.
+Txe7+ schlägt einen Springer und lockt den König ins Freie. Die Dame f8 deckt den Turm, darum muss der König nach c6. Dort bewachen deine Bauern die Felder um ihn, und Df3 ist aus der Ferne matt.
+2c4d831e
+The white king is shut in by its own pieces on f2, g2 and h2. That is why ...Qb1+ on the first rank is so strong. White can only put the queen in between, and ...Qxc1 is mate.
+Der weisse König ist von den eigenen Figuren auf f2, g2 und h2 eingesperrt. Darum ist ...Db1+ auf der ersten Reihe so stark. Weiss kann nur die Dame dazwischenstellen, und ...Dxc1 ist matt.
+2c6f3d00
+Your queen on g3 already guards h2, so the king has only the first rank left. ...Re1+ attacks it there. The bishop on f1 can block only once, then ...Rxf1 is mate.
+Deine Dame g3 bewacht schon h2, darum bleibt dem König nur die erste Reihe. ...Te1+ greift ihn dort an. Der Läufer auf f1 kann nur einmal blocken, dann ist ...Txf1 matt.
+3c00f534
+Bc4+ sends the king into the corner. Now your bishop on f6 pins the queen on g7 to the king: she is not allowed to leave this diagonal. So nothing can stop Rxc8 mate on the back row.
+Lc4+ schickt den König in die Ecke. Jetzt fesselt dein Läufer f6 die Dame g7 an den König: Sie darf diese Diagonale nicht verlassen. Darum kann nichts das Matt Txc8 auf der Grundreihe aufhalten.
+46931c82
+Black's pawns shut in their own king, so look at the back row. Two white rooks attack e8, and only one black rook protects it. After Re8+ Rxe8 the second rook takes with mate. The bishop on c5 guards f8.
+Die schwarzen Bauern sperren den eigenen König ein, darum schau auf die Grundreihe. Zwei weisse Türme greifen e8 an, und nur ein schwarzer Turm deckt das Feld. Nach Te8+ Txe8 schlägt der zweite Turm mit Matt. Der Läufer c5 bewacht f8.
+48c2a051
+Qe7+ is safe, because the rook on e1 protects the queen. The king must step to c6. Then Re6 is mate: the queen protects the rook, and the pawn on c4 guards b5 and d5. Queen and rook protect each other.
+De7+ ist sicher, denn der Turm e1 deckt die Dame. Der König muss nach c6. Dann ist Te6 matt: Die Dame deckt den Turm, und der Bauer c4 bewacht b5 und d5. Dame und Turm decken sich gegenseitig.
+49fe12b7
+The pawn on h6 protects the square g7. So the queen can go right next to the king: Qg7 is mate. A small pawn near the king can be the best helper.
+Der Bauer h6 deckt das Feld g7. Darum kann die Dame direkt neben den König: Dg7 ist matt. Ein kleiner Bauer beim König kann der beste Helfer sein.
+58b59a7d
+...Rg8+ attacks the king along the open g-file. White can only put the queen in between, and ...Rxg5 is mate. Your queen on h4 guards the h-file and f2, and White's own pieces block the rest.
+...Tg8+ greift den König auf der offenen g-Linie an. Weiss kann nur die Dame dazwischenstellen, und ...Txg5 ist matt. Deine Dame h4 bewacht die h-Linie und f2, und die eigenen weissen Figuren versperren den Rest.
+5ee5c08d
+Two rooks work like a ladder. ...Rd1+ guards the first rank and pushes the king to e2. Then ...R8d2 is mate: the rooks protect each other, and the pawn on e4 guards f3 and d3.
+Zwei Türme arbeiten wie eine Leiter. ...Td1+ bewacht die erste Reihe und treibt den König nach e2. Dann ist ...T8d2 matt: Die Türme decken sich gegenseitig, und der Bauer e4 bewacht f3 und d3.
+645ed8cf
+Two rooks on the seventh rank are very strong together. Rfxf7+ sends the king into the corner. Then Rh7 is mate, because the other rook on d7 protects it. Black's own rook blocks g8.
+Zwei Türme auf der siebten Reihe sind zusammen sehr stark. Tfxf7+ schickt den König in die Ecke. Dann ist Th7 matt, weil der andere Turm d7 ihn deckt. Der eigene schwarze Turm versperrt g8.
+6802276a
+Be8+ takes the squares f7 and h5 away and pushes the king towards your own king. On g5 it is caught: Qh4 is mate, and your king on h3 protects the queen.
+Le8+ nimmt dem König die Felder f7 und h5 und treibt ihn auf deinen König zu. Auf g5 ist er gefangen: Dh4 ist matt, und dein König h3 deckt die Dame.
+7fddbd04
+Your rook on d4 already guards d1 and d2. ...Rf1+ attacks on the first rank, and the bishop can block only once. After ...Rfxd1 it is mate, because the other rook protects this one.
+Dein Turm d4 bewacht schon d1 und d2. ...Tf1+ greift auf der ersten Reihe an, und der Läufer kann nur einmal blocken. Nach ...Tfxd1 ist es matt, weil der andere Turm diesen deckt.
+80ca1e61
+The knight on g4 is the helper: it protects h2 and f2. So the queen can take the rook with ...Qxh2+, and the king must go to f1. Then ...Qf2 is mate, again protected by the knight.
+Der Springer g4 ist der Helfer: Er deckt h2 und f2. Darum kann die Dame mit ...Dxh2+ den Turm schlagen, und der König muss nach f1. Dann ist ...Df2 matt, wieder vom Springer gedeckt.
+83e44f82
+Rxe8+ pulls the king to e8, where its own pieces stand in the way. The pawn on d6 guards e7. Now the c-file is open for your queen, and Qc8 is mate.
+Txe8+ lockt den König nach e8, wo ihm die eigenen Figuren im Weg stehen. Der Bauer d6 bewacht e7. Jetzt ist die c-Linie für deine Dame offen, und Dc8 ist matt.
+976db608
+Knight and rook work together. ...Ng3+ moves the knight out of the rook's way and guards h1. After Kh2 the rook goes to h1 with mate, because the knight protects it.
+Springer und Turm arbeiten zusammen. ...Sg3+ macht dem Turm den Weg frei und bewacht h1. Nach Kh2 geht der Turm mit Matt nach h1, denn der Springer deckt ihn.
+9c37c925
+The knight on e4 protects f2, the weakest square near the white king. So ...Qf2 is mate. The king cannot take the queen, and White's own bishop and pawn stand in its way.
+Der Springer e4 deckt f2, das schwächste Feld beim weissen König. Darum ist ...Df2 matt. Der König kann die Dame nicht schlagen, und der eigene weisse Läufer und Bauer stehen ihm im Weg.
+9d9e2b64
+...Nc3+ takes the square b5 away. After Ka6 the king stands on the edge, and the other knight guards a5 and a7. ...Bc8 is mate: the bishop attacks from far away and also guards b7.
+...Sc3+ nimmt dem König das Feld b5. Nach Ka6 steht er am Rand, und der andere Springer bewacht a5 und a7. ...Lc8 ist matt: Der Läufer greift aus der Ferne an und bewacht auch b7.
+ad92883c
+The bishop on f5 looks at c8 and helps the queen twice. Qd7+ pushes the king to b8. Then Qc8 is mate: the bishop protects the queen, and Black's own rook and pawn block the corner.
+Der Läufer f5 schaut nach c8 und hilft der Dame zweimal. Dd7+ treibt den König nach b8. Dann ist Dc8 matt: Der Läufer deckt die Dame, und der eigene schwarze Turm und Bauer versperren die Ecke.
+b502d065
+...Qe2 is mate because the bishop on g4 protects the queen. The king cannot take her, and White's own rook and knight block f1 and d2.
+...De2 ist matt, weil der Läufer g4 die Dame deckt. Der König kann sie nicht schlagen, und der eigene weisse Turm und Springer versperren f1 und d2.
+b624c5d5
+Queen and bishop stand on the same diagonal and both look at h2. So ...Qh2 is mate: the bishop on d6 protects the queen, and White's own rook and pawns shut in the king.
+Dame und Läufer stehen auf derselben Diagonale und schauen beide nach h2. Darum ist ...Dh2 matt: Der Läufer d6 deckt die Dame, und der eigene weisse Turm und die Bauern sperren den König ein.
+b824f6ff
+Rg6+ gives check from the side. If the bishop goes to f6, it is stuck there. Qxe7 is mate: the pawn on d6 protects the queen, and Black's own pieces block d5, f5 and f6.
+Tg6+ gibt von der Seite Schach. Geht der Läufer nach f6, steckt er dort fest. Dxe7 ist matt: Der Bauer d6 deckt die Dame, und die eigenen schwarzen Figuren versperren d5, f5 und f6.
+bbae18bc
+The knight moves away from d4 and opens the d-file for your queen. She now guards d1 and d2. The other squares are blocked by White's own pieces, so the knight on c2 gives mate alone.
+Der Springer geht von d4 weg und öffnet die d-Linie für deine Dame. Sie bewacht jetzt d1 und d2. Die anderen Felder sind von eigenen weissen Figuren besetzt, darum setzt der Springer auf c2 allein matt.
+ccf1e92d
+Qd6+ drives the king to b5. There the knight on c8 helps: it protects b6. So Qb6 is mate, and the pawn on b3 guards a4 and c4.
+Dd6+ treibt den König nach b5. Dort hilft der Springer c8: Er deckt b6. Darum ist Db6 matt, und der Bauer b3 bewacht a4 und c4.
+e1406981
+Ng5+ gives check and takes the square h7. The bishop on d2 protects the knight, so the king must go to h6 but cannot take. Then Qh8 is mate along the h-file.
+Sg5+ gibt Schach und nimmt dem König das Feld h7. Der Läufer d2 deckt den Springer, darum muss der König nach h6 und kann nicht schlagen. Dann ist Dh8 auf der h-Linie matt.
+ea746783
+...Rh2+ goes right next to the king, because the bishop on d6 protects the rook. The king can only go to g1. There the rook holds it fast, and ...Nh3 is mate.
+...Th2+ geht direkt neben den König, denn der Läufer d6 deckt den Turm. Der König kann nur nach g1. Dort hält ihn der Turm fest, und ...Sh3 ist matt.
+ee8266f7
+Qxe6+ takes a bishop with check. The king cannot take back, because the bishop on g4 and the knight protect the queen. After ...Kd8 the queen takes the second bishop: Qxd6 is mate.
+Dxe6+ schlägt einen Läufer mit Schach. Der König kann nicht zurückschlagen, denn der Läufer g4 und der Springer decken die Dame. Nach ...Kd8 schlägt die Dame den zweiten Läufer: Dxd6 ist matt.
+f5fea9a5
+...h1=Q+ makes a new queen with check. The king must go to d2. Your two knights and the bishop guard the squares around it. ...Qd1 is mate, and the knight on c3 protects the queen.
+...h1=D+ macht eine neue Dame mit Schach. Der König muss nach d2. Deine zwei Springer und der Läufer bewachen die Felder um ihn, und ...Dd1 ist matt, gedeckt vom Springer c3.
+fb298b79
+The knight on f3 is worth more than any piece here: it guards g1 and h2. The king in the corner has no way out, so ...Qh4 on the open line is mate.
+Der Springer f3 ist hier die wichtigste Figur: Er bewacht g1 und h2. Der König in der Ecke hat keinen Ausweg, darum ist ...Dh4 auf der offenen Linie matt.
+fdc5d706
+Qxg6+ takes the bishop right next to the king. The knight on e5 protects the queen. In the corner the king has no square left, and Nf7 is mate.
+Dxg6+ schlägt den Läufer direkt neben dem König. Der Springer e5 deckt die Dame. In der Ecke hat der König kein Feld mehr, und Sf7 ist matt.
+008b8315
+The pawns on g2 and h2 shut in their own king. ...Qe1 uses that: it is a back-rank mate, and no white piece can come in between. ...Qxd2 takes a pawn, but it gives the king time.
+Die Bauern g2 und h2 sperren den eigenen König ein. ...De1 nutzt das: Es ist ein Grundreihenmatt, und keine weisse Figur kann dazwischen. ...Dxd2 schlägt einen Bauern, gibt dem König aber Zeit.
+06d16163
+Qg4+ attacks on the open g-file. The bishop on h6 already guards g7 and f8, so the king has almost no squares. If the knight goes to g6, the queen takes it with mate, because the knight on e5 protects her.
+Dg4+ greift auf der offenen g-Linie an. Der Läufer h6 bewacht schon g7 und f8, darum hat der König fast keine Felder. Geht der Springer nach g6, schlägt ihn die Dame mit Matt, denn der Springer e5 deckt sie.
+13c83da2
+The pawn on e6 protects f7 and decides the game. Qf7 is mate, because the king cannot take the queen. Qxf5+ wins a pawn too, but then the king escapes to e7.
+Der Bauer e6 deckt f7 und entscheidet die Partie. Df7 ist matt, weil der König die Dame nicht schlagen kann. Dxf5+ gewinnt auch einen Bauern, aber dann flieht der König nach e7.
+13e7ecb4
+Your queen and White's queen are both far from home, but only White's king is shut in. The pawns on g2 and h2 block it, and nobody guards the first rank. So ...Qf1 is a back-rank mate.
+Beide Damen sind weit weg von zu Hause, aber nur der weisse König ist eingesperrt. Die Bauern g2 und h2 versperren ihm den Weg, und niemand bewacht die erste Reihe. Darum ist ...Df1 ein Grundreihenmatt.
+16b1ce20
+Your queen pins the pawn on g2: behind it stands the king. So this pawn cannot take when you play ...Nxf3+. After Kf2 the queen takes on g2 with mate, and the rook on g8 protects her.
+Deine Dame fesselt den Bauern g2: Hinter ihm steht der König. Darum kann dieser Bauer nach ...Sxf3+ nicht schlagen. Nach Kf2 schlägt die Dame auf g2 mit Matt, und der Turm g8 deckt sie.
+17098e91
+The white king is far from home. Do not take the pawn on b4: chase the king instead. ...Qd5+ and ...Qe6+ lead it towards your king and pawns. On g5 all squares are guarded, and ...Qe5 is mate.
+Der weisse König ist weit weg von zu Hause. Schlag nicht den Bauern b4, sondern jage den König. ...Dd5+ und ...De6+ führen ihn zu deinem König und deinen Bauern. Auf g5 sind alle Felder bewacht, und ...De5 ist matt.
+188293a8
+Your two bishops look at the king: one guards g7 and h8, the other one protects g6. Qxe8+ takes a rook and makes the other rook go back to f8. There it blocks its own king, and Qg6 is mate.
+Deine zwei Läufer schauen auf den König: Der eine bewacht g7 und h8, der andere deckt g6. Dxe8+ schlägt einen Turm und zwingt den anderen Turm nach f8. Dort versperrt er dem eigenen König den Weg, und Dg6 ist matt.
+22708d8b
+Qxb7 takes a rook and pins the bishop on g7: behind it on the same rank stands the king. So the bishop cannot move away, and your bishop on d4 attacks it too. Black cannot stop Qxg7 mate.
+Dxb7 schlägt einen Turm und fesselt den Läufer g7: Hinter ihm auf derselben Reihe steht der König. Darum kann der Läufer nicht weg, und auch dein Läufer d4 greift ihn an. Schwarz kann das Matt Dxg7 nicht verhindern.
+25305059
+...Qxg3+ opens the king's home. After Kh1 comes ...f2+!: the pawn moves away, and the bishop on d5 gives check. This is a discovered check. The pawn also protects g1, so ...Qg1 is mate next.
+...Dxg3+ öffnet das Haus des Königs. Nach Kh1 kommt ...f2+!: Der Bauer geht weg, und der Läufer d5 gibt Schach. Das ist ein Abzugsschach. Der Bauer deckt auch g1, darum ist danach ...Dg1 matt.
+25ccee81
+The bishop on f3 guards g2 and protects h1. So your queen only needs the h-file: ...Qh5+ sends the king to g1, and ...Qh1 is mate. A bishop near the king and a queen on an open file are a strong team.
+Der Läufer f3 bewacht g2 und deckt h1. Darum braucht deine Dame nur die h-Linie: ...Dh5+ schickt den König nach g1, und ...Dh1 ist matt. Ein Läufer beim König und eine Dame auf einer offenen Linie sind ein starkes Team.
+2a488e73
+Look at the king's squares first. Your bishop on f2 guards g1 and g3, and the pawn on g2 blocks the last way out. The h-file is open, so ...Rh6 is mate.
+Schau zuerst auf die Felder des Königs. Dein Läufer f2 bewacht g1 und g3, und der Bauer g2 versperrt den letzten Ausweg. Die h-Linie ist offen, darum ist ...Th6 matt.
+31190d6d
+Both rooks already stand on the first rank, and your pawn on h4 guards g3. So ...Rh1 is mate: the rook on a1 protects this rook from far away. The white king cannot take it.
+Beide Türme stehen schon auf der ersten Reihe, und dein Bauer h4 bewacht g3. Darum ist ...Th1 matt: Der Turm a1 deckt diesen Turm aus der Ferne. Der weisse König kann ihn nicht schlagen.
+37a25b65
+The bishop on b5 pins the rook on e2 to the king, so ...Rxe2 takes it for free. Now your rook stands between the bishop and the king. When it moves to h2, the bishop gives check: a discovered mate.
+Der Läufer b5 fesselt den Turm e2 an den König, darum schlägt ...Txe2 ihn gratis. Jetzt steht dein Turm zwischen Läufer und König. Geht er nach h2, gibt der Läufer Schach: ein Matt durch Abzug.
+38562f1b
+Your bishop on e3 protects f2, the weak square next to the king. ...Qh4+ aims at it with check. After Kf1 the queen goes to f2 with mate. ...Qg5 is slower, because White can take your bishop.
+Dein Läufer e3 deckt f2, das schwache Feld neben dem König. ...Dh4+ zielt mit Schach darauf. Nach Kf1 geht die Dame mit Matt nach f2. ...Dg5 ist langsamer, denn Weiss kann deinen Läufer schlagen.
+3ae8d9d0
+...Qxf2 takes the last piece, but its real point is quiet: the queen now guards the squares d2, d4 and e3. Your king and pawn guard the rest. After Kc3 there is no way back, and ...Qe3 is mate.
+...Dxf2 schlägt die letzte Figur, aber die wahre Idee ist ruhig: Die Dame bewacht jetzt d2, d4 und e3. Dein König und dein Bauer bewachen den Rest. Nach Kc3 gibt es keinen Weg zurück, und ...De3 ist matt.
+4238610d
+You could take the rook on d3, but look at the king: it cannot leave b1. The pawn on b2 guards c1 and protects a1. So ...Ra1 is mate. Before you take something, look for mate.
+Du könntest den Turm d3 schlagen, aber schau auf den König: Er kommt nicht von b1 weg. Der Bauer b2 bewacht c1 und deckt a1. Darum ist ...Ta1 matt. Bevor du etwas schlägst, such ein Matt.
