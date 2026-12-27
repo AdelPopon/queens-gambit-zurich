@@ -25,6 +25,7 @@ Instead of the npm package you can point to any Stockfish:
 | `content/c_rev_principles.py`, `content/c_rev_principles2.py` | phase 3: the same for Principles and Plans |
 | `content/c_rev_openings.py` | phase 4: the same for Openings |
 | `content/c_rev_endgames.py` | phase 5: the same for Endgames |
+| `content/c_lang.py`, `c_lang_auto.py`, `c_lang_auto2.py`, `c_lang_easy.py` | language revision of 27.12.2026: plain texts for the Easy exercises, and own explanations for the 146 exercises whose texts were made by a formula (applied last of all, texts only) |
 | `content/c_tac_phase2.py` | phase 2: 68 new Tactics exercises (ids `t2-...`) |
 | `content/c_prin_phase3.py` | phase 3: 38 new Principles and Plans exercises (ids `p3-...`) |
 | `content/c_open_phase4.py` | phase 4: 59 new Openings exercises (ids `o4-...`) |

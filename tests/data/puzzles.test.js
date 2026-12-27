@@ -326,3 +326,29 @@ test("Grand Prix Attack: at least 20 exercises, mostly for White, bilingual, Soc
   // (the Learning Path stage of 21.12.2026 and phase 4 added exercises, marked "since": the old ones all remain)
   Object.entries(others).forEach(([t, n]) => assert.ok(col.puzzles.filter(p => p.track === "openings" && p.topic === t && !p.id.startsWith("lp-") && !p.since && !p.final).length === n, `${t} unchanged`));
 });
+
+/* Language revision of 27.12.2026 (tools/puzzle-gen/content/c_lang*.py) */
+function allTexts(o, out) {
+  if (Array.isArray(o)) o.forEach(v => allTexts(v, out));
+  else if (o && typeof o === "object") {
+    if (typeof o.en === "string" && typeof o.de === "string") out.push(o);
+    else Object.values(o).forEach(v => allTexts(v, out));
+  }
+  return out;
+}
+
+test("no text made by a formula: every explanation speaks about its own position", () => {
+  const formula = /about \d+ points|etwa \d+ Punkte|Squares controlled|Kontrollierte Felder|Engine line|Motorvariante|a natural-looking move|^The solution:|likely continuation|every move forces the reply|which deals with the threat|takes over the initiative|not the real danger/;
+  const seen = new Map();
+  col.puzzles.forEach(p => {
+    allTexts(p, []).forEach(t => ["en", "de"].forEach(l => assert.ok(!formula.test(t[l]), `${p.id}: ${t[l]}`)));
+    assert.ok(!seen.has(p.explanation.en), `${p.id} has the same explanation as ${seen.get(p.explanation.en)}`);
+    seen.set(p.explanation.en, p.id);
+  });
+});
+
+test("Easy exercises: short sentences", () => {
+  col.puzzles.filter(p => p.level === 1).forEach(p => allTexts([p.task, p.explanation, p.takeaway, p.hints], []).forEach(t => ["en", "de"].forEach(l => {
+    t[l].replace(/\.\.\./g, "").split(/[.!?:]\s+/).forEach(s => assert.ok(s.split(/\s+/).length <= 24, `${p.id}: ${s}`));
+  })));
+});
