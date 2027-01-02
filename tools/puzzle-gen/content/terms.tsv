@@ -390,3 +390,10 @@ e5-cp-queen-order	the queen also guards f2	the queen also protects f2
 e5-pawn-split			Sechste Reihe, zwei	6. Reihe, zwei
 lp-pro-766754			Hängt der gegnerische Angriff an der Dame	Lebt der gegnerische Angriff von der Dame
 lp-cmp-wrong-bishop			a8 ist weiss, also	a8 ist ein helles Feld, also
+combo-check-and-collect	Which black piece has no defender?	Which black piece has no friend that protects it?	Welche schwarze Figur hat keinen Verteidiger?	Welche schwarze Figur hat keinen Freund, der sie deckt?
+lp-opp-c75b7a	Which of your pieces has no protector?	Which of your pieces has no friend that protects it?	Welche deiner Figuren hat keinen Beschützer?	Welche deiner Figuren hat keinen Freund, der sie deckt?
+lp-tac-fa4de6	Does any black piece protect the knight?	Does the knight have a friend that protects it?	Deckt eine schwarze Figur den Springer?	Hat der Springer einen Freund, der ihn deckt?
+lp-mis-f83c31	Is the black queen protected?	Does the black queen have a friend that protects her?	Ist die schwarze Dame gedeckt?	Hat die schwarze Dame einen Freund, der sie deckt?
+lp-mis-cad05e	Is the rook on f2 protected?	Does the rook on f2 have a friend that protects it?	Ist der Turm f2 gedeckt?	Hat der Turm f2 einen Freund, der ihn deckt?
+t2-safe-count-pawn	Which white pawn has no protector at all?	Which white pawn has no friend that protects it?	Welcher weisse Bauer hat gar keinen Beschützer?	Welcher weisse Bauer hat keinen Freund, der ihn deckt?
+loose-find-them	There are two.	Two of them have no friend that protects them.	Es sind zwei.	Zwei haben keinen Freund, der sie deckt.

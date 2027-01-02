@@ -3025,8 +3025,8 @@
         "de": "Gedeckte Figuren"
        },
        "text": {
-        "en": "A piece is protected when another piece of its side could take back on that square.\nIf the rook takes this knight, the pawn takes the rook.",
-        "de": "Eine Figur ist gedeckt, wenn eine andere Figur ihrer Seite auf diesem Feld zurückschlagen könnte.\nSchlägt der Turm diesen Springer, schlägt der Bauer den Turm."
+        "en": "Does this piece have a friend that protects it? Then it is protected: if someone takes it, the friend takes back.\nIf the rook takes this knight, the pawn takes the rook.",
+        "de": "Hat diese Figur einen Freund, der sie deckt? Dann ist sie gedeckt: Wird sie geschlagen, schlägt der Freund zurück.\nSchlägt der Turm diesen Springer, schlägt der Bauer den Turm."
        },
        "fen": "8/8/4p3/3n4/8/8/8/3R4 w - - 0 1",
        "marks": [
@@ -3133,8 +3133,8 @@
         }
        ],
        "why": {
-        "en": "The knight stands alone. Unprotected pieces are easy to lose, so look for them on both sides.",
-        "de": "Der Springer steht allein. Ungedeckte Figuren verliert man leicht. Achte auf sie, auf beiden Seiten."
+        "en": "The knight has no friend that protects it. Unprotected pieces are easy to lose, so look for them on both sides.",
+        "de": "Der Springer hat keinen Freund, der ihn deckt. Ungedeckte Figuren verliert man leicht. Achte auf sie, auf beiden Seiten."
        },
        "phase": "practise",
        "wrongAll": {
