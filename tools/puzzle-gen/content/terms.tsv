@@ -1,0 +1,392 @@
+ita-b-defend	Defend it with	Protect it with
+ita-b-defend	could defend e5	could protect e5
+ita-b-ng5	pieces defend it	pieces protect it
+ita-b-ng5	one defends (king)	one protects (king)
+ita-b-ng5	is defended only once	is protected only once
+qg-b-answers	You can defend it	You can protect it
+slav-why-c6	Black defended d5	Black protected d5
+loose-find-them	Find the loose pieces	Find the unprotected pieces
+loose-find-them	A piece without protection is called a loose piece. Look for loose pieces first	Look for unprotected pieces first
+mate-queen-king			sodass auch b8 gedeckt ist	sodass auch b8 bewacht ist
+mate-queen-king			Schach und deckt auch b8	Schach und bewacht auch b8
+mate-queen-edge			Welche Felder deckt	Welche Felder bewacht
+mate-queen-edge			König deckt e7	König bewacht e7
+mate-rook-king			König e6 deckt d7	König e6 bewacht d7
+mate-h7	and h8 is covered by the queen	and the queen guards h8	und h8 deckt die Dame	und die Dame bewacht h8
+mate-arabian			der Turm deckt g7	der Turm bewacht g7
+fr-pin-answer	the knight that defends e4	the knight that protects e4
+qgd-recapture	White exchanged on d5. Find a good recapture.	White traded on d5. Find a good way to take back.	Finde ein gutes Zurückschlagen.	Wie schlägst du gut zurück?
+qgd-recapture	Before every recapture, check what can take back.	Before you take back, check what can take your piece then.	Prüfe vor jedem Zurückschlagen, was zurückschlagen kann.	Bevor du zurückschlägst, prüfe, was deine Figur danach schlagen kann.
+qgd-recapture	offers trades	offers a trade
+lon-white	How many times defended?	How many times is it protected?	Wie oft gedeckt?	Wie oft ist er gedeckt?
+trap-queen-again	the queen defends f7	the queen protects f7
+trap-petrov-black	defends the knight	protects the knight
+trap-same-piece	Before defending f7	Before protecting f7
+pin-defender	A defender that cannot defend	A defender that cannot protect	der nicht verteidigen kann	der nicht decken kann
+pin-defender	only seems to defend	only seems to protect	verteidigt nur scheinbar	deckt nur scheinbar
+def-counter-queen	it defends f7	it protects f7
+structure-doubled	cannot be defended by pawns	cannot be protected by pawns
+structure-doubled	the one no pawn can defend	the one no pawn can protect
+prophylaxis-stop-fork			und deckt c2	und bewacht c2
+prophylaxis-stop-fork			deckt aber c2 nicht	bewacht aber c2 nicht
+sacrifice-bishop-h7	usually defends h7	usually protects h7	verteidigt h7 normalerweise	deckt h7 normalerweise
+deflect-decoy-fork	because the knight on g5 covers f7 and h7	because the knight on g5 guards f7 and h7	die Felder f7 und h7 deckt	die Felder f7 und h7 bewacht
+deflect-overloaded	Black's queen defends two things at once	Black's queen protects two things at once	verteidigt zwei Dinge gleichzeitig	deckt zwei Dinge gleichzeitig
+deflect-overloaded	If she must recapture one	If she must take back on one square
+deflect-overloaded	What is undefended now	What is unprotected now
+remove-back-rank	how many black pieces defend it	how many black pieces protect it	wie viele schwarze verteidigen	wie viele schwarze decken es
+remove-knight-h7	one black piece defends it	one black piece protects it	eine schwarze Figur verteidigt es	eine schwarze Figur deckt es
+remove-knight-h7	Who defends h7	Who protects h7	Wer verteidigt h7	Wer deckt h7
+remove-win-bishop	who defends it	who protects it	wer verteidigt ihn	wer deckt ihn
+remove-win-bishop	only the f6 knight defends it	only the f6 knight protects it	nur der Springer f6 verteidigt ihn	nur der Springer f6 deckt ihn
+remove-win-bishop	can still defend it	can still protect it	kann ihn noch verteidigen	kann ihn noch decken
+remove-win-bishop	What is hanging now	What is unprotected now	Was hängt jetzt	Was ist jetzt ungedeckt
+remove-win-bishop	After the recapture,	After Black takes back,
+remove-back-rank-knight	it does not cover e8	it does not guard e8	von d8 deckt er e8 nicht	von d8 bewacht er e8 nicht
+remove-back-rank-knight	Who guards the last rank?	Who guards the back rank?	Wer bewacht die letzte Reihe?	Wer bewacht die Grundreihe?
+remove-back-rank-knight	which piece recaptures	which piece takes back
+eg-key-squares	Which files do they cover?	Which files are they on?	Welche Linien umfassen sie?	Auf welchen Linien liegen sie?
+centre-recapture	count who defends the square	count who protects the square
+king-defend-f7	your king stays covered	your king stays safe	dein König bleibt gedeckt	dein König bleibt sicher
+king-opposite-sides	shelter your own king	protect your own king
+plan-majority	pushing them (the free pawn first)	pushing them (first the pawn with no black pawn in front of it)	(der freie Bauer zuerst)	(zuerst der Bauer, vor dem kein schwarzer Bauer steht)
+plan-majority	push the free pawn first	first push the pawn whose way is free	Zieh zuerst den freien Bauern	Zieh zuerst den Bauern, dessen Weg frei ist
+plan-isolated-pawn	Put every piece on defending d5	Use every piece to protect d5	Alle Figuren zur Verteidigung von d5 stellen	Mit allen Figuren d5 decken
+safety-count-captures	and defended twice	and protected twice
+safety-count-captures	Which black pieces defend it	Which black pieces protect it
+safety-count-captures	After the exchanges	After the trades
+combo-doubled-rooks	how many black pieces defend it	how many black pieces protect it
+combo-doubled-rooks	one (the e8 rook) defends	one (the e8 rook) protects
+structure-hanging-pawns	'hanging pawns'	'hanging pawns' (two pawns side by side with no other pawn to protect them)	'hängende Bauern'	'hängende Bauern' (zwei Bauern nebeneinander, die kein anderer Bauer deckt)
+structure-hanging-pawns	just defend	just protect them	einfach verteidigen	einfach decken
+mate-in-three-corner			weil der Springer e7 g6 und g8 deckt	weil der Springer e7 die Felder g6 und g8 bewacht
+remove-bishop-mate	only one black piece defends it	only one black piece protects it	verteidigt es nur eine schwarze Figur	deckt es nur eine schwarze Figur
+remove-bishop-mate	Who defends g7	Who protects g7
+colle-e4-helpers	that already defend the square e4	that already protect the square e4	die das Feld e4 schon verteidigen	die das Feld e4 schon decken
+colle-recapture-pawn	Black exchanged on d4	Black traded on d4
+colle-recapture-pawn	Choose the recapture that frees a piece	Take back in the way that frees a piece
+colle-vs-fianchetto	shield h7 well	protect h7 well	schützen h7 gut	decken h7 gut
+colle-e5-gain-space	defends h7 right now	protects h7 right now	verteidigt h7 gerade	deckt h7 gerade
+colle-sacrifice-fails			deckt die schwarze Dame auf e7 das Feld g5	bewacht die schwarze Dame auf e7 das Feld g5
+colle-sacrifice-works			könnte g5 decken	könnte g5 bewachen
+colle-sacrifice-works			kann g5 jetzt decken	kann g5 jetzt bewachen
+colle-sacrifice-works			Keine schwarze Figur deckt g5	Keine schwarze Figur bewacht g5
+colle-sacrifice-works			Diesmal deckt keine schwarze Figur	Diesmal bewacht keine schwarze Figur
+colle-trap-the-queen	e5 is covered by the knight	e5 is guarded by the knight	e5 deckt der Springer	e5 bewacht der Springer
+colle-h7-target	Who defends h7 now	Who protects h7 now	Wer verteidigt h7 jetzt	Wer deckt h7 jetzt
+colle-blockade-d4	After the exchanges	After the trades
+gp-knight-first	who defends it	who protects it
+gp-bishop-squares	can Bb5 exchange	can Bb5 trade off
+gp-vs-e6-d5	Space or exchange?	Space or trade?
+gp-vs-e6-d5	Defend e4 with the queen	Protect e4 with the queen
+gp-bishop-attacked	Bishops must never be exchanged	Bishops must never be traded
+gp-another-attacker	still defends h7	still protects h7
+gp-answer-knight-jump	Which white piece recaptures on b5	Which white piece takes back on b5
+lp-game-opera-lead	cannot cover both	cannot protect both
+lp-game-rotlewi			der Läufer b6 deckt g1	der Läufer b6 bewacht g1
+lp-game-lasker-bishops	One pawn still shelters the king	One pawn still protects the king
+lp-ass-51bb42	by exchanges	by trades
+lp-tac-c77e6f	you do not need to defend it	you do not need to protect it	du musst ihn nicht verteidigen	du musst ihn nicht decken
+lp-tac-e5950d	Attacked by something loose?	Attacked by an unprotected piece?	Von etwas Ungedecktem angegriffen?	Von einer ungedeckten Figur angegriffen?
+lp-tac-bdab87	When two pieces hang	When two of your pieces are attacked	Wenn zwei Figuren hängen	Wenn zwei deiner Figuren angegriffen sind
+lp-ass-ea1d72	attacks and defends at the same time	attacks and protects at the same time
+lp-ass-ea24f2			decken alle Felder	bewachen alle Felder
+lp-pro-017674	loses its cover	loses its shelter
+lp-plan-49f89e	Exchange or drive off	Trade or drive away
+lp-plan-8aa418			Läufer e6 deckt f5	Läufer e6 bewacht f5
+lp-pro-67f11b	leaves the bishop on d6 hanging	leaves the bishop on d6 attacked	lässt den Läufer d6 hängen	lässt den Läufer d6 angegriffen
+lp-pro-ca3c41	Your knight on c6 hangs	Your knight on c6 is attacked	Dein Springer c6 hängt	Dein Springer c6 ist angegriffen
+lp-pro-ca3c41			und deckt f3	und bewacht f3
+lp-pro-ca3c41	the knight still hangs	the knight is still attacked	der Springer hängt immer noch	der Springer ist immer noch angegriffen
+lp-opp-75d175	When your piece hangs	When your piece is attacked	Hängt deine Figur	Ist deine Figur angegriffen
+lp-opp-75d175	A hanging piece may jump	An attacked piece may jump	Eine hängende Figur	Eine angegriffene Figur
+lp-pro-d41f66	Your knight can cover d7	Your knight can protect d7
+lp-pro-d41f66	covers d7	protects d7
+lp-tac-0d6748			der Springer deckt b7	der Springer bewacht b7
+lp-tac-0d6748	the whole last row	the whole back rank	die ganze letzte Reihe	die ganze Grundreihe
+lp-tac-0d6748	closes the last row	closes the back rank	sperrt die letzte Reihe	sperrt die Grundreihe
+lp-tac-a9ac12	no longer covered	now unprotected	nicht mehr abgeschirmt	jetzt ungedeckt
+lp-tac-a9ac12	but what the recapture opens	but also what opens when the other side takes back
+lp-tac-a9ac12	Look at what the recapture opens	Look at what opens when the other side takes back
+lp-tac-0e3016			Ein Läufer deckt g7	Ein Läufer bewacht g7
+lp-tac-0e3016			Läuferpaar deckt beide	Läuferpaar bewacht beide
+lp-tac-99d74e			Dame h2 deckt g1	Dame h2 bewacht g1
+lp-tac-99d74e			auf h3 deckt g2	auf h3 bewacht g2
+lp-tac-835184	if c6 were not covered by the rook	if the rook did not guard c6	der Turm deckt c6	der Turm bewacht c6
+lp-tac-7f27b9	the flight square g4	the escape square g4
+lp-tac-7782d0			d7, e7 und e5 deckt	d7, e7 und e5 bewacht
+lp-tac-f0ac60	the loose knight	the unprotected knight
+lp-plan-bfed87			Welche Figur kann sie schützen	Welche Figur kann sie decken
+lp-plan-bfed87	A retreat can cover the king	A retreat can protect the king	den König decken	den König schützen
+lp-tac-d083b8			Bauern schützen sich	Bauern decken sich
+lp-ass-e619b1	Black's king has little cover	Black's king has little shelter
+lp-opp-099051	your king loses its cover	your king loses its shelter
+lp-plan-ff479a	b7 hangs	b7 falls	b7 hängt	b7 fällt
+lp-ass-64d055	and e3 hangs	and e3 is unprotected	und e3 hängt	und e3 ungedeckt ist
+lp-ass-64d055	back to defend e3	back to protect e3
+lp-cand-ce3a8c			Das deckt g2	Das bewacht g2
+lp-cand-ce3a8c			g3 deckt zwar g2	g3 bewacht zwar g2
+lp-cand-ce3a8c	It wins the exchange.	It wins the exchange (a rook for a knight or bishop).	Es gewinnt die Qualität.	Es gewinnt die Qualität (einen Turm für einen Springer oder Läufer).
+lp-cand-6b3443	Right: and c5 hangs.	Right: and c5 is unprotected.	Und c5 hängt.	Und c5 ist ungedeckt.
+lp-cand-470251			ein Springer auch g4 deckt	ein Springer auch g4 bewacht
+lp-cand-470251			im Zentrum und deckt g4	im Zentrum und bewacht g4
+lp-cand-470251			den Vorposten und deckt g4	den Vorposten und bewacht g4
+lp-cand-3350f1	pieces defend the king now	pieces protect the king now	verteidigen jetzt den König	schützen jetzt den König
+lp-pro-86465f	that the knight hangs	that the knight is attacked	dass der Springer hängt	dass der Springer angegriffen ist
+lp-tac-883e9e			Turm d1 deckt es	Turm d1 bewacht es
+lp-tac-883e9e	Look at the last row	Look at the back rank	auf die letzte Reihe	auf die Grundreihe
+lp-tac-af2a2d			Turm c2 deckt die	Turm c2 bewacht die
+lp-tac-b77f97			Dame deckt g4	Dame bewacht g4
+lp-tac-4e160e	What is still loose	What is still unprotected	Was hängt noch	Was ist noch ungedeckt
+lp-tac-2ed46f			Dame deckt g7	Dame bewacht g7
+lp-tac-543e2b			Schach und deckt h2	Schach und bewacht h2
+lp-tac-543e2b			wo er h2 für das Matt deckt	wo er h2 für das Matt bewacht
+lp-tac-543e2b			Der Springer deckt h2	Der Springer bewacht h2
+lp-tac-6ec356			Läufer c3 deckt b2	Läufer c3 bewacht b2
+lp-cand-072e7b	leaves the rook on f5 hanging	leaves the rook on f5 attacked	lässt aber den Turm f5 in einer scharfen Stellung hängen	lässt aber den Turm f5 in einer scharfen Stellung angegriffen
+lp-cand-ad8133	keep your king covered	keep your king protected	Halte deinen König gedeckt	Schütz deinen König
+lp-cand-5ab4e5	There is also a free pawn on a4	There is also an unprotected pawn on a4	Auf a4 steht auch ein Gratisbauer	Auf a4 steht auch ein ungedeckter Bauer
+lp-cand-5ab4e5	Do not swap your best pawn	Do not trade your best pawn
+lp-cand-6d23e3	e5 will be exchanged for c4	e5 will be traded for c4
+lp-cand-6d23e3	Do you defend everything	Do you protect everything	Verteidigst du alles	Deckst du alles
+lp-cand-d0ce9a			Läufer b4 deckt a3	Läufer b4 bewacht a3
+lp-mis-08b376			Welcher Damenzug schützt und greift an	Welcher Damenzug deckt und greift an
+lp-mis-de5012			Läufer d5 deckt es	Läufer d5 bewacht es
+lp-mis-3b76a7	something bigger hangs	something bigger is unprotected	etwas Grösseres hängt	etwas Grösseres ist ungedeckt
+lp-cand-1e3563			nicht leicht abtauschen	nicht leicht tauschen
+lp-cand-cdf5f8	Do you exchange pawns	Do you trade pawns
+lp-cand-cdf5f8	Exchanging in the centre	Trading in the centre
+lp-cand-97ac78	The pawn cover of the king	The pawns that protect the king	Den Bauernschutz des Königs	Die Bauern, die den König schützen
+lp-cand-97ac78	your bishop still hangs	your bishop is still attacked	hängt dein Läufer immer noch	ist dein Läufer immer noch angegriffen
+lp-cand-3649d9	it costs the king's cover	it costs the king's shelter
+lp-cand-3649d9	leads to an exchange where Black's king loses its cover	leads to a trade after which Black's king loses its shelter
+lp-cand-34519e	stands loose at the edge	stands unprotected at the edge	steht schon lose am Rand	steht schon ungedeckt am Rand
+lp-cand-acfd4e	Black's queen recaptures	Black's queen takes back
+lpf-pro-2e67d3	The knight covers the queen	The knight stands in front of the queen
+t2-safe-pretend-guard	A pinned defender does not defend	A pinned defender does not protect	Ein gefesselter Verteidiger verteidigt nicht	Ein gefesselter Verteidiger deckt nicht
+t2-safe-shield	Two pieces hang	Two pieces are attacked	Zwei Figuren hängen	Zwei Figuren sind angegriffen
+t2-def-first-trade	in the middle of an exchange	in the middle of a trade	mitten in einem Abtausch	mitten in einem Tausch
+t2-def-take-with-check	your knight on e5 hangs	your knight on e5 is attacked	dein Springer e5 hängt	dein Springer e5 ist angegriffen
+t2-def-take-with-check	Ask in every exchange: what hangs on both sides	Ask in every trade: what is attacked on both sides	bei jedem Abtausch: Was hängt auf beiden Seiten	bei jedem Tausch: Was ist auf beiden Seiten angegriffen
+t2-def-take-with-check	Your hanging piece	Your attacked piece	Deine hängende Figur	Deine angegriffene Figur
+t2-def-stalemate			g8 und g7 sind gedeckt	g8 und g7 sind bewacht
+t2-disc-double	Which black pieces are loose	Which black pieces are unprotected or hardly protected
+t2-defl-clear-file			Er deckt h7 und f7	Er bewacht h7 und f7
+t2-fork-rook-rank	Two loose pieces	Two unprotected pieces
+t2-fork-save-and-win	hits something loose	attacks an unprotected piece	das etwas Ungedecktes trifft	das eine ungedeckte Figur angreift
+t2-fork-save-and-win	that also hits a loose piece	that also attacks an unprotected piece	das auch eine ungedeckte Figur trifft	das auch eine ungedeckte Figur angreift
+t2-fork-save-and-win	wins the exchange	wins the exchange (a rook for a bishop)	gewinnt die Qualität	gewinnt die Qualität (einen Turm für einen Läufer)
+t2-lines-xray	Your bishop on g5 hangs in the end	In the end you lose the bishop on g5	Am Ende hängt dein Läufer g5	Am Ende verlierst du den Läufer g5
+t2-rem-attacked-rook	Two pieces hanging	Two pieces attacked	Zwei hängende Figuren	Zwei angegriffene Figuren
+t2-comb-collect	The knight on d4 is loose	The knight on d4 is unprotected
+t2-comb-collect	What hangs with check	What can you take with check	Was hängt mit Schach	Was kannst du mit Schach schlagen
+t2-comb-marshall			Schach und deckt g1	Schach und bewacht g1
+t2-mate-epaulette			Von wo deckt die Dame	Von wo bewacht die Dame
+t2-mate-epaulette			Die Dame deckt d7	Die Dame bewacht d7
+t2-mate-crossed-bishops			beim König deckt der Läufer	beim König bewacht der Läufer
+t2-mate-crossed-bishops			Läufer f5 deckt b1	Läufer f5 bewacht b1
+t2-mate-crossed-bishops			Schach und deckt b2	Schach und bewacht b2
+t2-mate-quiet-queen			Welche Felder deckt	Welche Felder bewacht
+t2-mate-quiet-queen	Can Black defend g7	Can Black protect g7
+t2-mate-quiet-queen			Der Läufer deckt auch f8	Der Läufer bewacht auch f8
+t2-mate-defend-h7	Which developing move covers h7	Which developing move protects h7
+t2-mate-defend-h7	the knight covers h7	the knight protects h7
+t2-mate-defend-h7	h7 is still covered twice	h7 is still attacked twice
+p3-centre-pieces			Der Springer deckt e4	Der Springer bewacht e4
+p3-dev-punish-delay			den Läufer vor ...b5 schützen	den Läufer vor ...b5 retten
+p3-dev-hungry-queen	The b2 pawn hangs	The b2 pawn is unprotected	Der Bauer b2 hängt	Der Bauer b2 ist ungedeckt
+p3-dev-hungry-queen	threatens a fork on c7	threatens a fork on c7 (one piece attacks two)	droht eine Gabel auf c7	droht eine Gabel auf c7 (eine Figur greift zwei an)
+p3-king-calm	It covers h7 and h5	It protects h7 and guards h5	Er deckt h7 und h5	Er deckt h7 und bewacht h5
+p3-king-calm	the knight on f6 covers h7 and h5	the knight on f6 protects h7 and guards h5	Der Springer f6 deckt h7 und h5	Der Springer f6 deckt h7 und bewacht h5
+p3-king-calm	king and knight defend it	king and knight protect it	König und Springer verteidigen es	König und Springer decken es
+p3-king-calm			weil der Springer f6 das Feld deckt	weil der Springer f6 das Feld bewacht
+p3-king-keep-in			solange der Läufer f8 deckt	solange der Läufer f8 bewacht
+p3-king-keep-in			Es deckt ein Feld	Es bewacht ein Feld
+p3-king-keep-in			deckt f8, darum	bewacht f8, darum
+p3-king-into-attack			...Le7, g5 decken	...Le7, g5 bewachen
+p3-king-into-attack	First cover g5 or create counterplay on d4	First guard g5 or create counterplay (your own threats) on d4	Deck zuerst g5 oder schaff Gegenspiel auf d4	Bewache zuerst g5 oder schaff Gegenspiel (eigene Drohungen) auf d4
+p3-king-into-attack			schützt nichts mehr h7 und h5	deckt nichts mehr h7 und h5
+p3-str-recapture	Is the e5 pawn really hanging	Is the e5 pawn really lost	Hängt der Bauer e5 wirklich	Ist der Bauer e5 wirklich verloren
+p3-str-recapture	Both recaptures double your pawns	Both ways of taking back double your pawns
+p3-str-recapture	after each recapture	after each way of taking back
+p3-str-recapture	Every recapture decides	Every time you take back, you decide
+p3-str-recapture	Recapture so that	Take back so that
+p3-str-colour			muss die dunklen schützen	muss die dunklen decken
+p3-sac-give-back	that you must defend	that you must protect	den du verteidigen musst	den du decken musst
+p3-sac-cramp	the king's cover is weaker	the king's shelter is weaker
+p3-sac-compensation-gone			vermeide Abtausch, der den Angriff nimmt	vermeide Tauschzüge, die den Angriff nehmen
+p3-sac-compensation-gone			such genau diesen Abtausch	such genau diese Tauschzüge
+p3-sac-dragon	has lost its cover	has lost its shelter
+p3-conv-two-weaknesses	can often be defended	can often be protected	lässt sich oft verteidigen	lässt sich oft decken
+o4-ita-too-early	Play the exchange to the end	Play the trade to the end	Spiel den Abtausch zu Ende	Spiel den Tausch zu Ende
+o4-ita-support	after the exchange	after the trade	nach dem Abtausch	nach dem Tausch
+o4-ita-g5-when			Was schützen g- und h-Bauer	Was decken g- und h-Bauer
+o4-qg-other-wing	and defend c6 in the endgame	and protect c6 in the endgame	und c6 im Endspiel verteidigen	und c6 im Endspiel decken
+o4-qg-problem-bishop			Nach den Abtauschen	Nach den Tauschzügen
+o4-qg-problem-bishop			und den Abtauschen	und den Tauschzügen
+o4-qg-botvinnik	White never defended d4 with fear, but used what it gave	White was never afraid for d4, but used what the pawn gave	Weiss hat d4 nie ängstlich verteidigt, sondern genutzt	Weiss hatte nie Angst um d4, sondern nutzte
+o4-qg-botvinnik	then the combination	then the combination (several moves with one idea)	dann die Kombination	dann die Kombination (mehrere Züge mit einer Idee)
+o4-sic-watchman			Der Läufer deckt a5 nicht	Der Läufer bewacht a5 nicht
+o4-sic-bind	avoids quick exchanges	avoids quick trades
+o4-sic-race	The knight is loose	The knight is unprotected	Der Springer hängt	Der Springer ist ungedeckt
+o4-sic-race	is no longer loose	is no longer in danger	hängt nicht mehr	ist nicht mehr in Gefahr
+o4-sic-race	leave nothing hanging	leave nothing unprotected	nichts hängen lassen	nichts ungedeckt lassen
+o4-sic-bg5	break the pin or recapture	break the pin or take back
+o4-ck-own-knight			Der Läufer f8 deckt d6	Der Läufer f8 bewacht d6
+o4-flex-open-diagonal			um h4 zu decken	um h4 zu bewachen
+o4-flex-first-guard			kann h4 decken	kann h4 bewachen
+o4-flex-first-guard			Deck das Feld des Schachs	Bewache das Feld des Schachs
+e5-opp-first-king-move	have been exchanged	have been traded
+e5-opp-trebuchet			König und Bauer von Schwarz decken sie	König und Bauer von Schwarz bewachen sie
+e5-pawn-split			Sie schützen sich	Sie decken sich
+e5-pawn-underpromotion			Der Bauer deckt g8	Der Bauer bewacht g8
+e5-rook-one-wing	can defend everything here	can protect everything here	kann hier alles verteidigen	kann hier alles decken
+e5-minor-knight-stops			deckt h1	bewacht h1
+e5-tech-into-pawn-ending	Your rook hangs	You lose the rook	Dein Turm hängt	Du verlierst den Turm
+sic-alapin-queen	Find a good way to recapture	Find a good way to take back
+remove-knight-h7	Whether Black recaptures with	Whether Black takes back with
+combo-trade-queens-fork	A forced recapture can put the king on a fork square	When the king must take back, it can land on a fork square
+combo-trade-queens-fork	Nxh8 wins the exchange and a pawn	Nxh8 wins a rook and a pawn for the knight	gewinnt Sxh8 die Qualität und einen Bauern	gewinnt Sxh8 einen Turm und einen Bauern für den Springer
+lp-tac-186567	at the last row	at the back rank	die letzte Reihe	die Grundreihe
+lp-tac-186567	Where is the last row unprotected	Where is the back rank unguarded	Grundreihe ungeschützt	Grundreihe unbewacht
+lp-plan-a4534c	on the last row	on the back rank	auf der letzten Reihe	auf der Grundreihe
+lp-plan-a4534c	the last row	the back rank	die letzte Reihe	die Grundreihe
+lp-cand-976a62	on the last row	on the back rank	auf der letzten Reihe	auf der Grundreihe
+e5-tech-waiting-move	on the last row	on the back rank	auf der letzten Reihe	auf der Grundreihe
+e5-pawn-step-back	to the last row	to the back rank	auf die letzte Reihe	auf die Grundreihe
+e5-queen-perpetual	on the last row	on the back rank	auf der letzten Reihe	auf der Grundreihe
+lp-ass-70de85	A passed pawn on the last row but one	A passed pawn one step from promotion	Ein Freibauer auf der vorletzten Reihe	Ein Freibauer einen Schritt vor der Umwandlung
+safety-back-rank	on the back rank: your king	on the back rank, the rank where your king started: it	auf der Grundreihe: Dein König	auf der Grundreihe, der Reihe, auf der dein König begonnen hat: Er
+safety-back-rank	Good: your king gets an escape square on h2.	Good: now your king can go to h2. That is its escape square.	Dein König bekommt ein Fluchtfeld auf h2.	Jetzt kann dein König nach h2. Das ist sein Fluchtfeld.
+lp-cand-0b06e1	What is weak about Black's back row?	What is weak about Black's back rank, the rank where the king started?	Was ist an der schwarzen Grundreihe schwach?	Was ist an der schwarzen Grundreihe schwach, der Reihe, auf der der König begonnen hat?
+o4-lon-attack-order	open for your heavy pieces	open for your heavy pieces (queen and rooks)	für deine schweren Figuren frei	für deine Schwerfiguren (Dame und Türme) frei
+o4-lon-attack-order			die schweren Figuren	die Schwerfiguren
+trap-petrov-white	Put a heavy piece on the e-file	Put a heavy piece (queen or rook) on the e-file
+centre-ideal	A good developing move	A good developing move (it brings out a piece)	Ein guter Entwicklungszug	Ein guter Entwicklungszug (er bringt eine Figur heraus)
+ita-w-knight	It develops and attacks e5	It develops (brings out a piece) and attacks e5	Er entwickelt und greift e5 an	Er entwickelt sich (kommt ins Spiel) und greift e5 an
+centre-chase-knight	White follows with d4 and c4, building a big centre with tempo.	White follows with d4 and c4 and builds a big centre. To gain time like this is called playing with tempo: your threat costs the other side a move.	Weiss folgt mit d4 und c4 und baut mit Tempo ein grosses Zentrum.	Weiss folgt mit d4 und c4 und baut ein grosses Zentrum. So Zeit zu gewinnen heisst «mit Tempo» spielen: Deine Drohung kostet die andere Seite einen Zug.
+qga-strike	Good: prepares ...b5 and ...c5 with tempo.	Good: prepares ...b5 and ...c5 with tempo (with a threat that gains time).	mit Tempo vor.	mit Tempo vor (mit einer Drohung, die Zeit gewinnt).
+qga-strike	Queen's Gambit Accepted: counterplay	Queen's Gambit Accepted: your own threats	Angenommenes Damengambit: Gegenspiel	Angenommenes Damengambit: eigene Drohungen
+lp-opp-7e950a	attacks your bishop with tempo	attacks your bishop with tempo: you must lose a move	greift deinen Läufer mit Tempo an	greift deinen Läufer mit Tempo an: Du verlierst einen Zug
+lp-tac-dfb713	One tempo decides	One tempo (one move) decides	Ein einziges Tempo entscheidet	Ein einziges Tempo (ein Zug) entscheidet
+lp-cand-fd5355	Which one keeps the initiative?	Which one keeps the initiative, so that White must answer your threats?	Welcher Zug behält die Initiative?	Welcher Zug behält die Initiative, sodass Weiss auf deine Drohungen antworten muss?
+lp-cand-32ee1b	and White gets the initiative	and White gets the initiative: White threatens, Black must answer	und Weiss bekommt die Initiative	und Weiss bekommt die Initiative: Weiss droht, Schwarz muss antworten
+ita-b-ng5	5.Nxf7 forks queen and rook.	5.Nxf7 forks queen and rook: the knight attacks both at once.	5.Sxf7 gabelt Dame und Turm.	5.Sxf7 gabelt Dame und Turm: Der Springer greift beide zugleich an.
+lp-plan-505982	and the e2 pawn is pinned.	and the e2 pawn is pinned: it cannot leave the line, because a bigger piece stands behind it.	und der Bauer e2 ist gefesselt.	und der Bauer e2 ist gefesselt: Er kann die Linie nicht verlassen, weil eine grössere Figur dahinter steht.
+lp-opp-0e343f	pins the rook on d5 to the king	pins the rook on d5: it cannot leave the file, because the king stands behind it	fesselt den Turm d5 an den König	fesselt den Turm d5: Er kann die Linie nicht verlassen, weil der König dahinter steht
+lp-opp-0e343f	on an open file: put a rook there	on an open file (no pawns on it): put a rook there	auf offener Linie	auf offener Linie (ohne Bauern)
+lp-cand-072e7b	Possible: the g-pawn is pinned.	Possible: the g-pawn is pinned, because the king stands behind it.	Der g-Bauer ist gefesselt.	Der g-Bauer ist gefesselt, denn dahinter steht der König.
+eg-rook-skewer	is a skewer: the king must move and the rook on a7 falls	is a skewer: the king in front must move, and the rook behind it on a7 falls	ist Th7+ ein Spiess: Der König muss ziehen, und der Turm a7 fällt	ist Th7+ ein Spiess: Der König vorn muss ziehen, und der Turm a7 dahinter fällt
+lp-pro-ee8d5e	...Bb5 is a discovered attack that wins material	...Bb5 is a discovered attack that wins material: the bishop moves away, and the piece behind it attacks	ist ...Lb5 ein Abzugsangriff, der Material gewinnt	ist ...Lb5 ein Abzugsangriff, der Material gewinnt: Der Läufer zieht weg, und die Figur dahinter greift an
+flex-petroff-copy	is a discovered check that wins the queen	is a discovered check: the knight moves away, the white queen gives check, and Black loses the queen	gewinnt 5.Sc6+ mit Abzugsschach die Dame	folgt 5.Sc6+ mit Abzugsschach: Der Springer zieht weg, die weisse Dame gibt Schach, und Schwarz verliert die Dame
+deflect-decoy-fork	White has given a rook for the queen.	To pull a piece onto a bad square like this is called a decoy.	Weiss hat einen Turm für die Dame gegeben.	Eine Figur so auf ein schlechtes Feld zu locken heisst Hinlenkung.
+deflect-overloaded	No: that is overloading.	No: one piece has two jobs. That is overloading.	Nein: Das ist Überlastung.	Nein: Eine Figur hat zwei Aufgaben. Das ist Überlastung.
+t2-comb-three-motifs	First a decoy pulls the king to f2	First a decoy (a piece given to pull another one onto a square) brings the king to f2	Zuerst lockt eine Hinlenkung den König nach f2	Zuerst lockt eine Hinlenkung (eine Figur wird gegeben, um eine andere auf ein Feld zu locken) den König nach f2
+colle-vs-c4	can form a battery against h7	can form a battery against h7 (two pieces on one line)	kann eine Batterie gegen h7 bilden	kann eine Batterie gegen h7 bilden (zwei Figuren auf einer Linie)
+lp-plan-49f89e	The sacrifice ...Nxg3 is not dangerous: hxg3 Bxg3 gives Black two pawns for a piece.	The sacrifice ...Nxg3 (giving a piece on purpose) is not dangerous: after hxg3 Bxg3 Black has only two pawns for it.	Das Opfer ...Sxg3 ist nicht gefährlich: hxg3 Lxg3 gibt Schwarz zwei Bauern für eine Figur.	Das Opfer ...Sxg3 (eine Figur absichtlich geben) ist nicht gefährlich: Nach hxg3 Lxg3 hat Schwarz dafür nur zwei Bauern.
+lp-plan-49f89e	a4, starting play on the queenside	a4, starting play on the queenside (files a to d)	a4, Spiel am Damenflügel	a4, Spiel am Damenflügel (Linien a bis d)
+lp-cand-019c55	White's pawns are coming on the kingside.	White's pawns are coming on the kingside, the files e to h.	Am Königsflügel rollen die weissen Bauern.	Am Königsflügel, den Linien e bis h, rollen die weissen Bauern.
+dev-tempo-on-queen	with a minor piece	with a minor piece (knight or bishop)	mit einer Leichtfigur	mit einer Leichtfigur (Springer oder Läufer)
+safety-count-captures	also a minor piece first	also a minor piece (knight or bishop) first	zuerst eine Leichtfigur	zuerst eine Leichtfigur (Springer oder Läufer)
+lp-plan-a81e1c	develops the last minor piece	develops the last minor piece (knight or bishop)	entwickelt die letzte Leichtfigur	entwickelt die letzte Leichtfigur (Springer oder Läufer)
+lp-ass-8067d6	Black keeps the extra material. Compensation often lasts only one move: use it now.	Black keeps the extra material (pieces and pawns). Compensation is what you get for material you have given, for example time. It often lasts only one move: use it now.	behält Schwarz das Mehrmaterial. Kompensation besteht oft nur für einen Zug: Nutze sie sofort.	behält Schwarz das Mehrmaterial (Figuren und Bauern). Kompensation ist, was du für gegebenes Material bekommst, zum Beispiel Zeit. Sie besteht oft nur für einen Zug: Nutze sie sofort.
+lp-ass-2b745e	are there passed pawns?	are there passed pawns, pawns that no enemy pawn can stop?	gibt es Freibauern?	gibt es Freibauern, also Bauern, die kein gegnerischer Bauer stoppen kann?
+lp-ass-2b745e	Compare the two sides point by point before you decide.	Compare the two sides point by point. A pawn is isolated when no pawn of its colour stands on the files next to it.	Vergleiche beide Seiten Punkt für Punkt, bevor du entscheidest.	Vergleiche beide Seiten Punkt für Punkt. Ein Bauer ist isoliert, wenn auf den Linien neben ihm kein eigener Bauer steht.
+plan-isolated-pawn	Black has an isolated pawn on d5.	Black has an isolated pawn on d5: no black pawn stands on the files next to it.	Schwarz hat einen isolierten Bauern auf d5.	Schwarz hat einen isolierten Bauern auf d5: Auf den Linien daneben steht kein schwarzer Bauer.
+structure-doubled	White has doubled pawns on c3 and c4	White has doubled pawns (two on one file) on c3 and c4	Doppelbauern auf c3 und c4	Doppelbauern (zwei auf einer Linie) auf c3 und c4
+p3-plan-knight-route	In front of the backward pawn.	In front of the backward pawn, the one that has stayed behind its neighbours.	Vor dem rückständigen Bauern.	Vor dem rückständigen Bauern, der hinter seinen Nachbarn zurückgeblieben ist.
+lp-cand-acfd4e	The backward pawn on d6.	The backward pawn on d6: no pawn can protect it any more.	Der rückständige Bauer d6.	Der rückständige Bauer d6: Kein Bauer kann ihn mehr decken.
+centre-french-lever	the key pawn break is gone	the key pawn break (a pawn move that attacks a pawn) is gone	der wichtige Bauernhebel ist weg	der wichtige Bauernhebel (ein Bauernzug, der einen Bauern angreift) ist weg
+o4-ita-quiet	A break is strongest when your pieces are ready.	A pawn break (a pawn attacks a pawn) is strongest when your pieces are ready.	Ein Hebel ist am stärksten, wenn deine Figuren bereit sind.	Ein Bauernhebel (ein Bauer greift einen Bauern an) ist am stärksten, wenn deine Figuren bereit sind.
+qga-punish-b5	b3 attacks the pawn chain	b3 attacks the pawn chain (pawns that protect each other)	b3 greift die Bauernkette an	b3 greift die Bauernkette an (Bauern, die sich decken)
+o4-qg-other-wing	Which file is half-open for Black?	Which file is half-open for Black, with only a white pawn on it?	Welche Linie ist für Schwarz halboffen?	Welche Linie ist für Schwarz halboffen, also nur mit einem weissen Bauern?
+o4-qg-other-wing	Which outpost does the d5 pawn support?	Which outpost, a safe square for a piece, does the d5 pawn support?	Welchen Vorposten stützt der Bauer d5?	Welchen Vorposten, ein sicheres Feld für eine Figur, stützt der Bauer d5?
+plan-minority-attack	The minority attack: b4-b5	The minority attack (few pawns against more): b4-b5	Der Minoritätsangriff: b4-b5	Der Minoritätsangriff (wenige Bauern gegen mehr): b4-b5
+o4-ck-mirror	The minority attack: ...Rab8	The minority attack (few pawns against more): ...Rab8	Den Minoritätsangriff: ...Tab8	Den Minoritätsangriff (wenige Bauern gegen mehr): ...Tab8
+convert-rook-trade	reaches a key square in front of its pawn (e5, f5 or g5)	reaches a key square (e5, f5 or g5), from where it leads its pawn to promotion,	erreicht ein Schlüsselfeld vor seinem Bauern (e5, f5 oder g5)	erreicht ein Schlüsselfeld (e5, f5 oder g5), von dem er seinen Bauern zur Umwandlung führt
+convert-rook-trade	With rooks on the board Black could defend for a long time.	With rooks on the board Black could hold out for a long time.	könnte Schwarz lange verteidigen	könnte Schwarz lange durchhalten
+o4-qg-catalan	as in the fianchetto openings	as in the fianchetto openings, where a bishop stands on b2, g2, b7 or g7	wie in den Fianchetto-Eröffnungen	wie in den Fianchetto-Eröffnungen, in denen ein Läufer auf b2, g2, b7 oder g7 steht
+lp-plan-059c3a	...f6! shuts the diagonal	...f6! shuts the long diagonal (from corner to corner)	...f6! schliesst die Diagonale	...f6! schliesst die lange Diagonale (von Ecke zu Ecke)
+lp-tac-0e3016	First the long diagonal	First the long diagonal (from corner to corner)	Zuerst die lange Diagonale	Zuerst die lange Diagonale (von Ecke zu Ecke)
+p3-dev-rooks	Now they can go to the open files.	Now they can go to the open files, where no pawns stand.	Jetzt können sie auf die offenen Linien gehen.	Jetzt können sie auf die offenen Linien gehen, auf denen keine Bauern stehen.
+eg-rook-behind	Is your back rank safe	Is your back rank, where your king started, safe	Ist deine Grundreihe sicher	Ist deine Grundreihe, wo dein König begonnen hat, sicher
+lon-poison	Count your queen's escape squares.	Count your queen's escape squares, the safe squares she can go to.	Zähle die Fluchtfelder deiner Dame.	Zähle die Fluchtfelder deiner Dame, also die sicheren Felder, auf die sie gehen kann.
+lp-opp-ef039f	On the kingside.	On the kingside (files e to h).	Am Königsflügel.	Am Königsflügel (Linien e bis h).
+lp-cand-97ac78	only weakens your queenside	only weakens your queenside (files a to d)	schwächt nur deinen Damenflügel	schwächt nur deinen Damenflügel (Linien a bis d)
+lp-opp-af33f4	space on the queenside	space on the queenside (files a to d)	Raum am Damenflügel	Raum am Damenflügel (Linien a bis d)
+e5-pawn-outside	takes the kingside pawns	takes the kingside pawns (files e to h)	nimmt die Bauern am Königsflügel	nimmt die Bauern am Königsflügel (Linien e bis h)
+e5-pawn-protected	walks over to the queenside	walks over to the queenside (files a to d)	spaziert zum Damenflügel	spaziert zum Damenflügel (Linien a bis d)
+lp-opp-867429	and gives counterplay	and gives Black counterplay: threats of its own	und gibt Gegenspiel	und gibt Schwarz Gegenspiel: eigene Drohungen
+p3-centre-tension	That is why both sides keep the tension	That is why both sides keep the tension (pawns that could take each other)	Darum halten beide Seiten im Damengambit die Spannung	Darum halten beide Seiten im Damengambit die Spannung (Bauern, die sich schlagen könnten)
+lp-cand-cdf5f8	or keep the tension?	or keep the tension and leave them facing each other?	oder hältst du die Spannung?	oder hältst du die Spannung und lässt sie stehen?
+king-dont-loosen	creates permanent weak squares	creates weak squares: no pawn can ever guard them again	schafft dauerhaft schwache Felder	schafft schwache Felder: Kein Bauer kann sie je wieder bewachen
+colle-h7-target	A weak square is a target.	A weak square, one that is hard to protect, is a target.	Ein schwaches Feld ist ein Ziel.	Ein schwaches Feld, das schwer zu decken ist, ist ein Ziel.
+lp-ass-2eee7d	and for the endgame it already stands near the centre	and for the endgame, when few pieces are left, it already stands near the centre	und fürs Endspiel steht er schon nahe am Zentrum	und fürs Endspiel, wenn nur noch wenige Figuren da sind, steht er schon nahe am Zentrum
+o4-qg-isolated-owner	in the endgame the pawn is only weak	in the endgame, with few pieces left, the pawn is only weak	Im Endspiel ist der Bauer nur schwach	Im Endspiel, mit wenigen Figuren, ist der Bauer nur schwach
+t2-rem-exchange	This is an exchange sacrifice: a rook is worth more on paper	This is an exchange sacrifice, a rook for a knight or bishop: a rook is worth more on paper	Das ist ein Qualitätsopfer: Auf dem Papier	Das ist ein Qualitätsopfer, ein Turm für einen Springer oder Läufer: Auf dem Papier
+t2-rem-exchange			b4 und e3 deckte	b4 und e3 bewachte
+lp-opp-8451cd	A quiet double attack is.	A quiet double attack, one move with two targets, is.	Ein stiller Doppelangriff schon.	Ein stiller Doppelangriff, ein Zug mit zwei Zielen, schon.
+ita-b-defend	defend and develop	protect and develop
+fork-queen-diagonal	Loose piece plus check	Unprotected piece plus check
+safety-back-rank	How can you give your king air?	How can you give your king a way out?	Wie kannst du deinem König Luft geben?	Wie kannst du deinem König einen Ausweg geben?
+o4-qg-blockade	in front of the lonely pawn	in front of the isolated pawn	vor dem einsamen Bauern	vor dem isolierten Bauern
+o4-qg-break	The lonely pawn runs	The isolated pawn runs	Der einsame Bauer läuft los	Der isolierte Bauer läuft los
+o4-qg-relief	First get some air.	First you need more room for your pieces.	Zuerst braucht es Luft.	Zuerst brauchst du mehr Platz für deine Figuren.
+lp-tac-96ff1b	The first and the second.	The 1st and the 2nd.	Die erste und die zweite.	Die 1. und die 2.
+lp-tac-96ff1b	the other the second	the other the 2nd	der andere die zweite	der andere die 2.
+qgd-recapture	Recapture with the piece that gains most	Take back with the piece that gains most
+deflect-overloaded	The queen recaptured	The queen took back
+remove-back-rank-knight	The knight recaptured	The knight took back
+dev-tempo-on-queen	queen recaptured on d5	queen took back on d5
+dev-open-the-centre	The natural recapture ...dxe5? runs	The natural way to take back, ...dxe5?, runs
+colle-recapture-knight	Recapture with the piece that gains most	Take back with the piece that gains most
+colle-centre-bishop	bishop recaptured on e4	bishop took back on e4
+gp-answer-knight-jump	recapturing with the knight	taking back with the knight
+p3-str-doubled-asset	the g-pawn recaptured on f3	the g-pawn took back on f3
+t2-fork-rook-rank	Loose pieces on one row	Unprotected pieces on one rank
+lp-opp-170384	...h6, making air	...h6, making an escape square	...h6, Luft für den König	...h6, ein Fluchtfeld für den König
+t2-rem-attacked-rook	When two of your pieces hang	When two of your pieces are attacked	Hängen zwei deiner Figuren	Sind zwei deiner Figuren angegriffen
+flex-blackburne	A free pawn?	A pawn for free?
+fr-trap	a free pawn?	a pawn for free?
+fr-trap	A free pawn?	A pawn for free?
+lon-poison	A free pawn?	A pawn for free?
+lp-cand-34519e	A free pawn that scatters your pieces is not free	A pawn that scatters your pieces is not free	Ein Gratisbauer, der deine Figuren zerstreut,	Ein Bauer, der deine Figuren zerstreut,
+t2-defl-compare-luft	gives the king air	gives the king an escape square	dem König Luft gibt	dem König ein Fluchtfeld gibt
+p3-pro-before-break	gives the king air	gives the king an escape square	gibt dem König Luft	gibt dem König ein Fluchtfeld
+king-dont-loosen	gives the king air	gives the king an escape square	gibt dem König Luft	gibt dem König ein Fluchtfeld
+lp-cand-0b06e1	the king has no air	the king has no escape square	der König hat keine Luft	der König hat kein Fluchtfeld
+t2-fork-when-not	your king has no air	your king has no escape square	dein König keine Luft hat	dein König kein Fluchtfeld hat
+t2-lines-through-queen	the king has no air	the king has no escape square	der König hat keine Luft	der König hat kein Fluchtfeld
+convert-queen-trade	wins the ending	wins the endgame
+lp-cmp-wrong-bishop			ist ein weisses Feld	ist ein helles Feld
+prophylaxis-stop-fork			Decke das Gabelfeld	Bewache das Gabelfeld
+prophylaxis-stop-fork			Der König deckt c2	Der König bewacht c2
+prophylaxis-stop-fork			die c2 decken	die c2 bewachen
+deflect-double-check	the knight guards g8	the knight protects g8
+deflect-overloaded	can she still guard the other	can she still protect the other
+deflect-overloaded	on d8 guards the rook	on d8 protects the rook
+remove-back-rank-knight			deckt er dann noch e8	bewacht er dann noch e8
+remove-back-rank-knight			er deckt e8 nicht	er bewacht e8 nicht
+eg-right-moment			Dann deckt Kf7	Dann bewacht Kf7
+centre-recapture	black piece guards d4	black piece protects d4
+centre-recapture	c6 guards d4	c6 protects d4
+colle-e4-helpers	both guard e4	both protect e4
+colle-sacrifice-fails			Figur deckt g5	Figur bewacht g5
+gp-knight-first	2.Nc3 first guards e4	2.Nc3 first protects e4
+gp-knight-first	e4 is guarded before f4	e4 is protected before f4
+gp-answer-knight-jump			der König f3 deckt	der König f3 bewacht
+gp-guard-c2			decke das Feld	bewache das Feld
+gp-guard-c2			Lb3 deckt c2	Lb3 bewacht c2
+gp-break-and-trade			g7 deckt noch die dunklen	g7 bewacht noch die dunklen
+lp-opp-867429			Das deckt e4	Das bewacht e4
+lp-plan-bfed87	Ra1, protecting the first row	Ra1, guarding the 1st rank	Das deckt die Reihe	Das bewacht die Reihe
+lp-plan-bfed87			Reihe decken	Reihe bewachen
+lp-cand-6d23e3	than a guarded pawn	than a protected pawn
+lp-mis-de5012	guards her knight	protects her knight
+t2-rem-chase-guard	Which piece guards h2	Which piece protects h2
+e5-cp-queen-order	Which check also guards f2	Which check also protects f2
+e5-cp-queen-order	check first, and guard f2	check first, and protect f2
+e5-cp-queen-order	the queen also guards f2	the queen also protects f2
+e5-pawn-split			Sechste Reihe, zwei	6. Reihe, zwei
+lp-pro-766754			Hängt der gegnerische Angriff an der Dame	Lebt der gegnerische Angriff von der Dame
+lp-cmp-wrong-bishop			a8 ist weiss, also	a8 ist ein helles Feld, also

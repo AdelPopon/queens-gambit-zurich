@@ -240,6 +240,36 @@ opacity and thickness). The arrow settings are shared.
 
 The editor saves work in progress in your own browser only.
 
+## Chess vocabulary
+
+One word for one idea, in Chess Fundamentals, the Learning Path and Puzzles. A term gets a short
+explanation in plain words the first time it comes up. `tests/data/vocabulary.test.js` stops the retired words.
+
+| English | German | Used for | Not |
+|---|---|---|---|
+| file, rank, diagonal | Linie, Reihe, Diagonale | lines of the board; ranks with digits: 7th rank, 7. Reihe | row, column; siebte Reihe |
+| back rank | Grundreihe | the rank where a king starts; back-rank mate, Grundreihenmatt | back row |
+| last rank | letzte Reihe | where a pawn promotes | last row |
+| protect | decken | a piece or pawn, or a square where a piece of the same side can take back | cover, hold |
+| guard | bewachen | a square or line the other side may not use | cover |
+| defend, defence | verteidigen, Verteidigung | the general activity against an attack | |
+| shelter | Schutz (König schützen) | the king behind its pawns | cover |
+| defender | Verteidiger | the piece that protects | protector, Beschützer |
+| unprotected | ungedeckt | no piece protects it | hanging, loose, undefended; hängt |
+| trade | Tausch, tauschen | both sides take | exchange, swap; Abtausch |
+| the exchange | Qualität | only rook against knight or bishop | |
+| take back | zurückschlagen | | recapture |
+| passed pawn | Freibauer | no enemy pawn can stop it | free pawn |
+| escape square | Fluchtfeld | where the king or queen can go | air, flight square; Luft |
+| light-squared, dark-squared | hellfeldrig, dunkelfeldrig | bishops | weissfeldrig, schwarzfeldrig |
+| endgame | Endspiel | few pieces left | ending |
+| decoy, deflection | Hinlenkung, Ablenkung | pull a piece onto a square, away from a task | |
+| in-between move | Zwischenzug | | |
+| heavy pieces, minor piece | Schwerfiguren, Leichtfigur | queen and rooks; knight or bishop | major piece |
+
+Names keep their word: Exchange Variation (Abtauschvariante), hanging pawns (hängende Bauern).
+The Learning Path gets these words in `tools/puzzle-gen/content/c_terms.py` and `terms.tsv`, applied last.
+
 ## Data format (version 2)
 
 ```json
