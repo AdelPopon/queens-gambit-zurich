@@ -41,7 +41,8 @@
    that would need the results of players with a known rating (see PUZZLES.md).
 
    WHAT IS SAVED, each apart:
-   qgz-pz-assess  { res: {category: result}, run, urun: tests being done, ended: [..], asked: {category: [ids]} }
+   qgz-pz-assess  { res: {category: result}, run, urun: tests being done, ended: [..], asked: {category: [ids]},
+                    hist: [{ at, res: {category: result} }] }   the last 10 tests, a result for each category done in them
    qgz-pz-path    un (units opened), place (starting point chosen), onb (onboarding). Units are opened only when the person
    uses the result, or passes the test for a unit. Exercises solved, results, Skills and training time are
    never touched. */
@@ -52,8 +53,8 @@
     en: {
       h: "Find your starting point", lead: "For players who already know the rules. A few exercises show what you know in each category and where you can start in the Learning Path.",
       p1: "5 to 12 exercises for each category. They get harder or easier with your answers.", p2: "Take your time. You can pause and go on later.", p3: "There are no hints and no solutions during the test. Not knowing something is fine.", p4: "The test does not change your progress, your Skills or your statistics.",
-      which: "What would you like to have assessed?", start: "Start", back: "Back to the Learning Path", loading: "Loading…", error: "The exercises could not be loaded.",
-      goOn: "Continue the test", again: "Start again", paused: "Your test is paused: {c}, exercise {n}.", last: "See your last result", seeNow: "See the result so far",
+      which: "What would you like to have assessed?", start: "Start", back: "Back to the Learning Path", toTest: "Back to the assessment", loading: "Loading…", error: "The exercises could not be loaded.",
+      goOn: "Continue the test", again: "Start again", paused: "Your test is paused: {c}, exercise {n}.", pastH: "Your past results", pastD: "Small differences between two tests are normal. Your last ten tests are kept.", pastAll: "Latest result in each category", pastOf: "Result of {d}", seeNow: "See the result so far",
       q: "Exercise {n}", max: "5 to 12 exercises", max1: "4 to 8 exercises", pause: "Pause",
       uh: "Test for unit {n}: {u}", ulead: "Show that you know what this unit builds on, and it opens at once.", up1: "4 to 8 exercises from the units right before it. If you pass, the units before it open too.",
       resH: "Assessment results", overall: "Overall level", elo: "Estimated Elo", none: "Not available", levels: ["Beginner", "Elementary", "Intermediate", "Advanced"], ex: ["{n} exercise", "{n} exercises"], cats: ["{n} category", "{n} categories"],
@@ -71,8 +72,8 @@
     de: {
       h: "Finde deinen Startpunkt", lead: "Für alle, die die Regeln schon kennen. Ein paar Aufgaben zeigen, was du in jeder Kategorie kannst und wo du im Lernpfad einsteigen kannst.",
       p1: "5 bis 12 Aufgaben pro Kategorie. Mit deinen Antworten werden sie schwerer oder leichter.", p2: "Nimm dir Zeit. Du kannst eine Pause machen und später weitermachen.", p3: "Während des Tests gibt es keine Tipps und keine Lösungen. Etwas nicht zu wissen, ist in Ordnung.", p4: "Der Test verändert weder deinen Fortschritt noch deine Fähigkeiten oder Statistiken.",
-      which: "Was möchtest du einschätzen lassen?", start: "Loslegen", back: "Zurück zum Lernpfad", loading: "Wird geladen…", error: "Die Aufgaben konnten nicht geladen werden.",
-      goOn: "Test fortsetzen", again: "Neu beginnen", paused: "Dein Test ist unterbrochen: {c}, Aufgabe {n}.", last: "Letztes Ergebnis ansehen", seeNow: "Bisheriges Ergebnis ansehen",
+      which: "Was möchtest du einschätzen lassen?", start: "Loslegen", back: "Zurück zum Lernpfad", toTest: "Zurück zum Test", loading: "Wird geladen…", error: "Die Aufgaben konnten nicht geladen werden.",
+      goOn: "Test fortsetzen", again: "Neu beginnen", paused: "Dein Test ist unterbrochen: {c}, Aufgabe {n}.", pastH: "Deine bisherigen Ergebnisse", pastD: "Kleine Unterschiede zwischen zwei Tests sind normal. Deine letzten zehn Tests bleiben gespeichert.", pastAll: "Neustes Ergebnis jeder Kategorie", pastOf: "Ergebnis vom {d}", seeNow: "Bisheriges Ergebnis ansehen",
       q: "Aufgabe {n}", max: "5 bis 12 Aufgaben", max1: "4 bis 8 Aufgaben", pause: "Pause",
       uh: "Test für Einheit {n}: {u}", ulead: "Zeig, dass du kennst, worauf diese Einheit aufbaut, und sie öffnet sich sofort.", up1: "4 bis 8 Aufgaben aus den Einheiten direkt davor. Wenn du bestehst, öffnen sich auch die Einheiten davor.",
       resH: "Testergebnis", overall: "Gesamtniveau", elo: "Geschätzte Elo", none: "Nicht verfügbar", levels: ["Einstieg", "Grundstufe", "Mittelstufe", "Fortgeschritten"], ex: ["{n} Aufgabe", "{n} Aufgaben"], cats: ["{n} Kategorie", "{n} Kategorien"],
@@ -264,11 +265,42 @@
   function own() { var o = root.QGZPz.Store.get(OWN, null) || mem || {}; o.res = o.res || {}; o.asked = o.asked || {}; o.ended = o.ended || []; return o; }
   function keepOwn(fn) { var S = root.QGZPz.Store, o = own(); fn(o); mem = null; S.set(OWN, o); if (!S.get(OWN, null)) mem = o; return o; }
   function over(o, slot, at) { o.ended = o.ended.filter(function (x) { return x !== at; }).concat(at).slice(-20); if (o[slot] && o[slot].at === at) delete o[slot]; }
+  /* The tests of the past, newest first. A test = { at: when it began, res: its categories }; the date shown is when its last
+     category was finished. Results that are in no test yet (from before 02.01.2027, or from a device with the old page) are
+     put together by day. A result is never in two tests. */
+  function when(h) { return Math.max.apply(null, Object.keys(h.res).map(function (k) { return h.res[k].at || 0; })); }
+  function plain(r) { var c = Object.assign({}, r); delete c.ans; delete c.use; return c; }
+  function tidy(list) {
+    var at = {}, had = {};
+    list.forEach(function (h) {
+      if (!h || !h.res) return;
+      var x = at[h.at] = at[h.at] || { at: h.at, res: {} };
+      Object.keys(h.res).forEach(function (k) { if (!x.res[k] || (h.res[k].at || 0) > (x.res[k].at || 0)) x.res[k] = h.res[k]; });
+    });
+    function full(h) { return Object.keys(h.res).length; }
+    return Object.keys(at).map(function (k) { return at[k]; }).filter(full).sort(function (x, y) { return when(y) - when(x) || full(y) - full(x); }).filter(function (h) {
+      Object.keys(h.res).forEach(function (k) { var id = k + "/" + h.res[k].at; if (had[id]) delete h.res[k]; else had[id] = 1; });
+      return full(h);
+    }).slice(0, 10);
+  }
+  function past(o) {
+    var list = JSON.parse(JSON.stringify(o.hist || [])), had = {}, day = {};
+    list.forEach(function (h) { Object.keys(h.res).forEach(function (k) { had[k + "/" + h.res[k].at] = 1; }); });
+    ORDER.forEach(function (k) {
+      var r = (o.res || {})[k];
+      if (!r || !(r.q > 0) || had[k + "/" + r.at]) return;
+      var d = new Date(r.at || 0).toDateString();
+      day[d] = day[d] || { res: {} }; day[d].res[k] = plain(r);
+    });
+    Object.keys(day).forEach(function (d) { day[d].at = when(day[d]); list.push(day[d]); });
+    return tidy(list);
+  }
   function merge(a, b) {
     if (!a) return b; if (!b) return a;
     var out = JSON.parse(JSON.stringify((b._t || 0) > (a._t || 0) ? b : a)), A = a.res || {}, B = b.res || {};
     out.res = Object.assign({}, A);
     Object.keys(B).forEach(function (k) { if (!A[k] || (B[k].at || 0) > (A[k].at || 0)) out.res[k] = B[k]; else if (B[k].at === A[k].at && (B[k].use || 0) > (A[k].use || 0)) out.res[k] = B[k]; });
+    if (a.hist || b.hist) out.hist = tidy(JSON.parse(JSON.stringify((a.hist || []).concat(b.hist || []))));
     out.asked = {};
     [a.asked || {}, b.asked || {}].forEach(function (s) { Object.keys(s).forEach(function (k) { out.asked[k] = (out.asked[k] || []).concat(s[k].filter(function (x) { return (out.asked[k] || []).indexOf(x) < 0; })).slice(-60); }); });
     out.ended = (a.ended || []).concat((b.ended || []).filter(function (x) { return (a.ended || []).indexOf(x) < 0; })).sort(function (x, y) { return x - y; }).slice(-20);
@@ -322,7 +354,7 @@
       (run ? '<p class="pza-paused" role="status">' + E(fmt(t.paused, { c: this.name(run.queue[run.i]), n: this.mine(run).length + 1 })) + '</p><div class="pza-acts"><button type="button" class="pzl-start" data-goon>' + E(t.goOn) + '</button><button type="button" class="pzl-ghost" data-again>' + E(t.again) + "</button></div>" : "") +
       '<ul class="pza-points">' + [u ? t.up1 : t.p1, t.p2, t.p3, t.p4].map(function (x) { return "<li>" + E(x) + "</li>"; }).join("") + "</ul>" +
       (u || run ? "" : '<fieldset class="pza-pick"><legend>' + E(t.which) + "</legend>" + ORDER.map(function (x) { return '<label><input type="checkbox" value="' + x + '" checked><span>' + E(self.name(x)) + "</span></label>"; }).join("") + "</fieldset>") +
-      '<div class="pza-acts">' + (run ? "" : '<button type="button" class="pzl-start" data-start>' + E(t.start) + "</button>") + (has && has.length ? '<button type="button" class="pzl-ghost" data-last>' + E(fresh ? t.seeNow : t.last) + "</button>" : "") + '<button type="button" class="pzl-ghost" data-path>' + E(t.back) + "</button></div>");
+      '<div class="pza-acts">' + (run ? "" : '<button type="button" class="pzl-start" data-start>' + E(t.start) + "</button>") + (fresh ? '<button type="button" class="pzl-ghost" data-last>' + E(t.seeNow) + "</button>" : "") + (has && past(o).length ? '<button type="button" class="pzl-ghost" data-past>' + E(t.pastH) + "</button>" : "") + '<button type="button" class="pzl-ghost" data-path>' + E(t.back) + "</button></div>");
     this.on("[data-start]", function () {
       var q = u ? [u.track] : [].filter.call(self.box.querySelectorAll(".pza-pick input"), function (i) { return i.checked; }).map(function (i) { return i.value; });
       if (q.length) self.go({ at: Date.now(), queue: q, i: 0, unit: u ? k : null, ans: [] });
@@ -330,6 +362,7 @@
     this.on("[data-goon]", function () { self.go(run); });
     this.on("[data-again]", function () { keepOwn(function (o) { over(o, u ? "urun" : "run", run.at); }); self.intro(); });
     this.on("[data-last]", function () { self.summary(has); });
+    this.on("[data-past]", function () { self.history(); });
     this.on(".pza-pick input", function () { self.box.querySelector("[data-start]").disabled = !self.box.querySelector(".pza-pick input:checked"); });
     this.top();
   };
@@ -411,8 +444,10 @@
     m.log.forEach(function (x) { (x.ok ? good : bad)[tr.topics[x.u].id] = 1; });
     var s = Math.max(m.start(), through(this.col, tr)), last = r.i + 1 >= r.queue.length;
     keepOwn(function (o) {
+      o.hist = past(o);                                       // the result that gives way now stays in its test
       o.res[tr.id] = { at: now, n: s, unit: tr.topics[s].id, lv: m.level(), q: m.log.length, sure: m.sure() ? 1 : 0, more: m.extra().filter(function (u) { return u > s; }).map(function (u) { return tr.topics[u].id; }), good: Object.keys(good).filter(function (x) { return !bad[x]; }), bad: Object.keys(bad),
         mix: Object.keys(bad).filter(function (x) { return good[x]; }), p: pc.p, lo: pc.lo, hi: pc.hi, ans: self.mine(r).map(function (a) { return [a.id, a.ok]; }) };
+      var one = { at: r.at, res: {} }; r.queue.slice(0, r.i + 1).forEach(function (id) { if (o.res[id] && o.res[id].at >= r.at) one.res[id] = plain(o.res[id]); }); o.hist = tidy(o.hist.concat(one));
       if (last) over(o, "run", r.at); else { r.i++; o.run = r; }
     });
     if (!last) return this.category();
@@ -431,6 +466,7 @@
         mine.forEach(function (a) { m.answer(by[a.id], a.ok); });
         var s = m.score(), ids = function (ok) { return m.log.filter(function (l) { return l.ok === ok; }).map(function (l) { return tr.topics[l.u].id; }); };
         x.p = s.p; x.lo = s.lo; x.hi = s.hi; x.mix = x.bad.filter(function (u) { return ids(true).indexOf(u) > -1; }); x.ans = mine.map(function (a) { return [a.id, a.ok]; });
+        (o.hist || []).forEach(function (h) { if (h.res[id] && h.res[id].at === x.at) h.res[id] = plain(x); });
       });
     });
   };
@@ -453,22 +489,44 @@
     this.top();
   };
 
+  Assess.prototype.day = function (at) { return new Date(at).toLocaleDateString(this.lang === "de" ? "de-CH" : "en-GB", { day: "numeric", month: "long", year: "numeric" }); };
+  Assess.prototype.level = function (rs) { return rs.every(pct) ? this.t.levels[Math.min(3, Math.floor(rs.reduce(function (a, r) { return a + r.p; }, 0) / rs.length / 25))] : ""; };
+  /* The list of past tests. A test whose results are all still the latest ones opens as the result in use (with "Apply ..."),
+     an older one only to look at. When the latest results come from several tests, they stand together in the first line. */
+  Assess.prototype.history = function () {
+    var self = this, t = this.t, E = this.E, o = own(), list = past(o).map(function (h) { return { at: when(h), res: h.res }; });
+    var now = ORDER.filter(function (k) { return o.res[k] && o.res[k].q > 0; });
+    function live(x) { return Object.keys(x.res).every(function (k) { return o.res[k] && o.res[k].at === x.res[k].at; }); }
+    if (!list.length) return this.intro();
+    if (now.length > Object.keys(list[0].res).length) { var all = { all: 1, res: {} }; now.forEach(function (k) { all.res[k] = o.res[k]; }); list.unshift(all); }
+    this.page('<header class="pza-head"><button type="button" class="pza-back" data-intro aria-label="' + E(t.toTest) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><h2 class="pza-title" tabindex="-1">' + E(t.pastH) + '</h2></header><p class="pza-past__d">' + E(t.pastD) + '</p><ul class="pza-past">' +
+      list.map(function (x, i) {
+        var ids = ORDER.filter(function (k) { return x.res[k]; });
+        return '<li><button type="button" data-open="' + i + '"><span class="pza-past__t">' + E(x.all ? t.pastAll : self.day(x.at)) + '</span><span class="pza-past__l">' + E(self.level(ids.map(function (k) { return x.res[k]; }))) + '</span><svg class="pza-cat__v" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg><span class="pza-past__c">' +
+          ids.map(function (k) { var r = x.res[k]; return "<span>" + E(self.name(k)) + " <b>" + (pct(r) ? Math.round(r.p) + "%" : "–") + "</b></span>"; }).join("") + "</span></button></li>";
+      }).join("") + "</ul>", " pza--res");
+    this.on("[data-intro]", function () { self.intro(); });
+    this.on("[data-open]", function (b) { var x = list[+b.dataset.open]; self.summary(Object.keys(x.res), live(x) ? null : x, true); });
+    this.top();
+  };
+
   /* results from before 26.12.2026 have no percentage: shown as they are, nothing is made up */
   function pct(r) { return [r.p, r.lo, r.hi].every(function (x) { return typeof x === "number"; }); }
-  Assess.prototype.summary = function (ids) {
-    var self = this, t = this.t, E = this.E, o = own();
+  /* old: a test of the past, only to look at; list: opened from the list, the arrow goes back there */
+  Assess.prototype.summary = function (ids, old, list) {
+    var self = this, t = this.t, E = this.E, o = old || own(), more = !list && past(own()).length > 1;
     ids = ORDER.filter(function (x) { return ids.indexOf(x) > -1 && o.res[x] && o.res[x].q > 0; });
     if (!ids.length) return this.intro();
     var R = ids.map(function (id) { var tr = self.track(id), r = o.res[id], k = self.index(tr, r.unit); return { id: id, tr: tr, r: r, s: k < 0 ? 0 : k }; });
-    var ahead = R.some(function (x) { return x.s > 0 || (x.r.more || []).length; }), used = R.every(function (x) { return x.r.use; }), weak = R.every(function (x) { return x.s === 0 && x.r.lv < 2; });
+    var ahead = R.some(function (x) { return x.s > 0 || (x.r.more || []).length; }), used = !old && R.every(function (x) { return x.r.use; }), weak = !old && R.every(function (x) { return x.s === 0 && x.r.lv < 2; });
     function names(tr, list) { return tr.topics.filter(function (x) { return (list || []).indexOf(x.id) > -1; }).map(function (x) { return self.tx(x.title); }).join(" · "); }
     function count(a, n) { return fmt(a[n === 1 ? 0 : 1], { n: n }); }
     function row(k, v, more) { return v ? "<div><dt>" + E(k) + "</dt><dd>" + E(v) + (more ? "<small>" + E(more) + "</small>" : "") + "</dd></div>" : ""; }
     var date = used && new Date(Math.max.apply(null, R.map(function (x) { return x.r.use; }))).toLocaleDateString(this.lang === "de" ? "de-CH" : "en-GB");
-    var known = R.every(function (x) { return pct(x.r); }), avg = known && R.reduce(function (a, x) { return a + x.r.p; }, 0) / R.length;
+    var known = R.every(function (x) { return pct(x.r); });
     function cat(x, i) {
       var r = x.r, has = pct(r), n = x.s + 1, mix = r.mix || [], bad = (r.bad || []).filter(function (u) { return mix.indexOf(u) < 0; }), asked = (r.good || []).concat(r.bad || []), weak = bad.filter(function (u) { return self.index(x.tr, u) < x.s; }), here = x.tr.topics[x.s].id;
-      var notes = [(r.good || []).indexOf(here) > -1 ? fmt(n === x.tr.topics.length ? t.sameEnd : t.same, { n: n }) : "", x.s ? fmt(t.before, { n: n }) : "", weak.length ? fmt(t.weakBefore, { n: n, x: names(x.tr, weak) }) : "", has && !r.p ? t.zero : "", (r.more || []).length ? fmt(t.also, { x: names(x.tr, r.more) }) : "", has ? "" : t.lv[r.lv] ? t.lv[r.lv] + ". " + t.old : t.old].filter(Boolean);
+      var notes = [(r.good || []).indexOf(here) > -1 ? fmt(n === x.tr.topics.length ? t.sameEnd : t.same, { n: n }) : "", x.s && !old ? fmt(t.before, { n: n }) : "", weak.length ? fmt(t.weakBefore, { n: n, x: names(x.tr, weak) }) : "", has && !r.p ? t.zero : "", !old && (r.more || []).length ? fmt(t.also, { x: names(x.tr, r.more) }) : "", has ? "" : t.lv[r.lv] ? t.lv[r.lv] + "." + (old ? "" : " " + t.old) : old ? "" : t.old].filter(Boolean);
       return '<li class="pza-cat"><h4><button type="button" aria-expanded="false" aria-controls="pza-d' + i + '" data-cat>' +
         '<span class="pza-cat__n">' + E(self.name(x.id)) + '</span><span class="pza-cat__p"' + (has ? ">" + Math.round(r.p) + "%" : '><span aria-hidden="true">–</span><span class="visually-hidden">' + E(t.noPc) + "</span>") + "</span>" +
         '<span class="pza-cat__bar" aria-hidden="true"><i style="width:' + (has ? r.p : 0) + '%"></i></span>' +
@@ -476,15 +534,16 @@
         '<div class="pza-cat__d" id="pza-d' + i + '" hidden><dl>' + row(t.good, names(x.tr, r.good)) + row(t.mix, names(x.tr, mix), t.mixD) + row(t.train, names(x.tr, bad)) +
         row(t.basis, fmt(t.basisD, { q: count(t.ex, r.q), a: asked.length, n: x.tr.topics.length })) + (has ? row(t.range, fmt(t.rangeD, { a: Math.round(r.lo), b: Math.round(r.hi) }), r.sure ? "" : t.open) : "") + "</dl>" + notes.map(function (s) { return "<p>" + E(s) + "</p>"; }).join("") + "</div></li>";
     }
-    this.page('<header class="pza-head"><button type="button" class="pza-back" data-path aria-label="' + E(t.back) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><h2 class="pza-title" tabindex="-1">' + E(t.resH) + "</h2></header>" +
-      '<section class="pza-over"><dl><div><dt>' + E(t.overall) + '</dt><dd class="' + (known ? "pza-over__lv" : "pza-over__no") + '">' + E(known ? t.levels[Math.min(3, Math.floor(avg / 25))] : t.none) + "</dd></div><div><dt>" + E(t.elo) + '</dt><dd class="pza-over__no">' + E(t.none) + "</dd></div></dl>" +
+    this.page('<header class="pza-head"><button type="button" class="pza-back" ' + (list ? "data-past" : "data-path") + ' aria-label="' + E(list ? t.pastH : t.back) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><h2 class="pza-title" tabindex="-1">' + E(old ? fmt(t.pastOf, { d: this.day(old.at) }) : t.resH) + "</h2></header>" +
+      '<section class="pza-over"><dl><div><dt>' + E(t.overall) + '</dt><dd class="' + (known ? "pza-over__lv" : "pza-over__no") + '">' + E(this.level(R.map(function (x) { return x.r; })) || t.none) + "</dd></div><div><dt>" + E(t.elo) + '</dt><dd class="pza-over__no">' + E(t.none) + "</dd></div></dl>" +
       "<p>" + E(count(t.ex, R.reduce(function (a, x) { return a + x.r.q; }, 0)) + " · " + count(t.cats, R.length) + (used ? " · " + fmt(t.used, { d: date }) : "")) + "</p></section>" +
       '<section class="pza-prof"><div class="pza-prof__h"><h3>' + E(t.profile) + '</h3><button type="button" class="pza-info" aria-expanded="false" aria-controls="pza-how" aria-label="' + E(t.how) + '" data-how><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button></div>' +
-      '<div class="pza-how" id="pza-how" hidden>' + t.howP.concat(used || !ahead ? [] : t.begTxt).map(function (s) { return "<p>" + E(s) + "</p>"; }).join("") + "</div>" +
+      '<div class="pza-how" id="pza-how" hidden>' + t.howP.concat(old || used || !ahead ? [] : t.begTxt).map(function (s) { return "<p>" + E(s) + "</p>"; }).join("") + "</div>" +
       '<ul class="pza-res">' + R.map(cat).join("") + "</ul></section>" +
       (weak ? '<p class="pza-weak">' + E(t.beginner) + ' <button type="button" class="pzx-linkbtn" data-fund>' + E(t.fund) + "</button></p>" : "") +
-      '<div class="pza-final">' + (used ? '<button type="button" class="pzl-start" data-path>' + E(t.all) + "</button>" : ahead ? '<button type="button" class="pzl-start" data-use>' + E(t.use) + "</button>" : '<button type="button" class="pzl-start" data-beg>' + E(t.beg) + "</button>") +
-      (used || ahead ? '<button type="button" class="pza-text" data-beg>' + E(t.beg) + "</button>" : "") + '<button type="button" class="pza-text" data-redo>' + E(t.retake) + "</button></div>", " pza--res");
+      (old ? "" : '<div class="pza-final">' + (used ? '<button type="button" class="pzl-start" data-path>' + E(t.all) + "</button>" : ahead ? '<button type="button" class="pzl-start" data-use>' + E(t.use) + "</button>" : '<button type="button" class="pzl-start" data-beg>' + E(t.beg) + "</button>") +
+      (used || ahead ? '<button type="button" class="pza-text" data-beg>' + E(t.beg) + "</button>" : "") + '<button type="button" class="pza-text" data-redo>' + E(t.retake) + "</button>" + (more ? '<button type="button" class="pza-text" data-past>' + E(t.pastH) + "</button>" : "") + "</div>"), " pza--res");
+    this.on("[data-past]", function () { self.history(); });
     this.on("[data-cat], [data-how]", function (b) { var open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", open); document.getElementById(b.getAttribute("aria-controls")).hidden = !open; });
     this.on("[data-use]", function () {
       R.forEach(function (x) { self.open(x.tr, x.s, x.r.more, true); });
@@ -517,7 +576,7 @@
   }
 
   root.QGZPlacement = {
-    KEY: OWN, UI: UI, Model: Model, items: items, pick: pick, step: step, merge: merge, diff: diff, need: need, onboarding: onboarding,
+    KEY: OWN, UI: UI, Model: Model, items: items, pick: pick, step: step, merge: merge, past: past, diff: diff, need: need, onboarding: onboarding,
     mount: function (box, ctx) {
       var a = new Assess(box, ctx);
       return { el: box, begin: function (x) { a.begin(x); }, busy: function () { return true; } };
