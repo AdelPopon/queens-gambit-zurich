@@ -46,7 +46,7 @@ the starting point is the first unit not known, and every unit before it has bee
 - Exercises: `data/assessment.json`, a choice from the existing exercises with their kind of thinking, made by
   `tools/assessment/build.py` (rules there; `--scan` evaluates new or changed exercises with Stockfish, numbers in `scan.json`).
   **After changing exercises run `python3 tools/assessment/build.py --scan`**, otherwise the changed ones are left out.
-- Saved apart from the progress: `qgz-pz-assess` `{ res: {category: { at, n, unit, lv, q, sure, more, good, bad, mix, p, lo, hi, ans, use }}, run, urun, ended, asked }`
+- Saved apart from the progress: `qgz-pz-assess` `{ res: {category: { at, n, unit, lv, q, sure, more, good, bad, mix, p, lo, hi, ans, use }}, run, urun, ended, asked, hist }`; `hist` holds the last 10 tests (`{ at, res }`) for "Your past results"
   (results, the tests being done, tests that are over, exercises asked). In `qgz-pz-path` only `un` (units opened, `"track/unit"`: time),
   `place` (starting point chosen per category) and `onb` (choice made after creating an account) are written, and `un` and `place`
   only when the person uses the result or passes the test for a unit. `done`, `stats` and the Skills are never touched.

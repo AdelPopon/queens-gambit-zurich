@@ -29,6 +29,7 @@ async function answer(page, ok, stop, slot) {
     } else await page.locator("[data-dunno]").click();
   }
 }
+const latest = async page => { await page.locator("[data-past]").click(); await page.locator("[data-open]").first().click(); };   // newest result, through the list
 const only = async (page, keep) => { for (const v of ["principles", "tactics", "endgames", "openings"]) if (!keep.includes(v)) await page.locator(`.pza-pick input[value="${v}"]`).uncheck(); };
 const REC = { tries: 1, alone: 1, help: 0, shown: 0, box: 1, sum: 1, v: 1, f: 1, qf: 1, ql: 1, last: 5, due: 5 };
 const PATH = { level: "all", track: "principles", done: { "centre-squares": 1 }, stats: { "centre-squares": REC }, checks: { "principles/centre": { at: 3, n: 1, t: 2 } }, un: { "endgames/rook-endings": 3 }, last: { id: "centre-squares", track: "principles", unit: "centre" } };
@@ -65,7 +66,7 @@ test("Assessment: result first, nothing opened until it is used; progress, skill
   await expect(page.locator(".pzl-map")).toBeVisible();
   expect((await store(page, "qgz-pz-path")).un).toEqual(PATH.un);
   // the result is still there and can be used later
-  await page.locator("[data-place]").click(); await page.locator("[data-last]").click();
+  await page.locator("[data-place]").click(); await latest(page);
   await page.locator("[data-use]").click();
   const start = units("principles")[own.res.principles.n];
   await expect(page.locator(`[data-unit="${start}"].is-open`)).toBeVisible();
@@ -202,7 +203,7 @@ test("Result: from before the percentages, mixed answers, everything on one phon
   await require("../helpers").serveRepo(ctx);
   const page = await ctx.newPage(); await page.goto(BASE + PAGES.de);
   const make = pc => ({ res: Object.fromEntries(["principles", "tactics", "endgames", "openings"].map((t, i) => [t, Object.assign({ at: 5, n: 2, unit: units(t)[2], lv: 2, q: 9, sure: 0, more: [], good: units(t).slice(0, 2), bad: units(t).slice(2, 5) }, pc ? { p: 60 + i / 10, lo: 45, hi: 74, mix: [units(t)[2]] } : {})])) });
-  await put(page, "qgz-pz-assess", make(true)); await page.goto(BASE + PAGES.de + "?mode=assess"); await page.locator("[data-last]").click();
+  await put(page, "qgz-pz-assess", make(true)); await page.goto(BASE + PAGES.de + "?mode=assess"); await latest(page);
   await page.waitForFunction(() => scrollY === 0 || new Promise(r => { const y = scrollY; setTimeout(() => r(scrollY === y), 250); }));
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); await page.waitForTimeout(150); expect(await page.evaluate(() => scrollY)).toBe(0);
   expect(await page.locator(".pza-final").evaluate(e => e.getBoundingClientRect().bottom)).toBeLessThanOrEqual(667);
@@ -211,7 +212,7 @@ test("Result: from before the percentages, mixed answers, everything on one phon
   const rows = await page.locator(".pza-cat__d").first().locator("dl > div").allInnerTexts(), name = DATA.tracks.find(t => t.id === "principles").topics[2].title.de;
   expect(rows.filter(r => r.includes(name)).length).toBe(1); expect(rows.find(r => r.includes(name))).toContain("Teilweise gezeigt");
   // an older result stays as it is: shown, usable, no number made up
-  await put(page, "qgz-pz-assess", make(false)); await page.reload(); await page.locator("[data-last]").click();
+  await put(page, "qgz-pz-assess", make(false)); await page.reload(); await latest(page);
   await expect(page.locator(".pza-res")).not.toContainText("%"); await expect(page.locator(".pza-over__lv")).toHaveCount(0);
   await page.locator("[data-cat]").first().click(); await expect(page.locator(".pza-cat__d").first()).toContainText("Wiederhole den Test");
   expect(await store(page, "qgz-pz-assess")).toEqual(make(false));
@@ -224,8 +225,44 @@ test("Result: from before the percentages, mixed answers, everything on one phon
   await expect(page.locator(".pza-cat__p").nth(0)).toHaveText(/^[1-9]\d?%$/); await expect(page.locator(".pza-cat__p").nth(1)).toHaveText("0%");
   await page.locator("[data-cat]").nth(1).click(); await expect(page.locator(".pza-cat__d").nth(1)).toContainText("noch keine Antwort richtig");
   // damaged data: no page full of "undefined"
-  await put(page, "qgz-pz-assess", { res: { tactics: { at: 5 }, endgames: { at: 5, q: 4, n: 0, p: 5 } } }); await page.goto(BASE + PAGES.de + "?mode=assess"); await page.locator("[data-last]").click();
+  await put(page, "qgz-pz-assess", { res: { tactics: { at: 5 }, endgames: { at: 5, q: 4, n: 0, p: 5 } } }); await page.goto(BASE + PAGES.de + "?mode=assess"); await latest(page);
   await expect(page.locator(".pza-res li")).toHaveCount(1); await page.locator("[data-cat]").click(); await expect(page.locator(".pza")).not.toContainText(/undefined|NaN/);
+  await ctx.close();
+});
+
+test("Past results: kept in a list, older ones only to look at, joined between devices", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 375, height: 740 }, isMobile: true, hasTouch: true });
+  await require("../helpers").serveRepo(ctx);
+  const page = await ctx.newPage(), D = 864e5, T = Date.UTC(2027, 0, 2, 12), all = ["principles", "tactics", "endgames", "openings"];
+  const one = (t, at, p) => ({ at, n: 2, unit: units(t)[2], lv: 2, q: 7, sure: 1, more: [], good: units(t).slice(0, 2), bad: units(t).slice(2, 4), mix: [], p, lo: p - 8, hi: p + 8 });
+  await page.goto(BASE + PAGES.en);
+  // the result from before the history: it becomes the first entry, and nothing is written by looking
+  const old = { res: Object.fromEntries(all.map((t, i) => [t, one(t, T + i * 1000, 40 + i)])) };
+  await put(page, "qgz-pz-assess", old); await page.goto(BASE + PAGES.en + "?mode=assess");
+  await expect(page.locator("[data-last]")).toHaveCount(0); await expect(page.locator("[data-past]")).toHaveText("Your past results");
+  await page.locator("[data-past]").click();
+  await expect(page.locator(".pza-past li")).toHaveCount(1); await expect(page.locator(".pza-past li")).toContainText("2 January 2027"); await expect(page.locator(".pza-past li")).toContainText("41%");
+  expect(await store(page, "qgz-pz-assess")).toEqual(old);
+  // a new test of one category: the old one stays complete
+  await page.locator("[data-intro]").click(); await only(page, ["tactics"]); await page.locator("[data-start]").click();
+  await answer(page, () => false);
+  await expect(page.locator(".pza-cat__p")).toHaveText("0%");
+  const o = await store(page, "qgz-pz-assess");
+  expect(o.hist.map(h => Object.keys(h.res).length)).toEqual([1, 4]); expect(o.hist[1].res.tactics.p).toBe(41); expect(o.res.tactics.p).toBe(0); expect(o.hist[0].res.tactics.ans).toBeUndefined();
+  await page.locator(".pza-final [data-past]").click();
+  await expect(page.locator(".pza-past li")).toHaveCount(3); await expect(page.locator(".pza-past li").first()).toContainText("Latest result in each category");
+  await page.locator("[data-open]").nth(2).click();                     // the old one: to look at
+  await expect(page.locator(".pza-title")).toHaveText("Result of 2 January 2027"); await expect(page.locator(".pza-res li")).toHaveCount(4);
+  await expect(page.locator("[data-use], [data-beg], [data-redo]")).toHaveCount(0); await expect(page.locator(".pza-cat__p").nth(1)).toHaveText("41%");
+  await page.locator(".pza-back").click(); await page.locator("[data-open]").first().click();   // the latest ones together: to use
+  await expect(page.locator("[data-use]")).toBeVisible(); await expect(page.locator(".pza-cat__p")).toHaveText(["40%", "0%", "42%", "43%"]);
+  // two devices, the last ten, the same test once
+  const m = await page.evaluate(([x, D, T]) => {
+    const h = n => ({ at: T - n * D, res: { tactics: { at: T - n * D + 9, q: 5, p: n } } });
+    const a = { _t: 2, res: {}, hist: [0, 1, 2, 3, 4, 5].map(h) }, b = { _t: 1, res: {}, hist: [3, 4, 5, 6, 7, 8, 9, 10, 11].map(h) };
+    return [window.QGZPlacement.merge(a, b).hist.map(q => q.res.tactics.p), window.QGZPlacement.merge(b, a).hist.map(q => q.res.tactics.p), window.QGZPlacement.merge({ _t: 1, res: {} }, { _t: 2, res: {} }).hist];
+  }, [0, D, T]);
+  expect(m[0]).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]); expect(m[1]).toEqual(m[0]); expect(m[2] == null).toBe(true);
   await ctx.close();
 });
 
@@ -239,7 +276,7 @@ test("Assessment on phones: no sideways scrolling, in the test and in the result
     await page.locator(".pza").waitFor(); expect(await wide()).toBe(false);
     await page.locator("[data-start]").click(); await page.locator(".pzs-task").waitFor(); expect(await wide()).toBe(false);
     await put(page, "qgz-pz-assess", { res: Object.fromEntries(["principles", "tactics", "endgames", "openings"].map((t, i) => [t, { at: 5, n: i * 2, unit: units(t)[i * 2 % units(t).length], lv: i, q: 7, sure: .6, good: units(t).slice(0, 2), bad: units(t).slice(2, 4) }])) });
-    await page.reload(); await page.locator("[data-last]").click();
+    await page.reload(); await page.locator("[data-past]").click(); expect(await wide()).toBe(false); await page.locator("[data-open]").first().click();
     await expect(page.locator(".pza-res li")).toHaveCount(4); for (const b of await page.locator("[data-cat], [data-how]").all()) await b.click(); expect(await wide()).toBe(false);
     await ctx.close();
   }
