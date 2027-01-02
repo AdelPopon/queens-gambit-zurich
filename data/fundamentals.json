@@ -291,8 +291,8 @@
         }
        ],
        "why": {
-        "en": "The 7th rank is one row below the top edge.",
-        "de": "Die 7. Reihe liegt eine Zeile unter dem oberen Rand."
+        "en": "The 7th rank is the one just below the top edge.",
+        "de": "Die 7. Reihe liegt direkt unter der obersten."
        },
        "phase": "practise",
        "wrongAll": {
@@ -952,8 +952,8 @@
        },
        "phase": "practise",
        "wrongAll": {
-        "en": "The queen starts in the first row, on the empty square next to the king.",
-        "de": "Die Dame beginnt in der ersten Reihe, auf dem leeren Feld neben dem König."
+        "en": "The queen starts on the 1st rank, on the empty square next to the king.",
+        "de": "Die Dame beginnt auf der 1. Reihe, auf dem leeren Feld neben dem König."
        }
       },
       {
@@ -2796,7 +2796,7 @@
         "de": "Schlagen"
        },
        "text": {
-        "en": "If a piece of the other side stands on a square you can move to, you may capture it: your piece takes its place and it leaves the board.\nYou never capture your own pieces, and you do not have to capture.",
+        "en": "If a piece of the other side stands on a square you can move to, you may capture it, or in short: take it. Your piece goes to its square and it leaves the board.\nYou never capture your own pieces, and you do not have to capture.",
         "de": "Steht eine Figur der anderen Seite auf einem Feld, auf das du ziehen kannst, darfst du sie schlagen: Deine Figur nimmt den Platz ein, und die geschlagene Figur verlässt das Brett.\nEigene Figuren schlägst du nie, und du musst nicht schlagen."
        },
        "fen": "8/8/3n4/8/8/8/8/3R4 w - - 0 1",
@@ -3012,8 +3012,8 @@
         }
        ],
        "why": {
-        "en": "One knight has a protector, the other stands alone.",
-        "de": "Ein Springer hat einen Beschützer, der andere steht allein."
+        "en": "One knight has a defender, the other is unprotected.",
+        "de": "Ein Springer hat einen Verteidiger, der andere ist ungedeckt."
        },
        "phase": "discover"
       },
@@ -3151,7 +3151,7 @@
        },
        "task": {
         "en": "The bishop can capture two pieces. Nobody protects them. Take the one that is worth more.",
-        "de": "Der Läufer kann zwei Figuren schlagen. Niemand schützt sie. Nimm die, die mehr wert ist."
+        "de": "Der Läufer kann zwei Figuren schlagen. Niemand deckt sie. Nimm die, die mehr wert ist."
        },
        "fen": "8/6r1/8/n7/8/2B5/8/8 w - - 0 1",
        "lines": [
@@ -4222,8 +4222,8 @@
         "de": "Schachmatt"
        },
        "text": {
-        "en": "If the king is in check and there is no way out, it is checkmate. The game is over and the side that gave check has won.\nHere the black king's own pawns take away his squares.",
-        "de": "Steht der König im Schach und gibt es keinen Ausweg, ist es Schachmatt. Die Partie ist zu Ende, und wer Schach gegeben hat, hat gewonnen.\nHier nehmen die eigenen Bauern dem schwarzen König die Felder."
+        "en": "If the king is in check and there is no way out, it is checkmate. Players often just say \"mate\". The game is over and the side that gave check has won.\nHere the black king's own pawns take away his squares.",
+        "de": "Steht der König im Schach und gibt es keinen Ausweg, ist es Schachmatt. Oft sagt man nur «matt». Die Partie ist zu Ende, und wer Schach gegeben hat, hat gewonnen.\nHier nehmen die eigenen Bauern dem schwarzen König die Felder."
        },
        "fen": "4R1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
        "marks": [
@@ -5124,8 +5124,8 @@
         }
        ],
        "why": {
-        "en": "King on g1, rook on f1. This is short castling, written O-O.",
-        "de": "König auf g1, Turm auf f1. Das ist die kurze Rochade, geschrieben O-O."
+        "en": "King on g1, rook on f1. This is short castling, written O-O. This half of the board, files e to h, is called the kingside.",
+        "de": "König auf g1, Turm auf f1. Das ist die kurze Rochade, geschrieben O-O. Diese Hälfte des Bretts, die Linien e bis h, heisst Königsflügel."
        },
        "phase": "practise",
        "wrongAll": {
@@ -5142,7 +5142,7 @@
        },
        "task": {
         "en": "Castle to the side of the queen.",
-        "de": "Rochiere auf die Damenseite."
+        "de": "Rochiere zur Seite der Dame."
        },
        "fen": "4k3/8/8/8/8/8/PPP5/R3K3 w Q - 0 1",
        "lines": [
@@ -5168,8 +5168,8 @@
         }
        ],
        "why": {
-        "en": "King on c1, rook on d1. This is long castling, written O-O-O.",
-        "de": "König auf c1, Turm auf d1. Das ist die lange Rochade, geschrieben O-O-O."
+        "en": "King on c1, rook on d1. This is long castling, written O-O-O. This half of the board, files a to d, is called the queenside.",
+        "de": "König auf c1, Turm auf d1. Das ist die lange Rochade, geschrieben O-O-O. Diese Hälfte des Bretts, die Linien a bis d, heisst Damenflügel."
        },
        "phase": "practise",
        "wrongAll": {
@@ -6668,8 +6668,8 @@
         }
        },
        "wrongAll": {
-        "en": "After that the queen takes on f7 and it is checkmate. How can you guard f7?",
-        "de": "Danach schlägt die Dame auf f7, und es ist matt. Wie kannst du f7 schützen?"
+        "en": "After that the queen takes on f7 and it is checkmate. How can you protect f7?",
+        "de": "Danach schlägt die Dame auf f7, und es ist matt. Wie kannst du f7 decken?"
        },
        "hints": [
         {
@@ -7488,7 +7488,7 @@
         {
          "text": {
           "en": "Long castling goes to the side of the queen.",
-          "de": "Die lange Rochade geht auf die Damenseite."
+          "de": "Die lange Rochade geht zur Seite der Dame."
          }
         },
         {

@@ -32,10 +32,10 @@ TRACKS = [
      ]},
     {"id": "tactics",
      "title": T("Tactics, Step by Step", "Taktik Schritt für Schritt"),
-     "intro": T("Loose pieces, checkmates, forks, pins, discovered attacks, active defence, deflection, removing the defender and first combinations, with questions that teach you where to look.",
+     "intro": T("Unprotected pieces, checkmates, forks, pins, discovered attacks, active defence, deflection, removing the defender and first combinations, with questions that teach you where to look.",
                 "Ungedeckte Figuren, Mattbilder, Gabeln, Fesselungen, Abzugsangriffe, aktive Verteidigung, Ablenkung, Beseitigung des Verteidigers und erste Kombinationen, mit Fragen, die zeigen, wohin du schauen sollst."),
      "topics": [
-         {"id": "safety", "title": T("What is loose? What is threatened?", "Was hängt? Was droht?")},
+         {"id": "safety", "title": T("What is unprotected? What is threatened?", "Was ist ungedeckt? Was droht?")},
          {"id": "mate", "title": T("Checkmate patterns", "Mattbilder")},
          {"id": "fork", "title": T("Forks", "Gabeln")},
          {"id": "lines", "title": T("Pins and skewers", "Fesselung und Spiess")},
@@ -47,7 +47,7 @@ TRACKS = [
      ]},
     {"id": "endgames",
      "title": T("Endgames: Logic Over Theory", "Endspiele: Logik statt Theorie"),
-     "intro": T("King activity, opposition, pawn races, the key rook, minor piece and queen endings, and practical technique: think it through instead of memorising.",
+     "intro": T("King activity, opposition, pawn races, the key rook, minor piece and queen endgames, and practical technique: think it through instead of memorising.",
                 "Königsaktivität, Opposition, Bauernwettläufe, die wichtigsten Turm-, Leichtfiguren- und Damenendspiele und praktische Technik: durchdenken statt auswendig lernen."),
      "topics": [
          {"id": "opposition", "title": T("King activity and opposition", "Königsaktivität und Opposition")},

@@ -44,5 +44,7 @@ def load():
     c_rev_endgames.apply(h.P)
     import c_lang
     c_lang.apply(h.P)
+    import c_terms
+    c_terms.apply(h.P)
     from tracks import TRACKS
     return {"version": 2, "catalogue": CATALOGUE, "tracks": TRACKS, "puzzles": h.P}, owner

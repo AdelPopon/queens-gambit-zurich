@@ -143,11 +143,11 @@ In der Mitte kannst du auf mehrere Arten schlagen. Nimm den Bauern: ...dxe5. Sch
 White's knight wants to go to e4 and attack your bishop on d6. ...bxc3 does not let it go. The b-pawn takes back, and you have won a knight for a pawn. After that, castle and bring your king to safety.
 Der weisse Springer will nach e4 und deinen Läufer d6 angreifen. ...bxc3 lässt ihn nicht weg. Der b-Bauer schlägt zurück, und du hast einen Springer für einen Bauern gewonnen. Danach rochiere und bring deinen König in Sicherheit.
 96542345
-White attacks b8 with the rook, protected by the bishop. But you have two rooks on the back row. After ...Rxb8 Bxb8 Rxb8 you took a rook and a bishop and gave one rook. Count attackers and defenders: here it is two against one.
+White attacks b8 with the rook, protected by the bishop. But you have two rooks on the back rank. After ...Rxb8 Bxb8 Rxb8 you took a rook and a bishop and gave one rook. Count attackers and defenders: here it is two against one.
 Der weisse Turm auf b8 ist vom Läufer gedeckt. Aber du hast zwei Türme auf der Grundreihe. Nach ...Txb8 Lxb8 Txb8 hast du einen Turm und einen Läufer geschlagen und einen Turm gegeben. Zähle Angreifer und Verteidiger: Hier steht es zwei gegen eins.
 9df26b62
-Your c-pawn takes the queen on d3 and opens the c-file. Now the rook on c8 takes your queen, and your own rook takes it back. Count: you got a queen and a rook, Black got a queen. Do not be afraid of an exchange, just count it to the end.
-Dein c-Bauer schlägt die Dame d3 und öffnet die c-Linie. Jetzt schlägt der Turm c8 deine Dame, und dein Turm schlägt zurück. Zähle: Du bekommst eine Dame und einen Turm, Schwarz bekommt eine Dame. Hab keine Angst vor einem Abtausch, zähle ihn einfach bis zum Schluss.
+Your c-pawn takes the queen on d3 and opens the c-file. Now the rook on c8 takes your queen, and your own rook takes it back. Count: you got a queen and a rook, Black got a queen. Do not be afraid of a trade, just count it to the end.
+Dein c-Bauer schlägt die Dame d3 und öffnet die c-Linie. Jetzt schlägt der Turm c8 deine Dame, und dein Turm schlägt zurück. Zähle: Du bekommst eine Dame und einen Turm, Schwarz bekommt eine Dame. Hab keine Angst vor einem Tausch, zähle ihn einfach bis zum Schluss.
 a249e44a
 Your knight on e4 attacks the queen, and she did not move away. ...Nxd2 takes her and also attacks the rook on f1. White takes the knight back with the bishop. A queen for a knight is enough to win. Always look what the last move left behind.
 Dein Springer e4 greift die Dame an, und sie ist nicht weggegangen. ...Sxd2 schlägt sie und greift auch den Turm f1 an. Weiss schlägt den Springer mit dem Läufer zurück. Eine Dame für einen Springer reicht zum Gewinn. Schau immer, was der letzte Zug stehen liess.
@@ -173,14 +173,14 @@ b91e0352
 The rooks face each other on the c-file, and your queen looks at the knight on e4. Rxc6 uses both. If the pawn takes your rook, your queen takes the knight. A normal rook trade becomes a win, because Black has two problems and only one move.
 Die Türme stehen sich auf der c-Linie gegenüber, und deine Dame schaut auf den Springer e4. Txc6 nutzt beides. Schlägt der Bauer deinen Turm, schlägt deine Dame den Springer. Aus einem normalen Turmtausch wird ein Gewinn, denn Schwarz hat zwei Probleme und nur einen Zug.
 bb5fc9e5
-The black king and the knight stand on the same row, and nothing is between your rook and them. Rc8+ attacks both at once. The king must move, and it cannot protect the knight. Then your rook takes on b8. This is a fork with a rook.
+The black king and the knight stand on the same rank, and nothing is between your rook and them. Rc8+ attacks both at once. The king must move, and it cannot protect the knight. Then your rook takes on b8. This is a fork with a rook.
 Der schwarze König und der Springer stehen auf derselben Reihe, und niemand deckt den Springer. Tc8+ greift beide auf einmal an. Der König muss ziehen, und er kann den Springer nicht decken. Dann schlägt dein Turm auf b8. Das ist eine Gabel mit dem Turm.
 c057ace5
 Take with the pawn, not with the rook. ...fxg3+ gives check and attacks the rook on f2: a pawn fork. After Kg1 the pawn takes the rook, again with check, because your rook now sees the king on the open g-file. The king takes the pawn, and you have won a rook.
 Schlag mit dem Bauern, nicht mit dem Turm. ...fxg3+ gibt Schach und greift den Turm f2 an: eine Bauerngabel. Nach Kg1 schlägt der Bauer den Turm, wieder mit Schach, denn dein Turm sieht jetzt den König auf der offenen g-Linie. Der König schlägt den Bauern, und du hast einen Turm gewonnen.
 c1fd365d
-King and bishop both stand on the second rank. The bishop is unprotected. ...Re2+ goes between them and attacks both. The king must leave, and your rook takes on d2. Look for two unprotected things on one line: one rook move can hit both.
-König und Läufer stehen beide auf der zweiten Reihe. Der Läufer ist ungedeckt. ...Te2+ geht dazwischen und greift beide an. Der König muss weg, und dein Turm schlägt auf d2. Such den König und eine ungedeckte Figur auf einer Linie: Ein Turmzug kann beide treffen.
+King and bishop both stand on the 2nd rank. The bishop is unprotected. ...Re2+ goes between them and attacks both. The king must leave, and your rook takes on d2. Look for two unprotected things on one line: one rook move can hit both.
+König und Läufer stehen beide auf der 2. Reihe. Der Läufer ist ungedeckt. ...Te2+ geht dazwischen und greift beide an. Der König muss weg, und dein Turm schlägt auf d2. Such den König und eine ungedeckte Figur auf einer Linie: Ein Turmzug kann beide treffen.
 c6f41db0
 You could take the knight, but the king takes your pawn back and White is fine. ...d2 is stronger: the pawn is one step from promotion. White must give the rook to stop it. Sometimes going forward is worth more than taking a piece.
 Du könntest den Springer schlagen, aber der König schlägt deinen Bauern zurück, und Weiss steht gut. ...d2 ist stärker: Der Bauer ist einen Schritt vor der Umwandlung. Weiss muss den Turm geben, um ihn zu stoppen. Manchmal ist Vorrücken mehr wert als Schlagen.
@@ -218,8 +218,8 @@ e8884289
 Your b-pawn can take the pawn on a4 or the knight on c4. The knight is worth three times more. ...bxc4 bxc4 follows, and then your knight on d5 is attacked by the new pawn. It simply jumps to b4. Think one move ahead, and the win is safe.
 Dein b-Bauer kann den Bauern a4 oder den Springer c4 schlagen. Der Springer ist dreimal so viel wert. Es folgt ...bxc4 bxc4, und dann greift der neue Bauer deinen Springer d5 an. Er springt einfach nach b4. Denk einen Zug voraus, dann ist der Gewinn sicher.
 e95a6cd1
-The bishop looks along the diagonal into the corner. Bxa8 takes the rook, and the other rook takes the bishop: 5 points for 3. After that the d-file belongs to you. Rd7 brings your rook to the seventh rank, where it attacks many pawns.
-Der Läufer schaut auf der Diagonale in die Ecke. Lxa8 schlägt den Turm, und der andere Turm schlägt den Läufer: 5 Punkte für 3. Danach gehört dir die d-Linie. Td7 bringt deinen Turm auf die siebte Reihe, wo er viele Bauern angreift.
+The bishop looks along the diagonal into the corner. Bxa8 takes the rook, and the other rook takes the bishop: 5 points for 3. After that the d-file belongs to you. Rd7 brings your rook to the 7th rank, where it attacks many pawns.
+Der Läufer schaut auf der Diagonale in die Ecke. Lxa8 schlägt den Turm, und der andere Turm schlägt den Läufer: 5 Punkte für 3. Danach gehört dir die d-Linie. Td7 bringt deinen Turm auf die 7. Reihe, wo er viele Bauern angreift.
 edbb2f53
 Your bishop is attacked by the rook, so find a move with check. On d4 the bishop looks both ways along the long diagonal: at the king on g7 and at the rook on b2. After the king moves, you take the rook. This is a fork with a bishop.
 Dein Läufer ist vom Turm angegriffen, darum such einen Zug mit Schach. Auf d4 schaut der Läufer auf der langen Diagonale in beide Richtungen: zum König g7 und zum Turm b2. Zieht der König weg, schlägst du den Turm. Das ist eine Gabel mit dem Läufer.
@@ -230,8 +230,8 @@ eeeddd97
 The knight on h3 wants to go to f2 and then to d3, a very good square. Your g-pawn does not let it go: ...gxh3 takes it and attacks the bishop. White gets some pawns back, but you have won a whole piece.
 Der Springer h3 will über f2 nach d3, auf ein sehr gutes Feld. Dein g-Bauer lässt ihn nicht weg: ...gxh3 schlägt ihn und greift den Läufer an. Weiss bekommt ein paar Bauern zurück, aber du hast eine ganze Figur gewonnen.
 f56fdf85
-The bishop can stay in the middle or take something. Bxf8 takes a rook, and Black takes the bishop back. You won 5 points for 3. Now look at your rook on c4: it goes to c7 and attacks the seventh rank. Win material, then use the open lines.
-Der Läufer kann in der Mitte bleiben oder etwas schlagen. Lxf8 schlägt einen Turm, und Schwarz schlägt den Läufer zurück. Du gewinnst 5 Punkte für 3. Schau jetzt auf deinen Turm c4: Er geht nach c7 auf die siebte Reihe. Gewinne Material, dann nutze die offenen Linien.
+The bishop can stay in the middle or take something. Bxf8 takes a rook, and Black takes the bishop back. You won 5 points for 3. Now look at your rook on c4: it goes to c7 and attacks the 7th rank. Win material, then use the open lines.
+Der Läufer kann in der Mitte bleiben oder etwas schlagen. Lxf8 schlägt einen Turm, und Schwarz schlägt den Läufer zurück. Du gewinnst 5 Punkte für 3. Schau jetzt auf deinen Turm c4: Er geht nach c7 auf die 7. Reihe. Gewinne Material, dann nutze die offenen Linien.
 f665e0ea
 You can take on d4 with the knight, the bishop or the pawn. Choose the pawn: exd4. When the black pawn takes back, your bishop takes it. If you start with a piece, Black's pawn takes that piece. Cheapest first is a good rule for captures.
 Du kannst auf d4 mit dem Springer, dem Läufer oder dem Bauern schlagen. Wähl den Bauern: exd4. Schlägt der schwarze Bauer zurück, schlägt ihn dein Läufer. Beginnst du mit einer Figur, schlägt der schwarze Bauer diese Figur. Mit der billigsten Figur zuerst zu schlagen ist eine gute Regel.
