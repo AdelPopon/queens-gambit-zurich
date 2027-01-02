@@ -267,6 +267,10 @@ explanation in plain words the first time it comes up. `tests/data/vocabulary.te
 | in-between move | Zwischenzug | | |
 | heavy pieces, minor piece | Schwerfiguren, Leichtfigur | queen and rooks; knight or bishop | major piece |
 
+"Friend" is a picture for beginners, not a term: Chess Fundamentals introduces "protected" with it, and a few
+guiding questions of Easy exercises use it. Always "a friend that protects it" (ein Freund, der sie deckt), only for
+pieces and pawns, never for squares; titles and explanations say protected, unprotected. Not from Medium up, not in Puzzles.
+
 Names keep their word: Exchange Variation (Abtauschvariante), hanging pawns (hängende Bauern).
 The Learning Path gets these words in `tools/puzzle-gen/content/c_terms.py` and `terms.tsv`, applied last.
 
