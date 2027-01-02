@@ -4392,8 +4392,8 @@
    "hints": [
     {
      "text": {
-      "en": "There are two.",
-      "de": "Es sind zwei."
+      "en": "Two of them have no friend that protects them.",
+      "de": "Zwei haben keinen Freund, der sie deckt."
      }
     },
     {
@@ -19111,8 +19111,8 @@
    "questions": [
     {
      "q": {
-      "en": "Which black piece has no defender?",
-      "de": "Welche schwarze Figur hat keinen Verteidiger?"
+      "en": "Which black piece has no friend that protects it?",
+      "de": "Welche schwarze Figur hat keinen Freund, der sie deckt?"
      },
      "a": {
       "en": "The bishop on b4.",
@@ -27282,8 +27282,8 @@
    "questions": [
     {
      "q": {
-      "en": "Which of your pieces has no defender?",
-      "de": "Welche deiner Figuren hat keinen Verteidiger?"
+      "en": "Which of your pieces has no friend that protects it?",
+      "de": "Welche deiner Figuren hat keinen Freund, der sie deckt?"
      },
      "a": {
       "en": "The knight on c3.",
@@ -33715,8 +33715,8 @@
    "questions": [
     {
      "q": {
-      "en": "Does any black piece protect the knight?",
-      "de": "Deckt eine schwarze Figur den Springer?"
+      "en": "Does the knight have a friend that protects it?",
+      "de": "Hat der Springer einen Freund, der ihn deckt?"
      },
      "a": {
       "en": "No.",
@@ -40307,8 +40307,8 @@
    "questions": [
     {
      "q": {
-      "en": "Is the black queen protected?",
-      "de": "Ist die schwarze Dame gedeckt?"
+      "en": "Does the black queen have a friend that protects her?",
+      "de": "Hat die schwarze Dame einen Freund, der sie deckt?"
      },
      "a": {
       "en": "No.",
@@ -45793,8 +45793,8 @@
    "questions": [
     {
      "q": {
-      "en": "Is the rook on f2 protected?",
-      "de": "Ist der Turm f2 gedeckt?"
+      "en": "Does the rook on f2 have a friend that protects it?",
+      "de": "Hat der Turm f2 einen Freund, der ihn deckt?"
      },
      "a": {
       "en": "No.",
@@ -57868,8 +57868,8 @@
     },
     {
      "q": {
-      "en": "Which white pawn has no defender at all?",
-      "de": "Welcher weisse Bauer hat gar keinen Verteidiger?"
+      "en": "Which white pawn has no friend that protects it?",
+      "de": "Welcher weisse Bauer hat keinen Freund, der ihn deckt?"
      },
      "a": {
       "en": "The pawn on a2.",
