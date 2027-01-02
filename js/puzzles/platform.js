@@ -108,7 +108,7 @@
       modes: { puzzles: "Puzzles", path: "Learning Path", "class": "Class Mode", basics: "Chess Fundamentals", assess: "Chess Skills Assessment" },
       // start screen: definitive texts (Adela, 24.12.2026), one description per card and nothing else
       tag: { puzzles: "Challenge yourself with interactive chess puzzles across different difficulty levels.", path: "Develop your chess understanding through structured, progressive lessons.", "class": "Explore chess positions and exercises together in a group learning environment." },
-      // "Find your starting point", under the three cards: the description opens with the info icon only
+      // Under the three cards (the title is heard by screen readers only): the description opens with the info icon only
       begin: { title: "Find your starting point", info: "About {n}",
         basics: ["Start learning", "Completely new to chess? Learn from the beginning."], assess: ["Start assessment", "Already playing chess? Discover your starting level."] },
       retry: "Try again", offLang: "The other language needs an internet connection.",
@@ -437,7 +437,7 @@
   Platform.prototype.buildBegin = function () {
     var self = this, t = this.t, B = t.begin, s = el("section", "pzx-begin"), open = null;
     s.setAttribute("aria-labelledby", "pzx-begin-t");
-    s.innerHTML = '<h2 id="pzx-begin-t">' + esc(B.title) + '</h2><div class="pzx-begin__cards">' + ["basics", "assess"].map(function (k) {
+    s.innerHTML = '<h2 id="pzx-begin-t" class="pz-visually-hidden">' + esc(B.title) + '</h2><div class="pzx-begin__cards">' + ["basics", "assess"].map(function (k) {
       var n = t.modes[k];
       return '<div class="pzx-start"><span class="pzx-start__ico">' + svg(k) + "</span><h3>" + esc(n) + "</h3>" +
         '<button type="button" class="pzx-start__i" data-info aria-expanded="false" aria-controls="pzx-info-' + k + '" aria-label="' + esc(B.info.replace("{n}", n)) + '">' + svg("info") + "</button>" +
