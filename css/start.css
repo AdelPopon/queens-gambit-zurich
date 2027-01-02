@@ -40,7 +40,6 @@
 
 /* ---------- Find your starting point: two equal cards, side by side on every screen ---------- */
 .pzx-begin { margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid var(--x-border-2); }
-.pzx-begin h2 { margin: 0 0 1.1rem; font: 800 1.3rem/1.2 var(--font-body); letter-spacing: -.01em; text-transform: none; text-align: center; color: var(--x-text); }
 .pzx-begin__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 1.1rem; max-width: 46rem; margin-inline: auto; }
 .pzx-start {
   position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: center; gap: .9rem; padding: 1.1rem; min-width: 0;
@@ -92,7 +91,6 @@ html[data-pz-theme="dark"] .pzx-start__go { color: #9CC8FF; }
   .pzx-mode__tag { font-size: .88rem; line-height: 1.4; }
   .pzx-mode__resume { top: .8rem; right: .8rem; transform: none; }
   .pzx-begin { margin-top: 1.35rem; padding-top: 1.1rem; }
-  .pzx-begin h2 { margin-bottom: .8rem; font-size: 1.12rem; }
   .pzx-begin__cards { gap: .7rem; }
   .pzx-start { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; align-items: start; gap: .6rem; padding: .85rem .75rem .75rem; }
   .pzx-start__ico { width: 40px; height: 40px; border-radius: 12px; }
